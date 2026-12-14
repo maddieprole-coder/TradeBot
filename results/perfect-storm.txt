@@ -1,0 +1,64 @@
+Downloading daily prices...
+  US 500   4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  US Tech 100 4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  Wall Street 4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  Germany 40 4811 days from Yahoo (2008-01-02 to 2026-12-14)
+  FTSE 100 4788 days from Yahoo (2008-01-02 to 2026-12-14)
+  Japan 225 4630 days from Yahoo (2008-01-04 to 2026-12-14)
+  EU Stocks 50 4754 days from Yahoo (2008-01-03 to 2026-12-14)
+  Australia 200 4788 days from Yahoo (2008-01-02 to 2026-12-14)
+  Hong Kong 50 4667 days from Yahoo (2008-01-02 to 2026-12-14)
+  AAPL     4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  MSFT     4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  AMZN     4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  GOOGL    4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  NVDA     4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  META     3663 days from Yahoo (2012-05-18 to 2026-12-11)
+  JPM      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  JNJ      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  XOM      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  V        4714 days from Yahoo (2008-03-19 to 2026-12-11)
+  PG       4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  KO       4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  WMT      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  HD       4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  UNH      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  VIX      4771 days from Yahoo (2008-01-02 to 2026-12-14)
+
+=== Step 1: LEARN on the early years (2008 to mid-2017), all 24 markets ===
+  Version                                        Trades  Win %   R/trade  Total R  Funding/tr
+  + close near low, sell: RSI above 70             1254    69%    +0.080     +100       0.029
+  Perfect storm (2+ extras), sell: RSI above 70    1214    69%    +0.077      +94       0.028
+  RSI(2) alone, sell: RSI above 70                 1554    68%    +0.057      +89       0.029
+  Perfect storm (2+ extras), sell: 5-day average   1236    68%    +0.066      +82       0.020
+  + close near low, sell: 5-day average            1285    67%    +0.063      +81       0.021
+  RSI(2) alone, sell: 5-day average                1598    67%    +0.047      +75       0.021  <- current rules
+  + 3 down days, sell: RSI above 70                1122    69%    +0.058      +65       0.027
+  + fear spike, sell: RSI above 70                  732    71%    +0.088      +65       0.026
+  Deeper dip (RSI<5), sell: RSI above 70            787    68%    +0.081      +64       0.029
+  Deeper dip (RSI<5), sell: 5-day average           798    69%    +0.076      +61       0.021
+  Perfect storm (3+ extras), sell: RSI above 70     610    71%    +0.098      +60       0.026
+  + 3 down days, sell: 5-day average               1137    67%    +0.049      +56       0.020
+  Perfect storm (3+ extras), sell: 5-day average    614    69%    +0.080      +49       0.019
+  + fear spike, sell: 5-day average                 740    69%    +0.062      +46       0.020
+  + turn of month, sell: 5-day average              571    67%    +0.057      +32       0.020
+  + turn of month, sell: RSI above 70               569    67%    +0.055      +31       0.028
+
+=== Step 2: CHECK on the later years it never saw (mid-2017 to today) ===
+  Version (all with a 2.5x stop)                 Trades Per year  Win %   R/trade  Total R  Worst R  Total £50/R
+  Learned best: + close near low, sell: RSI abo    1356      143    66%    +0.025      +34     -2.6     £1689.18
+  Current rules: RSI(2) alone, sell: 5-day avera   1785      189    66%    +0.024      +42     -2.6     £2098.49
+  (Out of 16 versions, the learned best came #8 on the unseen years; the current rules came #5.)
+
+=== Step 3: Do the best markets stay the best? (current rules) ===
+  Best half of markets in early years:  FTSE 100, V, META, Wall Street, AMZN, US 500, Hong Kong 50, AAPL, HD, US Tech 100, WMT, Germany 40
+    ...their later-years result:   +0.013R a trade
+  Worst half of markets in early years: UNH, GOOGL, EU Stocks 50, MSFT, Japan 225, PG, KO, Australia 200, JPM, NVDA, XOM, JNJ
+    ...their later-years result:   +0.034R a trade
+
+WHAT WE LEARNED
+  KEEP the current rules: the learned version looked better on the past but didn't make more on unseen years
+  (+0.025R vs +0.024R a trade). That improvement was luck, not learning.
+  MARKETS: the early winners did NOT stay clearly better, so trade all markets rather than picking favourites.
+
+  Prices are from Yahoo/Stooq, not IG, and IG's costs are estimates, so treat this as a first filter.
