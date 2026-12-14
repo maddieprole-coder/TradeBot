@@ -1,2 +1,3 @@
 date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,points,profit_gbp,how_closed
 2026-12-14,Stochastic 20/80,US 500,SELL,0.04,14:55,7114.08,0.5,14:58,7101.98,12.1,0.48,target hit
+2026-12-14,RSI 30/70,US Tech 100,SELL,0.01,14:55,26626.0,1.2,14:59,26557.0,69.0,0.69,target hit
