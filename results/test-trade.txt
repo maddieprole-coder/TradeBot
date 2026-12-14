@@ -1,0 +1,9 @@
+Connected to IG DEMO (Z6B2TG). TEST TRADE on Russell 2000.
+
+Price now: bid 2662.0 / offer 2662.3 (spread 0.30 pts), status TRADEABLE, IG minimum bet £0.04/pt
+OPEN : ACCEPTED  deal DIAAAAY33AZYWBF  level 2662.2  stop 2609.0  (reason: SUCCESS)
+Holding for 60 seconds...
+CLOSE: ACCEPTED  level 2661.2  (reason: SUCCESS)
+
+Result: -1.00 pts x £0.04/pt = -£0.04. Real cost of the round trip (spread) was about £0.01.
+Everything works: GitHub -> IG demo -> order -> close -> log.

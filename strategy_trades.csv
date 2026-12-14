@@ -1,0 +1,2 @@
+strategy,market,direction,stake_gbp_per_pt,opened_uk,open_level,spread_at_open,spread_bp,closed_uk,close_level,points,profit_gbp,result_bp,how_closed
+test,Russell 2000,BUY,0.04,2026-12-14 14:36,2662.2,0.3,1.13,2026-12-14 14:37,2661.2,-1.0,-0.04,-3.76,test trade
