@@ -1,17 +1,5 @@
 {
  "open": {
-  "US 500": {
-   "dealId": "DIAAAAY33D368AV",
-   "dir": "SELL",
-   "entry": 7114.08,
-   "limit": 7101.98,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7126.18,
-   "strategy": "Stochastic 20/80",
-   "time": "14:55",
-   "ts": 1797260105.9480789
-  },
   "US Tech 100": {
    "dealId": "DIAAAAY33DE2WBC",
    "dir": "SELL",
