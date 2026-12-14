@@ -1,19 +1,5 @@
 {
  "open": {
-  "US 500": {
-   "dealId": "DIAAAAY33ZP49BQ",
-   "dir": "BUY",
-   "entry": 7046.55,
-   "hold_s": 1200.0,
-   "limit": 7055.75,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7037.35,
-   "strategy": "RSI 30/70",
-   "time": "17:05",
-   "ts": 1797267910.3574066
-  },
   "US 500|1m": {
    "dealId": "DIAAAAY332RL4BG",
    "dir": "SELL",
