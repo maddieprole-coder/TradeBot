@@ -159,8 +159,15 @@ class IG:
         r = requests.post(BASE + "/session", headers=dict(self.h, Version="2"), timeout=20,
                           json={"identifier": self.login_d["IG_USERNAME"], "password": self.login_d["IG_PASSWORD"]})
         if not r.ok:
-            raise IGError("IG refused the login (%s). Check my_login.txt, and that the API key was made for your "
-                          "DEMO account and the username/password are your DEMO login. IG said: %s" % (r.status_code, r.text[:200]))
+            where = "your GitHub secrets" if os.environ.get("GITHUB_ACTIONS") else "my_login.txt"
+            hints = {
+                "identifier": "IG_USERNAME isn't a valid IG username. Use your DEMO username, not your email, with no spaces or quotes.",
+                "invalid.details": "IG doesn't recognise that username and password. Use your DEMO login, not your live one.",
+                "apikey": "IG_API_KEY isn't valid. Check it was created for your DEMO account and copied in full.",
+                "api-key": "IG_API_KEY isn't valid. Check it was created for your DEMO account and copied in full.",
+            }
+            hint = next((v for k, v in hints.items() if k in r.text.lower()), "Check the username, password and API key.")
+            raise IGError("IG refused the login. %s Fix it in %s. (IG said: %s)" % (hint, where, r.text[:200]))
         self.h["CST"], self.h["X-SECURITY-TOKEN"] = r.headers["CST"], r.headers["X-SECURITY-TOKEN"]
         info = r.json()
         want = self.login_d.get("IG_ACCOUNT_ID")
