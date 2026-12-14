@@ -1,18 +1,18 @@
 {
  "open": {
-  "US 500|1m": {
-   "dealId": "DIAAAAY33X5FDA2",
+  "US Tech 100|1m": {
+   "dealId": "DIAAAAY33XPZLBD",
    "dir": "SELL",
-   "entry": 7063.61,
+   "entry": 26328.5,
    "hold_s": 180.0,
-   "limit": 7059.21,
+   "limit": 26305.2,
    "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7068.01,
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 26351.8,
    "strategy": "1-min momentum",
-   "time": "16:44",
-   "ts": 1797266647.5584898
+   "time": "16:46",
+   "ts": 1797266768.8181007
   }
  }
 }
