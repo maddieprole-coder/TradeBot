@@ -1,3 +1,18 @@
 {
- "open": {}
+ "open": {
+  "US Tech 100|1m": {
+   "dealId": "DIAAAAY33WJZVBP",
+   "dir": "SELL",
+   "entry": 26304.1,
+   "hold_s": 180.0,
+   "limit": 26279.6,
+   "mf": 0.05,
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 26328.6,
+   "strategy": "1-min momentum",
+   "time": "16:47",
+   "ts": 1797266828.930564
+  }
+ }
 }

@@ -54,3 +54,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-14,1-min momentum,EUR/USD,BUY,0.04,16:44,10748.3,0.9,16:45,10745.6,-2.7,-0.11,stop hit
 2026-12-14,1-min momentum,US 500,SELL,0.04,16:44,7063.61,0.5,16:46,7059.21,4.4,0.18,target hit
 2026-12-14,1-min momentum,US Tech 100,SELL,0.01,16:46,26328.5,1.2,16:46,26305.2,23.3,0.23,target hit
+2026-12-14,1-min momentum,US 500,SELL,0.04,16:47,7053.62,0.5,16:48,7049.12,4.5,0.18,target hit
