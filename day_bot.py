@@ -29,7 +29,7 @@ LOG = os.path.join(bot.HERE, "day_trades.csv")
 MARKETS = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40", "EXS1.DE"),
            ("France 40", "IX.D.CAC.DAILY.IP", "France 40", "CAC.PA"),
            ("EU Stocks 50", "IX.D.STXE.DAILY.IP", "EU Stocks 50", "EXW1.DE")]
-NOTIONAL_GBP = 2000
+MARGIN_GBP = 100  # cash IG holds per trade (overridden by MARGIN_GBP_PER_TRADE in settings.txt)
 POLL_S = 20
 PART1_END, PART2_START, CLOSE_AT = dt.time(13, 30), dt.time(13, 20), dt.time(16, 0)
 
@@ -87,6 +87,40 @@ def ig_8am(ig, epic, today):
     return None
 
 
+def already_broke(ig, epic, today, up, dn):
+    """If we start late: did today's price already reach a level since 8am? Uses IG hourly bars (a few points)."""
+    now = dt.datetime.now(dt.timezone.utc)
+    start = dt.datetime(today.year, today.month, today.day, 8, tzinfo=LDN).astimezone(dt.timezone.utc)
+    if now - start < dt.timedelta(minutes=15):
+        return None
+    q = {"resolution": "HOUR", "from": start.strftime("%Y-%m-%dT%H:%M:%S"), "to": now.strftime("%Y-%m-%dT%H:%M:%S"), "pageSize": 0}
+    bars = [b for b in (bot.to_bar(p) for p in ig.req("GET", "/prices/" + epic, 3, params=q).get("prices", [])) if b and b["t"] >= start]
+    for b in bars:
+        if b["h"] >= up and b["l"] <= dn:
+            return "both ways at %s" % b["t"].astimezone(LDN).strftime("%H:%M")
+        if b["h"] >= up:
+            return "UP at %s" % b["t"].astimezone(LDN).strftime("%H:%M")
+        if b["l"] <= dn:
+            return "DOWN at %s" % b["t"].astimezone(LDN).strftime("%H:%M")
+    return None
+
+
+def scan(ig):
+    now = dt.datetime.now(LDN)
+    if now.weekday() >= 5 or now.time() < dt.time(8, 1):
+        print("  (no levels yet - they're set at 8am UK on weekdays)")
+        return
+    st = {}
+    setup(ig, st, now.date(), True)
+    for name, m in st.get("markets", {}).items():
+        sn = bb.snapshot(ig, m["epic"])
+        mid = (sn["bid"] + sn["offer"]) / 2
+        where = "ABOVE the buy level" if mid >= m["up"] else "BELOW the sell level" if mid <= m["dn"] else "between the levels (waiting)"
+        print("  %-13s now %.1f - %s%s" % (name, mid, where, "" if not m["traded"] else " [done for today]"))
+    if now.time() < CLOSE_AT:
+        print("  The day bot can watch the untriggered ones until 4pm.")
+
+
 def setup(ig, st, today, dry):
     print("Setting up today's levels:")
     st.clear()
@@ -106,6 +140,10 @@ def setup(ig, st, today, dry):
         st["markets"][name] = {"epic": epic, "open": o, "stretch": round(s, 2), "up": round(o + s, 1), "dn": round(o - s, 1),
                                "traded": False}
         print("  %-13s 8am %.1f, stretch %.1f pts (%.2f%%): BUY above %.1f, SELL below %.1f" % (name, o, s, fr * 100, o + s, o - s))
+        broke = already_broke(ig, epic, today, o + s, o - s)
+        if broke:
+            st["markets"][name]["traded"] = True
+            print("  %-13s already broke %s earlier today - the rule is first break only, so no trade today" % ("", broke))
     if not dry:
         save(st)
 
@@ -122,7 +160,11 @@ def check(ig, st, dry):
             continue
         mid = (sn["bid"] + sn["offer"]) / 2
         stop_d = round(abs(mid - (m["dn"] if side == "BUY" else m["up"])), 1)
-        stake = max(sn["min"], round(NOTIONAL_GBP / mid, 2))
+        stake = bb.size_for_margin(sn, mid, bb.cfg()["MARGIN_GBP_PER_TRADE"])
+        if stake is None:
+            print("%s %s broke, but IG's smallest bet needs more than £%.0f margin - skipped" % (dt.datetime.now(LDN).strftime("%H:%M"), name, bb.cfg()["MARGIN_GBP_PER_TRADE"]))
+            m["traded"] = True
+            continue
         print("%s %s broke %s: %s £%.2f/pt at ~%.1f, stop %.1f pts away (spread %.2f)"
               % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, "UP" if side == "BUY" else "DOWN", side, stake, mid, stop_d,
                  sn["offer"] - sn["bid"]))

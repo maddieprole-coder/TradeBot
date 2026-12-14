@@ -35,8 +35,7 @@ BASKET = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500"), ("US Tech 100", "IX.D.NAS
 EXPIRY_EU = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40"), ("France 40", "IX.D.CAC.DAILY.IP", "France 40")]
 EXPIRY_US = BASKET[:3]
 
-DEFAULTS = {"BASKET_NOTIONAL_GBP": 2000, "BASKET_STOP_PCT": 3.0, "EXPIRY_NOTIONAL_GBP": 2000, "EXPIRY_STOP_PCT": 1.5,
-            "BASKET_MAX_TRADES": 8}
+DEFAULTS = {"MARGIN_GBP_PER_TRADE": 100, "BASKET_STOP_PCT": 3.0, "EXPIRY_STOP_PCT": 1.5, "BASKET_MAX_TRADES": 8}
 
 
 def cfg():
@@ -110,22 +109,36 @@ def resolve(ig, st, name, guess, term):
 
 def snapshot(ig, epic):
     d = ig.req("GET", "/markets/" + epic, 3)
-    sn, rules = d.get("snapshot", {}), d.get("dealingRules", {})
+    sn, rules, ins = d.get("snapshot", {}), d.get("dealingRules", {}), d.get("instrument", {})
+    mf = ins.get("marginFactor")
+    mf = float(mf) / 100 if mf and ins.get("marginFactorUnit", "PERCENTAGE") == "PERCENTAGE" else 0.05
     return {"bid": sn.get("bid"), "offer": sn.get("offer"), "pct": sn.get("percentageChange"),
-            "status": sn.get("marketStatus"), "min": float((rules.get("minDealSize") or {}).get("value") or 0.5)}
+            "status": sn.get("marketStatus"), "min": float((rules.get("minDealSize") or {}).get("value") or 0.5),
+            "margin": mf}
 
 
-def open_trade(ig, st, strategy, name, epic, side, notional, stop_pct, dry):
+def size_for_margin(sn, mid, margin_gbp):
+    """£/pt stake so IG's margin is about margin_gbp. None if even IG's smallest bet needs more than that."""
+    stake = int(margin_gbp / (mid * sn["margin"]) * 100) / 100
+    if stake < sn["min"]:
+        return None
+    return stake
+
+
+def open_trade(ig, st, strategy, name, epic, side, margin_gbp, stop_pct, dry):
     sn = snapshot(ig, epic)
     if sn["status"] != "TRADEABLE" or not sn["bid"] or not sn["offer"]:
         print("  %-13s not tradeable right now (%s)" % (name, sn["status"]))
         return
     mid = (sn["bid"] + sn["offer"]) / 2
     spread = sn["offer"] - sn["bid"]
-    stake = max(sn["min"], round(notional / mid, 2))
+    stake = size_for_margin(sn, mid, margin_gbp)
+    if stake is None:
+        print("  %-13s skipped: IG's smallest bet needs £%.0f margin, more than £%.0f" % (name, sn["min"] * mid * sn["margin"], margin_gbp))
+        return
     stop_d = max(round(mid * stop_pct / 100, 1), 1.0)
-    print("  %-13s %s £%.2f/pt at ~%.1f (about £%.0f), spread %.2f pts (%.1fbp), stop %.1f pts away"
-          % (name, side, stake, mid, stake * mid, spread, spread / mid * 1e4, stop_d))
+    print("  %-13s %s £%.2f/pt at ~%.1f (margin ~£%.0f, exposure ~£%.0f), spread %.2f pts (%.1fbp), stop %.1f pts away (max loss ~£%.0f)"
+          % (name, side, stake, mid, stake * mid * sn["margin"], stake * mid, spread, spread / mid * 1e4, stop_d, stake * stop_d))
     if dry:
         return
     o = Order()
@@ -235,7 +248,7 @@ def run(dry=False, now_utc=None):
                     print("  %-13s up today (%s%%), no trade" % (name, sn["pct"]))
                     continue
                 print("  %-13s fell today (%.2f%%)" % (name, sn["pct"]))
-                open_trade(ig, st, "overnight", name, epic, "BUY", c["BASKET_NOTIONAL_GBP"], c["BASKET_STOP_PCT"], dry)
+                open_trade(ig, st, "overnight", name, epic, "BUY", c["MARGIN_GBP_PER_TRADE"], c["BASKET_STOP_PCT"], dry)
                 n += 1
         elif job == "overnight-close":
             close_trades(ig, st, "overnight", dry)
@@ -243,7 +256,7 @@ def run(dry=False, now_utc=None):
             for name, guess, term in (EXPIRY_EU if job == "expiry-eu-open" else EXPIRY_US):
                 epic = resolve(ig, st, name, guess, term)
                 if epic:
-                    open_trade(ig, st, "expiry-friday", name, epic, "SELL", c["EXPIRY_NOTIONAL_GBP"], c["EXPIRY_STOP_PCT"], dry)
+                    open_trade(ig, st, "expiry-friday", name, epic, "SELL", c["MARGIN_GBP_PER_TRADE"], c["EXPIRY_STOP_PCT"], dry)
         elif job in ("expiry-eu-close", "expiry-us-close"):
             close_trades(ig, st, "expiry-friday", dry, [n for n, _, _ in (EXPIRY_EU if job == "expiry-eu-close" else EXPIRY_US)])
         if not dry:
@@ -281,6 +294,34 @@ def check():
             print("  %-13s %-26s %-11s (no price now)" % (name, epic, sn["status"]))
 
 
+def scan():
+    """What every strategy would do right now. Places no trades."""
+    import day_bot
+    c = cfg()
+    ig = bot.IG(bot.load_login())
+    print("Connected to IG DEMO (%s). SCAN - no trades. UK time %s\n" % (ig.login().get("currentAccountId"), dt.datetime.now(LDN).strftime("%a %d %b %H:%M")))
+    st = load_state()
+    print("OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):")
+    for name, guess, term in BASKET:
+        epic = resolve(ig, st, name, guess, term)
+        sn = snapshot(ig, epic)
+        mid = (sn["bid"] + sn["offer"]) / 2 if sn["bid"] else None
+        stake = size_for_margin(sn, mid, c["MARGIN_GBP_PER_TRADE"]) if mid else None
+        verdict = "would BUY tonight" if sn["pct"] is not None and sn["pct"] < 0 else "up today - no trade"
+        if stake is None and mid:
+            verdict += " (but skipped: minimum bet needs more than £%.0f margin)" % c["MARGIN_GBP_PER_TRADE"]
+        print("  %-13s %+6.2f%% today  %s%s" % (name, sn["pct"] or 0, verdict, "  [£%.2f/pt]" % stake if stake and "BUY" in verdict else ""))
+    print("\nDAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):")
+    day_bot.scan(ig)
+    d = dt.date.today()
+    tf = third_friday(d)
+    if tf < d:
+        nxt = d.replace(day=28) + dt.timedelta(days=7)
+        tf = third_friday(nxt.replace(day=1))
+    print("\nEXPIRY FRIDAY: next one is %s%s" % (tf.strftime("%a %d %b"), " (QUARTERLY - historically the strongest)" if tf.month in (3, 6, 9, 12) else ""))
+    save_state(st)
+
+
 def status():
     st = load_state()
     print("Open basket-bot trades: %d" % len(st["open"]))
@@ -306,6 +347,8 @@ if __name__ == "__main__":
             status()
         elif a[:1] == ["check"]:
             check()
+        elif a[:1] == ["scan"]:
+            scan()
         else:
             print(__doc__)
     except bot.IGError as e:

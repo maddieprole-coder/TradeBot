@@ -6,6 +6,8 @@ on:
     - cron: "40 6,7 * * 1-5"
     - cron: "20 12,13 * * 1-5"
   workflow_dispatch:
+  push:
+    paths: [start_day_bot.txt]   # change this file to start the day bot now
 permissions:
   contents: write
 concurrency:

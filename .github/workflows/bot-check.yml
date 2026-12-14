@@ -2,7 +2,7 @@ name: "Demo bot - check markets (no trades)"
 on:
   workflow_dispatch:
   push:
-    paths: [basket_bot.py, day_bot.py, .github/workflows/bot-check.yml]
+    paths: [.github/workflows/bot-check.yml]
 permissions:
   contents: write
 concurrency:

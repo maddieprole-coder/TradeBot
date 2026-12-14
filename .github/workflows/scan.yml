@@ -1,0 +1,38 @@
+name: "Scan - what every strategy sees now (no trades)"
+# Every 30 minutes, 7am-10pm on weekdays. Writes results/scan.txt. Places no trades.
+on:
+  schedule:
+    - cron: "*/30 7-22 * * 1-5"
+  workflow_dispatch:
+  push:
+    paths: [scan_now.txt, .github/workflows/scan.yml]
+permissions:
+  contents: write
+concurrency:
+  group: scan
+  cancel-in-progress: true
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt yfinance
+      - name: Scan on IG demo
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: python -u basket_bot.py scan 2>&1 | tee result.txt
+      - name: Save scan
+        run: |
+          mkdir -p results && cp result.txt results/scan.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/scan.txt
+          git commit -q -m "Scan $(date -u +'%F %H:%M') [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
