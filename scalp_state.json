@@ -27,20 +27,6 @@
    "strategy": "Stochastic 20/80",
    "time": "15:35",
    "ts": 1797262501.7763028
-  },
-  "US 500|1m": {
-   "dealId": "DIAAAAY33JZYRB4",
-   "dir": "BUY",
-   "entry": 7106.13,
-   "hold_s": 180.0,
-   "limit": 7111.23,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7101.03,
-   "strategy": "1-min momentum",
-   "time": "15:44",
-   "ts": 1797263042.0690653
   }
  }
 }

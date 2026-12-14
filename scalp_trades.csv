@@ -16,3 +16,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-14,1-min momentum,EU Stocks 50,BUY,0.04,15:40,6098.65,1.5,15:43,6097.15,-1.5,-0.06,3-minute time limit
 2026-12-14,1-min momentum,EU Stocks 50,BUY,0.04,15:44,6101.65,1.5,15:45,6097.15,-4.5,-0.18,stop hit
 2026-12-14,1-min momentum,GBP/USD,BUY,0.03,15:43,12865.6,1.5,15:46,12863.0,-2.6,-0.08,3-minute time limit
+2026-12-14,1-min momentum,US 500,BUY,0.04,15:44,7106.13,0.5,15:46,7101.03,-5.1,-0.2,stop hit
