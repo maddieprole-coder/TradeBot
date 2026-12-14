@@ -1,26 +1,25 @@
-SCAN - UK time Mon 14 Dec 16:59:29 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Mon 14 Dec 17:09:30 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
-MONEY IN USE NOW: £47.76 held as margin on open trades (all bots), free £52.24
+MONEY IN USE NOW: £27.23 held as margin on open trades (all bots), free £72.77
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         -0.27% today  would BUY tonight  [£0.04/pt]
-  US Tech 100    -0.11% today  would BUY tonight  [£0.01/pt]
-  Russell 2000   -0.25% today  would BUY tonight  [£0.04/pt]
-  Gold           -1.84% today  would BUY tonight (but skipped: IG's minimum bet needs £183 margin - too big for the bankroll)
-  EUR/GBP        +0.12% today  up today - no trade
-  USD/CAD        +0.37% today  up today - no trade
-  EUR/JPY        -0.13% today  would BUY tonight  [£0.04/pt]
+  US 500         -0.26% today  would BUY tonight  [£0.04/pt]
+  US Tech 100    -0.17% today  would BUY tonight  [£0.01/pt]
+  Russell 2000   -0.31% today  would BUY tonight  [£0.04/pt]
+  Gold           -1.78% today  would BUY tonight (but skipped: IG's minimum bet needs £183 margin - too big for the bankroll)
+  EUR/GBP        +0.14% today  up today - no trade
+  USD/CAD        +0.35% today  up today - no trade
+  EUR/JPY        -0.14% today  would BUY tonight  [£0.04/pt]
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
 
-SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £99.36
+SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £99.51
   Stochastic 20/80    10 trades,  30% wins, total -£1.50
   RSI 30/70            1 trades, 100% wins, total £0.69
-  1-min momentum      53 trades,  49% wins, total £0.17
-  open: 1-min momentum EUR/USD SELL at 10742.0 since 16:59
+  1-min momentum      56 trades,  50% wins, total £0.32
+  open: RSI 30/70 US 500 BUY at 7046.55 since 17:05
   open: Stochastic 20/80 US Tech 100 BUY at 26267.0 since 16:50
-  open: 1-min momentum US Tech 100 BUY at 26276.1 since 16:59
 
 EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
