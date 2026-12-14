@@ -87,7 +87,7 @@ def main():
     eu = ["Germany 40", "France 40", "Euro 50"]
     etf = ["Germany ETF", "Euro 50 ETF", "France ETF"]  # real traded prices: the index 'open' can be stale
     print("\n=== Results AFTER costs (bp per trade). US = 4 US markets pooled by date; Europe = check on 3 other markets ===")
-    print("  %-46s %6s %6s %5s %8s %6s %6s | %8s %6s" % ("Method", "Trades", "/day", "Win%", "US bp", "t", "Halves", "Europe", "t", "EU ETFs", "t"))
+    print("  %-46s %6s %6s %5s %8s %6s %6s | %8s %6s | %8s %6s" % ("Method", "Trades", "/day", "Win%", "US bp", "t", "Halves", "Europe", "t", "EU ETFs", "t"))
     passes = []
     for k, per in allr.items():
         def pooled(names):
