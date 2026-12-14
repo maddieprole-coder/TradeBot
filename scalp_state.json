@@ -1,19 +1,5 @@
 {
  "open": {
-  "EU Stocks 50": {
-   "dealId": "DIAAAAY33HRGZBF",
-   "dir": "SELL",
-   "entry": 6098.18,
-   "hold_s": 1200.0,
-   "limit": 6093.28,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 6103.08,
-   "strategy": "Stochastic 20/80",
-   "time": "15:30",
-   "ts": 1797262201.0115669
-  },
   "EU Stocks 50|1m": {
    "dealId": "DIAAAAY33HV2HAY",
    "dir": "SELL",
