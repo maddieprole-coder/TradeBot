@@ -1,19 +1,5 @@
 {
  "open": {
-  "EU Stocks 50|1m": {
-   "dealId": "DIAAAAY33JBCEBM",
-   "dir": "BUY",
-   "entry": 6098.65,
-   "hold_s": 180.0,
-   "limit": 6103.15,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 6094.15,
-   "strategy": "1-min momentum",
-   "time": "15:40",
-   "ts": 1797262801.7449079
-  },
   "GBP/USD": {
    "dealId": "DIAAAAY33H3CDBQ",
    "dir": "BUY",
@@ -27,6 +13,20 @@
    "strategy": "Stochastic 20/80",
    "time": "15:35",
    "ts": 1797262501.7763028
+  },
+  "GBP/USD|1m": {
+   "dealId": "DIAAAAY33JL32BY",
+   "dir": "BUY",
+   "entry": 12865.6,
+   "hold_s": 180.0,
+   "limit": 12870.1,
+   "mf": 0.0333,
+   "size": 0.03,
+   "spread": 1.5,
+   "stop": 12861.1,
+   "strategy": "1-min momentum",
+   "time": "15:43",
+   "ts": 1797262982.279233
   }
  }
 }
