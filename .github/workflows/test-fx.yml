@@ -1,0 +1,19 @@
+name: NEW - Test RSI(2) on currencies
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt yfinance
+      - name: Download prices and test
+        run: |
+          python -u markets.py fx 2>&1 | tee result.txt
+          { echo '## RSI(2) on currencies test result'; echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

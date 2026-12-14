@@ -1,4 +1,4 @@
-name: NEW - Test currencies, gold and US 500
+name: Test currencies, gold and US 500
 on:
   workflow_dispatch:
 permissions:

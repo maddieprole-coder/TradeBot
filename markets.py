@@ -253,6 +253,93 @@ def rstats(tr, mid):
             "worst": min(r), "best": max(r), "ok": bool(h1 and h2 and sum(h1) > 0 and sum(h2) > 0)}
 
 
+
+# ---------------------------------------------------------------- RSI(2) both ways on currencies
+
+FX_MARKETS = [  # name, Yahoo, Stooq, IG-like spread, funding % a year (charged both ways: cautious)
+    ("EUR/USD", "EURUSD=X", "eurusd", 0.00006, 3.0), ("GBP/USD", "GBPUSD=X", "gbpusd", 0.00009, 3.0),
+    ("USD/JPY", "JPY=X", "usdjpy", 0.007, 3.0), ("AUD/USD", "AUDUSD=X", "audusd", 0.00006, 3.0),
+    ("USD/CAD", "CAD=X", "usdcad", 0.00013, 3.0), ("USD/CHF", "CHF=X", "usdchf", 0.00015, 3.0),
+    ("NZD/USD", "NZDUSD=X", "nzdusd", 0.00016, 3.0), ("EUR/GBP", "EURGBP=X", "eurgbp", 0.00009, 3.0),
+    ("EUR/JPY", "EURJPY=X", "eurjpy", 0.015, 3.0), ("GBP/JPY", "GBPJPY=X", "gbpjpy", 0.025, 3.0),
+    ("Gold", "GC=F", "xauusd", 0.3, 5.0),
+]
+
+
+def rsi2_both(b, spread, funding, next_open=False, low=10, high=90, max_hold=10):
+    """Buy a sharp dip in an uptrend, or sell a sharp rally in a downtrend; exit on the first close back
+    across the 5-day average, or after max_hold days. Results in R, where 1R = 2x the typical daily range."""
+    c = [x["c"] for x in b]
+    s200, s5, r, A = sma(c, 200), sma(c, 5), rsi(c, 2), atr(b)
+    out, i = [], 200
+    while i < len(b) - 2:
+        d = 1 if (c[i] > s200[i] and r[i] is not None and r[i] < low) else \
+            -1 if (c[i] < s200[i] and r[i] is not None and r[i] > high) else 0
+        if not d:
+            i += 1
+            continue
+        k = i + 1 if next_open else i
+        entry = b[k]["o"] if next_open else c[i]
+        j = i + 1
+        while j < len(b) - 1 and (c[j] - s5[j]) * d <= 0 and j - i < max_hold:
+            j += 1
+        nights = (b[j]["t"].date() - b[k]["t"].date()).days
+        fund = entry * funding / 100 / 365 * nights
+        gross = d * (c[j] - entry) - 2 * spread
+        risk = 2 * A[i]
+        out.append({"d": b[k]["t"].date(), "r": (gross - fund) / risk, "r0": gross / risk, "nights": nights})
+        i = j + 1
+    return out
+
+
+def fx_main():
+    print("Downloading daily prices...")
+    data = {m[0]: get(m[0], m[1], m[2], m[3]) for m in FX_MARKETS}
+    if not any(data.values()):
+        print("\nCouldn't download any prices. Try running it again in a few minutes.")
+        return
+    print("\n=== RSI(2) dip-buy AND rally-sell on currencies and gold (results in R; 1R = amount risked, e.g. £%d) ===" % RISK_GBP)
+    hdr = "  %-24s %6s %6s %9s %11s %6s %8s %12s %7s"
+    row = "  %-24s %6d %5.0f%% %+9.2f %+11.2f %6.1f %+8.1f %12s %7s"
+    verdict = []
+    for label, nxt in (("Buy/sell at the close", False), ("Buy/sell next morning", True)):
+        print("\n  %s:" % label)
+        print(hdr % ("Market", "Trades", "Win %", "R/trade", "No funding", "Nights", "Worst R", "Total £%d/R" % RISK_GBP, "Halves"))
+        every, first, last, good = [], None, None, []
+        for name, _, _, spread, funding in FX_MARKETS:
+            b = data.get(name)
+            if not b:
+                continue
+            tr = rsi2_both(b, spread, funding, nxt)
+            f, l = b[0]["t"].date(), b[-1]["t"].date()
+            first, last = min(first or f, f), max(last or l, l)
+            m = rstats(tr, f + (l - f) / 2)
+            if m:
+                every += tr
+                if m["n"] >= 30 and m["per"] > 0 and m["ok"]:
+                    good.append(name)
+                print(row % (name, m["n"], m["win"] * 100, m["per"], m["per0"], m["nights"], m["worst"],
+                             bot.money(m["total"] * RISK_GBP), "YES" if m["ok"] else "no"))
+        if every:
+            m = rstats(every, first + (last - first) / 2)
+            yrs = max(1.0, (last - first).days / 365.25)
+            print(row % ("ALL TOGETHER", m["n"], m["win"] * 100, m["per"], m["per0"], m["nights"], m["worst"],
+                         bot.money(m["total"] * RISK_GBP), "YES" if m["ok"] else "no"))
+            print("  About %.0f trades a year across all markets." % (m["n"] / yrs))
+            ys = sorted({t["d"].year for t in every})
+            print("  R made each year, all together: " + ", ".join("%d %+.0f" % (y, sum(t["r"] for t in every if t["d"].year == y)) for y in ys))
+            if not nxt:
+                verdict.append((m, good))
+    print("\nVERDICT")
+    m, good = verdict[0] if verdict else (None, [])
+    if m and m["n"] >= 30 and m["per"] > 0 and m["ok"]:
+        print("  PASS  All markets together: %+.2fR a trade, %.0f%% wins, made money in both halves." % (m["per"], m["win"] * 100))
+    elif m:
+        print("  FAIL  All markets together: %+.2fR a trade (%+.2fR without funding)." % (m["per"], m["per0"]))
+    print("  Markets that passed on their own: %s" % (", ".join(good) if good else "none"))
+    print("  With 11 markets tested, one or two passing alone can easily be luck. The ALL TOGETHER row matters most.")
+    print("\n  Prices are from Yahoo/Stooq, not IG, and IG's costs are estimates, so treat this as a first filter.")
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -333,4 +420,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    fx_main() if sys.argv[1:2] == ["fx"] else main()

@@ -43,7 +43,7 @@ Run it from **Actions → Test FTSE swing strategies → Run workflow**. It only
 - **Trend following** (breakout) on EUR/USD, GBP/USD, USD/JPY and gold, in R (1R = amount risked).
 - The three dip strategies on the **US 500**.
 
-It needs no IG login. Run it from **Actions → NEW - Test currencies, gold and US 500 → Run workflow**.
+It needs no IG login. Run it from **Actions → Test currencies, gold and US 500 → Run workflow (RSI(2) on 10 currency pairs and gold: "NEW - Test RSI(2) on currencies")**.
 
 ## Day to day
 
