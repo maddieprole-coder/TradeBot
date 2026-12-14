@@ -498,6 +498,21 @@ def _rows(path, n=40):
         return list(csv.DictReader(f))[-n:]
 
 
+_ig_acct = {}
+
+
+def ig_account(ig):
+    """IG's real demo balance for the account the bots trade on (1 request; called every 5 minutes)."""
+    cur = ig.login_d.get("IG_ACCOUNT_ID") or getattr(ig, "account_id", None)
+    for a in ig.req("GET", "/accounts", 1).get("accounts", []):
+        if not cur or a.get("accountId") == cur or a.get("preferred"):
+            b = a.get("balance") or {}
+            _ig_acct.update({"id": a.get("accountId"), "balance": b.get("balance"), "open_pl": b.get("profitLoss"),
+                             "available": b.get("available"), "margin": b.get("deposit")})
+            if not cur or a.get("accountId") == cur:
+                break
+
+
 def publish_live(tee, end, ig=None):
     """Write results/live.json and force-push it alone to the 'live' branch (no history, no clutter on main)."""
     import subprocess
@@ -522,7 +537,7 @@ def publish_live(tee, end, ig=None):
     data = {
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "updated_uk": now.astimezone(LDN).strftime("%a %d %b %H:%M:%S"),
         "watcher_until_uk": end.astimezone(LDN).strftime("%H:%M"),
-        "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
+        "ig_account": _ig_acct, "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
         "scalp_pot": None if sc_pot is None else round(sc_pot, 2),
         "open_main": load_state().get("open", []), "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
         "due_now": [j[0] for j in jobs(now)],
@@ -637,6 +652,10 @@ def watch(until_utc):
                     f.write(buf.getvalue())
                 import tracker
                 tracker.write()
+                try:
+                    ig_account(ig)
+                except (bot.IGError, OSError, KeyError, ValueError):
+                    pass
                 last_scan = t
             if traded or t - last_save > 600:
                 git_save("Watcher %s" % dt.datetime.now(LDN).strftime("%H:%M"))
