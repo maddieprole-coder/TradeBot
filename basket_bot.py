@@ -30,7 +30,7 @@ LOG = os.path.join(bot.HERE, "strategy_trades.csv")
 # name, epic guess, search term. The bot checks each epic on IG and searches if the guess is wrong.
 BASKET = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500"), ("US Tech 100", "IX.D.NASDAQ.DAILY.IP", "US Tech 100"),
           ("Russell 2000", "IX.D.RUSSELL.DAILY.IP", "US Russell 2000"), ("Gold", "CS.D.USCGC.TODAY.IP", "Spot Gold"),
-          ("Silver", "CS.D.USCSI.TODAY.IP", "Spot Silver"), ("EUR/GBP", "CS.D.EURGBP.TODAY.IP", "EUR/GBP"),
+          ("EUR/GBP", "CS.D.EURGBP.TODAY.IP", "EUR/GBP"),
           ("USD/CAD", "CS.D.USDCAD.TODAY.IP", "USD/CAD"), ("EUR/JPY", "CS.D.EURJPY.TODAY.IP", "EUR/JPY")]
 EXPIRY_EU = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40"), ("France 40", "IX.D.CAC.DAILY.IP", "France 40")]
 EXPIRY_US = BASKET[:3]
@@ -89,10 +89,15 @@ def resolve(ig, st, name, guess, term):
     if name in st["epics"]:
         return st["epics"][name]
     epic = None
-    try:
-        ig.req("GET", "/markets/" + guess, 3)
-        epic = guess
-    except bot.IGError:
+    for g in (guess, guess.replace(".DAILY.", ".CASH."), guess.replace(".CASH.", ".DAILY.")):
+        try:
+            ig.req("GET", "/markets/" + g, 3)
+            epic = g
+            break
+        except bot.IGError as e:
+            if "allowance" in str(e):
+                raise
+    if not epic:
         d = ig.req("GET", "/markets", 1, params={"searchTerm": term})
         for m in d.get("markets", []):
             if m.get("expiry") == "DFB" and m.get("instrumentName", "").lower().startswith(term.lower()):
@@ -259,11 +264,15 @@ def check():
         if name in seen:
             continue
         seen.add(name)
-        epic = resolve(ig, st, name, guess, term)
-        if not epic:
-            print("  %-13s NOT FOUND on IG (search '%s')" % (name, term))
+        try:
+            epic = resolve(ig, st, name, guess, term)
+            if not epic:
+                print("  %-13s NOT FOUND on IG (search '%s')" % (name, term))
+                continue
+            sn = snapshot(ig, epic)
+        except bot.IGError as e:
+            print("  %-13s IG said: %s" % (name, str(e)[:120]))
             continue
-        sn = snapshot(ig, epic)
         if sn["bid"] and sn["offer"]:
             mid = (sn["bid"] + sn["offer"]) / 2
             sp = sn["offer"] - sn["bid"]

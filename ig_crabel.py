@@ -62,11 +62,12 @@ def fetch(ig, epic, a, z):
 
 
 def resolve(ig, name, epic):
-    try:
-        ig.req("GET", "/markets/" + epic, 3)
-        return epic
-    except bot.IGError:
-        pass
+    for g in (epic, epic.replace(".DAILY.", ".CASH.")):
+        try:
+            ig.req("GET", "/markets/" + g, 3)
+            return g
+        except bot.IGError:
+            pass
     d = ig.req("GET", "/markets", 1, params={"searchTerm": name})
     for m in d.get("markets", []):
         if m.get("expiry") == "DFB" and m.get("epic", "").startswith("IX."):
@@ -131,7 +132,7 @@ def collect():
             for b in new:
                 data[e][b["t"]] = b
             cursor[e] = d - dt.timedelta(days=1)
-            time.sleep(1.1)
+            time.sleep(2.1)
     for name, e in eps:
         data[e] = {t: b for t, b in data[e].items() if b}
         save(e, data[e])

@@ -203,6 +203,10 @@ class IG:
         if r.status_code == 401 and retry:
             self.login()
             return self.req(method, path, version, headers, False, **kw)
+        if r.status_code == 403 and "exceeded-api-key-allowance" in r.text and retry:
+            print("  (IG says too many requests - waiting a minute)")
+            time.sleep(61)
+            return self.req(method, path, version, headers, False, **kw)
         if not r.ok:
             raise IGError("%s %s -> %s: %s" % (method, path, r.status_code, r.text[:300]))
         return r.json() if r.text else {}
