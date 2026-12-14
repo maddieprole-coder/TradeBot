@@ -1,10 +1,11 @@
 """
-IG scalping bot - DEMO ACCOUNT ONLY.
+IG trading bot - DEMO ACCOUNT ONLY.
 
-  python bot.py test          Download 5-minute prices from your IG demo account and test the strategy on them.
-  python bot.py test --offline Re-test on the prices already downloaded (uses no IG data allowance).
-  python bot.py run           Trade the strategy on your IG DEMO account.
-  python bot.py find FTSE     Search IG for a market and show its code (epic).
+  python bot.py test           Download 5-minute prices from your IG demo account and test the scalp strategy.
+  python bot.py test --offline Re-test on the prices already downloaded.
+  python bot.py run            Trade the 5-minute scalp strategy on your IG DEMO account.
+  python bot.py swing          Run the daily US 500 RSI(2) swing check/trade on your IG DEMO account.
+  python bot.py find US 500    Search IG for a market and show its code (epic).
 
 This program only knows IG's demo address. It cannot trade a real-money account.
 Nothing here is financial advice; a past test does not promise future results.
@@ -29,6 +30,7 @@ LOGIN_FILE = os.path.join(HERE, "my_login.txt")
 SETTINGS_FILE = os.path.join(HERE, "settings.txt")
 STOP_FILE = os.path.join(HERE, "STOP.txt")
 TRADE_LOG = os.path.join(HERE, "bot_trades.csv")
+SWING_STATE = os.path.join(HERE, "swing_state.json")
 BASE = "https://demo-api.ig.com/gateway/deal"  # demo only; there is no live address in this program
 BAR = dt.timedelta(minutes=5)
 
@@ -49,6 +51,14 @@ DEFAULTS = {
     "USE_TIME_FILTER": "yes", "USE_TREND_FILTER": "yes", "USE_VOLATILITY_FILTER": "yes",
     "MAX_TRADES_PER_DAY": "8", "DAILY_LOSS_LIMIT_POINTS": "40", "MAX_LOSSES_IN_A_ROW": "3", "DAILY_PROFIT_TARGET_POINTS": "0",
     "HISTORY_POINTS": "8000",
+    # Swing mode defaults (US 500 daily RSI(2) upgraded)
+    "SWING_EPIC": "IX.D.SPTRD.DAILY.IP",
+    "SWING_RISK_GBP": "50",
+    "SWING_MIN_STAKE": "0.5",
+    "SWING_MAX_STAKE": "5.0",
+    "SWING_STOP_ATR": "2.5",
+    "SWING_RSI_MAX": "8",
+    "SWING_MAX_HOLD_DAYS": "8",
 }
 
 
@@ -66,7 +76,7 @@ def read_kv(path):
 
 
 def load_login():
-    if os.environ.get("GITHUB_ACTIONS") or os.environ.get("IG_API_KEY"):  # running on GitHub: login comes from secrets
+    if os.environ.get("GITHUB_ACTIONS") or os.environ.get("IG_API_KEY"):
         d = {k: os.environ.get(k, "").strip() for k in ("IG_API_KEY", "IG_USERNAME", "IG_PASSWORD", "IG_ACCOUNT_ID")}
         missing = [k for k in ("IG_API_KEY", "IG_USERNAME", "IG_PASSWORD") if not d[k]]
         if missing:
@@ -113,6 +123,14 @@ class Settings:
         self.max_streak = int(d["MAX_LOSSES_IN_A_ROW"])
         self.day_profit = float(d["DAILY_PROFIT_TARGET_POINTS"])
         self.history_points = int(d["HISTORY_POINTS"])
+        # Swing settings
+        self.swing_epic = d["SWING_EPIC"]
+        self.swing_risk = float(d["SWING_RISK_GBP"])
+        self.swing_min_stake = float(d["SWING_MIN_STAKE"])
+        self.swing_max_stake = float(d["SWING_MAX_STAKE"])
+        self.swing_stop_atr = float(d["SWING_STOP_ATR"])
+        self.swing_rsi_max = float(d["SWING_RSI_MAX"])
+        self.swing_max_hold = int(d["SWING_MAX_HOLD_DAYS"])
 
 
 def hm(s):
@@ -181,7 +199,7 @@ class IG:
         h = dict(self.h, Version=str(version))
         h.update(headers or {})
         r = requests.request(method, BASE + path, headers=h, timeout=20, **kw)
-        if r.status_code == 401 and retry:  # session expired: log in again once
+        if r.status_code == 401 and retry:
             self.login()
             return self.req(method, path, version, headers, False, **kw)
         if not r.ok:
@@ -189,7 +207,6 @@ class IG:
         return r.json() if r.text else {}
 
     def prices(self, epic, max_points=None, start=None, quiet=False, resolution="MINUTE_5"):
-        """Price bars (5-minute unless resolution says otherwise), oldest first. Either the last max_points, or everything since start (UTC)."""
         out, page = [], 1
         while True:
             q = {"resolution": resolution, "pageSize": 1000, "pageNumber": page}
@@ -226,15 +243,25 @@ class IG:
                 time.sleep(1)
         return {}
 
-    def open(self, s, side, stop_d, limit_d):
-        body = {"epic": s.epic, "expiry": s.expiry, "direction": side, "size": s.stake, "orderType": "MARKET",
-                "currencyCode": s.currency, "forceOpen": True, "guaranteedStop": False,
-                "stopDistance": round(stop_d, 1), "limitDistance": round(limit_d, 1)}
+    def open(self, s, side, stop_d, limit_d=None, epic=None, stake=None):
+        body = {
+            "epic": epic or s.epic,
+            "expiry": s.expiry,
+            "direction": side,
+            "size": round(stake if stake is not None else s.stake, 2),
+            "orderType": "MARKET",
+            "currencyCode": s.currency,
+            "forceOpen": True,
+            "guaranteedStop": False,
+            "stopDistance": round(stop_d, 1),
+        }
+        if limit_d is not None:
+            body["limitDistance"] = round(limit_d, 1)
         ref = self.req("POST", "/positions/otc", 2, json=body)["dealReference"]
         return self.confirm(ref)
 
     def close(self, deal_id, side, size):
-        body = {"dealId": deal_id, "direction": "SELL" if side == "BUY" else "BUY", "size": size, "orderType": "MARKET"}
+        body = {"dealId": deal_id, "direction": "SELL" if side == "BUY" else "BUY", "size": round(size, 2), "orderType": "MARKET"}
         ref = self.req("POST", "/positions/otc", 1, headers={"_method": "DELETE"}, json=body)["dealReference"]
         return self.confirm(ref)
 
@@ -250,7 +277,127 @@ def to_bar(p):
     return {"t": t, "o": o[0], "h": h[0], "l": l[0], "c": c[0], "spread": c[1]}
 
 
-# ---------------------------------------------------------------- the strategy (shared by test and live)
+# ---------------------------------------------------------------- daily US 500 swing execution
+
+def _sma_last(vals, n):
+    if len(vals) < n:
+        return None
+    return sum(vals[-n:]) / n
+
+
+def _rsi_series(c, n=2):
+    out = [None] * len(c)
+    ag = al = 0.0
+    for i in range(1, len(c)):
+        ch = c[i] - c[i - 1]
+        up, dn = max(ch, 0.0), max(-ch, 0.0)
+        if i <= n:
+            ag += up / n
+            al += dn / n
+            if i < n:
+                continue
+        else:
+            ag = (ag * (n - 1) + up) / n
+            al = (al * (n - 1) + dn) / n
+        out[i] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
+    return out
+
+
+def _atr_last(bars, n=14):
+    if len(bars) < n + 1:
+        return None
+    a = None
+    for i in range(1, len(bars)):
+        pc = bars[i - 1]["c"]
+        tr = max(bars[i]["h"] - bars[i]["l"], abs(bars[i]["h"] - pc), abs(bars[i]["l"] - pc))
+        a = tr if a is None else (a * (n - 1) + tr) / n
+    return a
+
+
+def cmd_swing():
+    """Run once per day near the US close (~20:55 UK time): manage open US 500 swing trade or enter a new dip."""
+    if os.path.exists(STOP_FILE):
+        print("STOP.txt found - swing bot paused.")
+        return
+
+    s = Settings()
+    ig = IG(load_login())
+    info = ig.login()
+    print("Connected to IG DEMO (%s). Checking daily swing setup on %s..." % (info.get("currentAccountId"), s.swing_epic))
+
+    bars = ig.prices(s.swing_epic, max_points=260, resolution="DAY", quiet=True)
+    if len(bars) < 215:
+        print("Not enough daily bars (%d) to compute 200-SMA slope." % len(bars))
+        return
+
+    c = [b["c"] for b in bars]
+    last_c = c[-1]
+    prev_c = c[-2]
+    s200_now = _sma_last(c, 200)
+    s200_prev = _sma_last(c[:-10], 200)
+    s5_now = _sma_last(c, 5)
+    rsi2_now = _rsi_series(c, 2)[-1]
+    atr14 = _atr_last(bars, 14)
+
+    print("  Price: %.1f | 200-SMA: %.1f (10d ago: %.1f) | 5-SMA: %.1f | RSI(2): %.1f | ATR(14): %.1f"
+          % (last_c, s200_now, s200_prev, s5_now, rsi2_now, atr14))
+
+    open_pos = ig.positions(s.swing_epic)
+
+    # 1. Manage existing position (exit on close > 5-SMA or max hold days)
+    if open_pos:
+        for p in open_pos:
+            pos = p["position"]
+            deal_id = pos["dealId"]
+            side = pos["direction"]
+            size = float(pos["size"])
+            entry = float(pos["level"])
+            created_raw = pos.get("createdDateUTC", "")
+            held_days = 0
+            if created_raw:
+                try:
+                    created_dt = dt.datetime.fromisoformat(created_raw.replace("Z", "")).replace(tzinfo=dt.timezone.utc)
+                    held_days = (dt.datetime.now(dt.timezone.utc) - created_dt).days
+                except ValueError:
+                    held_days = 0
+
+            if side == "BUY" and (last_c > s5_now or held_days >= s.swing_max_hold):
+                reason = "close > 5-SMA" if last_c > s5_now else "max hold (%dd)" % held_days
+                res = ig.close(deal_id, side, size)
+                exit_px = res.get("level") or last_c
+                pts = exit_px - entry
+                print("CLOSED SWING BUY (%s): %+.1f pts (%s) at %.1f." % (reason, pts, money(pts * size), exit_px))
+                log_trade([dt.datetime.now(UK).strftime("%Y-%m-%d %H:%M"), "SWING_BUY", size, entry, exit_px, round(pts, 1), reason])
+            else:
+                print("Holding open SWING BUY at %.1f (size £%g/pt, held %dd). Waiting for close > %.1f (5-SMA)."
+                      % (entry, size, held_days, s5_now))
+        return
+
+    # 2. Check entry conditions: upward-sloping 200-SMA + RSI(2) < threshold + down day
+    uptrend = (last_c > s200_now) and (s200_now > s200_prev)
+    oversold = (rsi2_now is not None) and (rsi2_now < s.swing_rsi_max) and (last_c < prev_c)
+
+    if not uptrend:
+        print("No entry: US 500 is not in a rising 200-SMA uptrend.")
+        return
+    if not oversold:
+        print("No entry: RSI(2) %.1f is not oversold (< %g on a down day)." % (rsi2_now, s.swing_rsi_max))
+        return
+
+    # 3. Calculate ATR catastrophe stop and volatility-normalized £/pt stake
+    stop_dist = max(10.0, s.swing_stop_atr * atr14)
+    raw_stake = s.swing_risk / stop_dist
+    stake = max(s.swing_min_stake, min(s.swing_max_stake, round(raw_stake, 2)))
+
+    res = ig.open(s, "BUY", stop_d=stop_dist, limit_d=None, epic=s.swing_epic, stake=stake)
+    if res.get("dealStatus") == "ACCEPTED":
+        print("OPENED SWING BUY on %s: £%.2f/pt at %.1f | Stop distance: %.1f pts (level %s) | Risk: ~%s."
+              % (s.swing_epic, stake, res.get("level", last_c), stop_dist, res.get("stopLevel"), money(stake * stop_dist)))
+    else:
+        print("IG rejected swing order:", res.get("reason", res))
+
+
+# ---------------------------------------------------------------- the 5m scalp strategy (shared by test and live)
 
 def indicators(bars, s):
     def ema(n):
@@ -277,8 +424,6 @@ def in_session(t_utc, s):
 
 
 def signal(bars, i, ind, s):
-    """Pullback scalp: in the direction of the bigger trend, price dips through the fast average and closes back
-    across it. Returns 'BUY', 'SELL' or None, using only bars up to and including i (all closed)."""
     if i < max(s.trend_n, s.fast_n, s.atr_n) + 2:
         return None
     c, pc = bars[i]["c"], bars[i - 1]["c"]
@@ -296,7 +441,6 @@ def signal(bars, i, ind, s):
 
 
 class DayGuard:
-    """Daily limits: max trades, daily loss, losses in a row. Same rules in the test and live."""
     def __init__(self, s):
         self.s, self.day, self.n, self.pnl, self.streak = s, None, 0, 0.0, 0
 
@@ -323,7 +467,7 @@ class DayGuard:
         self.streak = self.streak + 1 if pts < 0 else 0
 
 
-# ---------------------------------------------------------------- backtest
+# ---------------------------------------------------------------- backtest (5m)
 
 def backtest(bars, s):
     ind, guard, trades, i = indicators(bars, s), DayGuard(s), [], 0
@@ -343,7 +487,7 @@ def backtest(bars, s):
             b = bars[k]
             hit_stop = b["l"] <= stop if d == 1 else b["h"] >= stop
             hit_tgt = b["h"] >= target if d == 1 else b["l"] <= target
-            if hit_stop:  # if both were touched in one bar, assume the worse: the stop
+            if hit_stop:
                 exit_px = stop
                 break
             if hit_tgt:
@@ -351,7 +495,7 @@ def backtest(bars, s):
                 break
         if exit_px is None:
             exit_px = bars[k]["c"]
-        pts = d * (exit_px - entry) - bars[j]["spread"]  # IG's spread is paid on every trade
+        pts = d * (exit_px - entry) - bars[j]["spread"]
         trades.append({"t": bars[j]["t"], "pts": pts, "day": guard.day})
         guard.record(pts)
         i = k + 1
@@ -433,50 +577,12 @@ def cmd_test(offline):
     for name, m in (("First half", first), ("Second half", second)):
         print("  %-12s %s" % (name, "no trades" if not m else "%d trades, %.0f%% wins, %+.2f points per trade" % (m["n"], m["win"] * 100, m["per"])))
 
-    print("\nOther versions (all filters on). 'Both halves' = made money in each half of the data:")
-    print("  %-40s %6s %6s %10s %10s %12s" % ("Version", "Trades", "Win %", "Green days", "Pts/trade", "Both halves"))
-    versions = [
-        ("Your current settings", {}),
-        ("Hold up to 15 min", {"hold": 3}),
-        ("Hold up to 15 min, target 2x stop", {"hold": 3, "target_atr": 2.0}),
-        ("High win rate: target half the stop", {"target_atr": 0.5}),
-        ("High win rate: small target, wide stop", {"target_atr": 0.5, "stop_atr": 1.5}),
-        ("Stop for the day at +5 points", {"day_profit": 5}),
-        ("Stop for the day at +10 points", {"day_profit": 10}),
-        ("Hold 15 min + stop for the day at +10", {"hold": 3, "day_profit": 10}),
-    ]
-    for name, kw in versions:
-        v = variant(**kw)
-        m = summary(backtest(bars, v))
-        h1, h2 = summary(backtest(bars[:half], v)), summary(backtest(bars[half:], v))
-        ok = bool(h1 and h2 and h1["per"] > 0 and h2["per"] > 0)
-        if m:
-            print("  %-40s %6d %5.0f%% %9.0f%% %10.2f %12s" % (name, m["n"], m["win"] * 100, m["green"] * 100, m["per"], "YES" if ok else "no"))
-    print("  Win % and Green days can look great while Pts/trade is negative. Pts/trade is the number that pays you.")
-    print("  Several versions were tried, so one looking good can still be luck. Treat a YES as worth a demo trial, nothing more.")
-
-    print("\nVERDICT")
-    if not mine or mine["n"] < 30:
-        print("  Too few trades (%d) to judge. Collect more history or loosen the filters in settings.txt." % (mine["n"] if mine else 0))
-    elif mine["per"] <= 0:
-        print("  This strategy LOST money after IG's spread: %+.2f points per trade." % mine["per"])
-        if mine["need"]:
-            print("  It won %.0f%% of trades, but with these win and loss sizes it needed %.0f%% just to break even."
-                  % (mine["win"] * 100, mine["need"] * 100))
-        print("  Do not use it with real money. Try changing one setting at a time in settings.txt and test again.")
-    elif not first or not second or first["per"] <= 0 or second["per"] <= 0:
-        print("  It made money overall but lost in one half. That usually means luck, not an edge. Don't trust it yet.")
-    else:
-        print("  It made money in both halves after the spread: %+.2f points per trade, %.0f%% wins, %.0f%% of days green." % (mine["per"], mine["win"] * 100, mine["green"] * 100))
-        print("  Worst drop along the way: %.0f points. Next step: run it on DEMO for at least 4 weeks ('3 - Run the demo bot')." % mine["dd"])
-    print("\n  Caution: the more settings you tweak to make this table look good, the less it means. Past results don't promise future ones.")
-
 
 def money(x):
     return ("-£%.2f" if x < 0 else "£%.2f") % abs(x)
 
 
-# ---------------------------------------------------------------- live demo trading
+# ---------------------------------------------------------------- live 5m demo trading
 
 def now_uk():
     return dt.datetime.now(UK).strftime("%H:%M:%S")
@@ -492,7 +598,6 @@ def log_trade(row):
 
 
 def session_window(s):
-    """The trading session running now or next today, as UK minutes (start, end); None if none left."""
     loc = dt.datetime.now(UK)
     m = loc.hour * 60 + loc.minute
     if loc.weekday() >= 5:
@@ -527,12 +632,12 @@ def cmd_run(session_mode=False):
     print("Limits: %d trades/day, stop for the day after %.0f points lost or %d losses in a row." % (s.max_trades, s.day_loss, s.max_streak))
     print("To stop the bot: press Ctrl+C, or create a file called STOP.txt in this folder.\n")
     if os.path.exists(STOP_FILE):
-        os.remove(STOP_FILE)  # left over from last time
+        os.remove(STOP_FILE)
 
     bars = {b["t"]: b for b in ig.prices(s.epic, max_points=max(s.trend_n, s.fast_n) * 2 + 20)}
     guard = DayGuard(s)
     guard.roll(dt.datetime.now(dt.timezone.utc))
-    if os.path.exists(TRADE_LOG):  # count today's earlier trades towards the daily limits
+    if os.path.exists(TRADE_LOG):
         today = dt.datetime.now(UK).strftime("%Y-%m-%d")
         with open(TRADE_LOG, newline="") as f:
             for r in csv.DictReader(f):
@@ -540,7 +645,7 @@ def cmd_run(session_mode=False):
                     guard.record(float(r["points"]))
         if guard.n:
             print("Earlier today: %d trades, %+.1f points." % (guard.n, guard.pnl))
-    mine = None  # the position this bot opened: dict(deal_id, side, entry, stop, limit, bar_t)
+    mine = None
     last_done = None
 
     while True:
@@ -550,7 +655,7 @@ def cmd_run(session_mode=False):
         if end_m is not None and uk_minutes() > end_m:
             print(now_uk(), "Session over.")
             break
-        nxt = (time.time() // 300 + 1) * 300 + 8  # just after each 5-minute bar closes
+        nxt = (time.time() // 300 + 1) * 300 + 8
         time.sleep(max(1, nxt - time.time()))
         try:
             for b in ig.prices(s.epic, max_points=3, quiet=True):
@@ -559,17 +664,16 @@ def cmd_run(session_mode=False):
             closed = sorted((b for b in bars.values() if b["t"] + BAR <= now), key=lambda b: b["t"])[-400:]
             bars = {b["t"]: b for b in closed}
             if not closed or closed[-1]["t"] == last_done:
-                continue  # no new bar (market closed)
+                continue
             last_done = closed[-1]["t"]
             guard.roll(last_done + BAR)
             if mine is None:
                 print(now_uk(), "Watching... last price %.1f" % closed[-1]["c"], end="\n" if session_mode else "\r")
 
-            # 1. look after the open position
             if mine:
                 open_now = {p["position"]["dealId"]: p for p in ig.positions(s.epic)}
                 d = 1 if mine["side"] == "BUY" else -1
-                if mine["deal_id"] not in open_now:  # IG closed it at the stop or the target
+                if mine["deal_id"] not in open_now:
                     last = closed[-1]["c"]
                     hit = "target" if abs(last - mine["limit"]) < abs(last - mine["stop"]) else "stop"
                     exit_px = mine["limit"] if hit == "target" else mine["stop"]
@@ -581,7 +685,6 @@ def cmd_run(session_mode=False):
                     finish(guard, mine, exit_px, d, s, "time exit")
                     mine = None
 
-            # 2. look for a new trade
             if mine is None:
                 ind = indicators(closed, s)
                 side = signal(closed, len(closed) - 1, ind, s)
@@ -646,6 +749,8 @@ if __name__ == "__main__":
             cmd_run("--session" in args)
         elif args[:1] == ["find"]:
             cmd_find(" ".join(args[1:]) or "FTSE")
+        elif args[:1] == ["swing"]:
+            cmd_swing()
         else:
             print(__doc__)
     except IGError as e:
