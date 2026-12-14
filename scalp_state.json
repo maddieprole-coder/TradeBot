@@ -1,18 +1,46 @@
 {
  "open": {
-  "Germany 40": {
-   "dealId": "DIAAAAY33KYXZB5",
-   "dir": "SELL",
-   "entry": 25429.8,
+  "EUR/USD": {
+   "dealId": "DIAAAAY33MRQVBP",
+   "dir": "BUY",
+   "entry": 10742.9,
    "hold_s": 1200.0,
-   "limit": 25404.4,
+   "limit": 10746.3,
+   "mf": 0.0333,
+   "size": 0.04,
+   "spread": 0.6000000000003638,
+   "stop": 10739.5,
+   "strategy": "Stochastic 20/80",
+   "time": "16:05",
+   "ts": 1797264304.9393823
+  },
+  "US 500": {
+   "dealId": "DIAAAAY33MLTYBS",
+   "dir": "BUY",
+   "entry": 7096.45,
+   "hold_s": 1200.0,
+   "limit": 7106.15,
    "mf": 0.05,
    "size": 0.04,
-   "spread": 1.5,
-   "stop": 25455.2,
+   "spread": 0.5,
+   "stop": 7086.75,
    "strategy": "Stochastic 20/80",
-   "time": "15:55",
-   "ts": 1797263703.0260348
+   "time": "16:05",
+   "ts": 1797264303.920086
+  },
+  "US Tech 100": {
+   "dealId": "DIAAAAY33M724BQ",
+   "dir": "BUY",
+   "entry": 26530.7,
+   "hold_s": 1200.0,
+   "limit": 26583.0,
+   "mf": 0.05,
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 26478.4,
+   "strategy": "Stochastic 20/80",
+   "time": "16:05",
+   "ts": 1797264304.2995412
   }
  }
 }
