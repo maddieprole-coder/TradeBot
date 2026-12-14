@@ -1,4 +1,4 @@
-name: Test swing strategies
+name: NEW - Test swing strategies
 on:
   workflow_dispatch:
 permissions:

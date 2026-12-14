@@ -23,7 +23,7 @@ Every setting is in [`settings.txt`](settings.txt), with a note on each.
    - `IG_ACCOUNT_ID` (optional), only if you have several demo accounts
 
    Secrets stay hidden, even in a public repo. Never put your login in a file here.
-2. **Test the strategy first.** Go to **Actions → Test the strategy → Run workflow**. When it finishes, open the run and read the **VERDICT** at the bottom of the summary. It replays recent FTSE prices, including IG's spread.
+2. **Test the strategy first.** Go to **Actions → Old - test 5-minute scalp → Run workflow**. When it finishes, open the run and read the **VERDICT** at the bottom of the summary. It replays recent FTSE prices, including IG's spread.
 3. **Only if the verdict is good, switch the bot on.** Go to **Settings → Secrets and variables → Actions → Variables → New repository variable**: name `BOT_ENABLED`, value `yes`.
 
 ## Swing strategies (test only)
@@ -34,7 +34,7 @@ Every setting is in [`settings.txt`](settings.txt), with a note on each.
 - **IBS close-near-low:** buy when the index closes in the bottom 20% of its daily range; sell when it closes near the top.
 - **Turn of the month:** hold from 2 days before month end to the 3rd trading day of the new month.
 
-Run it from **Actions → Test swing strategies → Run workflow**. It only tests and never trades.
+Run it from **Actions → NEW - Test swing strategies → Run workflow**. It only tests and never trades.
 
 ## Day to day
 
