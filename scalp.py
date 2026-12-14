@@ -9,7 +9,10 @@ Runs inside the 20-second watcher (basket_bot.py watch). Builds 5-minute bars fr
   RSI 30/70 (investing.co.uk)    : RSI(14) crosses up through 30 -> BUY; down through 70 -> SELL
   Stochastic 20/80 (investing)   : %K crosses above %D below 20 -> BUY; below %D above 80 -> SELL
   Each: target 1 x ATR(14), stop 1 x ATR(14), out after 20 minutes. US 500 and US Tech 100, 2:45pm-8:45pm UK.
-  One open trade per market at a time.
+  1-min momentum ('bandwagon'): a 1-minute bar moves 1.5x its usual size AND breaks the last 5 bars' high/low ->
+                                   jump in that direction. Target = stop = 2x the usual 1-minute range, out after
+                                   3 minutes. Max 30 a day. 2:35pm-8:45pm UK.
+  One open trade per market per style (5-minute and 1-minute) at a time.
 """
 import csv
 import datetime as dt
@@ -29,8 +32,11 @@ MARKETS = [("US 500", "^GSPC"), ("US Tech 100", "^NDX")]
 HOURS = (dt.time(14, 45), dt.time(20, 45))
 MAX_HOLD = dt.timedelta(minutes=20)
 BAR = 300
+MOM_HOURS = (dt.time(14, 35), dt.time(20, 45))
+MOM_HOLD = dt.timedelta(minutes=3)
+MOM_MAX_PER_DAY = 30
 
-_bars = {}     # market -> list of {"t","o","h","l","c"} (t = bar start, epoch seconds)
+_bars = {}     # market or market+"|1m" -> list of {"t","o","h","l","c"} (t = bar start, epoch seconds)
 _seeded = set()
 
 
@@ -108,11 +114,12 @@ def stoch(b, n=14):
 
 # ---------------------------------------------------------------- bars
 
-def seed(name, ysym, ig_mid):
-    """Recent 5-minute bars from Yahoo, rescaled to IG's price level, so indicators work straight away."""
+def seed(name, ysym, ig_mid, size=300):
+    """Recent bars from Yahoo, rescaled to IG's price level, so indicators work straight away."""
     try:
         import yfinance as yf
-        df = yf.download(ysym, period="5d", interval="5m", progress=False, auto_adjust=False)
+        df = yf.download(ysym, period="5d" if size == 300 else "1d", interval="5m" if size == 300 else "1m",
+                         progress=False, auto_adjust=False)
         if df is None or df.empty:
             return
         if df.columns.nlevels > 1:
@@ -122,16 +129,17 @@ def seed(name, ysym, ig_mid):
         if not rows:
             return
         k = ig_mid / rows[-1][4]
-        _bars[name] = [{"t": t - t % BAR, "o": o * k, "h": h * k, "l": l * k, "c": c * k} for t, o, h, l, c in rows[-120:]]
-        print("  scalp: seeded %s with %d Yahoo 5-minute bars" % (name, len(_bars[name])))
+        key = name if size == 300 else name + "|1m"
+        _bars[key] = [{"t": t - t % size, "o": o * k, "h": h * k, "l": l * k, "c": c * k} for t, o, h, l, c in rows[-120:]]
+        print("  scalp: seeded %s with %d Yahoo %d-minute bars" % (key, len(_bars[key]), size // 60))
     except Exception as e:  # noqa: BLE001
         print("  scalp: couldn't seed %s from Yahoo (%s) - building bars from IG prices instead" % (name, str(e)[:60]))
 
 
-def update(name, mid, now):
-    """Add a live price. Returns True when a 5-minute bar has just finished."""
-    b = _bars.setdefault(name, [])
-    start = int(now) - int(now) % BAR
+def update(name, mid, now, size=300):
+    """Add a live price. Returns True when a bar has just finished."""
+    b = _bars.setdefault(name if size == 300 else name + "|1m", [])
+    start = int(now) - int(now) % size
     if b and b[-1]["t"] == start:
         x = b[-1]
         x["h"], x["l"], x["c"] = max(x["h"], mid), min(x["l"], mid), mid
@@ -143,10 +151,19 @@ def update(name, mid, now):
 
 # ---------------------------------------------------------------- trading
 
+def trades_today(strategy):
+    if not os.path.exists(LOG):
+        return 0
+    today = dt.datetime.now(LDN).strftime("%Y-%m-%d")
+    with open(LOG) as f:
+        return sum(1 for r in csv.DictReader(f) if r["date_uk"] == today and r["strategy"] == strategy)
+
+
 def tick(ig, dry=False):
     now = time.time()
     lt = dt.datetime.now(LDN)
     st = load()
+    live = None
     for name, ysym in MARKETS:
         epic = bb.resolve(ig, bb.load_state(), name, *next((g, t) for n, g, t in bb.BASKET if n == name))
         sn = bb.snapshot(ig, epic)
@@ -154,40 +171,56 @@ def tick(ig, dry=False):
             continue
         mid = (sn["bid"] + sn["offer"]) / 2
         if name not in _seeded:
-            seed(name, ysym, mid)
+            seed(name, ysym, mid, 300)
+            seed(name, ysym, mid, 60)
             _seeded.add(name)
-        closed_bar = update(name, mid, now)
-        pos = st["open"].get(name)
-        if pos:
-            manage(ig, st, name, pos, sn, mid, dry)
-            continue
-        if not closed_bar or not (HOURS[0] <= lt.time() < HOURS[1]) or lt.weekday() >= 5 or pot() < POT_GBP / 2:
-            continue
-        b = _bars[name][:-1]  # finished bars only
-        a = atr(b)
-        if not a:
-            continue
-        sig = None
-        r0, r1 = rsi([x["c"] for x in b])
-        if r0 is not None:
-            if r0 < 30 <= r1:
-                sig = ("RSI 30/70", "BUY")
-            elif r0 > 70 >= r1:
-                sig = ("RSI 30/70", "SELL")
-        s = stoch(b)
-        if not sig and s:
-            k0, d0, k1, d1 = s
-            if k0 <= d0 and k1 > d1 and k1 < 20:
-                sig = ("Stochastic 20/80", "BUY")
-            elif k0 >= d0 and k1 < d1 and k1 > 80:
-                sig = ("Stochastic 20/80", "SELL")
-        if sig:
-            enter(ig, st, name, epic, sig, sn, mid, a, dry)
+        closed5 = update(name, mid, now, 300)
+        closed1 = update(name, mid, now, 60)
+        for key in [k for k in st["open"] if k.split("|")[0] == name]:
+            if live is None:
+                live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
+            manage(ig, st, key, st["open"][key], sn, mid, dry, live)
+        ok_day = lt.weekday() < 5 and pot() >= POT_GBP / 2
+        # 5-minute reversal scalps
+        if name not in st["open"] and closed5 and ok_day and HOURS[0] <= lt.time() < HOURS[1]:
+            b = _bars[name][:-1]
+            a = atr(b)
+            sig = None
+            r0, r1 = rsi([x["c"] for x in b])
+            if a and r0 is not None:
+                if r0 < 30 <= r1:
+                    sig = ("RSI 30/70", "BUY")
+                elif r0 > 70 >= r1:
+                    sig = ("RSI 30/70", "SELL")
+            s5 = stoch(b)
+            if a and not sig and s5:
+                k0, d0, k1, d1 = s5
+                if k0 <= d0 and k1 > d1 and k1 < 20:
+                    sig = ("Stochastic 20/80", "BUY")
+                elif k0 >= d0 and k1 < d1 and k1 > 80:
+                    sig = ("Stochastic 20/80", "SELL")
+            if sig:
+                enter(ig, st, name, name, epic, sig, sn, mid, a, MAX_HOLD, dry)
+        # 1-minute momentum ('bandwagon')
+        k1m = name + "|1m"
+        if k1m not in st["open"] and closed1 and ok_day and MOM_HOURS[0] <= lt.time() < MOM_HOURS[1] \
+                and trades_today("1-min momentum") < MOM_MAX_PER_DAY:
+            b = _bars[k1m][:-1]
+            if len(b) >= 22:
+                last, prev = b[-1], b[-6:-1]
+                usual = sum(abs(x["c"] - x["o"]) for x in b[-21:-1]) / 20
+                rng = sum(x["h"] - x["l"] for x in b[-21:-1]) / 20
+                move = last["c"] - last["o"]
+                if usual > 0 and abs(move) > 1.5 * usual:
+                    if move > 0 and last["c"] > max(x["h"] for x in prev):
+                        enter(ig, st, name, k1m, epic, ("1-min momentum", "BUY"), sn, mid, 2 * rng, MOM_HOLD, dry)
+                    elif move < 0 and last["c"] < min(x["l"] for x in prev):
+                        enter(ig, st, name, k1m, epic, ("1-min momentum", "SELL"), sn, mid, 2 * rng, MOM_HOLD, dry)
     if not dry:
         save(st)
 
 
-def enter(ig, st, name, epic, sig, sn, mid, a, dry):
+def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):
     strat, side = sig
     d = round(max(a, (sn["offer"] - sn["bid"]) * 3), 1)
     print("%s SCALP %s %s %s £%s/pt at ~%.1f, target/stop %.1f pts (spread %.2f)"
@@ -198,13 +231,13 @@ def enter(ig, st, name, epic, sig, sn, mid, a, dry):
     if res.get("dealStatus") != "ACCEPTED":
         print("  IG rejected it: %s" % res.get("reason", res))
         return
-    st["open"][name] = {"strategy": strat, "dealId": res["dealId"], "dir": side, "size": sn["min"], "entry": res.get("level") or mid,
+    st["open"][key] = {"hold_s": hold.total_seconds(), "strategy": strat, "dealId": res["dealId"], "dir": side, "size": sn["min"], "entry": res.get("level") or mid,
                         "stop": res.get("stopLevel"), "limit": res.get("limitLevel"), "spread": sn["offer"] - sn["bid"],
                         "ts": time.time(), "time": dt.datetime.now(LDN).strftime("%H:%M")}
 
 
-def manage(ig, st, name, pos, sn, mid, dry):
-    live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
+def manage(ig, st, key, pos, sn, mid, dry, live):
+    name = key.split("|")[0]
     d = 1 if pos["dir"] == "BUY" else -1
     lvl = how = None
     if pos["dealId"] not in live:
@@ -212,11 +245,11 @@ def manage(ig, st, name, pos, sn, mid, dry):
         cands = [x for x in (pos.get("limit"), pos.get("stop")) if x]
         lvl = min(cands, key=lambda x: abs(x - mid)) if cands else mid
         how = "target hit" if lvl == pos.get("limit") else "stop hit"
-    elif time.time() - pos["ts"] > MAX_HOLD.total_seconds() and not dry:
+    elif time.time() - pos["ts"] > pos.get("hold_s", MAX_HOLD.total_seconds()) and not dry:
         res = ig.close(pos["dealId"], pos["dir"], pos["size"])
         if res.get("dealStatus") != "ACCEPTED":
             return
-        lvl, how = res.get("level"), "20-minute time limit"
+        lvl, how = res.get("level"), "%d-minute time limit" % (pos.get("hold_s", 1200) // 60)
     if lvl is None:
         return
     pts = (float(lvl) - pos["entry"]) * d
@@ -224,7 +257,7 @@ def manage(ig, st, name, pos, sn, mid, dry):
          round(pos["spread"], 2), dt.datetime.now(LDN).strftime("%H:%M"), lvl, round(pts, 2), round(pts * pos["size"], 2), how])
     print("%s SCALP closed %s %s: %+.1f pts = %s (%s). Scalp pot now £%.2f"
           % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], pts, bot.money(pts * pos["size"]), how, pot()))
-    del st["open"][name]
+    del st["open"][key]
 
 
 def summary():
@@ -238,5 +271,5 @@ def summary():
         for k, v in by.items():
             lines.append("  %-18s %3d trades, %3.0f%% wins, total %s" % (k, len(v), sum(1 for x in v if x > 0) / len(v) * 100, bot.money(sum(v))))
     for n, p in load().get("open", {}).items():
-        lines.append("  open: %s %s %s at %s since %s" % (p["strategy"], n, p["dir"], p["entry"], p["time"]))
+        lines.append("  open: %s %s %s at %s since %s" % (p["strategy"], n.split("|")[0], p["dir"], p["entry"], p["time"]))
     return "\n".join(lines)

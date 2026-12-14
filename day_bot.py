@@ -193,7 +193,7 @@ def check(ig, st, dry):
                   "stopLevel": res.get("stopLevel"), "spread": sn["offer"] - sn["bid"],
                   "entry_time": dt.datetime.now(LDN).strftime("%H:%M")})
         save(st)
-        bb.git_save("Day bot trade", ["day_state.json"])
+        bb.git_save("Day bot trade", ["day_state.json", "day_trades.csv"])
 
 
 def close_all(ig, st, dry):
@@ -222,6 +222,7 @@ def close_all(ig, st, dry):
         m["closed"] = True
     if not dry:
         save(st)
+        bb.git_save("Day bot closed", ["day_state.json", "day_trades.csv"])
 
 
 def run(dry=False):

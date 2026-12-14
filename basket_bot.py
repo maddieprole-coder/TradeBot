@@ -439,7 +439,7 @@ def git_save(msg, files=None):
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    files = [f for f in (files or ("strategy_state.json", "strategy_trades.csv", "results/scan.txt", "scalp_state.json", "scalp_trades.csv")) if os.path.exists(os.path.join(bot.HERE, f))]
+    files = [f for f in (files or ("strategy_state.json", "strategy_trades.csv", "results/scan.txt", "results/tracker.txt", "scalp_state.json", "scalp_trades.csv")) if os.path.exists(os.path.join(bot.HERE, f))]
     sh = lambda *a: subprocess.run(a, cwd=bot.HERE, capture_output=True, text=True)  # noqa: E731
     sh("git", "add", *files)
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:
@@ -450,12 +450,24 @@ def git_save(msg, files=None):
             return
 
 
+def new_code():
+    """True if GitHub has newer .py or settings files than the ones this watcher is running."""
+    import subprocess
+    sh = lambda *a: subprocess.run(a, cwd=bot.HERE, capture_output=True, text=True)  # noqa: E731
+    if sh("git", "fetch", "-q", "origin", "main").returncode != 0:
+        return False
+    diff = sh("git", "diff", "--name-only", "HEAD", "origin/main").stdout.split()
+    return any(f.endswith(".py") or f == "settings.txt" for f in diff)
+
+
 def watch(until_utc):
     """Check every 20 seconds until until_utc (HH:MM, UTC): act the moment a job is due; refresh the scan."""
     import contextlib
     import io
     import time
     end = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=48)  # a GitHub job can run 6 hours
+    if os.environ.get("WATCH_END"):  # set by the workflow: when this GitHub job must finish
+        end = min(end, dt.datetime.fromtimestamp(int(os.environ["WATCH_END"]), dt.timezone.utc))
     if until_utc != "auto":
         hh, mm = (int(x) for x in until_utc.split(":"))
         u = dt.datetime.now(dt.timezone.utc).replace(hour=hh, minute=mm, second=0, microsecond=0)
@@ -465,7 +477,14 @@ def watch(until_utc):
     ig = bot.IG(bot.load_login())
     print("Connected to IG DEMO (%s). Watching every 20 seconds until %s UK." % (ig.login().get("currentAccountId"), end.astimezone(LDN).strftime("%H:%M")))
     last_scan = last_save = last_login = 0.0
+    last_code = time.time()
     while dt.datetime.now(dt.timezone.utc) < end:
+        if os.environ.get("GITHUB_ACTIONS") and time.time() - last_code > 120 and new_code():
+            git_save("Watcher reload %s" % dt.datetime.now(LDN).strftime("%H:%M"))
+            print("New code on GitHub - reloading the watcher.")
+            return "reload"
+        if time.time() - last_code > 120:
+            last_code = time.time()
         t = time.time()
         try:
             if t - last_login > 3 * 3600:
@@ -488,6 +507,8 @@ def watch(until_utc):
                 os.makedirs(os.path.join(bot.HERE, "results"), exist_ok=True)
                 with open(os.path.join(bot.HERE, "results", "scan.txt"), "w") as f:
                     f.write(buf.getvalue())
+                import tracker
+                tracker.write()
                 last_scan = t
             if traded or t - last_save > 600:
                 git_save("Watcher %s" % dt.datetime.now(LDN).strftime("%H:%M"))
@@ -527,7 +548,8 @@ if __name__ == "__main__":
         elif a[:1] == ["scan"]:
             scan()
         elif a[:1] == ["watch"]:
-            watch(a[1] if len(a) > 1 else "auto")
+            if watch(a[1] if len(a) > 1 else "auto") == "reload":
+                sys.exit(3)
         elif a[:1] == ["testtrade"]:
             test_trade()
         else:

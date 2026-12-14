@@ -13,8 +13,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: watcher
-  cancel-in-progress: false
+  group: watcher-live
+  cancel-in-progress: true   # a newer watcher replaces an older one (it saves state after every trade)
 jobs:
   watch:
     if: vars.BOT_ENABLED == 'yes'
@@ -35,4 +35,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python -u basket_bot.py watch auto
+          export WATCH_END=$(( $(date +%s) + 348*60 ))
+          # exit code 3 = new code was pushed: pull it and carry on watching in the same job
+          for i in $(seq 1 50); do
+            code=0; python -u basket_bot.py watch auto || code=$?
+            [ "$code" -eq 3 ] || exit "$code"
+            git pull -q --rebase origin main || git pull -q origin main
+          done
