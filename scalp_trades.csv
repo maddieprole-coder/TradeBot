@@ -30,3 +30,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-14,1-min momentum,EU Stocks 50,SELL,0.04,16:03,6091.67,1.5,16:03,6096.17,-4.5,-0.18,stop hit
 2026-12-14,1-min momentum,FTSE 100,SELL,0.04,16:03,10780.8,1.0,16:04,10784.8,-4.0,-0.16,stop hit
 2026-12-14,Stochastic 20/80,Germany 40,SELL,0.04,15:55,25429.8,1.5,16:05,25455.2,-25.4,-1.02,stop hit
+2026-12-14,1-min momentum,EUR/USD,BUY,0.04,16:06,10744.0,0.6,16:09,10745.0,1.0,0.04,3-minute time limit
