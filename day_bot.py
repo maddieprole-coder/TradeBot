@@ -193,6 +193,8 @@ def check(ig, st, dry):
                   "stopLevel": res.get("stopLevel"), "spread": sn["offer"] - sn["bid"],
                   "entry_time": dt.datetime.now(LDN).strftime("%H:%M")})
         save(st)
+        bot.notify("%s %s (day breakout)" % (side, name), "£%.2f/pt at %s, stop %s" % (stake, m["entry"], m.get("stopLevel")),
+                   "arrow_up" if side == "BUY" else "arrow_down")
         bb.git_save("Day bot trade", ["day_state.json", "day_trades.csv"])
 
 
@@ -219,6 +221,9 @@ def close_all(ig, st, dry):
              None if pts is None else round(pts, 1), None if pts is None else round(pts * m["size"], 2),
              None if pts is None else round(pts / m["entry"] * 1e4, 2), how])
         print("closed %-13s %s: %s pts (%s)" % (name, m["dir"], "?" if pts is None else "%+.1f" % pts, how))
+        bot.notify("CLOSED %s %s" % (name, "?" if pts is None else bot.money(pts * m["size"])),
+                   "%s pts (day breakout, %s)" % ("?" if pts is None else "%+.1f" % pts, how),
+                   "white_check_mark" if (pts or 0) > 0 else "x")
         m["closed"] = True
     if not dry:
         save(st)

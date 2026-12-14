@@ -32,6 +32,7 @@ jobs:
           IG_USERNAME: ${{ secrets.IG_USERNAME }}
           IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
           IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python -u basket_bot.py auto
       - name: Save state and trade log
         if: always()

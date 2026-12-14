@@ -231,6 +231,8 @@ def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):
     if res.get("dealStatus") != "ACCEPTED":
         print("  IG rejected it: %s" % res.get("reason", res))
         return
+    bot.notify("%s %s (scalp: %s)" % (side, name, strat), "£%s/pt at %s, target %s, stop %s"
+               % (sn["min"], res.get("level"), res.get("limitLevel"), res.get("stopLevel")), "arrow_up" if side == "BUY" else "arrow_down")
     st["open"][key] = {"hold_s": hold.total_seconds(), "strategy": strat, "dealId": res["dealId"], "dir": side, "size": sn["min"], "entry": res.get("level") or mid,
                         "stop": res.get("stopLevel"), "limit": res.get("limitLevel"), "spread": sn["offer"] - sn["bid"],
                         "ts": time.time(), "time": dt.datetime.now(LDN).strftime("%H:%M")}
@@ -257,6 +259,8 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
          round(pos["spread"], 2), dt.datetime.now(LDN).strftime("%H:%M"), lvl, round(pts, 2), round(pts * pos["size"], 2), how])
     print("%s SCALP closed %s %s: %+.1f pts = %s (%s). Scalp pot now £%.2f"
           % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], pts, bot.money(pts * pos["size"]), how, pot()))
+    bot.notify("CLOSED %s %s" % (name, bot.money(pts * pos["size"])), "%+.1f pts (scalp: %s, %s). Scalp pot £%.2f"
+               % (pts, pos["strategy"], how, pot()), "white_check_mark" if pts > 0 else "x")
     del st["open"][key]
 
 

@@ -201,6 +201,9 @@ def open_trade(ig, st, strategy, name, epic, side, stop_pct, dry):
                        "size": stake, "level": res.get("level") or mid, "spread": spread, "stopLevel": res.get("stopLevel"),
                        "opened": dt.datetime.now(LDN).strftime("%Y-%m-%d %H:%M")})
     print("    done: deal %s at %s" % (res["dealId"], res.get("level")))
+    label = {"overnight": "overnight basket", "expiry-friday": "expiry Friday"}.get(strategy, strategy)
+    bot.notify("%s %s (%s)" % (side, name, label), "£%.2f/pt at %s, safety stop %s" % (stake, res.get("level"), res.get("stopLevel")),
+               "arrow_up" if side == "BUY" else "arrow_down")
 
 
 def close_trades(ig, st, strategy, dry, markets=None):
@@ -231,6 +234,9 @@ def close_trades(ig, st, strategy, dry, markets=None):
              None if gbp is None else round(gbp, 2), None if bp is None else round(bp, 2), how])
         print("  closed %-13s %s: %s pts = %s (%s)" % (x["market"], x["direction"], "?" if pts is None else "%+.1f" % pts,
                                                      "?" if gbp is None else bot.money(gbp), how))
+        bot.notify("CLOSED %s %s" % (x["market"], "?" if gbp is None else bot.money(gbp)),
+                   "%s pts (%s, %s). Bankroll £%.2f" % ("?" if pts is None else "%+.1f" % pts, strategy, how, bankroll() + (gbp or 0)),
+                   "white_check_mark" if (gbp or 0) > 0 else "x")
         st["open"].remove(x)
 
 

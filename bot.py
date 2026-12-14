@@ -319,6 +319,18 @@ def _atr_last(bars, n=14):
     return a
 
 
+def notify(title, msg, tags="chart_with_upwards_trend"):
+    """Phone notification through ntfy (free app). Only if the NTFY_TOPIC secret is set. Never stops the bot."""
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if not topic:
+        return
+    try:
+        requests.post("https://ntfy.sh/" + topic, data=msg.encode("utf-8"), timeout=10,
+                      headers={"Title": title.encode("utf-8"), "Tags": tags})
+    except Exception as e:  # noqa: BLE001
+        print("  (notification failed: %s)" % str(e)[:80])
+
+
 def yahoo_daily(sym):
     """Daily bars from Yahoo (used for signals only; orders always go to IG demo). Empty list if unavailable."""
     try:
@@ -402,6 +414,8 @@ def cmd_swing():
                 exit_px = res.get("level") or last_c
                 pts = exit_px - entry
                 print("CLOSED SWING BUY (%s): %+.1f pts (%s) at %.1f." % (reason, pts, money(pts * size), exit_px))
+                notify("CLOSED US 500 swing %s" % money(pts * size), "%+.1f pts at %.1f (%s)" % (pts, exit_px, reason),
+                       "white_check_mark" if pts > 0 else "x")
                 log_trade([dt.datetime.now(UK).strftime("%Y-%m-%d %H:%M"), "SWING_BUY", size, entry, exit_px, round(pts, 1), reason])
             else:
                 print("Holding open SWING BUY at %.1f (size £%g/pt, held %dd). Waiting for close > %.1f (5-SMA)."
@@ -435,6 +449,7 @@ def cmd_swing():
 
     res = ig.open(s, "BUY", stop_d=stop_dist, limit_d=None, epic=s.swing_epic, stake=stake)
     if res.get("dealStatus") == "ACCEPTED":
+        notify("BUY US 500 (swing RSI 2)", "£%.2f/pt at %s, stop %s" % (stake, res.get("level", last_c), res.get("stopLevel")), "arrow_up")
         print("OPENED SWING BUY on %s: £%.2f/pt at %.1f | Stop distance: %.1f pts (level %s) | Risk: ~%s."
               % (s.swing_epic, stake, res.get("level", last_c), stop_dist, res.get("stopLevel"), money(stake * stop_dist)))
     else:
