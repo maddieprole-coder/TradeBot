@@ -1,0 +1,63 @@
+
+=== 1. MORE MARKETS: buy at the close, sell at the next open (before costs, since 1994) ===
+  Market                                       Nights   Win%       bp      t first half / second half bp
+  US 500 (from 1994)                             5243    53%    +1.64   2.91  -1.02 /  +2.47
+  Germany 40 (from 1994)                         8345    56%    +4.07   5.87  +4.08 /  +4.06
+  FTSE 100 (from 1994)                           1779    52%    +2.41   3.06  +2.74 /  +0.16
+  Euro 50 (from 2007)                            4927    53%    +1.30   2.28  +1.48 /  +1.12
+  France 40 (from 1994)                          8385    54%    +3.13   3.58  +3.57 /  +2.69
+  Japan 225 (from 1994)                          8079    54%    +4.25   5.63  +3.15 /  +5.36
+  Hong Kong (from 1994)                          8113    55%    +4.86   4.50  +4.16 /  +5.56
+  Australia 200 (from 1994)                      5188    53%    +1.42   1.92  +1.65 /  +0.84
+  Spain 35 (from 1994)                           7136    55%    +3.41   3.99  +2.49 /  +4.06
+  Netherlands (from 1994)                        8392    56%    +3.80   4.45  +4.43 /  +3.16
+  Switzerland (from 1994)                        8139    55%    +1.89   2.91  +3.10 /  +0.71
+
+=== 2. 24-HOUR MARKETS: buy 10pm UK (just after the funding cut-off), sell next day (AFTER costs, 2 years) ===
+  Market / sell time                           Nights   Win%       bp      t Halves
+
+
+
+
+
+
+
+  EUR/USD, sell 7am UK (Europe opens)             579    44%    -1.39  -1.80 no
+  EUR/USD, sell 9am UK                            577    46%    -0.81  -0.87 no
+  EUR/USD, sell 1pm UK                            577    46%    -1.96  -1.65 no
+  EUR/USD, sell 2pm UK (before US open)           577    45%    -1.06  -0.77 no
+
+  GBP/USD, sell 7am UK (Europe opens)             579    41%    -3.21  -4.34 no
+  GBP/USD, sell 9am UK                            577    46%    -3.20  -3.35 no
+  GBP/USD, sell 1pm UK                            577    45%    -3.43  -2.81 no
+  GBP/USD, sell 2pm UK (before US open)           577    44%    -2.95  -2.16 no
+
+  USD/JPY, sell 7am UK (Europe opens)             579    53%    -0.09  -0.07 no
+  USD/JPY, sell 9am UK                            576    53%    +0.26   0.17 no
+  USD/JPY, sell 1pm UK                            577    54%    +0.74   0.40 no
+  USD/JPY, sell 2pm UK (before US open)           577    54%    -0.61  -0.30 no
+
+  AUD/USD, sell 7am UK (Europe opens)             581    45%    -2.79  -2.19 no
+  AUD/USD, sell 9am UK                            581    46%    -2.33  -1.71 no
+  AUD/USD, sell 1pm UK                            581    45%    -3.97  -2.43 no
+  AUD/USD, sell 2pm UK (before US open)           581    48%    -2.98  -1.63 no
+
+  Bitcoin, sell 7am UK (Europe opens)             415    31%   -51.37  -8.49 no
+  Bitcoin, sell 9am UK                            415    34%   -51.80  -7.32 no
+  Bitcoin, sell 1pm UK                            415    35%   -50.67  -5.94 no
+  Bitcoin, sell 2pm UK (before US open)           415    36%   -54.10  -6.05 no
+
+
+=== 3. BETTER NIGHTS (US 500 close to next open). Chosen on 1994-2015, judged on 2016-now (bp, before costs) ===
+  Filter                                       Nights   Win%       bp      t   (1994-2015 bp -> 2016-now)
+  Every night                                    2752    57%    +3.90   2.83   (+4.03 -> +3.90)
+  After a down day                               1232    59%    +5.88   2.57   (+6.27 -> +5.88)
+  Closed near the day's low                       598    60%    +7.96   2.45   (+5.33 -> +7.96)
+  Fear high (VIX above its 20-day average)       1143    58%    +3.83   1.41   (+6.37 -> +3.83)
+  Not Friday night                               2200    57%    +4.39   3.09   (+3.72 -> +4.39)
+  Turn of month (last 2 / first 3 days)           668    56%    +3.18   1.29   (+6.08 -> +3.18)
+  Mon-Wed nights only                            1645    57%    +4.59   2.80   (+3.53 -> +4.59)
+  IG cost is about 2.5bp a night (no funding if bought after 10pm UK). A filter helps only if it raises bp
+  in BOTH periods compared with 'Every night'.
+
+'t' above 3 = very unlikely to be luck.
