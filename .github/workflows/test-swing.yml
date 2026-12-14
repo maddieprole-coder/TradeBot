@@ -1,4 +1,4 @@
-name: NEW - Test swing strategies
+name: Test FTSE swing strategies
 on:
   workflow_dispatch:
 permissions:

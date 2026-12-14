@@ -34,7 +34,16 @@ Every setting is in [`settings.txt`](settings.txt), with a note on each.
 - **IBS close-near-low:** buy when the index closes in the bottom 20% of its daily range; sell when it closes near the top.
 - **Turn of the month:** hold from 2 days before month end to the 3rd trading day of the new month.
 
-Run it from **Actions → NEW - Test swing strategies → Run workflow**. It only tests and never trades.
+Run it from **Actions → Test FTSE swing strategies → Run workflow**. It only tests and never trades.
+
+## Currencies, gold and US 500 (test only)
+
+`markets.py` downloads 15+ years of free daily prices (Yahoo Finance, Stooq as backup) and tests:
+
+- **Trend following** (breakout) on EUR/USD, GBP/USD, USD/JPY and gold, in R (1R = amount risked).
+- The three dip strategies on the **US 500**.
+
+It needs no IG login. Run it from **Actions → NEW - Test currencies, gold and US 500 → Run workflow**.
 
 ## Day to day
 
