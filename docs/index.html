@@ -193,7 +193,7 @@ function render(d){
    `<div class="m"><h3>${esc(n)} <small>${esc(x.mid)} · spread ${esc(x.spread)} · ${esc(x.t)}</small></h3>${spark(x.mins)}
     ${gauge("RSI (5-min)",x.rsi,30,70,x.rsi)}
     ${gauge("Stochastic (5-min)",x.stoch_k,20,80,x.stoch_k==null?"":"fast "+x.stoch_k+" / slow "+x.stoch_d)}
-    <div class="g"><div class="row"><span>1-minute move vs usual</span><span>${x.mom_ratio==null?"warming up":x.mom_ratio+"× (needs 1.5×)"}</span></div>
+    <div class="g"><div class="row"><span>Last minute's move vs usual</span><span>${x.mom_ratio==null?"warming up":x.mom_ratio+"× (needs 1.5×)"}</span></div>
     <div class="bar"><em style="width:${Math.min(100,(x.mom_ratio||0)/3*100)}%"></em><i style="left:50%"></i></div></div>
     <div class="say">${verdict(x)}</div></div>`).join(""):'<div class="empty">Not watching any market right now. Scalping runs 08:00–21:55 UK on weekdays.</div>';
   table($("oS"),["Strategy","Market","Side","£/pt","Entry","Opened"],d.open_scalp.map(x=>"<tr>"+[x.strategy,x.market,x.dir,x.size,x.entry,x.time].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No open scalp trades.");

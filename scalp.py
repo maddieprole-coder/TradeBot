@@ -299,8 +299,8 @@ def look(name, sn, mid, lt, st, h0, h1):
     a = atr(b5)
     mom = None
     if len(b1) >= 22:
-        usual = sum(abs(x["c"] - x["o"]) for x in b1[-21:-1]) / 20
-        mom = abs(b1[-1]["c"] - b1[-1]["o"]) / usual if usual else None
+        usual = sum(abs(x["c"] - x["o"]) for x in b1[-22:-2]) / 20
+        mom = abs(b1[-2]["c"] - b1[-2]["o"]) / usual if usual else None  # the last FINISHED minute (what the signal uses)
     in5 = in1 = h0 <= lt.time() < h1 and lt.weekday() < 5
     LIVE[name] = {
         "bid": sn["bid"], "offer": sn["offer"], "spread": round(sn["offer"] - sn["bid"], 2), "mid": round(mid, 2),
