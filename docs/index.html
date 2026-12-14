@@ -47,6 +47,12 @@ pre{background:#071a2e;border-radius:10px;padding:12px;font:13px/1.45 ui-monospa
 details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 .err{background:var(--pink);color:#0a2540;padding:10px 14px;border-radius:8px;margin-top:14px;display:none}
 .empty{color:var(--dim);padding:12px}
+.pc{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.pc h3{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pc h3 small{color:var(--dim);font-weight:400;font-size:14px}
+.pc li{list-style:none;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}
+.pc ul{margin:0;padding:0}.pc li span{color:var(--dim);font-size:13px;display:block}
+.ok{color:var(--up);font-weight:700}.no{color:var(--dim);font-weight:700}
 .tabs{display:flex;gap:8px;margin:24px 0 4px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
 .tabs button{flex:1;min-height:48px;border:0;border-radius:10px;background:var(--card);color:var(--dim);font:600 17px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--sky);color:#0a2540}
@@ -137,6 +143,9 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <section id="pretend" role="tabpanel" aria-labelledby="t-pretend" hidden>
 <div class="kpis" id="kP"></div>
 <p class="say" id="vsP"></p>
+<h2>Promotion check: could a pretend strategy become real?</h2>
+<p class="sub" style="font-size:14px">Rules set before any results: all 5 tests must pass. Then 2 weeks on the real demo scalper at IG's smallest bet before going anywhere near live money.</p>
+<div id="prP"></div>
 <h2>Live pretend action</h2>
 <pre id="fP">…</pre>
 <h2>Results</h2>
@@ -266,6 +275,9 @@ function render(d){
   const pr=(P.trades||[]).slice().reverse();
   table($("rP"),["Closed","Strategy","Market","Side","Points","Profit","How it closed"],
     pr.map(r=>`<tr><td>${esc(r.exit_time)}</td><td>${esc(r.strategy)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No pretend trades yet.");
+  const pm=P.promotion||[];
+  $("prP").innerHTML=pm.length?pm.map(x=>`<div class="pc"><h3>${esc(x.strategy)} <small>${x.passed} of 5 passed${x.passed===5?" · READY TO TRY FOR REAL":""}</small></h3><ul>${
+    x.tests.map(t=>`<li><b class="${t.ok?"ok":"no"}">${t.ok?"✓":"○"}</b><div>${esc(t.name)}<span>${esc(t.detail)}</span></div></li>`).join("")}</ul></div>`).join(""):'<div class="empty">Appears once the pretend scalper has closed some trades.</div>';
   results("P",(d.daily||{}).pretend||{});
   results("S",(d.daily||{}).scalp||{});results("A",(d.daily||{}).asia||{});results("D",(d.daily||{}).day||{});
 }

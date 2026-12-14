@@ -611,8 +611,11 @@ def daily_totals():
 def _pretend(n):
     try:
         import pretend
-        return {"pot": round(pretend.pot(), 2), "open": list(pretend.load()["open"].values()), "feed": pretend.FEED[-n:],
-                "trades": _rows(pretend.LOG, 40)}
+        d = {"pot": round(pretend.pot(), 2), "open": list(pretend.load()["open"].values()), "feed": pretend.FEED[-n:],
+             "trades": _rows(pretend.LOG, 40)}
+        if n > 10:
+            d["promotion"] = pretend.promotion()
+        return d
     except Exception:  # noqa: BLE001
         return {}
 

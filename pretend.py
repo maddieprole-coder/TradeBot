@@ -156,3 +156,52 @@ def summary():
     for k, v in sorted(by.items()):
         out.append("  %-17s %4d trades, %3.0f%% wins, total %s" % (k, len(v), 100 * sum(x > 0 for x in v) / len(v), bot.money(sum(v))))
     return "\n".join(out)
+
+
+def promotion(min_trades=300, min_weeks=4):
+    """Each pretend strategy against the 5 promotion tests (decided before seeing results)."""
+    import math
+    import statistics as stats
+    rows = []
+    if os.path.exists(LOG):
+        with open(LOG) as f:
+            rows = [r for r in csv.DictReader(f) if r["profit_gbp"]]
+    real = []
+    if os.path.exists(scalp.LOG):
+        with open(scalp.LOG) as f:
+            real = [r for r in csv.DictReader(f) if r["profit_gbp"]]
+    out = []
+    for strat in sorted({r["strategy"] for r in rows}):
+        xs = [r for r in rows if r["strategy"] == strat]
+        v = [float(r["profit_gbp"]) for r in xs]
+        n, tot = len(v), sum(v)
+        days = sorted({r["date_uk"] for r in xs})
+        span = (dt.date.fromisoformat(days[-1]) - dt.date.fromisoformat(days[0])).days + 1
+        sd = stats.pstdev(v) if n > 1 else 0
+        t = stats.mean(v) / (sd / math.sqrt(n)) if sd else 0.0
+        h = n // 2
+        h1, h2 = (sum(v[:h]), sum(v[h:])) if n >= 2 else (0.0, 0.0)
+        weeks = {}
+        for r in xs:
+            wk = dt.date.fromisoformat(r["date_uk"]).isocalendar()[:2]
+            weeks[wk] = weeks.get(wk, 0) + float(r["profit_gbp"])
+        wk_pos = sum(x > 0 for x in weeks.values())
+        by_m, by_d = {}, {}
+        for r in xs:
+            by_m[r["market"]] = by_m.get(r["market"], 0) + float(r["profit_gbp"])
+            by_d[r["date_uk"]] = by_d.get(r["date_uk"], 0) + float(r["profit_gbp"])
+        top_m = max(by_m.values()) / tot if tot > 0 else None
+        top_d = max(by_d.values()) / tot if tot > 0 else None
+        real_tot = sum(float(r["profit_gbp"]) for r in real if days[0] <= r["date_uk"] <= days[-1])
+        tests = [
+            ("Enough trades", n >= min_trades and span >= 7 * min_weeks, "%d of %d trades, %d of %d days" % (n, min_trades, span, 7 * min_weeks)),
+            ("Profit, not luck", tot > 0 and t >= 2, "%s, t=%+.2f (needs 2)" % (bot.money(tot), t)),
+            ("Steady", h1 > 0 and h2 > 0 and wk_pos * 2 > len(weeks), "halves %s / %s, %d of %d weeks up" % (bot.money(h1), bot.money(h2), wk_pos, len(weeks))),
+            ("Not one market or day", top_m is not None and top_m <= 0.6 and top_d <= 0.4,
+             "best market %s, best day %s of the profit" % ("-" if top_m is None else "%.0f%%" % (100 * top_m), "-" if top_d is None else "%.0f%%" % (100 * top_d))),
+            ("Beats the real scalper", tot > real_tot, "%s vs real %s over the same days" % (bot.money(tot), bot.money(real_tot))),
+        ]
+        out.append({"strategy": strat, "trades": n, "total": round(tot, 2), "t": round(t, 2),
+                    "tests": [{"name": a, "ok": bool(b), "detail": c} for a, b, c in tests],
+                    "passed": sum(1 for _, b, _ in tests if b)})
+    return out
