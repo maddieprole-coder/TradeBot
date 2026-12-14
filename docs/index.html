@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeBot live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a2540;--card:#0f2e4f;--line:#1d4570;--ink:#f3f7fb;--dim:#9db6cf;--sky:#8fd3ff;--pink:#ff5c8a;--up:#5ee0a0;--down:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+h1{font-weight:300;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 6px}
+h2{font-size:20px;font-weight:600;margin:34px 0 12px}
+.sub{color:var(--dim);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dim);margin-right:6px}
+.dot.on{background:var(--up);box-shadow:0 0 0 0 var(--up);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px transparent}}
+@media(prefers-reduced-motion:reduce){.dot.on{animation:none}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:22px}
+.k{background:var(--card);border-radius:10px;padding:14px 16px}
+.k b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+.k>span{color:var(--dim);font-size:14px}
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.m{background:var(--card);border-radius:12px;padding:16px}
+.m h3{margin:0;font-size:22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.m h3 small{color:var(--sky);font-weight:400;font-size:16px}
+svg.sp{width:100%;height:110px;display:block;margin:8px 0}
+.g{margin:12px 0 4px;font-size:14px}
+.g .row{display:flex;justify-content:space-between;color:var(--dim)}
+.bar{position:relative;height:12px;background:#0a2540;border-radius:6px;margin-top:4px}
+.bar i{position:absolute;top:-3px;width:3px;height:18px;background:var(--ink);border-radius:2px}
+.bar u{position:absolute;top:0;bottom:0;background:#1d4570}
+.bar em{position:absolute;top:0;bottom:0;left:0;background:var(--sky);border-radius:6px}
+.say{margin-top:10px;font-size:15px;color:var(--ink)}
+.say b{color:var(--pink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--dim);font-weight:400}
+.scroll{overflow-x:auto;background:var(--card);border-radius:10px}
+.up{color:var(--up)}.down{color:var(--down)}
+pre{background:#071a2e;border-radius:10px;padding:12px;font:13px/1.45 ui-monospace,Consolas,monospace;overflow:auto;max-height:420px;margin:0;white-space:pre-wrap}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.plan div{background:var(--card);border-radius:10px;padding:12px 14px;font-size:15px}
+.plan b{display:block;color:var(--sky)}
+details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
+.err{background:var(--pink);color:#0a2540;padding:10px 14px;border-radius:8px;margin-top:14px;display:none}
+.empty{color:var(--dim);padding:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>TradeBot is <span id="state">connecting…</span></h1>
+<div class="sub"><span><span class="dot" id="dot"></span><span id="upd">Waiting for the first update</span></span><span id="cd"></span><span id="until"></span></div>
+<div class="err" id="err"></div>
+<div class="kpis" id="kpis"></div>
+
+<h2>What it is watching right now (scalping, US 500 and US Tech 100)</h2>
+<div class="mk" id="mk"><div class="empty">The scalpers start at 14:35 UK on weekdays.</div></div>
+
+<h2>Open trades</h2>
+<div class="scroll"><table id="open"></table></div>
+
+<h2>Live activity</h2>
+<pre id="log">…</pre>
+
+<h2>Recent trades (all bots)</h2>
+<div class="scroll"><table id="trades"></table></div>
+
+<h2>The plan for each day (UK time)</h2>
+<div class="plan">
+<div><b>08:00–13:30 · Day breakout</b>Germany 40, France 40, EU Stocks 50: buys or sells if the price stretches far from 8am. Shuts at 16:00.</div>
+<div><b>14:35–20:45 · Scalping</b>US 500 and US Tech 100: RSI and stochastic on 5-minute bars, plus 1-minute momentum. Trades last 3 to 20 minutes.</div>
+<div><b>23:00 · Overnight basket</b>Sun–Thu: buys markets that fell that day. Sells at 14:00–16:00 the next day.</div>
+<div><b>Expiry Friday</b>Third Friday of the month: sells Europe at 8am and the US at 9:30 New York; closes at the end of the day.</div>
+</div>
+
+<details><summary>Latest full scan (every 5 minutes)</summary><pre id="scan"></pre></details>
+<p class="sub" style="font-size:14px;margin-top:30px">Demo account only. Updates come from the GitHub watcher about once a minute; this page checks every 60 seconds.</p>
+</main>
+<script>
+{
+const URL1="https://api.github.com/repos/maddieprole-coder/TradeBot/contents/live.json?ref=live";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp=v=>v==null||v===""||isNaN(+v)?"–":(+v<0?"−£":"£")+Math.abs(+v).toFixed(2);
+const cls=v=>+v>0?"up":+v<0?"down":"";
+let next=60,last=null;
+
+function spark(a){
+  if(!a||a.length<2)return '<div class="empty">Building the price chart…</div>';
+  const w=600,h=110,lo=Math.min(...a),hi=Math.max(...a),r=hi-lo||1;
+  const pts=a.map((v,i)=>(i/(a.length-1)*w).toFixed(1)+","+(h-6-(v-lo)/r*(h-12)).toFixed(1)).join(" ");
+  const c=a[a.length-1]>=a[0]?"#5ee0a0":"#ff5c8a";
+  return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Last hour, 1-minute prices"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function gauge(label,val,lo,hi,txt){
+  const p=val==null?null:Math.max(0,Math.min(100,val));
+  return `<div class="g"><div class="row"><span>${label}</span><span>${val==null?"warming up":esc(txt)}</span></div>
+  <div class="bar"><u style="left:0;width:${lo}%"></u><u style="left:${hi}%;right:0"></u>${p==null?"":`<i style="left:calc(${p}% - 1px)"></i>`}</div></div>`;
+}
+function verdict(x){
+  const s=[];
+  if(x.open5)s.push("<b>In a 5-minute trade now.</b>");
+  if(x.open1)s.push("<b>In a 1-minute momentum trade now.</b>");
+  if(!x.hours1&&!x.hours5)s.push("Outside scalping hours (14:35–20:45 UK), so it only watches.");
+  else{
+    if(x.rsi!=null)s.push(x.rsi<30?"RSI is <b>oversold</b>: it buys when RSI climbs back above 30.":x.rsi>70?"RSI is <b>overbought</b>: it sells when RSI drops back below 70.":"RSI is in the normal zone (30–70), so no RSI trade.");
+    if(x.stoch_k!=null)s.push(x.stoch_k<20?"Stochastic is <b>below 20</b>: it buys if the fast line crosses up.":x.stoch_k>80?"Stochastic is <b>above 80</b>: it sells if the fast line crosses down.":"Stochastic is in the middle, so no stochastic trade.");
+    if(x.mom_ratio!=null)s.push(x.mom_ratio>=1.5?"This minute is moving <b>"+x.mom_ratio.toFixed(1)+"× the usual</b>: it jumps on if it breaks the last 5 minutes' high or low.":"This minute is moving "+x.mom_ratio.toFixed(1)+"× the usual (a trade needs 1.5×).");
+  }
+  return s.join(" ");
+}
+function table(el,head,rows,empty){
+  el.innerHTML=rows.length?"<tr>"+head.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+rows.join(""):`<tr><td class="empty">${empty}</td></tr>`;
+}
+function render(d){
+  last=new Date(d.updated_utc);
+  const age=(Date.now()-last)/1000;
+  $("state").textContent=age<240?(d.paused?"paused (balance too low)":"running"):"not running right now";
+  $("dot").className="dot"+(age<240?" on":"");
+  $("upd").textContent="Last update "+d.updated_uk+" UK";
+  $("until").textContent=d.watcher_until_uk?"This watcher shift ends "+d.watcher_until_uk+" UK":"";
+  const all=[...d.trades_main.map(r=>({...r,bot:r.strategy,p:r.profit_gbp,day:(r.closed_uk||r.opened_uk||"").slice(0,10)})),
+             ...d.trades_scalp.map(r=>({...r,bot:"Scalp: "+r.strategy,p:r.profit_gbp,day:r.date_uk})),
+             ...d.trades_day.map(r=>({...r,bot:"Day breakout",p:r.profit_gbp,day:r.date_uk||(r.opened_uk||"").slice(0,10)}))];
+  const today=d.updated_utc.slice(0,10);
+  const tp=all.filter(r=>r.day===today&&r.p!==""&&r.bot!=="test").reduce((a,r)=>a+(+r.p||0),0);
+  const used=[...d.open_main,...d.open_scalp].reduce((a,x)=>a+(+x.size||0)*(+x.level||+x.entry||0)*0.05,0);
+  $("kpis").innerHTML=[
+    [gbp(d.bankroll),"Main balance (started "+gbp(d.start_bankroll)+")"],
+    [gbp(d.scalp_pot),"Scalping pot (started £100)"],
+    [gbp(used),"Held as margin now · free "+gbp(d.bankroll-used)],
+    [`<span class="${cls(tp)}">${gbp(tp)}</span>`,"Profit today after costs"],
+    [(d.open_main.length+d.open_scalp.length)+"","Open trades"],
+    [d.scale.toFixed(2)+"×","Bet size vs IG minimum"]
+  ].map(([b,s])=>`<div class="k"><b>${b}</b><span>${esc(s)}</span></div>`).join("");
+  const mk=Object.entries(d.scalp_live||{});
+  $("mk").innerHTML=mk.length?mk.map(([n,x])=>x.error?`<div class="m"><h3>${esc(n)}</h3><div class="empty">${esc(x.error)}</div></div>`:
+   `<div class="m"><h3>${esc(n)} <small>${esc(x.mid)} · spread ${esc(x.spread)} · ${esc(x.t)}</small></h3>${spark(x.mins)}
+    ${gauge("RSI (5-min)",x.rsi,30,70,x.rsi)}
+    ${gauge("Stochastic (5-min)",x.stoch_k,20,80,x.stoch_k==null?"":"fast "+x.stoch_k+" / slow "+x.stoch_d)}
+    <div class="g"><div class="row"><span>1-minute move vs usual</span><span>${x.mom_ratio==null?"warming up":x.mom_ratio+"× (needs 1.5×)"}</span></div>
+    <div class="bar"><em style="width:${Math.min(100,(x.mom_ratio||0)/3*100)}%"></em><i style="left:50%"></i></div></div>
+    <div class="say">${verdict(x)}</div></div>`).join(""):'<div class="empty">No scalp data yet. The scalpers look at prices from 14:35 UK on weekdays.</div>';
+  const op=[...d.open_main.map(x=>[x.strategy,x.market,x.direction,x.size,x.level,x.opened]),
+            ...d.open_scalp.map(x=>["Scalp: "+x.strategy,x.market||"",x.dir,x.size,x.entry,x.time||""])];
+  table($("open"),["Strategy","Market","Side","£/pt","Entry","Opened"],op.map(r=>"<tr>"+r.map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No open trades.");
+  const rec=all.slice().sort((a,b)=>String(b.day+(b.exit_time||b.closed_uk||"")).localeCompare(a.day+(a.exit_time||a.closed_uk||""))).slice(0,30);
+  table($("trades"),["Day","Bot","Market","Side","£/pt","Points","Profit","How it closed"],
+    rec.map(r=>`<tr><td>${esc(r.day)}</td><td>${esc(r.bot)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.stake||r.stake_gbp_per_pt||r.size)}</td><td>${esc(r.points)}</td><td class="${cls(r.p)}">${gbp(r.p)}</td><td>${esc(r.how_closed)}</td></tr>`),"No trades yet.");
+  $("log").textContent=(d.log||[]).slice().reverse().join("\n")||"Nothing yet.";
+  $("scan").textContent=d.scan||"";
+}
+async function load(){
+  try{
+    const r=await fetch(URL1+"&t="+Date.now(),{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});
+    if(!r.ok)throw new Error(r.status===404?"No live data yet: the watcher publishes it once it is running.":r.status===403?"GitHub's hourly limit for this browser was reached; it will retry.":"GitHub said "+r.status);
+    render(await r.json());$("err").style.display="none";
+  }catch(e){$("err").textContent=e.message;$("err").style.display="block";}
+  next=60;
+}
+setInterval(()=>{next--;$("cd").textContent="Next check in "+Math.max(0,next)+"s";if(next<=0)load();
+  if(last){const a=(Date.now()-last)/1000;$("dot").className="dot"+(a<240?" on":"");}},1000);
+load();
+}
+</script>
+</body>
+</html>

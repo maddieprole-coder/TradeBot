@@ -38,6 +38,7 @@ MOM_MAX_PER_DAY = 30
 
 _bars = {}     # market or market+"|1m" -> list of {"t","o","h","l","c"} (t = bar start, epoch seconds)
 _seeded = set()
+LIVE = {}  # what each scalp strategy is looking at right now (for the live dashboard)
 
 
 def load():
@@ -176,6 +177,10 @@ def tick(ig, dry=False):
             _seeded.add(name)
         closed5 = update(name, mid, now, 300)
         closed1 = update(name, mid, now, 60)
+        try:
+            look(name, sn, mid, lt, st)
+        except Exception as e:  # noqa: BLE001 - the dashboard must never stop trading
+            LIVE[name] = {"error": str(e)[:80]}
         for key in [k for k in st["open"] if k.split("|")[0] == name]:
             if live is None:
                 live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
@@ -218,6 +223,28 @@ def tick(ig, dry=False):
                         enter(ig, st, name, k1m, epic, ("1-min momentum", "SELL"), sn, mid, 2 * rng, MOM_HOLD, dry)
     if not dry:
         save(st)
+
+
+def look(name, sn, mid, lt, st):
+    """Record what the scalp strategies see (prices, RSI, stochastic, momentum) for the dashboard."""
+    b5, b1 = _bars.get(name, []), _bars.get(name + "|1m", [])
+    r0, r1 = rsi([x["c"] for x in b5])
+    s5 = stoch(b5)
+    a = atr(b5)
+    mom = None
+    if len(b1) >= 22:
+        usual = sum(abs(x["c"] - x["o"]) for x in b1[-21:-1]) / 20
+        mom = abs(b1[-1]["c"] - b1[-1]["o"]) / usual if usual else None
+    in5 = HOURS[0] <= lt.time() < HOURS[1] and lt.weekday() < 5
+    in1 = MOM_HOURS[0] <= lt.time() < MOM_HOURS[1] and lt.weekday() < 5
+    LIVE[name] = {
+        "bid": sn["bid"], "offer": sn["offer"], "spread": round(sn["offer"] - sn["bid"], 2), "mid": round(mid, 2),
+        "rsi": None if r1 is None else round(r1, 1), "stoch_k": None if not s5 else round(s5[2], 1),
+        "stoch_d": None if not s5 else round(s5[3], 1), "atr5": None if a is None else round(a, 2),
+        "mom_ratio": None if mom is None else round(mom, 2), "hours5": in5, "hours1": in1,
+        "open5": name in st["open"], "open1": name + "|1m" in st["open"],
+        "mins": [round(x["c"], 2) for x in b1[-60:]], "t": lt.strftime("%H:%M:%S"),
+    }
 
 
 def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):

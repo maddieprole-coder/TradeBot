@@ -472,6 +472,79 @@ def git_save(msg, files=None):
             return
 
 
+class _Tee:
+    """Copy everything the watcher prints into a short list for the live dashboard."""
+    def __init__(self, out):
+        self.out, self.buf, self.lines = out, "", []
+
+    def write(self, s):
+        self.out.write(s)
+        self.buf += s
+        while "\n" in self.buf:
+            line, self.buf = self.buf.split("\n", 1)
+            if line.strip():
+                self.lines.append(dt.datetime.now(LDN).strftime("%H:%M:%S ") + line)
+                del self.lines[:-80]
+        return len(s)
+
+    def flush(self):
+        self.out.flush()
+
+
+def _rows(path, n=40):
+    if not os.path.exists(path):
+        return []
+    with open(path) as f:
+        return list(csv.DictReader(f))[-n:]
+
+
+def publish_live(tee, end, ig=None):
+    """Write results/live.json and force-push it alone to the 'live' branch (no history, no clutter on main)."""
+    import subprocess
+    try:
+        import scalp
+        sc_open, sc_live, sc_pot = scalp.load().get("open", {}), scalp.LIVE, scalp.pot()
+    except Exception:  # noqa: BLE001
+        sc_open, sc_live, sc_pot = {}, {}, None
+    day = {}
+    try:
+        with open(os.path.join(bot.HERE, "day_state.json")) as f:
+            day = json.load(f)
+    except (OSError, ValueError):
+        pass
+    now = dt.datetime.now(dt.timezone.utc)
+    scan_txt = ""
+    try:
+        with open(os.path.join(bot.HERE, "results", "scan.txt")) as f:
+            scan_txt = f.read()
+    except OSError:
+        pass
+    data = {
+        "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "updated_uk": now.astimezone(LDN).strftime("%a %d %b %H:%M:%S"),
+        "watcher_until_uk": end.astimezone(LDN).strftime("%H:%M"),
+        "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
+        "scalp_pot": None if sc_pot is None else round(sc_pot, 2),
+        "open_main": load_state().get("open", []), "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
+        "due_now": [j[0] for j in jobs(now)],
+        "scalp_live": sc_live, "day": day,
+        "trades_main": _rows(LOG), "trades_scalp": _rows(os.path.join(bot.HERE, "scalp_trades.csv")),
+        "trades_day": _rows(os.path.join(bot.HERE, "day_trades.csv")),
+        "log": tee.lines[-60:], "scan": scan_txt,
+    }
+    path = os.path.join(bot.HERE, "results", "live.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(data, f, default=str)
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    sh = lambda *a, **k: subprocess.run(a, cwd=bot.HERE, capture_output=True, text=True, **k)  # noqa: E731
+    blob = sh("git", "hash-object", "-w", path).stdout.strip()
+    tree = sh("git", "mktree", input="100644 blob %s\tlive.json\n" % blob).stdout.strip()
+    commit = sh("git", "commit-tree", tree, "-m", "live " + data["updated_uk"]).stdout.strip()
+    if commit:
+        sh("git", "push", "-f", "-q", "origin", commit + ":refs/heads/live")
+
+
 def new_code():
     """True if GitHub has newer .py or settings files than the ones this watcher is running."""
     import subprocess
@@ -496,6 +569,9 @@ def watch(until_utc):
         if u <= dt.datetime.now(dt.timezone.utc):
             u += dt.timedelta(days=1)
         end = min(end, u)
+    import sys
+    tee = sys.stdout = _Tee(sys.stdout)
+    last_live = 0.0
     ig = bot.IG(bot.load_login())
     print("Connected to IG DEMO (%s). Watching every 20 seconds until %s UK." % (ig.login().get("currentAccountId"), end.astimezone(LDN).strftime("%H:%M")))
     last_scan = last_save = last_login = 0.0
@@ -535,6 +611,12 @@ def watch(until_utc):
             if traded or t - last_save > 600:
                 git_save("Watcher %s" % dt.datetime.now(LDN).strftime("%H:%M"))
                 last_save = t
+            if traded or t - last_live > 55:  # live dashboard: about once a minute
+                try:
+                    publish_live(tee, end)
+                except Exception as e:  # noqa: BLE001 - the dashboard must never stop trading
+                    print("  (dashboard hiccup: %s)" % str(e)[:100])
+                last_live = t
         except (bot.IGError, OSError) as e:
             print("  (hiccup: %s - carrying on)" % str(e)[:150])
         time.sleep(max(1, 20 - (time.time() - t)))

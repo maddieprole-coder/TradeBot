@@ -4,3 +4,4 @@ STOP.txt
 __pycache__/
 result.txt
 ig_cache/
+results/live.json
