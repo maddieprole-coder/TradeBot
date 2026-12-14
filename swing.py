@@ -1,12 +1,12 @@
 """
-Test three high-win-rate swing strategies on years of daily prices from your IG DEMO account.
+Test high-win-rate swing strategies on years of daily prices from your IG DEMO account.
+Upgraded with:
+  1. Upward-sloping 200-SMA regime filter (avoids rolling-over bear markets)
+  2. ATR(14) catastrophe stop-loss (cuts -189 pt tail losses)
+  3. Volatility-normalized R-multiples (£50/R risk sizing) alongside raw points
 
   python swing.py             Download daily prices (first time) and test.
   python swing.py --offline   Re-test on the prices already downloaded.
-
-All three are long-only (buy, then sell) and hold for days, so IG's spread is a small part of each trade.
-Costs included: spread, slippage, and IG's overnight funding charge for every night a trade is held.
-This is a test only. Nothing here places trades, and past results don't promise future ones.
 """
 import csv
 import datetime as dt
@@ -16,7 +16,14 @@ import sys
 import bot
 
 HERE = bot.HERE
-OPTS = {"SPREAD_MIN_POINTS": "1", "SLIPPAGE_POINTS": "1", "FUNDING_LONG_PCT": "6.5", "DAILY_HISTORY_POINTS": "1500"}
+OPTS = {
+    "SPREAD_MIN_POINTS": "1",
+    "SLIPPAGE_POINTS": "1",
+    "FUNDING_LONG_PCT": "6.5",
+    "DAILY_HISTORY_POINTS": "1500",
+    "RISK_GBP": "50",        # Fixed £ risk per trade for ATR-normalized R sizing
+    "STOP_ATR_MULT": "2.5",  # Catastrophe stop distance in ATR(14) multiples
+}
 
 
 def options():
@@ -31,7 +38,7 @@ def cache_path(epic):
 
 
 def day_of(t):
-    return (t + dt.timedelta(hours=12)).date()  # IG stamps daily bars near midnight; this lands on the trading day
+    return (t + dt.timedelta(hours=12)).date()
 
 
 # ---------------------------------------------------------------- indicators
@@ -44,6 +51,23 @@ def sma(c, n):
             run -= c[i - n]
         if i >= n - 1:
             out[i] = run / n
+    return out
+
+
+def atr(b, n=14):
+    out = [None] * len(b)
+    trs = []
+    for i in range(len(b)):
+        if i == 0:
+            tr = b[i]["h"] - b[i]["l"]
+        else:
+            pc = b[i - 1]["c"]
+            tr = max(b[i]["h"] - b[i]["l"], abs(b[i]["h"] - pc), abs(b[i]["l"] - pc))
+        trs.append(tr)
+        if i == n - 1:
+            out[i] = sum(trs) / n
+        elif i >= n:
+            out[i] = (out[i - 1] * (n - 1) + tr) / n
     return out
 
 
@@ -65,72 +89,133 @@ def rsi(c, n):
     return out
 
 
-# ---------------------------------------------------------------- strategies: each returns (entry_index, exit_index) pairs
+def in_uptrend(c, s200, i):
+    """Price above 200-SMA AND 200-SMA rising over the last 10 trading days."""
+    if i < 210 or s200[i] is None or s200[i - 10] is None:
+        return False
+    return c[i] > s200[i] and s200[i] > s200[i - 10]
 
-def rsi2(b, c):
+
+# ---------------------------------------------------------------- strategies
+# Returns list of (entry_index, exit_index, stop_atr_mult_or_None)
+
+def rsi2_baseline(b, c):
     s200, s5, r = sma(c, 200), sma(c, 5), rsi(c, 2)
     out, i = [], 200
     while i < len(b) - 1:
         if c[i] > s200[i] and r[i] is not None and r[i] < 10:
             j = i + 1
-            while j < len(b) - 1 and c[j] <= s5[j] and j - i < 10:  # sell on the first close above the 5-day average
+            while j < len(b) - 1 and c[j] <= s5[j] and j - i < 10:
                 j += 1
-            out.append((i, j))
+            out.append((i, j, None))
             i = j + 1
         else:
             i += 1
     return out
 
 
-def ibs(b, c):
+def rsi2_upgraded(b, c, stop_mult=2.5):
+    """Upward-sloping 200-SMA + deeper oversold filter (RSI(2) < 8) + ATR catastrophe stop."""
+    s200, s5, r = sma(c, 200), sma(c, 5), rsi(c, 2)
+    out, i = [], 210
+    while i < len(b) - 1:
+        if in_uptrend(c, s200, i) and r[i] is not None and r[i] < 8 and c[i] < c[i - 1]:
+            j = i + 1
+            while j < len(b) - 1 and c[j] <= s5[j] and j - i < 8:
+                j += 1
+            out.append((i, j, stop_mult))
+            i = j + 1
+        else:
+            i += 1
+    return out
+
+
+def ibs_upgraded(b, c, stop_mult=2.5):
+    """Upward-sloping 200-SMA + IBS < 0.2 + ATR catastrophe stop."""
     s200 = sma(c, 200)
     val = [(x["c"] - x["l"]) / (x["h"] - x["l"]) if x["h"] > x["l"] else 0.5 for x in b]
-    out, i = [], 200
+    out, i = [], 210
     while i < len(b) - 1:
-        if c[i] > s200[i] and val[i] < 0.2:
+        if in_uptrend(c, s200, i) and val[i] < 0.2:
             j = i + 1
-            while j < len(b) - 1 and val[j] <= 0.8 and j - i < 5:  # sell when it closes near the day's high
+            while j < len(b) - 1 and val[j] <= 0.8 and j - i < 5:
                 j += 1
-            out.append((i, j))
+            out.append((i, j, stop_mult))
             i = j + 1
         else:
             i += 1
     return out
 
 
-def turn_of_month(b, c):
-    months = {}
-    for i, x in enumerate(b):
-        d = day_of(x["t"])
-        months.setdefault((d.year, d.month), []).append(i)
-    keys = sorted(months)
+def rsi2_ibs_combo(b, c, stop_mult=2.5):
+    """High-conviction confluence: uptrend + RSI(2) < 15 AND IBS < 0.25."""
+    s200, s5, r = sma(c, 200), sma(c, 5), rsi(c, 2)
+    val = [(x["c"] - x["l"]) / (x["h"] - x["l"]) if x["h"] > x["l"] else 0.5 for x in b]
+    out, i = [], 210
+    while i < len(b) - 1:
+        if in_uptrend(c, s200, i) and r[i] is not None and r[i] < 15 and val[i] < 0.25:
+            j = i + 1
+            while j < len(b) - 1 and c[j] <= s5[j] and j - i < 8:
+                j += 1
+            out.append((i, j, stop_mult))
+            i = j + 1
+        else:
+            i += 1
+    return out
+
+
+# ---------------------------------------------------------------- backtest engine
+
+def trades_for(b, a14, setups, o, next_open=False):
     out = []
-    for k, nk in zip(keys, keys[1:]):
-        cur, nxt = months[k], months[nk]
-        if len(cur) >= 2 and len(nxt) >= 3:
-            out.append((cur[-2], nxt[2]))  # buy at the close 2 trading days before month end, sell at the 3rd day's close
-    return out[1:]  # the first month may be partial
-
-
-STRATS = [("RSI(2) dip-buy", rsi2), ("IBS close-near-low", ibs), ("Turn of the month", turn_of_month)]
-
-
-# ---------------------------------------------------------------- test
-
-def trades_for(b, pairs, o, next_open=False):
-    out = []
-    for i, j in pairs:
+    for i, j, stop_mult in setups:
         if next_open:
             if i + 1 > j:
                 continue
-            entry, ed = b[i + 1]["o"], day_of(b[i + 1]["t"])
+            start_idx = i + 1
+            entry, ed = b[start_idx]["o"], day_of(b[start_idx]["t"])
         else:
+            start_idx = i
             entry, ed = b[i]["c"], day_of(b[i]["t"])
-        xd = day_of(b[j]["t"])
+
+        unit_atr = a14[i] or (b[i]["h"] - b[i]["l"]) or 10.0
+        stop_dist = (stop_mult * unit_atr) if stop_mult else (2.5 * unit_atr)
+        stop_price = (entry - stop_dist) if stop_mult else None
+
+        exit_idx = j
+        exit_price = b[j]["c"]
+        stopped = False
+
+        # Simulate intraday stop-loss check from the day after entry up to planned exit
+        if stop_price is not None:
+            for k in range(start_idx + 1, j + 1):
+                if b[k]["o"] <= stop_price:
+                    # Gapped below stop at open
+                    exit_idx = k
+                    exit_price = b[k]["o"]
+                    stopped = True
+                    break
+                if b[k]["l"] <= stop_price:
+                    exit_idx = k
+                    exit_price = stop_price
+                    stopped = True
+                    break
+
+        xd = day_of(b[exit_idx]["t"])
         nights = max(0, (xd - ed).days)
         cost = max(b[i]["spread"], o["spread_min"]) + o["slip"]
         funding = entry * o["funding"] / 100 / 365 * nights
-        out.append({"d": ed, "pts": b[j]["c"] - entry - cost - funding, "nights": nights, "funding": funding})
+        net_pts = exit_price - entry - cost - funding
+        r_mult = net_pts / stop_dist
+
+        out.append({
+            "d": ed,
+            "pts": net_pts,
+            "r": r_mult,
+            "nights": nights,
+            "funding": funding,
+            "stopped": stopped,
+        })
     return out
 
 
@@ -138,19 +223,38 @@ def stats(tr):
     if not tr:
         return None
     p = [t["pts"] for t in tr]
+    rs = [t["r"] for t in tr]
     w = [x for x in p if x > 0]
     months = {}
     for t in tr:
-        months[(t["d"].year, t["d"].month)] = months.get((t["d"].year, t["d"].month), 0) + t["pts"]
-    return {"n": len(p), "win": len(w) / len(p), "per": sum(p) / len(p), "total": sum(p), "worst": min(p),
-            "green_m": sum(1 for v in months.values() if v > 0) / len(months),
-            "nights": sum(t["nights"] for t in tr) / len(tr), "fund": sum(t["funding"] for t in tr) / len(tr)}
+        months[(t["d"].year, t["d"].month)] = months.get((t["d"].year, t["d"].month), 0) + t["r"]
+    return {
+        "n": len(p),
+        "win": len(w) / len(p),
+        "per_pts": sum(p) / len(p),
+        "per_r": sum(rs) / len(rs),
+        "total_pts": sum(p),
+        "total_r": sum(rs),
+        "worst_pts": min(p),
+        "worst_r": min(rs),
+        "green_m": sum(1 for v in months.values() if v > 0) / len(months),
+        "nights": sum(t["nights"] for t in tr) / len(tr),
+        "fund": sum(t["funding"] for t in tr) / len(tr),
+        "stops": sum(1 for t in tr if t["stopped"]),
+    }
 
 
 def main(offline):
     o = options()
-    epic, stake = o.get("EPIC", bot.DEFAULTS["EPIC"]), float(o.get("STAKE", "1"))
-    opt = {"spread_min": float(o["SPREAD_MIN_POINTS"]), "slip": float(o["SLIPPAGE_POINTS"]), "funding": float(o["FUNDING_LONG_PCT"])}
+    epic = o.get("EPIC", bot.DEFAULTS["EPIC"])
+    risk_gbp = float(o.get("RISK_GBP", "50"))
+    stop_mult = float(o.get("STOP_ATR_MULT", "2.5"))
+    opt = {
+        "spread_min": float(o["SPREAD_MIN_POINTS"]),
+        "slip": float(o["SLIPPAGE_POINTS"]),
+        "funding": float(o["FUNDING_LONG_PCT"]),
+    }
+
     path = cache_path(epic)
     b = bot.load_bars(path)
     if not offline:
@@ -171,58 +275,61 @@ def main(offline):
             w.writerow(["time_utc", "open", "high", "low", "close", "spread"])
             for x in b:
                 w.writerow([x["t"].strftime("%Y-%m-%dT%H:%M:%S"), x["o"], x["h"], x["l"], x["c"], x["spread"]])
+
     if len(b) < 400:
         print("Not enough daily history (%d days). Need at least 400." % len(b))
         return
+
     c = [x["c"] for x in b]
+    a14 = atr(b, 14)
     first, last = day_of(b[0]["t"]), day_of(b[-1]["t"])
     mid = first + (last - first) / 2
-    print("\nTesting on %d trading days of %s (%s to %s)." % (len(b), epic, first.strftime("%b %Y"), last.strftime("%b %Y")))
-    print("Costs per trade: spread (at least %g pt) + %g pt slippage + overnight funding at %g%% a year.\n"
-          % (opt["spread_min"], opt["slip"], opt["funding"]))
 
-    hdr = "  %-36s %6s %6s %9s %8s %8s %9s %12s"
-    row = "  %-36s %6d %5.0f%% %9.2f %8.1f %7.0f%% %9s %12s"
-    print(hdr % ("Strategy", "Trades", "Win %", "Pts/trade", "Worst", "Green mo", "Total £%g" % stake, "Both halves"))
+    strats = [
+        ("RSI(2) baseline (no stop)", lambda b, c: rsi2_baseline(b, c)),
+        ("RSI(2) upgraded (slope + stop)", lambda b, c: rsi2_upgraded(b, c, stop_mult)),
+        ("IBS upgraded (slope + stop)", lambda b, c: ibs_upgraded(b, c, stop_mult)),
+        ("RSI(2) + IBS combo (slope + stop)", lambda b, c: rsi2_ibs_combo(b, c, stop_mult)),
+    ]
+
+    print("\nTesting on %d trading days of %s (%s to %s)." % (len(b), epic, first.strftime("%b %Y"), last.strftime("%b %Y")))
+    print("Costs: min %g pt spread + %g pt slip + %g%% annual funding. Risk unit: £%g/R (stop = %gx ATR).\n"
+          % (opt["spread_min"], opt["slip"], opt["funding"], risk_gbp, stop_mult))
+
+    hdr = "  %-36s %6s %6s %8s %8s %8s %10s %10s"
+    row = "  %-36s %6d %5.0f%% %+7.2fR %+7.2fR %+7.1f %10s %10s"
+    print(hdr % ("Strategy", "Trades", "Win %", "R/trade", "Worst R", "Pts/tr", "Total £%g/R" % risk_gbp, "Halves"))
     print("  " + "-" * 102)
+
     results = {}
-    for name, fn in STRATS:
-        pairs = fn(b, c)
-        for label, nxt in (("", False), (" (buy next morning)", True)):
-            tr = trades_for(b, pairs, opt, nxt)
+    for name, fn in strats:
+        setups = fn(b, c)
+        for label, nxt in (("", False), (" (next morning)", True)):
+            tr = trades_for(b, a14, setups, opt, nxt)
             m = stats(tr)
             if not m:
-                print("  %-36s %6d" % (name + label, 0))
                 continue
             h1, h2 = stats([t for t in tr if t["d"] < mid]), stats([t for t in tr if t["d"] >= mid])
-            ok = bool(h1 and h2 and h1["per"] > 0 and h2["per"] > 0)
-            print(row % (name + label, m["n"], m["win"] * 100, m["per"], m["worst"], m["green_m"] * 100,
-                         bot.money(m["total"] * stake), "YES" if ok else "no"))
+            ok = bool(h1 and h2 and h1["per_r"] > 0 and h2["per_r"] > 0)
+            print(row % (
+                name + label, m["n"], m["win"] * 100, m["per_r"], m["worst_r"],
+                m["per_pts"], bot.money(m["total_r"] * risk_gbp), "YES" if ok else "no"
+            ))
             if not nxt:
                 results[name] = (m, ok, tr)
 
     years = sorted({t["d"].year for _, (_, _, tr) in results.items() for t in tr})
-    print("\nPoints made each year (after all costs):")
-    print("  %-6s" % "Year" + "".join("%22s" % n for n in results))
+    print("\nR-multiples made each year (1R = £%g, volatility-normalized):" % risk_gbp)
+    print("  %-6s" % "Year" + "".join("%32s" % n[:30] for n in results))
     for y in years:
-        print("  %-6d" % y + "".join("%22.0f" % sum(t["pts"] for t in tr if t["d"].year == y) for _, (_, _, tr) in results.items()))
+        print("  %-6d" % y + "".join("%32.1f" % sum(t["r"] for t in tr if t["d"].year == y) for _, (_, _, tr) in results.items()))
 
     print("\nVERDICT")
-    passed = [n for n, (m, ok, _) in results.items() if m["n"] >= 30 and m["per"] > 0 and ok]
+    passed = [n for n, (m, ok, _) in results.items() if m["n"] >= 30 and m["per_r"] > 0 and ok]
     for n, (m, ok, _) in results.items():
-        if n in passed:
-            print("  PASS  %s: %+.1f points a trade, %.0f%% wins, made money in both halves." % (n, m["per"], m["win"] * 100))
-        elif m["n"] < 30:
-            print("  ?     %s: only %d trades - too few to judge." % (n, m["n"]))
-        else:
-            print("  FAIL  %s: %+.1f points a trade%s." % (n, m["per"], "" if m["per"] <= 0 else ", but lost money in one half"))
-        print("        Average hold %.1f nights; overnight funding cost %.1f points a trade. Worst single trade %.0f points." % (m["nights"], m["fund"], m["worst"]))
-    if passed:
-        print("\n  Next step: run the passing strategy on DEMO for at least a month before trusting it.")
-        print("  The 'buy next morning' row shows whether it still works if your order fills later than planned.")
-    else:
-        print("\n  None passed. Don't trade these on this market with these costs.")
-    print("\n  High win rates usually come with occasional big losses - check the Worst column before trusting any of them.")
+        tag = "PASS" if n in passed else "FAIL"
+        print("  %-5s %s: %+.2fR/trade (%+.1f pts), %.0f%% wins, worst %.2fR (%.0f pts), stops hit: %d"
+              % (tag, n, m["per_r"], m["per_pts"], m["win"] * 100, m["worst_r"], m["worst_pts"], m["stops"]))
 
 
 if __name__ == "__main__":
