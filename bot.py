@@ -47,7 +47,7 @@ DEFAULTS = {
     "STOP_ATR": "1.0", "TARGET_ATR": "1.0", "HOLD_BARS": "1",
     "MIN_RANGE_VS_SPREAD": "4", "SESSIONS": "08:15-11:30,14:30-16:00",
     "USE_TIME_FILTER": "yes", "USE_TREND_FILTER": "yes", "USE_VOLATILITY_FILTER": "yes",
-    "MAX_TRADES_PER_DAY": "8", "DAILY_LOSS_LIMIT_POINTS": "40", "MAX_LOSSES_IN_A_ROW": "3",
+    "MAX_TRADES_PER_DAY": "8", "DAILY_LOSS_LIMIT_POINTS": "40", "MAX_LOSSES_IN_A_ROW": "3", "DAILY_PROFIT_TARGET_POINTS": "0",
     "HISTORY_POINTS": "8000",
 }
 
@@ -111,6 +111,7 @@ class Settings:
         self.max_trades = int(d["MAX_TRADES_PER_DAY"])
         self.day_loss = float(d["DAILY_LOSS_LIMIT_POINTS"])
         self.max_streak = int(d["MAX_LOSSES_IN_A_ROW"])
+        self.day_profit = float(d["DAILY_PROFIT_TARGET_POINTS"])
         self.history_points = int(d["HISTORY_POINTS"])
 
 
@@ -312,6 +313,8 @@ class DayGuard:
             return "daily loss limit (%.0f points) reached" % s.day_loss
         if self.streak >= s.max_streak:
             return "%d losses in a row" % self.streak
+        if s.day_profit > 0 and self.pnl >= s.day_profit:
+            return "daily profit target (%+.0f points) reached - finished in the green" % s.day_profit
         return None
 
     def record(self, pts):
@@ -349,7 +352,7 @@ def backtest(bars, s):
         if exit_px is None:
             exit_px = bars[k]["c"]
         pts = d * (exit_px - entry) - bars[j]["spread"]  # IG's spread is paid on every trade
-        trades.append({"t": bars[j]["t"], "pts": pts})
+        trades.append({"t": bars[j]["t"], "pts": pts, "day": guard.day})
         guard.record(pts)
         i = k + 1
     return trades
@@ -369,8 +372,12 @@ def summary(trades):
         dd = min(dd, eq - peak)
     aw = sum(w) / len(w) if w else 0.0
     al = sum(l) / len(l) if l else 0.0
+    days = {}
+    for t in trades:
+        days[t.get("day")] = days.get(t.get("day"), 0.0) + t["pts"]
     return {"n": n, "win": len(w) / n, "aw": aw, "al": al, "per": sum(pts) / n, "total": sum(pts), "dd": dd,
-            "need": (-al / (aw - al)) if w and l else None}
+            "need": (-al / (aw - al)) if w and l else None,
+            "green": sum(1 for v in days.values() if v > 0) / len(days), "days": len(days)}
 
 
 def cmd_test(offline):
@@ -426,18 +433,27 @@ def cmd_test(offline):
     for name, m in (("First half", first), ("Second half", second)):
         print("  %-12s %s" % (name, "no trades" if not m else "%d trades, %.0f%% wins, %+.2f points per trade" % (m["n"], m["win"] * 100, m["per"])))
 
-    print("\nLonger holds and bigger targets (all filters on). 'Both halves' = made money in each half:")
-    print("  %-36s %6s %6s %10s %12s" % ("Version", "Trades", "Win %", "Pts/trade", "Both halves"))
-    for hold in (1, 2, 3):
-        for tgt in (1.0, 1.5, 2.0):
-            v = variant(hold=hold, target_atr=tgt)
-            m = summary(backtest(bars, v))
-            h1, h2 = summary(backtest(bars[:half], v)), summary(backtest(bars[half:], v))
-            ok = bool(h1 and h2 and h1["per"] > 0 and h2["per"] > 0)
-            name = "Hold up to %d min, target %gx stop" % (hold * 5, tgt)
-            if m:
-                print("  %-36s %6d %5.0f%% %10.2f %12s" % (name, m["n"], m["win"] * 100, m["per"], "YES" if ok else "no"))
-    print("  Nine versions were tried, so one looking good can still be luck. Treat a YES as worth a demo trial, nothing more.")
+    print("\nOther versions (all filters on). 'Both halves' = made money in each half of the data:")
+    print("  %-40s %6s %6s %10s %10s %12s" % ("Version", "Trades", "Win %", "Green days", "Pts/trade", "Both halves"))
+    versions = [
+        ("Your current settings", {}),
+        ("Hold up to 15 min", {"hold": 3}),
+        ("Hold up to 15 min, target 2x stop", {"hold": 3, "target_atr": 2.0}),
+        ("High win rate: target half the stop", {"target_atr": 0.5}),
+        ("High win rate: small target, wide stop", {"target_atr": 0.5, "stop_atr": 1.5}),
+        ("Stop for the day at +5 points", {"day_profit": 5}),
+        ("Stop for the day at +10 points", {"day_profit": 10}),
+        ("Hold 15 min + stop for the day at +10", {"hold": 3, "day_profit": 10}),
+    ]
+    for name, kw in versions:
+        v = variant(**kw)
+        m = summary(backtest(bars, v))
+        h1, h2 = summary(backtest(bars[:half], v)), summary(backtest(bars[half:], v))
+        ok = bool(h1 and h2 and h1["per"] > 0 and h2["per"] > 0)
+        if m:
+            print("  %-40s %6d %5.0f%% %9.0f%% %10.2f %12s" % (name, m["n"], m["win"] * 100, m["green"] * 100, m["per"], "YES" if ok else "no"))
+    print("  Win % and Green days can look great while Pts/trade is negative. Pts/trade is the number that pays you.")
+    print("  Several versions were tried, so one looking good can still be luck. Treat a YES as worth a demo trial, nothing more.")
 
     print("\nVERDICT")
     if not mine or mine["n"] < 30:
@@ -451,7 +467,7 @@ def cmd_test(offline):
     elif not first or not second or first["per"] <= 0 or second["per"] <= 0:
         print("  It made money overall but lost in one half. That usually means luck, not an edge. Don't trust it yet.")
     else:
-        print("  It made money in both halves after the spread: %+.2f points per trade, %.0f%% wins." % (mine["per"], mine["win"] * 100))
+        print("  It made money in both halves after the spread: %+.2f points per trade, %.0f%% wins, %.0f%% of days green." % (mine["per"], mine["win"] * 100, mine["green"] * 100))
         print("  Worst drop along the way: %.0f points. Next step: run it on DEMO for at least 4 weeks ('3 - Run the demo bot')." % mine["dd"])
     print("\n  Caution: the more settings you tweak to make this table look good, the less it means. Past results don't promise future ones.")
 
