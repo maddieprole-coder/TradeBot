@@ -56,8 +56,8 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <div class="err" id="err"></div>
 <div class="kpis" id="kpis"></div>
 
-<h2>What it is watching right now (scalping, US 500 and US Tech 100)</h2>
-<div class="mk" id="mk"><div class="empty">The scalpers start at 14:35 UK on weekdays.</div></div>
+<h2>What the scalper is watching right now</h2>
+<div class="mk" id="mk"><div class="empty">The scalpers start at 08:00 UK on weekdays.</div></div>
 
 <h2>Open trades</h2>
 <div class="scroll"><table id="open"></table></div>
@@ -71,7 +71,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <h2>The plan for each day (UK time)</h2>
 <div class="plan">
 <div><b>08:00–13:30 · Day breakout</b>Germany 40, France 40, EU Stocks 50: buys or sells if the price stretches far from 8am. Shuts at 16:00.</div>
-<div><b>14:35–20:45 · Scalping</b>US 500 and US Tech 100: RSI and stochastic on 5-minute bars, plus 1-minute momentum. Trades last 3 to 20 minutes.</div>
+<div><b>08:00–20:45 · Scalping</b>Each market in its busy hours: Europe and FTSE 08:10–16:15, EUR/USD and GBP/USD 08:00–17:00, Gold 13:30–20:00, US 14:40–20:45. RSI, stochastic and 1-minute momentum; trades last 3 to 20 minutes.</div>
 <div><b>23:00 · Overnight basket</b>Sun–Thu: buys markets that fell that day. Sells at 14:00–16:00 the next day.</div>
 <div><b>Expiry Friday</b>Third Friday of the month: sells Europe at 8am and the US at 9:30 New York; closes at the end of the day.</div>
 </div>
@@ -105,7 +105,8 @@ function verdict(x){
   const s=[];
   if(x.open5)s.push("<b>In a 5-minute trade now.</b>");
   if(x.open1)s.push("<b>In a 1-minute momentum trade now.</b>");
-  if(!x.hours1&&!x.hours5)s.push("Outside scalping hours (14:35–20:45 UK), so it only watches.");
+  if(x.skip)s.push("Not trading this market today: "+esc(x.skip)+".");
+  if(!x.hours1&&!x.hours5)s.push("Outside its busy hours ("+esc(x.hours||"")+" UK), so it only manages open trades.");
   else{
     if(x.rsi!=null)s.push(x.rsi<30?"RSI is <b>oversold</b>: it buys when RSI climbs back above 30.":x.rsi>70?"RSI is <b>overbought</b>: it sells when RSI drops back below 70.":"RSI is in the normal zone (30–70), so no RSI trade.");
     if(x.stoch_k!=null)s.push(x.stoch_k<20?"Stochastic is <b>below 20</b>: it buys if the fast line crosses up.":x.stoch_k>80?"Stochastic is <b>above 80</b>: it sells if the fast line crosses down.":"Stochastic is in the middle, so no stochastic trade.");
@@ -144,7 +145,7 @@ function render(d){
     ${gauge("Stochastic (5-min)",x.stoch_k,20,80,x.stoch_k==null?"":"fast "+x.stoch_k+" / slow "+x.stoch_d)}
     <div class="g"><div class="row"><span>1-minute move vs usual</span><span>${x.mom_ratio==null?"warming up":x.mom_ratio+"× (needs 1.5×)"}</span></div>
     <div class="bar"><em style="width:${Math.min(100,(x.mom_ratio||0)/3*100)}%"></em><i style="left:50%"></i></div></div>
-    <div class="say">${verdict(x)}</div></div>`).join(""):'<div class="empty">No scalp data yet. The scalpers look at prices from 14:35 UK on weekdays.</div>';
+    <div class="say">${verdict(x)}</div></div>`).join(""):'<div class="empty">No scalp data yet. The scalpers look at prices from 08:00 to 20:45 UK on weekdays.</div>';
   const op=[...d.open_main.map(x=>[x.strategy,x.market,x.direction,x.size,x.level,x.opened]),
             ...d.open_scalp.map(x=>["Scalp: "+x.strategy,x.market||"",x.dir,x.size,x.entry,x.time||""])];
   table($("open"),["Strategy","Market","Side","£/pt","Entry","Opened"],op.map(r=>"<tr>"+r.map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No open trades.");

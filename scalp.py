@@ -8,7 +8,8 @@ Runs inside the 20-second watcher (basket_bot.py watch). Builds 5-minute bars fr
 
   RSI 30/70 (investing.co.uk)    : RSI(14) crosses up through 30 -> BUY; down through 70 -> SELL
   Stochastic 20/80 (investing)   : %K crosses above %D below 20 -> BUY; below %D above 80 -> SELL
-  Each: target 1 x ATR(14), stop 1 x ATR(14), out after 20 minutes. US 500 and US Tech 100, 2:45pm-8:45pm UK.
+  Each: target 1 x ATR(14), stop 1 x ATR(14), out after 20 minutes.
+  Markets, each only in its busy hours (UK time) when spreads are tight - see MARKETS below.
   1-min momentum ('bandwagon'): a 1-minute bar moves 1.5x its usual size AND breaks the last 5 bars' high/low ->
                                    jump in that direction. Target = stop = 2x the usual 1-minute range, out after
                                    3 minutes. Max 30 a day. 2:35pm-8:45pm UK.
@@ -28,16 +29,27 @@ LDN = ZoneInfo("Europe/London")
 STATE = os.path.join(bot.HERE, "scalp_state.json")
 LOG = os.path.join(bot.HERE, "scalp_trades.csv")
 POT_GBP = 100
-MARKETS = [("US 500", "^GSPC"), ("US Tech 100", "^NDX")]
-HOURS = (dt.time(14, 45), dt.time(20, 45))
+T = dt.time
+# name, IG epic guess, IG search term, Yahoo symbol (seeds the bars), busy hours (UK) when it may open scalps
+MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(20, 45)),
+           ("US Tech 100", "IX.D.NASDAQ.CASH.IP", "US Tech 100", "^NDX", T(14, 40), T(20, 45)),
+           ("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40", "^GDAXI", T(8, 10), T(16, 15)),
+           ("France 40", "IX.D.CAC.DAILY.IP", "France 40", "^FCHI", T(8, 10), T(16, 15)),
+           ("EU Stocks 50", "IX.D.STXE.CASH.IP", "EU Stocks 50", "^STOXX50E", T(8, 10), T(16, 15)),
+           ("FTSE 100", "IX.D.FTSE.DAILY.IP", "FTSE 100", "^FTSE", T(8, 10), T(16, 15)),
+           ("EUR/USD", "CS.D.EURUSD.TODAY.IP", "EUR/USD", "EURUSD=X", T(8, 0), T(17, 0)),
+           ("GBP/USD", "CS.D.GBPUSD.TODAY.IP", "GBP/USD", "GBPUSD=X", T(8, 0), T(17, 0)),
+           ("Gold", "CS.D.USCGC.TODAY.IP", "Spot Gold", "GC=F", T(13, 30), T(20, 0))]
+MAX_MARGIN_PCT = 55   # skip a market if IG's smallest bet would tie up more than this % of the scalp pot
 MAX_HOLD = dt.timedelta(minutes=20)
 BAR = 300
-MOM_HOURS = (dt.time(14, 35), dt.time(20, 45))
 MOM_HOLD = dt.timedelta(minutes=3)
-MOM_MAX_PER_DAY = 30
+MOM_MAX_PER_DAY = 60
 
 _bars = {}     # market or market+"|1m" -> list of {"t","o","h","l","c"} (t = bar start, epoch seconds)
 _seeded = set()
+_epics = {}
+_skip = {}     # market -> reason it can't be scalped today (e.g. smallest bet too big for the pot)
 LIVE = {}  # what each scalp strategy is looking at right now (for the live dashboard)
 
 
@@ -160,15 +172,49 @@ def trades_today(strategy):
         return sum(1 for r in csv.DictReader(f) if r["date_uk"] == today and r["strategy"] == strategy)
 
 
+def snaps(ig, epics):
+    """Prices for several markets in ONE request (IG limits requests per minute)."""
+    out = {}
+    try:
+        d = ig.req("GET", "/markets", 2, params={"epics": ",".join(epics)})
+        for m in d.get("marketDetails", []):
+            sn, rules, ins = m.get("snapshot", {}), m.get("dealingRules", {}), m.get("instrument", {})
+            mf = ins.get("marginFactor")
+            mf = float(mf) / 100 if mf and ins.get("marginFactorUnit", "PERCENTAGE") == "PERCENTAGE" else 0.05
+            ms = rules.get("minNormalStopOrLimitDistance") or {}
+            out[ins.get("epic")] = {"bid": sn.get("bid"), "offer": sn.get("offer"), "pct": sn.get("percentageChange"),
+                                    "status": sn.get("marketStatus"), "min": float((rules.get("minDealSize") or {}).get("value") or 0.5),
+                                    "margin": mf, "min_stop": float(ms.get("value") or 0) if ms.get("unit", "POINTS") == "POINTS" else 0}
+    except bot.IGError as e:
+        if "allowance" in str(e):
+            raise
+    for e in epics:  # anything the batch missed: one at a time
+        if e not in out:
+            out[e] = bb.snapshot(ig, e)
+    return out
+
+
 def tick(ig, dry=False):
     now = time.time()
     lt = dt.datetime.now(LDN)
     st = load()
     live = None
-    for name, ysym in MARKETS:
-        epic = bb.resolve(ig, bb.load_state(), name, *next((g, t) for n, g, t in bb.BASKET if n == name))
-        sn = bb.snapshot(ig, epic)
-        if not sn["bid"] or sn["status"] != "TRADEABLE":
+    active = [m for m in MARKETS if (m[4] <= lt.time() < m[5] and lt.weekday() < 5)
+              or any(k.split("|")[0] == m[0] for k in st["open"])]
+    for name in [n for n in LIVE if n not in {m[0] for m in active}]:
+        del LIVE[name]
+    if lt.strftime("%Y-%m-%d") != _skip.get("_day"):
+        _skip.clear()
+        _skip["_day"] = lt.strftime("%Y-%m-%d")
+    for m in active:
+        if m[0] not in _epics:
+            _epics[m[0]] = bb.resolve(ig, {"epics": {}}, m[0], m[1], m[2])
+    epics = [_epics[m[0]] for m in active if _epics.get(m[0])]
+    sns = snaps(ig, epics) if epics else {}
+    for name, guess, term, ysym, h0, h1 in active:
+        epic = _epics.get(name)
+        sn = sns.get(epic)
+        if not sn or not sn["bid"] or sn["status"] != "TRADEABLE":
             continue
         mid = (sn["bid"] + sn["offer"]) / 2
         if name not in _seeded:
@@ -178,16 +224,23 @@ def tick(ig, dry=False):
         closed5 = update(name, mid, now, 300)
         closed1 = update(name, mid, now, 60)
         try:
-            look(name, sn, mid, lt, st)
+            look(name, sn, mid, lt, st, h0, h1)
         except Exception as e:  # noqa: BLE001 - the dashboard must never stop trading
             LIVE[name] = {"error": str(e)[:80]}
         for key in [k for k in st["open"] if k.split("|")[0] == name]:
             if live is None:
                 live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
             manage(ig, st, key, st["open"][key], sn, mid, dry, live)
-        ok_day = lt.weekday() < 5 and pot() >= POT_GBP / 2
+        need = sn["min"] * mid * sn["margin"]
+        if need > pot() * MAX_MARGIN_PCT / 100:
+            if name not in _skip:
+                _skip[name] = "smallest bet £%s/pt needs £%.0f margin - too big for the scalp pot" % (sn["min"], need)
+                print("  scalp: skipping %s today (%s)" % (name, _skip[name]))
+            continue
+        busy = h0 <= lt.time() < h1
+        ok_day = busy and lt.weekday() < 5 and pot() >= POT_GBP / 2
         # 5-minute reversal scalps
-        if name not in st["open"] and closed5 and ok_day and HOURS[0] <= lt.time() < HOURS[1]:
+        if name not in st["open"] and closed5 and ok_day:
             b = _bars[name][:-1]
             a = atr(b)
             sig = None
@@ -208,8 +261,7 @@ def tick(ig, dry=False):
                 enter(ig, st, name, name, epic, sig, sn, mid, a, MAX_HOLD, dry)
         # 1-minute momentum ('bandwagon')
         k1m = name + "|1m"
-        if k1m not in st["open"] and closed1 and ok_day and MOM_HOURS[0] <= lt.time() < MOM_HOURS[1] \
-                and trades_today("1-min momentum") < MOM_MAX_PER_DAY:
+        if k1m not in st["open"] and closed1 and ok_day and trades_today("1-min momentum") < MOM_MAX_PER_DAY:
             b = _bars[k1m][:-1]
             if len(b) >= 22:
                 last, prev = b[-1], b[-6:-1]
@@ -225,7 +277,7 @@ def tick(ig, dry=False):
         save(st)
 
 
-def look(name, sn, mid, lt, st):
+def look(name, sn, mid, lt, st, h0, h1):
     """Record what the scalp strategies see (prices, RSI, stochastic, momentum) for the dashboard."""
     b5, b1 = _bars.get(name, []), _bars.get(name + "|1m", [])
     r0, r1 = rsi([x["c"] for x in b5])
@@ -235,21 +287,25 @@ def look(name, sn, mid, lt, st):
     if len(b1) >= 22:
         usual = sum(abs(x["c"] - x["o"]) for x in b1[-21:-1]) / 20
         mom = abs(b1[-1]["c"] - b1[-1]["o"]) / usual if usual else None
-    in5 = HOURS[0] <= lt.time() < HOURS[1] and lt.weekday() < 5
-    in1 = MOM_HOURS[0] <= lt.time() < MOM_HOURS[1] and lt.weekday() < 5
+    in5 = in1 = h0 <= lt.time() < h1 and lt.weekday() < 5
     LIVE[name] = {
         "bid": sn["bid"], "offer": sn["offer"], "spread": round(sn["offer"] - sn["bid"], 2), "mid": round(mid, 2),
         "rsi": None if r1 is None else round(r1, 1), "stoch_k": None if not s5 else round(s5[2], 1),
         "stoch_d": None if not s5 else round(s5[3], 1), "atr5": None if a is None else round(a, 2),
         "mom_ratio": None if mom is None else round(mom, 2), "hours5": in5, "hours1": in1,
         "open5": name in st["open"], "open1": name + "|1m" in st["open"],
-        "mins": [round(x["c"], 2) for x in b1[-60:]], "t": lt.strftime("%H:%M:%S"),
+        "mins": [round(x["c"], 4) for x in b1[-60:]], "t": lt.strftime("%H:%M:%S"),
+        "hours": "%s-%s" % (h0.strftime("%H:%M"), h1.strftime("%H:%M")), "skip": _skip.get(name),
     }
 
 
 def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):
     strat, side = sig
-    d = round(max(a, (sn["offer"] - sn["bid"]) * 3), 1)
+    d = round(max(a, (sn["offer"] - sn["bid"]) * 3, sn.get("min_stop", 0)), 1)
+    used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values())
+    if used + sn["min"] * mid * sn["margin"] > pot() * 0.9:
+        print("  scalp: %s signal skipped - not enough free money in the scalp pot" % name)
+        return
     print("%s SCALP %s %s %s £%s/pt at ~%.1f, target/stop %.1f pts (spread %.2f)"
           % (dt.datetime.now(LDN).strftime("%H:%M:%S"), strat, name, side, sn["min"], mid, d, sn["offer"] - sn["bid"]))
     if dry:
@@ -259,13 +315,12 @@ def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):
         print("  IG rejected it: %s" % res.get("reason", res))
         return
     sp = sn["offer"] - sn["bid"]
-    used = sum(p["size"] * p["entry"] * 0.05 for p in st["open"].values())
     bot.notify("%s %s (scalp: %s)" % (side, name, strat),
                bb.money_msg(sn["min"], res.get("level"), res.get("stopLevel"), sn["min"] * mid * sn["margin"], sn["min"] * d,
                             sp * sn["min"], pot(), used + sn["min"] * mid * sn["margin"], "target %s" % res.get("limitLevel"))
                .replace("Balance ", "Scalp pot "), "arrow_up" if side == "BUY" else "arrow_down")
     st["open"][key] = {"hold_s": hold.total_seconds(), "strategy": strat, "dealId": res["dealId"], "dir": side, "size": sn["min"], "entry": res.get("level") or mid,
-                        "stop": res.get("stopLevel"), "limit": res.get("limitLevel"), "spread": sn["offer"] - sn["bid"],
+                        "stop": res.get("stopLevel"), "limit": res.get("limitLevel"), "spread": sn["offer"] - sn["bid"], "mf": sn["margin"],
                         "ts": time.time(), "time": dt.datetime.now(LDN).strftime("%H:%M")}
 
 
@@ -292,7 +347,7 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
           % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], pts, bot.money(pts * pos["size"]), how, pot()))
     bot.notify("CLOSED %s %s" % (name, bot.money(pts * pos["size"])),
                "%+.1f pts (scalp: %s, %s)\nMargin of £%.2f returned to the scalp pot.\nResult after costs: %s (spread cost was £%.2f)\nScalp pot now £%.2f"
-               % (pts, pos["strategy"], how, pos["size"] * pos["entry"] * 0.05, bot.money(pts * pos["size"]), pos["spread"] * pos["size"], pot()), "white_check_mark" if pts > 0 else "x")
+               % (pts, pos["strategy"], how, pos["size"] * pos["entry"] * pos.get("mf", 0.05), bot.money(pts * pos["size"]), pos["spread"] * pos["size"], pot()), "white_check_mark" if pts > 0 else "x")
     del st["open"][key]
 
 
