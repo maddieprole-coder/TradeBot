@@ -1,19 +1,5 @@
 {
  "open": {
-  "US 500": {
-   "dealId": "DIAAAAY33XYBVAW",
-   "dir": "BUY",
-   "entry": 7044.15,
-   "hold_s": 1200.0,
-   "limit": 7053.05,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7035.25,
-   "strategy": "Stochastic 20/80",
-   "time": "16:50",
-   "ts": 1797267009.1394167
-  },
   "US Tech 100": {
    "dealId": "DIAAAAY33X522B4",
    "dir": "BUY",
@@ -27,6 +13,20 @@
    "strategy": "Stochastic 20/80",
    "time": "16:50",
    "ts": 1797267009.4844785
+  },
+  "US Tech 100|1m": {
+   "dealId": "DIAAAAY33W9VJBS",
+   "dir": "SELL",
+   "entry": 26244.7,
+   "hold_s": 180.0,
+   "limit": 26218.5,
+   "mf": 0.05,
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 26270.9,
+   "strategy": "1-min momentum",
+   "time": "16:51",
+   "ts": 1797267069.1313274
   }
  }
 }
