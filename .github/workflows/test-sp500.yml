@@ -1,0 +1,19 @@
+name: NEW - Test 500 US shares (10 trades a day)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt yfinance pandas lxml
+      - name: Download prices and test
+        run: |
+          python -u sp500.py 2>&1 | tee result.txt
+          { echo '## 500 US shares test result'; echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

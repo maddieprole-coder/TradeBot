@@ -1,4 +1,4 @@
-name: NEW - Test stock markets
+name: Test stock markets
 on:
   workflow_dispatch:
 permissions:
