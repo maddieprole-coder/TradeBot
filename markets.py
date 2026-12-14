@@ -104,8 +104,9 @@ def breakout(b, entry_n, exit_n, spread, funding):
                 px = x["c"]
             if px is not None:
                 nights = (x["t"].date() - pos["date"]).days
-                cost = 2 * spread + pos["entry"] * funding / 100 / 365 * nights
-                trades.append({"d": pos["date"], "r": (d * (px - pos["entry"]) - cost) / pos["risk"]})
+                fund = pos["entry"] * funding / 100 / 365 * nights
+                gross = d * (px - pos["entry"]) - 2 * spread
+                trades.append({"d": pos["date"], "r": (gross - fund) / pos["risk"], "r0": gross / pos["risk"], "nights": nights})
                 pos = None
             continue
         if x["c"] > max(c[i - entry_n:i]):
@@ -125,7 +126,9 @@ def rstats(tr, mid):
     r = [t["r"] for t in tr]
     h1 = [t["r"] for t in tr if t["d"] < mid]
     h2 = [t["r"] for t in tr if t["d"] >= mid]
+    r0 = [t.get("r0", t["r"]) for t in tr]
     return {"n": len(r), "win": sum(1 for v in r if v > 0) / len(r), "per": sum(r) / len(r), "total": sum(r),
+            "per0": sum(r0) / len(r0), "nights": sum(t.get("nights", 0) for t in tr) / len(tr),
             "worst": min(r), "best": max(r), "ok": bool(h1 and h2 and sum(h1) > 0 and sum(h2) > 0)}
 
 
@@ -140,11 +143,11 @@ def main():
 
     passed = []
     print("\n=== 1. TREND FOLLOWING on currencies and gold (results in R; 1R = amount risked, e.g. £%d) ===" % RISK_GBP)
-    hdr = "  %-24s %6s %6s %9s %8s %8s %12s %7s"
-    row = "  %-24s %6d %5.0f%% %+9.2f %+8.1f %+8.1f %12s %7s"
+    hdr = "  %-24s %6s %6s %9s %11s %6s %8s %8s %12s %7s"
+    row = "  %-24s %6d %5.0f%% %+9.2f %+11.2f %6.0f %+8.1f %+8.1f %12s %7s"
     for entry_n, exit_n in ((50, 20), (20, 10)):
         print("\n  Breakout %d days in, %d days out:" % (entry_n, exit_n))
-        print(hdr % ("Market", "Trades", "Win %", "R/trade", "Worst R", "Best R", "Total £%d/R" % RISK_GBP, "Halves"))
+        print(hdr % ("Market", "Trades", "Win %", "R/trade", "No funding", "Nights", "Worst R", "Best R", "Total £%d/R" % RISK_GBP, "Halves"))
         every = []
         dates = []
         for name, _, _, spread, funding in TREND_MARKETS:
@@ -157,12 +160,12 @@ def main():
             m = rstats(tr, mid)
             if m:
                 every += tr
-                print(row % (name, m["n"], m["win"] * 100, m["per"], m["worst"], m["best"], swing.bot.money(m["total"] * RISK_GBP), "YES" if m["ok"] else "no"))
+                print(row % (name, m["n"], m["win"] * 100, m["per"], m["per0"], m["nights"], m["worst"], m["best"], swing.bot.money(m["total"] * RISK_GBP), "YES" if m["ok"] else "no"))
         if every:
             mid = min(dates) + (max(dates) - min(dates)) / 2
             m = rstats(every, mid)
             label = "ALL FOUR TOGETHER"
-            print(row % (label, m["n"], m["win"] * 100, m["per"], m["worst"], m["best"], swing.bot.money(m["total"] * RISK_GBP), "YES" if m["ok"] else "no"))
+            print(row % (label, m["n"], m["win"] * 100, m["per"], m["per0"], m["nights"], m["worst"], m["best"], swing.bot.money(m["total"] * RISK_GBP), "YES" if m["ok"] else "no"))
             years = sorted({t["d"].year for t in every})
             print("  R made each year, all four together: " + ", ".join("%d %+.0f" % (y, sum(t["r"] for t in every if t["d"].year == y)) for y in years))
             if m["n"] >= 30 and m["per"] > 0 and m["ok"]:
@@ -193,6 +196,9 @@ def main():
             for t in swing.trades_for(b, fn(b, c), opt):
                 yrs[t["d"].year] = yrs.get(t["d"].year, 0) + t["pts"]
             print("      points each year: " + ", ".join("%d %+.0f" % (y, v) for y, v in sorted(yrs.items())))
+
+    print("\n  'No funding' = R per trade if holding cost nothing (as with IG forwards or futures, which have wider spreads")
+    print("  but no nightly charge). If it's positive while R/trade is negative, the strategy works and the funding kills it.")
 
     print("\nVERDICT")
     if passed:
