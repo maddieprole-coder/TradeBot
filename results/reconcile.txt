@@ -1,0 +1,101 @@
+RECONCILE 2026-12-14 (IG DEMO) - made 19:55 UTC
+IG account Z6B2TF: balance £10000.00, open P/L £0.00, available £10000.00, deposit (margin) £0.00
+IG account Z6B2TG: balance £10164.92, open P/L £0.00, available £10164.92, deposit (margin) £0.00
+
+Closed trades: IG booked 81, our logs have 81
+Profit/loss:   IG says £1.14, our logs say £1.13, difference £0.01
+
+By market                      IG n     IG £    log n    log £   diff £
+EU Stocks 50                      6    -0.38        6    -0.38     0.00
+EUR/USD                           8    -0.30        8    -0.30     0.00
+FTSE 100                          2    -0.05        2    -0.05     0.00
+France 40                         6    -0.18        6    -0.18     0.00
+GBP/USD                           8    -0.40        8    -0.40     0.00
+Germany 40                        1    -1.02        1    -1.02     0.00
+Russell 2000                      1    -0.04        1    -0.04     0.00
+US 500                           25     1.55       25     1.55     0.00
+US Russell 2000                   1    -0.04        0     0.00    -0.04
+US Tech 100                      24     1.96       24     1.95     0.01
+
+IG's own list (newest first):
+  2026-12-14T19:06:03  US Tech 100                  size -0.01  open 26240.4    close 26205.6    £0.35
+  2026-12-14T19:05:51  US 500                       size -0.04  open 7045.46    close 7037.56    £0.32
+  2026-12-14T17:55:15  US Tech 100                  size +0.01  open 26147.6    close 26142.8    £-0.05
+  2026-12-14T17:55:14  US 500                       size +0.04  open 7018.75    close 7018.72    £0.00
+  2026-12-14T17:33:49  US 500                       size +0.04  open 7006.87    close 7018.97    £0.48
+  2026-12-14T17:33:49  US Tech 100                  size +0.01  open 26082.3    close 26139.4    £0.57
+  2026-12-14T17:18:02  US 500                       size -0.04  open 7021.67    close 7016.67    £0.20
+  2026-12-14T17:16:51  US Tech 100                  size -0.01  open 26198.7    close 26173.6    £0.25
+  2026-12-14T17:16:51  US 500                       size -0.04  open 7033.54    close 7028.64    £0.20
+  2026-12-14T17:13:31  US Tech 100                  size -0.01  open 26238      close 26235.9    £0.02
+  2026-12-14T17:13:31  US 500                       size -0.04  open 7040.29    close 7041.42    £-0.05
+  2026-12-14T17:10:27  US 500                       size +0.04  open 7046.55    close 7037.35    £-0.37
+  2026-12-14T17:10:11  US Tech 100                  size +0.01  open 26267      close 26240.6    £-0.26
+  2026-12-14T17:04:10  US 500                       size +0.04  open 7051.55    close 7049.42    £-0.09
+  2026-12-14T17:02:29  US Tech 100                  size +0.01  open 26276.1    close 26288.7    £0.13
+  2026-12-14T17:02:26  EUR/USD                      size -0.04  open 10742      close 10739.3    £0.11
+  2026-12-14T16:58:10  US Tech 100                  size +0.01  open 26271      close 26271.5    £0.01
+  2026-12-14T16:58:10  GBP/USD                      size -0.03  open 12859.1    close 12857.8    £0.04
+  2026-12-14T16:58:09  US 500                       size +0.04  open 7043.4     close 7043.27    £-0.01
+  2026-12-14T16:54:31  US 500                       size -0.04  open 7037.4     close 7042.6     £-0.21
+  2026-12-14T16:54:29  US Tech 100                  size -0.01  open 26244.7    close 26264.2    £-0.20
+  2026-12-14T16:52:46  US 500                       size +0.04  open 7044.15    close 7035.25    £-0.36
+  2026-12-14T16:50:31  US 500                       size -0.04  open 7042.99    close 7038.49    £0.18
+  2026-12-14T16:48:15  US Tech 100                  size -0.01  open 26304.1    close 26279.6    £0.25
+  2026-12-14T16:47:56  US 500                       size -0.04  open 7053.62    close 7049.12    £0.18
+  2026-12-14T16:46:46  US Tech 100                  size -0.01  open 26328.5    close 26305.2    £0.23
+  2026-12-14T16:46:05  US 500                       size -0.04  open 7063.61    close 7059.21    £0.18
+  2026-12-14T16:45:22  EUR/USD                      size +0.04  open 10748.3    close 10745.6    £-0.11
+  2026-12-14T16:44:07  US Tech 100                  size -0.01  open 26383.2    close 26359.8    £0.23
+  2026-12-14T16:43:50  US 500                       size -0.04  open 7068.48    close 7064.28    £0.17
+  2026-12-14T16:42:07  GBP/USD                      size +0.03  open 12866.9    close 12864.7    £-0.07
+  2026-12-14T16:34:02  US 500                       size -0.04  open 7076.16    close 7072.46    £0.15
+  2026-12-14T16:34:01  US Tech 100                  size -0.01  open 26421.4    close 26400.4    £0.21
+  2026-12-14T16:32:39  US 500                       size -0.04  open 7082.09    close 7078.29    £0.15
+  2026-12-14T16:32:21  US Tech 100                  size -0.01  open 26454.5    close 26433.9    £0.21
+  2026-12-14T16:27:40  US 500                       size -0.04  open 7087.7     close 7091.1     £-0.14
+  2026-12-14T16:27:40  US Tech 100                  size -0.01  open 26467.5    close 26488      £-0.21
+  2026-12-14T16:25:59  US Tech 100                  size -0.01  open 26494.3    close 26475.1    £0.19
+  2026-12-14T16:25:53  US 500                       size -0.04  open 7092.7     close 7089.3     £0.14
+  2026-12-14T16:25:06  US Tech 100                  size +0.01  open 26530.7    close 26495      £-0.36
+  2026-12-14T16:25:05  US 500                       size +0.04  open 7096.45    close 7092.7     £-0.15
+  2026-12-14T16:21:25  US Tech 100                  size +0.01  open 26533.6    close 26529.4    £-0.04
+  2026-12-14T16:20:25  GBP/USD                      size -0.03  open 12867.9    close 12869.2    £-0.04
+  2026-12-14T16:20:03  EUR/USD                      size -0.04  open 10746      close 10748      £-0.08
+  2026-12-14T16:14:34  US Tech 100                  size -0.01  open 26494.2    close 26513.2    £-0.19
+  2026-12-14T16:11:24  France 40                    size +0.04  open 8242.3     close 8240.8     £-0.06
+  2026-12-14T16:11:21  US Tech 100                  size +0.01  open 26520.5    close 26500.9    £-0.20
+  2026-12-14T16:10:30  EUR/USD                      size +0.04  open 10742.9    close 10746.3    £0.14
+  2026-12-14T16:09:24  EUR/USD                      size +0.04  open 10744      close 10745      £0.04
+  2026-12-14T16:04:50  Germany 40                   size -0.04  open 25429.8    close 25455.2    £-1.02
+  2026-12-14T16:03:59  FTSE 100                     size -0.04  open 10780.8    close 10784.8    £-0.16
+  2026-12-14T16:03:31  EU Stocks 50                 size -0.04  open 6091.67    close 6096.17    £-0.18
+  2026-12-14T16:00:53  France 40                    size +0.04  open 8237.1     close 8233.1     £-0.16
+  2026-12-14T16:00:51  EUR/USD                      size +0.04  open 10742.1    close 10738.6    £-0.14
+  2026-12-14T15:54:28  GBP/USD                      size -0.03  open 12855.5    close 12859.5    £-0.12
+  2026-12-14T15:54:03  EU Stocks 50                 size -0.04  open 6093.97    close 6093.47    £0.02
+  2026-12-14T15:53:23  GBP/USD                      size -0.03  open 12861.2    close 12859.2    £0.06
+  2026-12-14T15:52:03  France 40                    size -0.04  open 8234.5     close 8230.5     £0.16
+  2026-12-14T15:52:00  US 500                       size -0.04  open 7095.65    close 7091.35    £0.17
+  2026-12-14T15:51:59  US Tech 100                  size -0.01  open 26546.4    close 26519.5    £0.27
+  2026-12-14T15:51:54  GBP/USD                      size +0.03  open 12863.5    close 12858.9    £-0.14
+  2026-12-14T15:49:02  France 40                    size -0.04  open 8239.6     close 8240       £-0.02
+  2026-12-14T15:46:03  US 500                       size +0.04  open 7106.13    close 7101.03    £-0.20
+  2026-12-14T15:46:02  GBP/USD                      size +0.03  open 12865.6    close 12863      £-0.08
+  2026-12-14T15:45:39  EU Stocks 50                 size +0.04  open 6101.65    close 6097.15    £-0.18
+  2026-12-14T15:43:22  EU Stocks 50                 size +0.04  open 6098.65    close 6097.15    £-0.06
+  2026-12-14T15:42:22  France 40                    size +0.04  open 8241.5     close 8242.9     £0.06
+  2026-12-14T15:41:21  GBP/USD                      size +0.03  open 12864.2    close 12862.5    £-0.05
+  2026-12-14T15:41:01  US 500                       size -0.04  open 7102.37    close 7101.13    £0.05
+  2026-12-14T15:39:54  EUR/USD                      size +0.04  open 10748.9    close 10745.1    £-0.15
+  2026-12-14T15:37:21  US Tech 100                  size -0.01  open 26574.2    close 26572.4    £0.02
+  2026-12-14T15:37:21  US 500                       size -0.04  open 7105.09    close 7102.97    £0.08
+  2026-12-14T15:36:12  EU Stocks 50                 size -0.04  open 6092.18    close 6096.68    £-0.18
+  2026-12-14T15:36:12  France 40                    size -0.04  open 8235.4     close 8239.4     £-0.16
+  2026-12-14T15:34:57  EUR/USD                      size +0.04  open 10750.8    close 10748.1    £-0.11
+  2026-12-14T15:34:04  EU Stocks 50                 size -0.04  open 6098.18    close 6093.28    £0.20
+  2026-12-14T15:34:03  FTSE 100                     size -0.04  open 10793.7    close 10790.9    £0.11
+  2026-12-14T15:31:21  US Tech 100                  size -0.01  open 26609.5    close 26625.8    £-0.16
+  2026-12-14T14:58:58  US Tech 100                  size -0.01  open 26626      close 26557      £0.69
+  2026-12-14T14:58:38  US 500                       size -0.04  open 7114.08    close 7101.98    £0.48
+  2026-12-14T14:37:40  US Russell 2000              size +0.04  open 2662.2     close 2661.2     £-0.04
