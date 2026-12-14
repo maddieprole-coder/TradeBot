@@ -1,14 +1,14 @@
-SCAN - UK time Mon 14 Dec 21:23:58 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Mon 14 Dec 21:28:59 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
 MONEY IN USE NOW: £14.00 held as margin on open trades (all bots), free £86.00
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         +0.22% today  up today - no trade
-  US Tech 100    +0.28% today  up today - no trade
-  Russell 2000   +0.29% today  up today - no trade
-  Gold           -0.13% today  would BUY tonight  [£0.04/pt]
-  EUR/GBP        +0.20% today  up today - no trade
+  US 500         +0.30% today  up today - no trade
+  US Tech 100    +0.37% today  up today - no trade
+  Russell 2000   +0.40% today  up today - no trade
+  Gold           -0.18% today  would BUY tonight  [£0.04/pt]
+  EUR/GBP        +0.19% today  up today - no trade
   USD/CAD        +0.30% today  up today - no trade
   EUR/JPY        -0.11% today  would BUY tonight  [£0.04/pt]
 
