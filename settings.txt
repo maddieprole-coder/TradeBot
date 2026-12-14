@@ -1,0 +1,31 @@
+# Bot settings. Change ONE thing at a time, then run "2 - Test the strategy" again.
+# Anything after # is a note and is ignored.
+
+EPIC=IX.D.FTSE.DAILY.IP      # FTSE 100 daily spread bet. Use "Find a market" to get codes for other markets.
+EXPIRY=DFB                   # DFB for daily spread bets. "Find a market" shows the right value.
+CURRENCY=GBP
+STAKE=1                      # pounds per point
+
+# The strategy: trade WITH the bigger trend, entering when price dips through the
+# fast average and closes back across it. Exit at the stop, the target, or after HOLD_BARS.
+TREND_BARS=100               # bigger trend = average of the last 100 five-minute bars (about a day)
+FAST_BARS=20                 # fast average
+ATR_BARS=14                  # how the typical 5-minute range is measured
+STOP_ATR=1.0                 # stop distance, in typical 5-minute ranges
+TARGET_ATR=1.0               # target distance, in typical 5-minute ranges
+HOLD_BARS=1                  # close after this many 5-minute bars if neither stop nor target is hit
+
+# Filters most people skip
+USE_TIME_FILTER=yes
+SESSIONS=08:15-11:30,14:30-16:00   # UK time: London morning, and the US open
+USE_TREND_FILTER=yes
+USE_VOLATILITY_FILTER=yes
+MIN_RANGE_VS_SPREAD=4        # only trade when the typical 5-minute range is at least 4x the spread
+
+# Safety limits (the bot stops opening trades for the day when one is hit)
+MAX_TRADES_PER_DAY=8
+DAILY_LOSS_LIMIT_POINTS=40
+MAX_LOSSES_IN_A_ROW=3
+
+# How many 5-minute bars to download the first time. IG allows about 10,000 a week on demo.
+HISTORY_POINTS=8000

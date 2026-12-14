@@ -1,0 +1,30 @@
+name: Test the strategy
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Reuse prices downloaded last time
+        uses: actions/cache@v4
+        with:
+          path: prices_*.csv
+          key: prices-${{ github.run_id }}
+          restore-keys: prices-
+      - name: Download prices and test
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: |
+          python -u bot.py test | tee result.txt
+          { echo '## Strategy test result'; echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
