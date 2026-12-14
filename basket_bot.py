@@ -36,7 +36,12 @@ EXPIRY_EU = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40"), ("France 40", "I
 EXPIRY_US = BASKET[:3]
 
 DEFAULTS = {"START_BANKROLL_GBP": 100, "MAX_MARGIN_PCT_PER_TRADE": 30, "MAX_MARGIN_PCT_TOTAL": 90, "PAUSE_BELOW_PCT": 50,
-            "BASKET_STOP_PCT": 3.0, "EXPIRY_STOP_PCT": 1.5, "BASKET_MAX_TRADES": 8}
+            "BASKET_STOP_PCT": 3.0, "FX_STOP_PCT": 1.0, "EXPIRY_STOP_PCT": 1.5, "BASKET_MAX_TRADES": 8,
+            # black-swan safety
+            "GUARANTEED_STOPS": 1,        # 1 = IG guaranteed stops on overnight/expiry/day trades: the loss can't go past the stop, even on a gap
+            "DAILY_LOSS_LIMIT_PCT": 5,    # a day's closed losses reach 5% of the pot -> no new trades until tomorrow
+            "MAX_RISK_PCT_TOTAL": 35,     # all open trades together may lose at most 35% of the pot if every stop is hit
+            "CRASH_SKIP_PCT": 4}          # overnight basket won't buy a market that fell more than 4% today (panic day)
 START_DATE = "2026-12-14"  # trades before this date don't count towards the £100 bankroll
 
 
@@ -116,9 +121,12 @@ def snapshot(ig, epic):
     sn, rules, ins = d.get("snapshot", {}), d.get("dealingRules", {}), d.get("instrument", {})
     mf = ins.get("marginFactor")
     mf = float(mf) / 100 if mf and ins.get("marginFactorUnit", "PERCENTAGE") == "PERCENTAGE" else 0.05
+    gs = rules.get("minControlledRiskStopDistance") or {}
+    mid = (sn.get("bid") or 0) / 2 + (sn.get("offer") or 0) / 2
+    gstop = float(gs.get("value") or 0) * (mid / 100 if gs.get("unit") == "PERCENTAGE" else 1)
     return {"bid": sn.get("bid"), "offer": sn.get("offer"), "pct": sn.get("percentageChange"),
             "status": sn.get("marketStatus"), "min": float((rules.get("minDealSize") or {}).get("value") or 0.5),
-            "margin": mf}
+            "margin": mf, "min_gstop": gstop}
 
 
 def _profits():
@@ -185,6 +193,44 @@ def room_for(ig, add):
     return open_margin(ig) + add <= bankroll() * c["MAX_MARGIN_PCT_TOTAL"] / 100
 
 
+def open_risk():
+    """£ lost if every open overnight/expiry/day trade hit its stop."""
+    risk = sum(abs(float(x.get("level") or 0) - float(x.get("stopLevel") or x.get("level") or 0)) * float(x["size"])
+               for x in load_state().get("open", []))
+    try:
+        with open(os.path.join(bot.HERE, "day_state.json")) as f:
+            for m in json.load(f).get("markets", {}).values():
+                if m.get("dealId") and not m.get("closed"):
+                    risk += abs(float(m["entry"]) - float(m.get("stopLevel") or m["entry"])) * float(m["size"])
+    except (OSError, ValueError, KeyError):
+        pass
+    return risk
+
+
+def safety_block(new_risk):
+    """Black-swan rules. Returns why a new trade must NOT be opened, or None if it's fine."""
+    c, b = cfg(), bankroll()
+    lost = profit_today()["day"]["gbp"]
+    if lost <= -b * c["DAILY_LOSS_LIMIT_PCT"] / 100:
+        return "daily loss limit: lost £%.2f today (limit %.0f%% of the pot) - no new trades until tomorrow" % (-lost, c["DAILY_LOSS_LIMIT_PCT"])
+    r = open_risk()
+    if r + new_risk > b * c["MAX_RISK_PCT_TOTAL"] / 100:
+        return "risk cap: open trades could already lose £%.2f at their stops; this one adds £%.2f (cap %.0f%% of the pot = £%.2f)" % (
+            r, new_risk, c["MAX_RISK_PCT_TOTAL"], b * c["MAX_RISK_PCT_TOTAL"] / 100)
+    return None
+
+
+def open_guarded(ig, side, stop_d, epic, stake, sn):
+    """Open with an IG guaranteed stop if switched on (falls back to a normal stop if IG won't allow one here)."""
+    if cfg()["GUARANTEED_STOPS"]:
+        res = ig.open(Order(), side, stop_d=max(stop_d, sn.get("min_gstop", 0) * 1.05), epic=epic, stake=stake, guaranteed=True)
+        if res.get("dealStatus") == "ACCEPTED":
+            res["guaranteed"] = True
+            return res
+        print("    guaranteed stop not available here (%s) - using a normal stop" % res.get("reason", res))
+    return ig.open(Order(), side, stop_d=stop_d, epic=epic, stake=stake)
+
+
 def open_trade(ig, st, strategy, name, epic, side, stop_pct, dry):
     sn = snapshot(ig, epic)
     if sn["status"] != "TRADEABLE" or not sn["bid"] or not sn["offer"]:
@@ -200,23 +246,30 @@ def open_trade(ig, st, strategy, name, epic, side, stop_pct, dry):
         print("  %-13s skipped: would take total margin over %.0f%% of the bankroll" % (name, cfg()["MAX_MARGIN_PCT_TOTAL"]))
         return
     stop_d = max(round(mid * stop_pct / 100, 1), 1.0)
+    if cfg()["GUARANTEED_STOPS"]:
+        stop_d = max(stop_d, round(sn.get("min_gstop", 0) * 1.05, 1))
+    why = safety_block(stake * stop_d)
+    if why:
+        print("  %-13s skipped: %s" % (name, why))
+        return
     print("  %-13s %s £%.2f/pt at ~%.1f (margin ~£%.0f, exposure ~£%.0f), spread %.2f pts (%.1fbp), stop %.1f pts away (max loss ~£%.0f)"
           % (name, side, stake, mid, stake * mid * sn["margin"], stake * mid, spread, spread / mid * 1e4, stop_d, stake * stop_d))
     if dry:
         return
-    o = Order()
-    res = ig.open(o, side, stop_d=stop_d, epic=epic, stake=stake)
+    res = open_guarded(ig, side, stop_d, epic, stake, sn)
     if res.get("dealStatus") != "ACCEPTED":
         print("    IG rejected it: %s" % res.get("reason", res))
         return
     st["open"].append({"strategy": strategy, "market": name, "epic": epic, "dealId": res["dealId"], "direction": side,
                        "size": stake, "level": res.get("level") or mid, "spread": spread, "stopLevel": res.get("stopLevel"),
+                       "guaranteed": bool(res.get("guaranteed")),
                        "opened": dt.datetime.now(LDN).strftime("%Y-%m-%d %H:%M")})
     print("    done: deal %s at %s" % (res["dealId"], res.get("level")))
     label = {"overnight": "overnight basket", "expiry-friday": "expiry Friday"}.get(strategy, strategy)
     mg = stake * mid * sn["margin"]
     bot.notify("%s %s (%s)" % (side, name, label), money_msg(stake, res.get("level"), res.get("stopLevel"), mg, stake * stop_d,
-                                                             spread * stake, bankroll(), open_margin(ig), "no overnight funding"),
+                                                             spread * stake, bankroll(), open_margin(ig),
+                                                             "no overnight funding" + (", GUARANTEED stop" if res.get("guaranteed") else "")),
                "arrow_up" if side == "BUY" else "arrow_down")
 
 
@@ -332,8 +385,12 @@ def run(dry=False, now_utc=None, ig=None):
                 if sn["pct"] is None or sn["pct"] >= 0:
                     print("  %-13s up today (%s%%), no trade" % (name, sn["pct"]))
                     continue
+                if sn["pct"] <= -c["CRASH_SKIP_PCT"]:
+                    print("  %-13s fell %.2f%% today - a panic day, skipped for safety" % (name, sn["pct"]))
+                    continue
                 print("  %-13s fell today (%.2f%%)" % (name, sn["pct"]))
-                open_trade(ig, st, "overnight", name, epic, "BUY", c["BASKET_STOP_PCT"], dry)
+                fx = epic.startswith("CS.D.") and "/" in name  # currencies move ~3x less than indices: tighter stop
+                open_trade(ig, st, "overnight", name, epic, "BUY", c["FX_STOP_PCT"] if fx else c["BASKET_STOP_PCT"], dry)
                 n += 1
         elif job == "overnight-close":
             close_trades(ig, st, "overnight", dry)
@@ -570,7 +627,10 @@ def publish_live(tee, end, ig=None):
     data = {
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "updated_uk": now.astimezone(LDN).strftime("%a %d %b %H:%M:%S"),
         "watcher_until_uk": end.astimezone(LDN).strftime("%H:%M"),
-        "today": profit_today(), "daily": daily_totals(), "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
+        "today": profit_today(), "daily": daily_totals(),
+        "safety": {"open_risk": round(open_risk(), 2), "risk_cap": round(bankroll() * cfg()["MAX_RISK_PCT_TOTAL"] / 100, 2),
+                   "loss_limit": round(bankroll() * cfg()["DAILY_LOSS_LIMIT_PCT"] / 100, 2), "guaranteed": bool(cfg()["GUARANTEED_STOPS"])},
+        "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
         "scalp_pot": None if sc_pot is None else round(sc_pot, 2),
         "open_main": load_state().get("open", []), "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
         "due_now": [j[0] for j in jobs(now)],
@@ -596,6 +656,15 @@ def publish_live(tee, end, ig=None):
 LIVE_TOPIC = "tradebot-live-bcb4eb2e2880"  # public ntfy topic for instant dashboard updates on trades (no trading secrets in it)
 
 
+def _squeeze(v, n):
+    """Price chart packed small for ntfy: first price + whole-number steps of 0.1 from it (the page unpacks it)."""
+    m = v.get("mins", [])[-n:]
+    out = {k: x for k, x in v.items() if k != "mins"}
+    if m:
+        out["mz"] = [round(m[0], 1)] + [round((x - m[0]) * 10) for x in m[1:]]
+    return out
+
+
 def publish_quick(tee, end):
     """When a trade opens or closes: a small status message the dashboard receives instantly through ntfy."""
     import urllib.request
@@ -610,10 +679,15 @@ def publish_quick(tee, end):
          "paused": paused(), "today": profit_today(),
          "scalp_pot": None if sc_pot is None else round(sc_pot, 2), "open_main": load_state().get("open", []),
          "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
-         "scalp_live": {k: dict(v, mins=v.get("mins", [])[-45:]) for k, v in sc_live.items()}, "log": tee.lines[-12:]}
+         "scalp_live": {k: _squeeze(v, 30) for k, v in sc_live.items()}, "log": tee.lines[-12:]}
     body = json.dumps(d, default=str, separators=(",", ":"))
-    while len(body.encode()) > 3900 and d["log"]:
-        d["log"] = d["log"][1:]
+    keep = 30
+    while len(body.encode()) > 3900 and (d["log"] or keep > 5):
+        if d["log"]:
+            d["log"] = d["log"][1:]
+        else:  # still too big (many markets): shorter price charts
+            keep -= 5
+            d["scalp_live"] = {k: _squeeze(v, keep) for k, v in sc_live.items()}
         body = json.dumps(d, default=str, separators=(",", ":"))
     req = urllib.request.Request("https://ntfy.sh/" + LIVE_TOPIC, data=body.encode(), method="POST")
     urllib.request.urlopen(req, timeout=5).read()
@@ -699,7 +773,7 @@ def watch(until_utc):
             if traded or t - last_save > 600:
                 git_save("Watcher %s" % dt.datetime.now(LDN).strftime("%H:%M"))
                 last_save = t
-            if traded:  # push trade activity to the dashboard instantly
+            if traded or t - last_live > 55:  # dashboard: instantly on a trade, otherwise once a minute (ntfy: no GitHub limits)
                 try:
                     publish_quick(tee, end)
                 except Exception:  # noqa: BLE001 - never let the dashboard stop trading

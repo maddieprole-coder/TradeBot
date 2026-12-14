@@ -258,7 +258,7 @@ class IG:
                 return default
         return cache[epic]
 
-    def open(self, s, side, stop_d, limit_d=None, epic=None, stake=None):
+    def open(self, s, side, stop_d, limit_d=None, epic=None, stake=None, guaranteed=False):
         epic = epic or s.epic
         body = {
             "epic": epic,
@@ -268,7 +268,7 @@ class IG:
             "orderType": "MARKET",
             "currencyCode": s.currency,
             "forceOpen": True,
-            "guaranteedStop": False,
+            "guaranteedStop": bool(guaranteed),
             "stopDistance": round(stop_d, 1),
         }
         if limit_d is not None:

@@ -44,6 +44,8 @@ MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(21,
 # Widest spread allowed (points): about 1.5x the normal busy-hours spread. Wider than this = wait, don't trade.
 MAX_SPREAD = {"US 500": 0.8, "US Tech 100": 2.0, "Germany 40": 2.5, "France 40": 2.0, "EU Stocks 50": 2.5,
               "FTSE 100": 1.6, "EUR/USD": 1.2, "GBP/USD": 2.0, "Gold": 1.3}
+DAILY_LOSS_LIMIT = 5    # £: the scalp pot's closed losses today reach this -> no more scalps until tomorrow
+SPIKE_SKIP = 6          # a 1-minute move over 6x normal = news shock: don't jump on it (prices slip, spreads blow out)
 MAX_MARGIN_PCT = 55   # skip a market if IG's smallest bet would tie up more than this % of the scalp pot
 MAX_HOLD = dt.timedelta(minutes=20)
 BAR = 300
@@ -168,6 +170,14 @@ def update(name, mid, now, size=300):
 
 # ---------------------------------------------------------------- trading
 
+def today_pl():
+    if not os.path.exists(LOG):
+        return 0.0
+    today = dt.datetime.now(LDN).strftime("%Y-%m-%d")
+    with open(LOG) as f:
+        return sum(float(r["profit_gbp"]) for r in csv.DictReader(f) if r["date_uk"] == today and r["profit_gbp"])
+
+
 def trades_today(strategy):
     if not os.path.exists(LOG):
         return 0
@@ -242,7 +252,7 @@ def tick(ig, dry=False):
                 print("  scalp: skipping %s today (%s)" % (name, _skip[name]))
             continue
         busy = h0 <= lt.time() < h1 and sn["offer"] - sn["bid"] <= MAX_SPREAD.get(name, 9e9)
-        ok_day = busy and lt.weekday() < 5 and pot() >= POT_GBP / 2
+        ok_day = busy and lt.weekday() < 5 and pot() >= POT_GBP / 2 and today_pl() > -DAILY_LOSS_LIMIT
         # 5-minute reversal scalps
         if name not in st["open"] and closed5 and ok_day:
             b = _bars[name][:-1]
@@ -272,7 +282,7 @@ def tick(ig, dry=False):
                 usual = sum(abs(x["c"] - x["o"]) for x in b[-21:-1]) / 20
                 rng = sum(x["h"] - x["l"] for x in b[-21:-1]) / 20
                 move = last["c"] - last["o"]
-                if usual > 0 and abs(move) > 1.5 * usual:
+                if usual > 0 and 1.5 * usual < abs(move) <= SPIKE_SKIP * usual:
                     if move > 0 and last["c"] > max(x["h"] for x in prev):
                         enter(ig, st, name, k1m, epic, ("1-min momentum", "BUY"), sn, mid, 2 * rng, MOM_HOLD, dry)
                     elif move < 0 and last["c"] < min(x["l"] for x in prev):
@@ -298,7 +308,7 @@ def look(name, sn, mid, lt, st, h0, h1):
         "stoch_d": None if not s5 else round(s5[3], 1), "atr5": None if a is None else round(a, 2),
         "mom_ratio": None if mom is None else round(mom, 2), "hours5": in5, "hours1": in1,
         "open5": name in st["open"], "open1": name + "|1m" in st["open"],
-        "mins": [round(x["c"], 4) for x in b1[-60:]], "t": lt.strftime("%H:%M:%S"),
+        "mins": [round(x["c"], 4) for x in b1[-30:]], "t": lt.strftime("%H:%M:%S"),
         "hours": "%s-%s" % (h0.strftime("%H:%M"), h1.strftime("%H:%M")), "skip": _skip.get(name),
         "max_spread": MAX_SPREAD.get(name),
     }

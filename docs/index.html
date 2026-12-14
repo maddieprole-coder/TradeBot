@@ -109,6 +109,8 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <div class="per" id="pD"></div>
 <div class="calh"><button id="cpD" aria-label="Previous month">‹</button><strong id="cmD"></strong><button id="cnD" aria-label="Next month">›</button></div>
 <div class="grid" id="cD"></div>
+<h2>Black-swan safety</h2>
+<div class="per" id="sD"></div>
 <h2>Day breakout today (Europe)</h2>
 <div class="scroll"><table id="bD"></table></div>
 <h2>Open day trades</h2>
@@ -127,7 +129,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <details><summary>Latest full scan (every 5 minutes)</summary><pre id="scan"></pre></details>
 </section>
 
-<p class="sub" style="font-size:14px;margin-top:30px">Demo account only. Updates come from the GitHub watcher about once a minute; it refreshes every minute, and instantly when a trade opens or closes.</p>
+<p class="sub" style="font-size:14px;margin-top:30px">Demo account only. Updates come from the GitHub watcher about once a minute; prices and signals refresh every minute and instantly on a trade; the trade lists and calendar every 5 minutes.</p>
 </main>
 <script>
 {
@@ -137,14 +139,14 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const gbp=v=>v==null||v===""||isNaN(+v)?"–":(+v<0?"−£":"£")+Math.abs(+v).toFixed(2);
 const cls=v=>+v>0?"up":+v<0?"down":"";
 const LIVE="https://ntfy.sh/tradebot-live-bcb4eb2e2880";
-let next=60,last=null,D=null;
+let next=300,last=null,D=null;
 
 function spark(a){
   if(!a||a.length<2)return '<div class="empty">Building the price chart…</div>';
   const w=600,h=110,lo=Math.min(...a),hi=Math.max(...a),r=hi-lo||1;
   const pts=a.map((v,i)=>(i/(a.length-1)*w).toFixed(1)+","+(h-6-(v-lo)/r*(h-12)).toFixed(1)).join(" ");
   const c=a[a.length-1]>=a[0]?"#5ee0a0":"#ff5c8a";
-  return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Last hour, 1-minute prices"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+  return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Last 30 minutes, 1-minute prices"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function gauge(label,val,lo,hi,txt){
   const p=val==null?null:Math.max(0,Math.min(100,val));
@@ -210,6 +212,11 @@ function render(d){
     [gbp(used),"Held as margin now · free "+gbp(d.bankroll-used)],
     [dOpen.length+"","Open trades"],
     [d.scale.toFixed(2)+"×","Bet size vs IG minimum"]]);
+  const sf=d.safety||{};
+  $("sD").innerHTML=[[gbp(sf.open_risk),"Most all open trades can lose (if every stop is hit) · cap "+gbp(sf.risk_cap)],
+    [gbp(Math.max(0,(sf.loss_limit||0)+Math.min(0,T.day.gbp))),"Left before today's loss limit ("+gbp(sf.loss_limit)+")"],
+    [sf.guaranteed?"On":"Off","Guaranteed stops: a gap can't take the loss past the stop"]]
+    .map(([b,t])=>`<div><b>${b}</b><span>${esc(t)}</span></div>`).join("");
   table($("bD"),["Market","8am","Buy above","Sell below","Now"],
     dm.map(([n,m])=>`<tr><td>${esc(n)}</td><td>${esc(m.open)}</td><td>${esc(m.up)}</td><td>${esc(m.dn)}</td><td>${esc(m.dealId&&!m.closed?m.dir+" from "+m.entry:m.closed?"Closed":m.traded?"Done":"Waiting")}</td></tr>`),
     (d.day&&d.day.date)?"No levels set today.":"Levels are set just after 8am UK on weekdays.");
@@ -268,7 +275,7 @@ async function load(){
     if(!D||new Date(full.updated_utc)>=new Date(D.updated_utc))D=full;else{D.trades_main=full.trades_main;D.trades_scalp=full.trades_scalp;D.trades_day=full.trades_day;D.scan=full.scan;D.day=full.day;}
     render(D);$("err").style.display="none";
   }catch(e){$("err").textContent=e.message;$("err").style.display="block";}
-  next=60;
+  next=300;
 }
 setInterval(()=>{next--;$("cd").textContent=last?"Updated "+Math.max(0,Math.round((Date.now()-last)/1000))+"s ago":"";if(next<=0)load();
   if(last){const a=(Date.now()-last)/1000;$("dot").className="dot"+(a<240?" on":"");}},1000);
@@ -276,6 +283,7 @@ function quick(q){
   if(!q||!q.quick)return;
   if(D&&new Date(q.updated_utc)<new Date(D.updated_utc))return;
   const keep=D?{trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
+  for(const v of Object.values(q.scalp_live||{}))if(v.mz&&!v.mins)v.mins=[v.mz[0],...v.mz.slice(1).map(x=>v.mz[0]+x/10)];
   const log=D&&D.log?[...new Set([...D.log,...q.log])].slice(-60):q.log;
   D={...keep,...q,log};render(D);
 }

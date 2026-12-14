@@ -183,9 +183,14 @@ def check(ig, st, dry):
               % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, "UP" if side == "BUY" else "DOWN", side, stake, mid, stop_d,
                  sn["offer"] - sn["bid"]))
         m["traded"] = True
+        stop_d = max(stop_d, 1.0, round(sn.get("min_gstop", 0) * 1.05, 1) if bb.cfg()["GUARANTEED_STOPS"] else 0)
+        why = bb.safety_block(stake * stop_d)
+        if why:
+            print("  skipped: %s" % why)
+            continue
         if dry:
             continue
-        res = ig.open(bb.Order(), side, stop_d=max(stop_d, 1.0), epic=m["epic"], stake=stake)
+        res = bb.open_guarded(ig, side, stop_d, m["epic"], stake, sn)
         if res.get("dealStatus") != "ACCEPTED":
             print("  IG rejected it: %s" % res.get("reason", res))
             continue
