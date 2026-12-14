@@ -1,0 +1,26 @@
+Testing 503 shares from Wikipedia's current US 500 list.
+  downloaded 100 of 503
+  downloaded 200 of 503
+  downloaded 300 of 503
+  downloaded 400 of 503
+  downloaded 500 of 503
+  downloaded 503 of 503
+
+=== RSI(2) dip-buy on 499 US shares (2008-10-23 to 2026-12-10) ===
+  Trades:               61450  (about 13.5 a day, 3389 a year)
+  Win rate:             64%
+  Profit per trade:     +0.001R after costs  (+0.016R without funding)
+  Worst trade:          -61.2R
+  Made money in both halves of the data: no
+  Open at the same time: 47 on average, 311 at the most
+  Busiest day:          195 new trades on 2016-09-12
+  R made each year: 2008 +1, 2009 +286, 2010 +228, 2011 -71, 2012 +119, 2013 +340, 2014 -78, 2015 -141, 2016 -5, 2017 +90, 2018 -565, 2019 +75, 2020 -186, 2021 +254, 2022 -295, 2023 -23, 2024 -40, 2025 +87, 2026 -35
+
+  At £10 risked per trade: £410.21 in total, about £22.63 a year.
+
+VERDICT
+  FAIL: not profitable after costs in both halves (+0.001R a trade).
+
+  Risk warning: up to 311 trades can be open at once, mostly in market sell-offs when shares fall together.
+  Risk per trade must be small enough that 311 losers at once is survivable: e.g. 0.2% of the account.
+  Uses today's US 500 members (firms that collapsed are missing), so this is an upper estimate.
