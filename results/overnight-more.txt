@@ -12,47 +12,98 @@
   Spain 35 (from 1994)                           7136    55%    +3.41   3.99  +2.49 /  +4.06
   Netherlands (from 1994)                        8392    56%    +3.80   4.45  +4.43 /  +3.16
   Switzerland (from 1994)                        8139    55%    +1.89   2.91  +3.10 /  +0.71
+  (US futures, metals and oil close 10-11pm UK every night, so those are bought at 11pm)
 
 === 2. 24-HOUR MARKETS: buy 10pm UK (just after the funding cut-off), sell next day (AFTER costs, 2 years) ===
   Market / sell time                           Nights   Win%       bp      t Halves
+  US 500, sell 1am UK (Tokyo opens)               476    43%    -1.40  -1.41 no
+  US 500, sell 7am UK (Europe opens)              466    47%    -1.86  -1.12 no
+  US 500, sell 9am UK                             466    50%    -0.27  -0.15 no
+  US 500, sell 1pm UK                             467    51%    -1.03  -0.45 no
+  US 500, sell 2pm UK (before US open)            469    52%    -1.15  -0.46 no
 
+  Nasdaq, sell 1am UK (Tokyo opens)               476    44%    -1.47  -1.06 no
+  Nasdaq, sell 7am UK (Europe opens)              466    50%    -1.91  -0.79 no
+  Nasdaq, sell 9am UK                             466    52%    +0.85   0.32 no
+  Nasdaq, sell 1pm UK                             467    51%    -1.90  -0.59 no
+  Nasdaq, sell 2pm UK (before US open)            469    53%    -1.79  -0.49 no
 
+  Wall St, sell 1am UK (Tokyo opens)              476    41%    -1.95  -2.40 no
+  Wall St, sell 7am UK (Europe opens)             466    45%    -2.22  -1.61 no
+  Wall St, sell 9am UK                            466    49%    -1.24  -0.75 no
+  Wall St, sell 1pm UK                            467    48%    -2.57  -1.16 no
+  Wall St, sell 2pm UK (before US open)           469    50%    -2.02  -0.82 no
 
+  Russell, sell 1am UK (Tokyo opens)              476    38%    -3.43  -2.68 no
+  Russell, sell 7am UK (Europe opens)             466    45%    -3.68  -1.62 no
+  Russell, sell 9am UK                            465    49%    -1.53  -0.56 no
+  Russell, sell 1pm UK                            467    50%    -1.02  -0.31 no
+  Russell, sell 2pm UK (before US open)           470    51%    -1.53  -0.40 no
 
+  Gold, sell 1am UK (Tokyo opens)                 475    47%    +1.30   0.80 no
+  Gold, sell 7am UK (Europe opens)                466    48%    +0.06   0.02 no
+  Gold, sell 9am UK                               466    53%    +5.03   1.26 YES
+  Gold, sell 1pm UK                               467    57%    +5.09   1.05 YES
+  Gold, sell 2pm UK (before US open)              470    56%    +5.17   0.99 YES
 
+  Silver, sell 1am UK (Tokyo opens)               474    42%    -3.62  -1.30 no
+  Silver, sell 7am UK (Europe opens)              465    48%    -9.66  -1.28 no
+  Silver, sell 9am UK                             465    51%    -0.40  -0.05 no
+  Silver, sell 1pm UK                             466    50%    -3.14  -0.31 no
+  Silver, sell 2pm UK (before US open)            469    52%    -2.39  -0.22 no
 
+  Oil, sell 1am UK (Tokyo opens)                  458    34%   -10.91  -3.14 no
+  Oil, sell 7am UK (Europe opens)                 449    43%    -9.88  -1.78 no
+  Oil, sell 9am UK                                450    43%   -13.76  -2.08 no
+  Oil, sell 1pm UK                                454    50%   -10.89  -1.18 no
+  Oil, sell 2pm UK (before US open)               457    50%    -8.59  -0.87 no
 
-  EUR/USD, sell 7am UK (Europe opens)             579    44%    -1.39  -1.80 no
-  EUR/USD, sell 9am UK                            577    46%    -0.81  -0.87 no
-  EUR/USD, sell 1pm UK                            577    46%    -1.96  -1.65 no
-  EUR/USD, sell 2pm UK (before US open)           577    45%    -1.06  -0.77 no
+  Japan 225, sell 1am UK (Tokyo opens)            471    44%    -3.94  -1.52 no
+  Japan 225, sell 7am UK (Europe opens)           461    49%    -5.07  -1.01 no
+  Japan 225, sell 9am UK                          460    48%    -3.29  -0.62 no
+  Japan 225, sell 1pm UK                          462    48%    -6.11  -1.03 no
+  Japan 225, sell 2pm UK (before US open)         465    48%    -5.41  -0.87 no
 
-  GBP/USD, sell 7am UK (Europe opens)             579    41%    -3.21  -4.34 no
-  GBP/USD, sell 9am UK                            577    46%    -3.20  -3.35 no
-  GBP/USD, sell 1pm UK                            577    45%    -3.43  -2.81 no
-  GBP/USD, sell 2pm UK (before US open)           577    44%    -2.95  -2.16 no
+  EUR/USD, sell 1am UK (Tokyo opens)              581    50%    -0.62  -1.36 no
+  EUR/USD, sell 7am UK (Europe opens)             580    44%    -1.35  -1.76 no
+  EUR/USD, sell 9am UK                            578    46%    -0.80  -0.87 no
+  EUR/USD, sell 1pm UK                            579    46%    -1.94  -1.64 no
+  EUR/USD, sell 2pm UK (before US open)           579    46%    -0.97  -0.70 no
 
-  USD/JPY, sell 7am UK (Europe opens)             579    53%    -0.09  -0.07 no
-  USD/JPY, sell 9am UK                            576    53%    +0.26   0.17 no
-  USD/JPY, sell 1pm UK                            577    54%    +0.74   0.40 no
-  USD/JPY, sell 2pm UK (before US open)           577    54%    -0.61  -0.30 no
+  GBP/USD, sell 1am UK (Tokyo opens)              581    39%    -2.04  -5.24 no
+  GBP/USD, sell 7am UK (Europe opens)             580    41%    -3.13  -4.23 no
+  GBP/USD, sell 9am UK                            578    46%    -3.13  -3.29 no
+  GBP/USD, sell 1pm UK                            579    45%    -3.34  -2.74 no
+  GBP/USD, sell 2pm UK (before US open)           579    44%    -2.80  -2.05 no
 
-  AUD/USD, sell 7am UK (Europe opens)             581    45%    -2.79  -2.19 no
-  AUD/USD, sell 9am UK                            581    46%    -2.33  -1.71 no
-  AUD/USD, sell 1pm UK                            581    45%    -3.97  -2.43 no
-  AUD/USD, sell 2pm UK (before US open)           581    48%    -2.98  -1.63 no
+  USD/JPY, sell 1am UK (Tokyo opens)              580    47%    -0.75  -1.12 no
+  USD/JPY, sell 7am UK (Europe opens)             580    53%    -0.11  -0.08 no
+  USD/JPY, sell 9am UK                            577    53%    +0.26   0.17 no
+  USD/JPY, sell 1pm UK                            579    54%    +0.72   0.40 no
+  USD/JPY, sell 2pm UK (before US open)           579    54%    -0.67  -0.33 no
 
-  Bitcoin, sell 7am UK (Europe opens)             415    31%   -51.37  -8.49 no
-  Bitcoin, sell 9am UK                            415    34%   -51.80  -7.32 no
-  Bitcoin, sell 1pm UK                            415    35%   -50.67  -5.94 no
-  Bitcoin, sell 2pm UK (before US open)           415    36%   -54.10  -6.05 no
+  AUD/USD, sell 1am UK (Tokyo opens)              582    41%    -1.85  -3.08 no
+  AUD/USD, sell 7am UK (Europe opens)             582    45%    -2.70  -2.12 no
+  AUD/USD, sell 9am UK                            582    46%    -2.24  -1.64 no
+  AUD/USD, sell 1pm UK                            583    46%    -3.89  -2.38 no
+  AUD/USD, sell 2pm UK (before US open)           583    48%    -2.80  -1.54 no
 
+  Bitcoin, sell 1am UK (Tokyo opens)              416    19%   -44.04 -12.36 no
+  Bitcoin, sell 7am UK (Europe opens)             415    31%   -51.38  -8.50 no
+  Bitcoin, sell 9am UK                            415    34%   -51.81  -7.32 no
+  Bitcoin, sell 1pm UK                            415    35%   -50.69  -5.94 no
+  Bitcoin, sell 2pm UK (before US open)           415    36%   -54.17  -6.06 no
+
+  Best after costs (profitable in both years):
+    Gold               sell 9am UK                      +5.03bp a night  t=1.3
+    Gold               sell 1pm UK                      +5.09bp a night  t=1.1
+    Gold               sell 2pm UK (before US open)     +5.17bp a night  t=1.0
 
 === 3. BETTER NIGHTS (US 500 close to next open). Chosen on 1994-2015, judged on 2016-now (bp, before costs) ===
   Filter                                       Nights   Win%       bp      t   (1994-2015 bp -> 2016-now)
   Every night                                    2752    57%    +3.90   2.83   (+4.03 -> +3.90)
   After a down day                               1232    59%    +5.88   2.57   (+6.27 -> +5.88)
-  Closed near the day's low                       598    60%    +7.96   2.45   (+5.33 -> +7.96)
+  Closed near the day's low                       598    60%    +7.96   2.45   (+5.31 -> +7.96)
   Fear high (VIX above its 20-day average)       1143    58%    +3.83   1.41   (+6.37 -> +3.83)
   Not Friday night                               2200    57%    +4.39   3.09   (+3.72 -> +4.39)
   Turn of month (last 2 / first 3 days)           668    56%    +3.18   1.29   (+6.08 -> +3.18)
