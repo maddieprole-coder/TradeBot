@@ -1,18 +1,3 @@
 {
- "open": {
-  "US 500|1m": {
-   "dealId": "DIAAAAY3326MJA3",
-   "dir": "SELL",
-   "entry": 7021.67,
-   "hold_s": 180.0,
-   "limit": 7016.67,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7026.67,
-   "strategy": "1-min momentum",
-   "time": "17:17",
-   "ts": 1797268631.4079611
-  }
- }
+ "open": {}
 }
