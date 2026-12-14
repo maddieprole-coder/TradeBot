@@ -1,28 +1,28 @@
-SCAN - UK time Mon 14 Dec 15:34:20 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Mon 14 Dec 15:39:21 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
-MONEY IN USE NOW: £77.65 held as margin on open trades (all bots), free £22.35
+MONEY IN USE NOW: £90.78 held as margin on open trades (all bots), free £9.22
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         +0.60% today  up today - no trade
-  US Tech 100    +1.04% today  up today - no trade
+  US 500         +0.56% today  up today - no trade
+  US Tech 100    +1.00% today  up today - no trade
   Russell 2000   +0.49% today  up today - no trade
-  Gold           -1.36% today  would BUY tonight (but skipped: IG's minimum bet needs £184 margin - too big for the bankroll)
-  EUR/GBP        +0.13% today  up today - no trade
-  USD/CAD        +0.34% today  up today - no trade
-  EUR/JPY        +0.00% today  up today - no trade
+  Gold           -1.41% today  would BUY tonight (but skipped: IG's minimum bet needs £184 margin - too big for the bankroll)
+  EUR/GBP        +0.09% today  up today - no trade
+  USD/CAD        +0.36% today  up today - no trade
+  EUR/JPY        -0.04% today  would BUY tonight  [£0.04/pt]
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
 
-SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £101.32
+SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £100.97
   Stochastic 20/80     2 trades, 100% wins, total £0.68
   RSI 30/70            1 trades, 100% wins, total £0.69
-  1-min momentum       2 trades,  50% wins, total -£0.05
-  open: 1-min momentum EU Stocks 50 SELL at 6092.18 since 15:34
-  open: 1-min momentum EUR/USD BUY at 10750.8 since 15:34
-  open: 1-min momentum France 40 SELL at 8235.4 since 15:34
-  open: 1-min momentum US 500 SELL at 7105.09 since 15:34
-  open: 1-min momentum US Tech 100 SELL at 26574.2 since 15:34
+  1-min momentum       7 trades,  43% wins, total -£0.40
+  open: Stochastic 20/80 EUR/USD BUY at 10748.9 since 15:35
+  open: 1-min momentum France 40 BUY at 8241.5 since 15:39
+  open: Stochastic 20/80 GBP/USD BUY at 12863.5 since 15:35
+  open: 1-min momentum GBP/USD BUY at 12864.2 since 15:38
+  open: 1-min momentum US 500 SELL at 7102.37 since 15:38
 
 EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
