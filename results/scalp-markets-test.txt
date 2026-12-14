@@ -1,0 +1,113 @@
+SCALP MARKETS TEST - scalp.py's exact rules on all the intraday history Yahoo offers, AFTER IG's spread
+bp = basis points of the price (1bp = 0.01%). t = how sure (|t| over 2 = probably real, not luck). Made 2026-12-14 20:24 UTC
+
+US 500 (ES=F, spread 0.71bp)  data: 10802 five-minute bars from 2026-10-18, 26262 one-minute bars from 2026-11-16
+   RSI 30/70            40 trades  win  50%  avg  -1.17bp  t=-0.45  1st half  -0.44  2nd half  -1.90  per £100 of exposure: -0.01 a trade
+   Stochastic 20/80    156 trades  win  51%  avg  -0.63bp  t=-0.53  1st half  -1.80  2nd half  +0.54  per £100 of exposure: -0.01 a trade
+   1-min momentum      683 trades  win  40%  avg  -1.00bp  t=-2.76  1st half  -1.09  2nd half  -0.90  per £100 of exposure: -0.01 a trade
+   ALL THREE           879 trades  win  42%  avg  -0.94bp  t=-2.53  1st half  -0.75  2nd half  -1.13  per £100 of exposure: -0.01 a trade
+
+US Tech 100 (NQ=F, spread 0.46bp)  data: 10800 five-minute bars from 2026-10-18, 26262 one-minute bars from 2026-11-16
+   RSI 30/70            41 trades  win  51%  avg  +0.32bp  t=+0.10  1st half  +4.82  2nd half  -3.96  per £100 of exposure: +0.00 a trade
+   Stochastic 20/80    154 trades  win  53%  avg  +0.45bp  t=+0.25  1st half  +1.10  2nd half  -0.20  per £100 of exposure: +0.00 a trade
+   1-min momentum      689 trades  win  45%  avg  -0.61bp  t=-1.26  1st half  -0.49  2nd half  -0.72  per £100 of exposure: -0.01 a trade
+   ALL THREE           884 trades  win  47%  avg  -0.38bp  t=-0.74  1st half  +0.34  2nd half  -1.09  per £100 of exposure: -0.00 a trade
+
+Wall Street (YM=F, spread 0.50bp)  data: 10823 five-minute bars from 2026-10-18, 26136 one-minute bars from 2026-11-16
+   RSI 30/70            50 trades  win  38%  avg  -3.19bp  t=-1.72  1st half  -1.84  2nd half  -4.55  per £100 of exposure: -0.03 a trade
+   Stochastic 20/80    143 trades  win  47%  avg  -0.79bp  t=-0.81  1st half  -1.84  2nd half  +0.25  per £100 of exposure: -0.01 a trade
+   1-min momentum      669 trades  win  45%  avg  -0.46bp  t=-1.56  1st half  -0.11  2nd half  -0.81  per £100 of exposure: -0.00 a trade
+   ALL THREE           862 trades  win  45%  avg  -0.67bp  t=-2.23  1st half  -0.42  2nd half  -0.93  per £100 of exposure: -0.01 a trade
+
+Russell 2000 (RTY=F, spread 1.13bp)  data: 10794 five-minute bars from 2026-10-18, 26002 one-minute bars from 2026-11-16
+   RSI 30/70            52 trades  win  42%  avg  -2.79bp  t=-1.25  1st half  -0.84  2nd half  -4.74  per £100 of exposure: -0.03 a trade
+   Stochastic 20/80    154 trades  win  45%  avg  -1.77bp  t=-1.43  1st half  -1.54  2nd half  -2.00  per £100 of exposure: -0.02 a trade
+   1-min momentum      653 trades  win  44%  avg  -0.84bp  t=-2.35  1st half  -0.81  2nd half  -0.87  per £100 of exposure: -0.01 a trade
+   ALL THREE           859 trades  win  44%  avg  -1.13bp  t=-2.98  1st half  -1.09  2nd half  -1.16  per £100 of exposure: -0.01 a trade
+
+Germany 40 (^GDAXI, spread 0.59bp)  data: 4182 five-minute bars from 2026-10-19, 10669 one-minute bars from 2026-11-16
+   RSI 30/70            75 trades  win  47%  avg  -1.84bp  t=-1.60  1st half  -1.22  2nd half  -2.44  per £100 of exposure: -0.02 a trade
+   Stochastic 20/80    250 trades  win  45%  avg  -1.44bp  t=-2.50  1st half  -1.99  2nd half  -0.90  per £100 of exposure: -0.01 a trade
+   1-min momentum     1058 trades  win  49%  avg  -0.23bp  t=-1.66  1st half  -0.60  2nd half  +0.15  per £100 of exposure: -0.00 a trade
+   ALL THREE          1383 trades  win  48%  avg  -0.53bp  t=-3.31  1st half  -1.01  2nd half  -0.06  per £100 of exposure: -0.01 a trade
+
+France 40 (^FCHI, spread 1.46bp)  data: 4180 five-minute bars from 2026-10-19, 10706 one-minute bars from 2026-11-16
+   RSI 30/70            64 trades  win  41%  avg  -2.79bp  t=-2.64  1st half  -2.90  2nd half  -2.69  per £100 of exposure: -0.03 a trade
+   Stochastic 20/80    247 trades  win  48%  avg  -1.80bp  t=-3.84  1st half  -1.45  2nd half  -2.15  per £100 of exposure: -0.02 a trade
+   1-min momentum     1045 trades  win  38%  avg  -1.09bp  t=-10.73  1st half  -1.29  2nd half  -0.89  per £100 of exposure: -0.01 a trade
+   ALL THREE          1356 trades  win  40%  avg  -1.30bp  t=-10.25  1st half  -1.56  2nd half  -1.04  per £100 of exposure: -0.01 a trade
+
+EU Stocks 50 (^STOXX50E, spread 2.46bp)  data: 4182 five-minute bars from 2026-10-19, 10710 one-minute bars from 2026-11-16
+   RSI 30/70            72 trades  win  42%  avg  -3.15bp  t=-2.82  1st half  -2.93  2nd half  -3.37  per £100 of exposure: -0.03 a trade
+   Stochastic 20/80    238 trades  win  43%  avg  -3.34bp  t=-5.69  1st half  -3.32  2nd half  -3.36  per £100 of exposure: -0.03 a trade
+   1-min momentum     1013 trades  win  32%  avg  -2.21bp  t=-16.25  1st half  -2.38  2nd half  -2.04  per £100 of exposure: -0.02 a trade
+   ALL THREE          1323 trades  win  34%  avg  -2.46bp  t=-15.33  1st half  -2.70  2nd half  -2.23  per £100 of exposure: -0.02 a trade
+
+FTSE 100 (^FTSE, spread 0.93bp)  data: 4182 five-minute bars from 2026-10-19, 10710 one-minute bars from 2026-11-16
+   RSI 30/70            80 trades  win  52%  avg  -0.54bp  t=-0.67  1st half  +0.02  2nd half  -1.10  per £100 of exposure: -0.01 a trade
+   Stochastic 20/80    231 trades  win  51%  avg  -0.72bp  t=-1.68  1st half  -0.93  2nd half  -0.51  per £100 of exposure: -0.01 a trade
+   1-min momentum     1032 trades  win  47%  avg  -0.37bp  t=-3.67  1st half  -0.34  2nd half  -0.39  per £100 of exposure: -0.00 a trade
+   ALL THREE          1343 trades  win  48%  avg  -0.44bp  t=-3.74  1st half  -0.43  2nd half  -0.44  per £100 of exposure: -0.00 a trade
+
+Gold (futures) (GC=F, spread 2.17bp)  data: 10829 five-minute bars from 2026-10-18, 26382 one-minute bars from 2026-11-16
+   RSI 30/70            65 trades  win  54%  avg  -0.42bp  t=-0.17  1st half  +0.33  2nd half  -1.15  per £100 of exposure: -0.00 a trade
+   Stochastic 20/80    181 trades  win  47%  avg  -2.67bp  t=-2.68  1st half  -3.19  2nd half  -2.16  per £100 of exposure: -0.03 a trade
+   1-min momentum      778 trades  win  39%  avg  -1.92bp  t=-5.47  1st half  -2.05  2nd half  -1.78  per £100 of exposure: -0.02 a trade
+   ALL THREE          1024 trades  win  41%  avg  -1.95bp  t=-5.52  1st half  -2.17  2nd half  -1.74  per £100 of exposure: -0.02 a trade
+
+EUR/USD (EURUSD=X, spread 0.65bp)  data: 11630 five-minute bars from 2026-10-16, 29595 one-minute bars from 2026-11-16
+   RSI 30/70            75 trades  win  44%  avg  -0.97bp  t=-2.63  1st half  -0.37  2nd half  -1.57  per £100 of exposure: -0.01 a trade
+   Stochastic 20/80    278 trades  win  49%  avg  -0.58bp  t=-3.43  1st half  -0.62  2nd half  -0.54  per £100 of exposure: -0.01 a trade
+   1-min momentum        0 trades
+   ALL THREE           353 trades  win  48%  avg  -0.66bp  t=-4.29  1st half  -0.61  2nd half  -0.72  per £100 of exposure: -0.01 a trade
+
+GBP/USD (GBPUSD=X, spread 0.90bp)  data: 11633 five-minute bars from 2026-10-16, 29592 one-minute bars from 2026-11-16
+   RSI 30/70            68 trades  win  37%  avg  -1.63bp  t=-4.52  1st half  -1.71  2nd half  -1.54  per £100 of exposure: -0.02 a trade
+   Stochastic 20/80    288 trades  win  48%  avg  -0.85bp  t=-5.11  1st half  -0.96  2nd half  -0.74  per £100 of exposure: -0.01 a trade
+   1-min momentum        0 trades
+   ALL THREE           356 trades  win  46%  avg  -1.00bp  t=-6.57  1st half  -1.01  2nd half  -0.99  per £100 of exposure: -0.01 a trade
+
+USD/JPY (JPY=X, spread 0.50bp)  data: 11580 five-minute bars from 2026-10-16, 29489 one-minute bars from 2026-11-16
+   RSI 30/70            74 trades  win  47%  avg  -0.57bp  t=-1.51  1st half  -0.26  2nd half  -0.89  per £100 of exposure: -0.01 a trade
+   Stochastic 20/80    197 trades  win  48%  avg  -0.32bp  t=-1.32  1st half  -0.30  2nd half  -0.34  per £100 of exposure: -0.00 a trade
+   1-min momentum      904 trades  win  34%  avg  -0.59bp  t=-10.17  1st half  -0.62  2nd half  -0.57  per £100 of exposure: -0.01 a trade
+   ALL THREE          1175 trades  win  37%  avg  -0.54bp  t=-8.35  1st half  -0.49  2nd half  -0.60  per £100 of exposure: -0.01 a trade
+
+Oil - US Crude (CL=F, spread 5.00bp)  data: 10829 five-minute bars from 2026-10-18, 26229 one-minute bars from 2026-11-16
+   RSI 30/70            56 trades  win  45%  avg  -6.31bp  t=-1.62  1st half  -7.18  2nd half  -5.44  per £100 of exposure: -0.06 a trade
+   Stochastic 20/80    145 trades  win  43%  avg  -7.23bp  t=-3.24  1st half  -9.91  2nd half  -4.59  per £100 of exposure: -0.07 a trade
+   1-min momentum      614 trades  win  35%  avg  -4.33bp  t=-8.30  1st half  -4.34  2nd half  -4.33  per £100 of exposure: -0.04 a trade
+   ALL THREE           815 trades  win  37%  avg  -4.98bp  t=-8.02  1st half  -5.98  2nd half  -3.99  per £100 of exposure: -0.05 a trade
+
+Oil - Brent (BZ=F, spread 5.00bp)  data: 10390 five-minute bars from 2026-10-18, 19485 one-minute bars from 2026-11-16
+   RSI 30/70           107 trades  win  49%  avg  -4.54bp  t=-1.88  1st half  -5.47  2nd half  -3.64  per £100 of exposure: -0.05 a trade
+   Stochastic 20/80    289 trades  win  44%  avg  -5.55bp  t=-4.17  1st half  -5.71  2nd half  -5.40  per £100 of exposure: -0.06 a trade
+   1-min momentum     1051 trades  win  36%  avg  -4.46bp  t=-13.68  1st half  -4.83  2nd half  -4.10  per £100 of exposure: -0.04 a trade
+   ALL THREE          1447 trades  win  38%  avg  -4.69bp  t=-11.76  1st half  -5.42  2nd half  -3.96  per £100 of exposure: -0.05 a trade
+
+Natural Gas (NG=F, spread 25.00bp)  data: 10807 five-minute bars from 2026-10-18, 25079 one-minute bars from 2026-11-16
+   RSI 30/70            39 trades  win  26%  avg -25.15bp  t=-3.70  1st half -15.39  2nd half -34.42  per £100 of exposure: -0.25 a trade
+   Stochastic 20/80    137 trades  win  39%  avg -18.55bp  t=-4.49  1st half -11.06  2nd half -25.93  per £100 of exposure: -0.19 a trade
+   1-min momentum      585 trades  win  12%  avg -24.75bp  t=-25.54  1st half -24.57  2nd half -24.92  per £100 of exposure: -0.25 a trade
+   ALL THREE           761 trades  win  17%  avg -23.65bp  t=-21.28  1st half -22.39  2nd half -24.91  per £100 of exposure: -0.24 a trade
+
+
+VERDICT - market + strategy pairs that made money after costs in BOTH halves of the data, with 30+ trades:
+   none
+
+LOSERS (avg below zero):
+   Natural Gas      1-min momentum    avg -24.75bp t=-25.54 (585 trades)
+   EU Stocks 50     1-min momentum    avg -2.21bp t=-16.25 (1013 trades)
+   Oil - Brent      1-min momentum    avg -4.46bp t=-13.68 (1051 trades)
+   France 40        1-min momentum    avg -1.09bp t=-10.73 (1045 trades)
+   USD/JPY          1-min momentum    avg -0.59bp t=-10.17 (904 trades)
+   Oil - US Crude   1-min momentum    avg -4.33bp t=-8.30 (614 trades)
+   EU Stocks 50     Stochastic 20/80  avg -3.34bp t=-5.69 (238 trades)
+   Gold (futures)   1-min momentum    avg -1.92bp t=-5.47 (778 trades)
+   GBP/USD          Stochastic 20/80  avg -0.85bp t=-5.11 (288 trades)
+   GBP/USD          RSI 30/70         avg -1.63bp t=-4.52 (68 trades)
+   Natural Gas      Stochastic 20/80  avg -18.55bp t=-4.49 (137 trades)
+   Oil - Brent      Stochastic 20/80  avg -5.55bp t=-4.17 (289 trades)
+   France 40        Stochastic 20/80  avg -1.80bp t=-3.84 (247 trades)
+   Natural Gas      RSI 30/70         avg -25.15bp t=-3.70 (39 trades)
+   FTSE 100         1-min momentum    avg -0.37bp t=-3.67 (1032 trades)
