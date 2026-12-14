@@ -47,6 +47,11 @@ pre{background:#071a2e;border-radius:10px;padding:12px;font:13px/1.45 ui-monospa
 details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 .err{background:var(--pink);color:#0a2540;padding:10px 14px;border-radius:8px;margin-top:14px;display:none}
 .empty{color:var(--dim);padding:12px}
+.tabs{display:flex;gap:8px;margin:24px 0 4px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.tabs button{flex:1;min-height:48px;border:0;border-radius:10px;background:var(--card);color:var(--dim);font:600 17px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--sky);color:#0a2540}
+.tabs button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -54,29 +59,50 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <h1>TradeBot is <span id="state">connecting…</span></h1>
 <div class="sub"><span><span class="dot" id="dot"></span><span id="upd">Waiting for the first update</span></span><span id="cd"></span><span id="until"></span></div>
 <div class="err" id="err"></div>
-<div class="kpis" id="kpis"></div>
-
-<h2>What the scalper is watching right now</h2>
-<div class="mk" id="mk"><div class="empty">The scalpers start at 08:00 UK on weekdays.</div></div>
-
-<h2>Open trades</h2>
-<div class="scroll"><table id="open"></table></div>
-
-<h2>Live activity</h2>
-<pre id="log">…</pre>
-
-<h2>Last 30 trades (all bots)</h2>
-<div class="scroll"><table id="trades"></table></div>
-
-<h2>The plan for each day (UK time)</h2>
-<div class="plan">
-<div><b>08:00–13:30 · Day breakout</b>Germany 40, France 40, EU Stocks 50: buys or sells if the price stretches far from 8am. Shuts at 16:00.</div>
-<div><b>08:00–20:45 · Scalping</b>Each market in its busy hours: Europe and FTSE 08:10–16:15, EUR/USD and GBP/USD 08:00–17:00, Gold 13:30–20:00, US 14:40–20:45. RSI, stochastic and 1-minute momentum; trades last 3 to 20 minutes.</div>
-<div><b>23:00 · Overnight basket</b>Sun–Thu: buys markets that fell that day. Sells at 14:00–16:00 the next day.</div>
-<div><b>Expiry Friday</b>Third Friday of the month: sells Europe at 8am and the US at 9:30 New York; closes at the end of the day.</div>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-scalp" aria-selected="true" aria-controls="scalp">Scalping</button>
+<button role="tab" id="t-day" aria-selected="false" aria-controls="day">Day trading</button>
 </div>
 
+<section id="scalp" role="tabpanel" aria-labelledby="t-scalp">
+<div class="kpis" id="kS"></div>
+<h2>What the scalper is watching right now</h2>
+<div class="mk" id="mk"><div class="empty">The scalpers start at 08:00 UK on weekdays.</div></div>
+<h2>Open scalp trades</h2>
+<div class="scroll"><table id="oS"></table></div>
+<h2>Scalp activity</h2>
+<pre id="lS">…</pre>
+<h2>Last 30 scalp trades</h2>
+<div class="scroll"><table id="rS"></table></div>
+<h2>How the scalper works</h2>
+<div class="plan">
+<div><b>Markets and hours (UK)</b>Germany 40, France 40, EU Stocks 50, FTSE 100 08:10–16:15 · EUR/USD, GBP/USD 08:00–17:00 · US 500, US Tech 100 14:40–20:45. Gold is skipped while its smallest bet is too big for the pot.</div>
+<div><b>5-minute reversals</b>RSI crossing back out of 30/70 and stochastic turning below 20 or above 80. Target and stop the same size; out after 20 minutes.</div>
+<div><b>1-minute momentum</b>A minute that moves 1.5× its usual size and breaks the last 5 minutes' high or low. Out after 3 minutes.</div>
+<div><b>Its own £100 pot</b>Smallest IG bets only, kept apart from the day-trading money so it can't shrink those bets.</div>
+</div>
+</section>
+
+<section id="day" role="tabpanel" aria-labelledby="t-day" hidden>
+<div class="kpis" id="kD"></div>
+<h2>Day breakout today (Europe)</h2>
+<div class="scroll"><table id="bD"></table></div>
+<h2>Open day trades</h2>
+<div class="scroll"><table id="oD"></table></div>
+<h2>Day-trading activity</h2>
+<pre id="lD">…</pre>
+<h2>Last 30 day trades</h2>
+<div class="scroll"><table id="rD"></table></div>
+<h2>The plan (UK time)</h2>
+<div class="plan">
+<div><b>08:00–13:30 · Day breakout</b>Germany 40, France 40, EU Stocks 50: buys or sells the first time the price stretches far from its 8am level. Shuts at 16:00.</div>
+<div><b>23:00 · Overnight basket</b>Sun–Thu: buys markets that fell that day. Sells at 14:00–16:00 the next day.</div>
+<div><b>Expiry Friday</b>Third Friday of the month: sells Europe at 8am and the US at 9:30 New York; closes at the end of the day.</div>
+<div><b>Compounding</b>Bets grow with the main pot: at £200 they are twice IG's minimum. Pauses if the pot falls below £50.</div>
+</div>
 <details><summary>Latest full scan (every 5 minutes)</summary><pre id="scan"></pre></details>
+</section>
+
 <p class="sub" style="font-size:14px;margin-top:30px">Demo account only. Updates come from the GitHub watcher about once a minute; it refreshes every minute, and instantly when a trade opens or closes.</p>
 </main>
 <script>
@@ -117,28 +143,24 @@ function verdict(x){
 function table(el,head,rows,empty){
   el.innerHTML=rows.length?"<tr>"+head.map(h=>"<th>"+h+"</th>").join("")+"</tr>"+rows.join(""):`<tr><td class="empty">${empty}</td></tr>`;
 }
+function rows(list,empty){return list.length?list:[]}
 function render(d){
   last=new Date(d.updated_utc);
   const age=(Date.now()-last)/1000;
-  $("state").textContent=age<240?(d.paused?"paused (balance too low)":"running"):"not running right now";
+  $("state").textContent=age<240?(d.paused?"paused (pot too low)":"running"):"not running right now";
   $("dot").className="dot"+(age<240?" on":"");
   $("upd").textContent="Last update "+d.updated_uk+" UK";
   $("until").textContent=d.watcher_until_uk?"This watcher shift ends "+d.watcher_until_uk+" UK":"";
-  const all=[...d.trades_main.map(r=>({...r,bot:r.strategy,p:r.profit_gbp,day:(r.closed_uk||r.opened_uk||"").slice(0,10)})),
-             ...d.trades_scalp.map(r=>({...r,bot:"Scalp: "+r.strategy,p:r.profit_gbp,day:r.date_uk})),
-             ...d.trades_day.map(r=>({...r,bot:"Day breakout",p:r.profit_gbp,day:r.date_uk||(r.opened_uk||"").slice(0,10)}))];
-  const today=d.updated_utc.slice(0,10);
-  const tp=d.profit_today!=null?d.profit_today:all.filter(r=>r.day===today&&r.p!=="").reduce((a,r)=>a+(+r.p||0),0);
-  const used=[...d.open_main,...d.open_scalp].reduce((a,x)=>a+(+x.size||0)*(+x.level||+x.entry||0)*0.05,0);
-  $("kpis").innerHTML=[
-    [gbp(d.bankroll),"Main pot: overnight, day, expiry (started "+gbp(d.start_bankroll)+")"],
-    [gbp(d.scalp_pot),"Scalping pot (started £100)"],
-    [gbp((d.ig_account||{}).balance),"Real IG demo balance (includes all past trades)"],
-    [gbp(used),"Held as margin now · free "+gbp(d.bankroll-used)],
-    [`<span class="${cls(tp)}">${gbp(tp)}</span>`,"Profit today, all bots"+(d.trades_today!=null?" ("+d.trades_today+" trades)":"")],
-    [(d.open_main.length+d.open_scalp.length)+"","Open trades"],
-    [d.scale.toFixed(2)+"×","Bet size vs IG minimum"]
-  ].map(([b,s])=>`<div class="k"><b>${b}</b><span>${esc(s)}</span></div>`).join("");
+  const T=d.today||{scalp:{gbp:0,n:0},day:{gbp:0,n:0}};
+  const kp=(el,list)=>{$(el).innerHTML=list.map(([b,s])=>`<div class="k"><b>${b}</b><span>${esc(s)}</span></div>`).join("")};
+  const marg=list=>list.reduce((a,x)=>a+(+x.size||0)*(+x.level||+x.entry||0)*(+x.mf||0.05),0);
+  /* ---------- scalping ---------- */
+  const sc=d.trades_scalp||[], today=d.updated_utc.slice(0,10);
+  const st=sc.filter(r=>r.date_uk===today), wins=st.filter(r=>+r.profit_gbp>0).length;
+  kp("kS",[[gbp(d.scalp_pot),"Scalping pot (started £100)"],
+    [`<span class="${cls(T.scalp.gbp)}">${gbp(T.scalp.gbp)}</span>`,"Profit today ("+T.scalp.n+" trades)"],
+    [gbp(marg(d.open_scalp)),"Held as margin now"],
+    [d.open_scalp.length+"","Open scalp trades"]]);
   const mk=Object.entries(d.scalp_live||{});
   $("mk").innerHTML=mk.length?mk.map(([n,x])=>x.error?`<div class="m"><h3>${esc(n)}</h3><div class="empty">${esc(x.error)}</div></div>`:
    `<div class="m"><h3>${esc(n)} <small>${esc(x.mid)} · spread ${esc(x.spread)} · ${esc(x.t)}</small></h3>${spark(x.mins)}
@@ -146,16 +168,43 @@ function render(d){
     ${gauge("Stochastic (5-min)",x.stoch_k,20,80,x.stoch_k==null?"":"fast "+x.stoch_k+" / slow "+x.stoch_d)}
     <div class="g"><div class="row"><span>1-minute move vs usual</span><span>${x.mom_ratio==null?"warming up":x.mom_ratio+"× (needs 1.5×)"}</span></div>
     <div class="bar"><em style="width:${Math.min(100,(x.mom_ratio||0)/3*100)}%"></em><i style="left:50%"></i></div></div>
-    <div class="say">${verdict(x)}</div></div>`).join(""):'<div class="empty">No scalp data yet. The scalpers look at prices from 08:00 to 20:45 UK on weekdays.</div>';
-  const op=[...d.open_main.map(x=>[x.strategy,x.market,x.direction,x.size,x.level,x.opened]),
-            ...d.open_scalp.map(x=>["Scalp: "+x.strategy,x.market||"",x.dir,x.size,x.entry,x.time||""])];
-  table($("open"),["Strategy","Market","Side","£/pt","Entry","Opened"],op.map(r=>"<tr>"+r.map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No open trades.");
-  const rec=all.slice().sort((a,b)=>String(b.day+(b.exit_time||b.closed_uk||"")).localeCompare(a.day+(a.exit_time||a.closed_uk||""))).slice(0,30);
-  table($("trades"),["Day","Bot","Market","Side","£/pt","Points","Profit","How it closed"],
-    rec.map(r=>`<tr><td>${esc(r.day)}</td><td>${esc(r.bot)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.stake||r.stake_gbp_per_pt||r.size)}</td><td>${esc(r.points)}</td><td class="${cls(r.p)}">${gbp(r.p)}</td><td>${esc(r.how_closed)}</td></tr>`),"No trades yet.");
-  $("log").textContent=(d.log||[]).slice().reverse().join("\n")||"Nothing yet.";
+    <div class="say">${verdict(x)}</div></div>`).join(""):'<div class="empty">Not watching any market right now. Scalping runs 08:00–20:45 UK on weekdays.</div>';
+  table($("oS"),["Strategy","Market","Side","£/pt","Entry","Opened"],d.open_scalp.map(x=>"<tr>"+[x.strategy,x.market,x.dir,x.size,x.entry,x.time].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No open scalp trades.");
+  const rs=sc.slice().sort((a,b)=>(b.date_uk+b.exit_time).localeCompare(a.date_uk+a.exit_time)).slice(0,30);
+  table($("rS"),["Day","Closed","Strategy","Market","Side","Points","Profit","How it closed"],
+    rs.map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.exit_time)}</td><td>${esc(r.strategy)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No scalp trades yet.");
+  const isS=l=>/scalp/i.test(l);
+  $("lS").textContent=(d.log||[]).filter(isS).reverse().join("\n")||"Nothing yet.";
+  /* ---------- day trading ---------- */
+  const dm=Object.entries((d.day||{}).markets||{});
+  const dOpen=[...d.open_main.map(x=>[x.strategy,x.market,x.direction,x.size,x.level,x.opened])
+              ,...dm.filter(([n,m])=>m.dealId&&!m.closed).map(([n,m])=>["Day breakout",n,m.dir,m.size,m.entry,m.entry_time])];
+  const used=marg(d.open_main)+dm.filter(([n,m])=>m.dealId&&!m.closed).reduce((a,[n,m])=>a+(+m.size||0)*(+m.entry||0)*0.05,0);
+  kp("kD",[[gbp(d.bankroll),"Day-trading pot (started "+gbp(d.start_bankroll)+")"],
+    [`<span class="${cls(T.day.gbp)}">${gbp(T.day.gbp)}</span>`,"Profit today ("+T.day.n+" trades)"],
+    [gbp(used),"Held as margin now · free "+gbp(d.bankroll-used)],
+    [dOpen.length+"","Open trades"],
+    [d.scale.toFixed(2)+"×","Bet size vs IG minimum"]]);
+  table($("bD"),["Market","8am","Buy above","Sell below","Now"],
+    dm.map(([n,m])=>`<tr><td>${esc(n)}</td><td>${esc(m.open)}</td><td>${esc(m.up)}</td><td>${esc(m.dn)}</td><td>${esc(m.dealId&&!m.closed?m.dir+" from "+m.entry:m.closed?"Closed":m.traded?"Done":"Waiting")}</td></tr>`),
+    (d.day&&d.day.date)?"No levels set today.":"Levels are set just after 8am UK on weekdays.");
+  table($("oD"),["Strategy","Market","Side","£/pt","Entry","Opened"],dOpen.map(r=>"<tr>"+r.map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No open day trades.");
+  const all=[...(d.trades_main||[]).filter(r=>r.strategy!=="test").map(r=>({...r,bot:r.strategy,day:(r.closed_uk||r.opened_uk||"").slice(0,10),t:(r.closed_uk||"").slice(11)})),
+             ...(d.trades_day||[]).map(r=>({...r,bot:"Day breakout",day:r.date,t:r.exit_time_uk}))]
+             .sort((a,b)=>String(b.day+b.t).localeCompare(a.day+a.t)).slice(0,30);
+  table($("rD"),["Day","Closed","Strategy","Market","Side","Points","Profit","How it closed"],
+    all.map(r=>`<tr><td>${esc(r.day)}</td><td>${esc(r.t)}</td><td>${esc(r.bot)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No day trades closed yet.");
+  $("lD").textContent=(d.log||[]).filter(l=>!isS(l)).reverse().join("\n")||"Nothing yet.";
   $("scan").textContent=d.scan||"";
 }
+function tab(id){
+  for(const t of ["scalp","day"]){const on=t===id;$(t).hidden=!on;$("t-"+t).setAttribute("aria-selected",on);}
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+}
+$("t-scalp").addEventListener("click",()=>tab("scalp"));
+$("t-day").addEventListener("click",()=>tab("day"));
+addEventListener("keydown",e=>{if(e.target.role==="tab"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const n=e.target.id==="t-scalp"?"day":"scalp";tab(n);$("t-"+n).focus();}});
+tab(location.hash==="#day"?"day":"scalp");
 async function load(){
   try{
     const r=await fetch(URL1+"&t="+Date.now(),{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});
