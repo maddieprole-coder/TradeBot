@@ -93,7 +93,11 @@ def already_broke(ig, epic, today, up, dn):
     if now - start < dt.timedelta(minutes=15):
         return None
     q = {"resolution": "HOUR", "from": start.strftime("%Y-%m-%dT%H:%M:%S"), "to": now.strftime("%Y-%m-%dT%H:%M:%S"), "pageSize": 0}
-    bars = [b for b in (bot.to_bar(p) for p in ig.req("GET", "/prices/" + epic, 3, params=q).get("prices", [])) if b and b["t"] >= start]
+    try:
+        got = ig.req("GET", "/prices/" + epic, 3, params=q).get("prices", [])
+    except bot.IGError:
+        return "possibly (can't check: IG's weekly data allowance is used up)" if now - start > dt.timedelta(minutes=20) else None
+    bars = [b for b in (bot.to_bar(p) for p in got) if b and b["t"] >= start]
     for b in bars:
         if b["h"] >= up and b["l"] <= dn:
             return "both ways at %s" % b["t"].astimezone(LDN).strftime("%H:%M")
@@ -130,7 +134,16 @@ def setup(ig, st, today, dry):
         if not epic:
             print("  %-13s not found on IG" % name)
             continue
-        o = ig_8am(ig, epic, today)
+        try:
+            o = ig_8am(ig, epic, today)
+        except bot.IGError as e:
+            print("  %-13s IG wouldn't give the 8am price (%s)" % (name, "weekly data allowance used up" if "allowance" in str(e) else str(e)[:80]))
+            o = None
+        if not o and dt.datetime.now(LDN).time() < dt.time(8, 20):
+            sn = bb.snapshot(ig, epic)
+            if sn["bid"]:
+                o = (sn["bid"] + sn["offer"]) / 2
+                print("  %-13s using the live price at %s as the open: %.1f" % (name, dt.datetime.now(LDN).strftime("%H:%M"), o))
         fr = stretch_frac(ysym, today)
         if not o or not fr:
             print("  %-13s couldn't get %s - no trade today" % (name, "IG's 8am price" if not o else "the 10-day stretch"))

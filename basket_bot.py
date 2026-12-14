@@ -369,7 +369,10 @@ def scan():
             verdict += " (but skipped: IG's minimum bet needs £%.0f margin - too big for the bankroll)" % (sn["min"] * mid * sn["margin"])
         print("  %-13s %+6.2f%% today  %s%s" % (name, sn["pct"] or 0, verdict, "  [£%.2f/pt]" % stake if stake and "BUY" in verdict else ""))
     print("\nDAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):")
-    day_bot.scan(ig)
+    try:
+        day_bot.scan(ig)
+    except bot.IGError as e:
+        print("  (couldn't check: %s)" % ("IG's weekly price-data allowance is used up" if "allowance" in str(e) else str(e)[:100]))
     d = dt.date.today()
     tf = third_friday(d)
     if tf < d:

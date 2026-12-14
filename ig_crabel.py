@@ -22,7 +22,7 @@ LDN = ZoneInfo("Europe/London")
 CACHE = os.path.join(bot.HERE, "ig_cache")
 MARKETS = [("Germany 40", "IX.D.DAX.DAILY.IP"), ("France 40", "IX.D.CAC.DAILY.IP"), ("EU Stocks 50", "IX.D.STXE.DAILY.IP")]
 TARGET_DAYS = 520
-MIN_LEFT = 150
+MIN_LEFT = 1500  # leave this much of IG's weekly allowance for the trading bots
 SLIP_BP = 1.0
 
 
