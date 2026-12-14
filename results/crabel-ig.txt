@@ -1,0 +1,13 @@
+  France 40: IG said GET /prices/IX.D.CAC.DAILY.IP -> 403: {"errorCode":"error.public-api.exceeded-account-historical-data-allowance"}
+  Germany 40    IX.D.DAX.DAILY.IP: 119 hourly bars, 2026-12-07 to 2026-12-14
+  IG price-data allowance left this week: 115
+
+=== Crabel stretch breakout on IG's own prices (bp per trade AFTER IG's real spread + 1.0bp slippage) ===
+  Market / version                 Trades  Win%       bp      t  Halves  IG spread
+  Germany 40                       not enough data yet (4 days)
+  France 40                        not enough data yet (0 days)
+  EU Stocks 50                     not enough data yet (0 days)
+
+
+  Yahoo's European funds showed about +5bp a trade (t=5.4) for 'every day'. If IG's prices show a similar
+  profit, the edge is real and tradable on IG. If not, it was a data quirk.
