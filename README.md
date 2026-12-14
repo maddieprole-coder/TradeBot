@@ -26,6 +26,16 @@ Every setting is in [`settings.txt`](settings.txt), with a note on each.
 2. **Test the strategy first.** Go to **Actions → Test the strategy → Run workflow**. When it finishes, open the run and read the **VERDICT** at the bottom of the summary. It replays recent FTSE prices, including IG's spread.
 3. **Only if the verdict is good, switch the bot on.** Go to **Settings → Secrets and variables → Actions → Variables → New repository variable**: name `BOT_ENABLED`, value `yes`.
 
+## Swing strategies (test only)
+
+`swing.py` tests three research-backed, high-win-rate swing strategies on about 6 years of daily FTSE prices, including spread, slippage and IG's overnight funding:
+
+- **RSI(2) dip-buy:** in an uptrend, buy after a sharp short drop and sell on the first bounce.
+- **IBS close-near-low:** buy when the index closes in the bottom 20% of its daily range; sell when it closes near the top.
+- **Turn of the month:** hold from 2 days before month end to the 3rd trading day of the new month.
+
+Run it from **Actions → Test swing strategies → Run workflow**. It only tests and never trades.
+
 ## Day to day
 
 - **See what it did:** the **Actions** tab shows each session's run and its messages. Closed trades are saved to `bot_trades.csv`.

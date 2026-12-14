@@ -188,11 +188,11 @@ class IG:
             raise IGError("%s %s -> %s: %s" % (method, path, r.status_code, r.text[:300]))
         return r.json() if r.text else {}
 
-    def prices(self, epic, max_points=None, start=None, quiet=False):
-        """5-minute bars, oldest first. Either the last max_points, or everything since start (UTC)."""
+    def prices(self, epic, max_points=None, start=None, quiet=False, resolution="MINUTE_5"):
+        """Price bars (5-minute unless resolution says otherwise), oldest first. Either the last max_points, or everything since start (UTC)."""
         out, page = [], 1
         while True:
-            q = {"resolution": "MINUTE_5", "pageSize": 1000, "pageNumber": page}
+            q = {"resolution": resolution, "pageSize": 1000, "pageNumber": page}
             if start:
                 q["from"] = start.strftime("%Y-%m-%dT%H:%M:%S")
                 q["to"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")

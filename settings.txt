@@ -33,3 +33,9 @@ HISTORY_POINTS=8000
 # Stop for the day once this many points up, to lock in a green day. 0 = off.
 # This turns more days green, but it can't make a losing strategy win.
 DAILY_PROFIT_TARGET_POINTS=0
+
+# ---- Swing strategy test (swing.py) ----
+SPREAD_MIN_POINTS=1          # IG's spread is at least this, per trade
+SLIPPAGE_POINTS=1            # extra cost per trade for not getting the exact price
+FUNDING_LONG_PCT=6.5         # IG overnight funding for buying, % a year (roughly SONIA + 2.5%)
+DAILY_HISTORY_POINTS=1500    # about 6 years of daily prices
