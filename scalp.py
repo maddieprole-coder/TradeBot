@@ -31,15 +31,19 @@ LOG = os.path.join(bot.HERE, "scalp_trades.csv")
 POT_GBP = 100
 T = dt.time
 # name, IG epic guess, IG search term, Yahoo symbol (seeds the bars), busy hours (UK) when it may open scalps
-MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(20, 45)),
-           ("US Tech 100", "IX.D.NASDAQ.CASH.IP", "US Tech 100", "^NDX", T(14, 40), T(20, 45)),
+MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(21, 55)),
+           ("US Tech 100", "IX.D.NASDAQ.CASH.IP", "US Tech 100", "^NDX", T(14, 40), T(21, 55)),
            ("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40", "^GDAXI", T(8, 10), T(16, 15)),
            ("France 40", "IX.D.CAC.DAILY.IP", "France 40", "^FCHI", T(8, 10), T(16, 15)),
            ("EU Stocks 50", "IX.D.STXE.CASH.IP", "EU Stocks 50", "^STOXX50E", T(8, 10), T(16, 15)),
            ("FTSE 100", "IX.D.FTSE.DAILY.IP", "FTSE 100", "^FTSE", T(8, 10), T(16, 15)),
            ("EUR/USD", "CS.D.EURUSD.TODAY.IP", "EUR/USD", "EURUSD=X", T(8, 0), T(17, 0)),
            ("GBP/USD", "CS.D.GBPUSD.TODAY.IP", "GBP/USD", "GBPUSD=X", T(8, 0), T(17, 0)),
-           ("Gold", "MT.D.GC.Month1.IP", "Gold", "GC=F", T(13, 30), T(20, 0))]
+           ("Gold", "MT.D.GC.Month1.IP", "Gold", "GC=F", T(13, 30), T(21, 55))]
+# Stops at 21:55: IG charges overnight funding on trades open at 22:00, and US futures pause 22:00-23:00.
+# Widest spread allowed (points): about 1.5x the normal busy-hours spread. Wider than this = wait, don't trade.
+MAX_SPREAD = {"US 500": 0.8, "US Tech 100": 2.0, "Germany 40": 2.5, "France 40": 2.0, "EU Stocks 50": 2.5,
+              "FTSE 100": 1.6, "EUR/USD": 1.2, "GBP/USD": 2.0, "Gold": 1.3}
 MAX_MARGIN_PCT = 55   # skip a market if IG's smallest bet would tie up more than this % of the scalp pot
 MAX_HOLD = dt.timedelta(minutes=20)
 BAR = 300
@@ -237,7 +241,7 @@ def tick(ig, dry=False):
                 _skip[name] = "smallest bet £%s/pt needs £%.0f margin - too big for the scalp pot" % (sn["min"], need)
                 print("  scalp: skipping %s today (%s)" % (name, _skip[name]))
             continue
-        busy = h0 <= lt.time() < h1
+        busy = h0 <= lt.time() < h1 and sn["offer"] - sn["bid"] <= MAX_SPREAD.get(name, 9e9)
         ok_day = busy and lt.weekday() < 5 and pot() >= POT_GBP / 2
         # 5-minute reversal scalps
         if name not in st["open"] and closed5 and ok_day:
@@ -296,6 +300,7 @@ def look(name, sn, mid, lt, st, h0, h1):
         "open5": name in st["open"], "open1": name + "|1m" in st["open"],
         "mins": [round(x["c"], 4) for x in b1[-60:]], "t": lt.strftime("%H:%M:%S"),
         "hours": "%s-%s" % (h0.strftime("%H:%M"), h1.strftime("%H:%M")), "skip": _skip.get(name),
+        "max_spread": MAX_SPREAD.get(name),
     }
 
 
