@@ -545,11 +545,11 @@ def publish_live(tee, end, ig=None):
         sh("git", "push", "-f", "-q", "origin", commit + ":refs/heads/live")
 
 
-LIVE_TOPIC = "tradebot-live-bcb4eb2e2880"  # public ntfy topic for the dashboard's 20-second updates (no trading secrets in it)
+LIVE_TOPIC = "tradebot-live-bcb4eb2e2880"  # public ntfy topic for instant dashboard updates on trades (no trading secrets in it)
 
 
 def publish_quick(tee, end):
-    """Every 20 seconds: a small status message the dashboard receives instantly through ntfy."""
+    """When a trade opens or closes: a small status message the dashboard receives instantly through ntfy."""
     import urllib.request
     try:
         import scalp
@@ -636,10 +636,11 @@ def watch(until_utc):
             if traded or t - last_save > 600:
                 git_save("Watcher %s" % dt.datetime.now(LDN).strftime("%H:%M"))
                 last_save = t
-            try:
-                publish_quick(tee, end)
-            except Exception:  # noqa: BLE001 - never let the dashboard stop trading
-                pass
+            if traded:  # push trade activity to the dashboard instantly
+                try:
+                    publish_quick(tee, end)
+                except Exception:  # noqa: BLE001 - never let the dashboard stop trading
+                    pass
             if traded or t - last_live > 55:  # live dashboard: about once a minute
                 try:
                     publish_live(tee, end)
