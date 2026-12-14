@@ -1,23 +1,25 @@
 name: Demo bot
-# Starts itself before each UK trading session on weekdays (two times each, to cover summer and winter time).
-# It only trades if the repository variable BOT_ENABLED is set to: yes
+# Checks the US 500 daily RSI(2) swing setup right before the US cash close on weekdays
+# (19:45 UTC and 20:45 UTC cover both US summer and winter time, allowing for GitHub cron delay).
+# Only trades if repository variable BOT_ENABLED is set to: yes
 on:
   schedule:
-    - cron: "5 7 * * 1-5"
-    - cron: "5 8 * * 1-5"
-    - cron: "25 13 * * 1-5"
-    - cron: "25 14 * * 1-5"
+    - cron: "45 19 * * 1-5"
+    - cron: "45 20 * * 1-5"
   workflow_dispatch:
+
 permissions:
   contents: write
+
 concurrency:
   group: demo-bot
   cancel-in-progress: false
+
 jobs:
   trade:
     if: vars.BOT_ENABLED == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,13 +28,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Trade on IG demo
+      - name: Run US 500 swing check on IG demo
         env:
           IG_API_KEY: ${{ secrets.IG_API_KEY }}
           IG_USERNAME: ${{ secrets.IG_USERNAME }}
           IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
           IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
-        run: python -u bot.py run --session
+        run: python -u bot.py swing
       - name: Save the trade log
         if: always()
         run: |
