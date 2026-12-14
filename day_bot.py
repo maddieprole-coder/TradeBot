@@ -193,7 +193,8 @@ def check(ig, st, dry):
                   "stopLevel": res.get("stopLevel"), "spread": sn["offer"] - sn["bid"],
                   "entry_time": dt.datetime.now(LDN).strftime("%H:%M")})
         save(st)
-        bot.notify("%s %s (day breakout)" % (side, name), "£%.2f/pt at %s, stop %s" % (stake, m["entry"], m.get("stopLevel")),
+        bot.notify("%s %s (day breakout)" % (side, name), "£%.2f/pt at %s, stop %s\nCost: spread %.2f pts x £%.2f = £%.2f"
+                   % (stake, m["entry"], m.get("stopLevel"), m["spread"], stake, m["spread"] * stake),
                    "arrow_up" if side == "BUY" else "arrow_down")
         bb.git_save("Day bot trade", ["day_state.json", "day_trades.csv"])
 
@@ -222,7 +223,8 @@ def close_all(ig, st, dry):
              None if pts is None else round(pts / m["entry"] * 1e4, 2), how])
         print("closed %-13s %s: %s pts (%s)" % (name, m["dir"], "?" if pts is None else "%+.1f" % pts, how))
         bot.notify("CLOSED %s %s" % (name, "?" if pts is None else bot.money(pts * m["size"])),
-                   "%s pts (day breakout, %s)" % ("?" if pts is None else "%+.1f" % pts, how),
+                   "%s pts (day breakout, %s)\nProfit after costs: %s (spread cost was £%.2f)"
+                   % ("?" if pts is None else "%+.1f" % pts, how, "?" if pts is None else bot.money(pts * m["size"]), m["spread"] * m["size"]),
                    "white_check_mark" if (pts or 0) > 0 else "x")
         m["closed"] = True
     if not dry:
