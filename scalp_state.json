@@ -41,20 +41,6 @@
    "strategy": "Stochastic 20/80",
    "time": "15:35",
    "ts": 1797262501.7763028
-  },
-  "GBP/USD|1m": {
-   "dealId": "DIAAAAY33JU8PA5",
-   "dir": "BUY",
-   "entry": 12864.2,
-   "hold_s": 180.0,
-   "limit": 12868.7,
-   "mf": 0.0333,
-   "size": 0.03,
-   "spread": 1.5,
-   "stop": 12859.7,
-   "strategy": "1-min momentum",
-   "time": "15:38",
-   "ts": 1797262682.2014468
   }
  }
 }
