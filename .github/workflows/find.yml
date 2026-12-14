@@ -25,7 +25,7 @@ jobs:
           IG_USERNAME: ${{ secrets.IG_USERNAME }}
           IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
           IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
-        run: python -u find_market.py $(cat find_now.txt)
+        run: python -u find_market.py "Australia 200" "Japan 225"
       - name: Save
         run: |
           true
