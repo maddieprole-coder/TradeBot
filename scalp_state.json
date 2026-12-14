@@ -1,5 +1,19 @@
 {
  "open": {
+  "FTSE 100|1m": {
+   "dealId": "DIAAAAY33K8PVBS",
+   "dir": "SELL",
+   "entry": 10780.8,
+   "hold_s": 180.0,
+   "limit": 10776.8,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.0,
+   "stop": 10784.8,
+   "strategy": "1-min momentum",
+   "time": "16:03",
+   "ts": 1797264184.639212
+  },
   "Germany 40": {
    "dealId": "DIAAAAY33KYXZB5",
    "dir": "SELL",
