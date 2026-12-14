@@ -1,20 +1,29 @@
 Downloading daily prices since 1994...
-  US 500     8255 days
-  Nasdaq     6963 days
-  Wall St    7256 days
-  Russell    6656 days
+  US 500     8258 days
+  Nasdaq     6956 days
+  Wall St    7257 days
+  Russell    6645 days
   Germany 40 8346 days
   France 40  8386 days
   Euro 50    4928 days
   Germany ETF 4737 days
-  Euro 50 ETF 4779 days
-  France ETF 4578 days
+  Euro 50 ETF 4774 days
+  France ETF 4576 days
 
 === Results AFTER costs (bp per trade). US = 4 US markets pooled by date; Europe = check on 3 other markets ===
-Traceback (most recent call last):
-  File "/home/runner/work/TradeBot/TradeBot/rogue_test.py", line 127, in <module>
-    main()
-  File "/home/runner/work/TradeBot/TradeBot/rogue_test.py", line 90, in main
-    print("  %-46s %6s %6s %5s %8s %6s %6s | %8s %6s" % ("Method", "Trades", "/day", "Win%", "US bp", "t", "Halves", "Europe", "t", "EU ETFs", "t"))
-          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-TypeError: not all arguments converted during string formatting
+  Method                                         Trades   /day  Win%    US bp      t Halves |   Europe      t |  EU ETFs      t
+  Crabel stretch breakout, every day              28762   6.05   41%    -0.50  -0.65     no |    +7.41   9.30 |    +5.12   5.35
+  Williams volatility breakout (0.5 x range)      22093   4.66   45%    -3.79  -4.49     no |    +3.28   3.71 |    +0.18   0.16
+  Crabel breakout after an inside day              3070   0.66   41%    +2.91   1.50     no |   +11.26   5.37 |    +4.27   1.83
+  Crabel breakout after an NR7 (quietest of 7)     4424   0.92   43%    +1.21   0.79     no |    +8.51   4.73 |    +2.52   1.58
+  Williams Oops! (sell side)                       4446   0.85   43%    -7.17  -3.56     no |    +1.91   0.88 |    -3.81  -1.56
+  Taylor 80-20 (sell side)                         2413   0.48   43%    -4.78  -1.87     no |    +1.25   0.44 |    -4.46  -1.47
+  Williams Oops! (buy side)                        2991   0.58   48%   -12.06  -3.67     no |    +2.20   0.78 |    -6.59  -2.05
+  Taylor 80-20 (buy side)                          1296   0.27   47%   -16.54  -3.17     no |    +1.89   0.46 |    -8.95  -1.78
+  Raschke Turtle Soup (buy side)                    538   0.10   49%    -5.80  -0.50     no |    -5.42  -0.66 |    -8.70  -0.85
+  Raschke Turtle Soup (sell side)                  1474   0.26   45%    -1.65  -0.70     no |    +1.86   0.63 |    -6.52  -1.96
+
+  '/day' = trades a day across all 7 markets. 'Europe' = the same method on Germany, France, Euro 50.
+
+VERDICT (needs t >= 3 in the US, both halves, AND profit in Europe)
+  Nothing passed the strict bar.
