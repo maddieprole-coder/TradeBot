@@ -248,10 +248,21 @@ class IG:
                 time.sleep(1)
         return {}
 
+    def expiry(self, epic, default):
+        """IG's expiry for a market: 'DFB' for daily bets, e.g. 'FEB-27' for futures (asked once, then remembered)."""
+        cache = self.__dict__.setdefault("_expiries", {})
+        if epic not in cache:
+            try:
+                cache[epic] = self.req("GET", "/markets/" + epic, 3).get("instrument", {}).get("expiry") or default
+            except IGError:
+                return default
+        return cache[epic]
+
     def open(self, s, side, stop_d, limit_d=None, epic=None, stake=None):
+        epic = epic or s.epic
         body = {
-            "epic": epic or s.epic,
-            "expiry": s.expiry,
+            "epic": epic,
+            "expiry": self.expiry(epic, s.expiry) if epic != s.epic else s.expiry,
             "direction": side,
             "size": round(stake if stake is not None else s.stake, 2),
             "orderType": "MARKET",

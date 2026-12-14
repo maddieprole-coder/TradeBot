@@ -39,7 +39,7 @@ MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(20,
            ("FTSE 100", "IX.D.FTSE.DAILY.IP", "FTSE 100", "^FTSE", T(8, 10), T(16, 15)),
            ("EUR/USD", "CS.D.EURUSD.TODAY.IP", "EUR/USD", "EURUSD=X", T(8, 0), T(17, 0)),
            ("GBP/USD", "CS.D.GBPUSD.TODAY.IP", "GBP/USD", "GBPUSD=X", T(8, 0), T(17, 0)),
-           ("Gold", "CS.D.USCGC.TODAY.IP", "Spot Gold", "GC=F", T(13, 30), T(20, 0))]
+           ("Gold", "MT.D.GC.Month1.IP", "Gold", "GC=F", T(13, 30), T(20, 0))]
 MAX_MARGIN_PCT = 55   # skip a market if IG's smallest bet would tie up more than this % of the scalp pot
 MAX_HOLD = dt.timedelta(minutes=20)
 BAR = 300

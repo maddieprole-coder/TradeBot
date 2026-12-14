@@ -29,7 +29,7 @@ LOG = os.path.join(bot.HERE, "strategy_trades.csv")
 
 # name, epic guess, search term. The bot checks each epic on IG and searches if the guess is wrong.
 BASKET = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500"), ("US Tech 100", "IX.D.NASDAQ.DAILY.IP", "US Tech 100"),
-          ("Russell 2000", "IX.D.RUSSELL.DAILY.IP", "US Russell 2000"), ("Gold", "CS.D.USCGC.TODAY.IP", "Spot Gold"),
+          ("Russell 2000", "IX.D.RUSSELL.DAILY.IP", "US Russell 2000"), ("Gold", "MT.D.GC.Month1.IP", "Gold"),
           ("EUR/GBP", "CS.D.EURGBP.TODAY.IP", "EUR/GBP"),
           ("USD/CAD", "CS.D.USDCAD.TODAY.IP", "USD/CAD"), ("EUR/JPY", "CS.D.EURJPY.TODAY.IP", "EUR/JPY")]
 EXPIRY_EU = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40"), ("France 40", "IX.D.CAC.DAILY.IP", "France 40")]
@@ -87,6 +87,8 @@ class Order:  # what bot.IG.open() needs
 
 
 def resolve(ig, st, name, guess, term):
+    if st["epics"].get(name) == "CS.D.USCGC.TODAY.IP":  # Spot Gold's smallest bet needs ~£183: use gold futures (~£7)
+        del st["epics"][name]
     if name in st["epics"]:
         return st["epics"][name]
     epic = None
