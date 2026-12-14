@@ -1,15 +1,15 @@
-SCAN - UK time Mon 14 Dec 15:05:42 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Mon 14 Dec 15:07:12 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         +0.76% today  up today - no trade
-  US Tech 100    +1.34% today  up today - no trade
+  US 500         +0.78% today  up today - no trade
+  US Tech 100    +1.29% today  up today - no trade
   Russell 2000   +0.74% today  up today - no trade
-  Gold           -1.31% today  would BUY tonight (but skipped: IG's minimum bet needs £184 margin - too big for the bankroll)
+  Gold           -1.33% today  would BUY tonight (but skipped: IG's minimum bet needs £184 margin - too big for the bankroll)
   EUR/GBP        +0.10% today  up today - no trade
-  USD/CAD        +0.32% today  up today - no trade
-  EUR/JPY        -0.01% today  would BUY tonight  [£0.04/pt]
+  USD/CAD        +0.34% today  up today - no trade
+  EUR/JPY        -0.03% today  would BUY tonight  [£0.04/pt]
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
