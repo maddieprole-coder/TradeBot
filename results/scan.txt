@@ -1,27 +1,17 @@
-Connected to IG DEMO (Z6B2TG). SCAN - no trades. UK time Mon 14 Dec 14:31
+Connected to IG DEMO (Z6B2TG). SCAN - no trades. UK time Mon 14 Dec 14:36
+
+BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         +0.44% today  up today - no trade
-  US Tech 100    +0.57% today  up today - no trade
-  (IG says too many requests - waiting a minute)
-  Russell 2000   +0.42% today  up today - no trade
-  Gold           -0.97% today  would BUY tonight (but skipped: minimum bet needs more than £100 margin)
-  EUR/GBP        +0.09% today  up today - no trade
+  US 500         +0.65% today  up today - no trade
+  US Tech 100    +0.99% today  up today - no trade
+  Russell 2000   +0.64% today  up today - no trade
+  Gold           -1.14% today  would BUY tonight (but skipped: IG's minimum bet needs £184 margin - too big for the bankroll)
+  EUR/GBP        +0.10% today  up today - no trade
   USD/CAD        +0.25% today  up today - no trade
-  EUR/JPY        +0.05% today  up today - no trade
+  EUR/JPY        +0.03% today  up today - no trade
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
 Setting up today's levels:
-  Germany 40    8am 25368.8, stretch 50.0 pts (0.20%): BUY above 25418.7, SELL below 25318.8
-                already broke DOWN at 08:00 earlier today - the rule is first break only, so no trade today
-  France 40     8am 8223.7, stretch 13.6 pts (0.16%): BUY above 8237.3, SELL below 8210.1
-                already broke UP at 08:00 earlier today - the rule is first break only, so no trade today
-  (IG says too many requests - waiting a minute)
-  EU Stocks 50  8am 6083.1, stretch 9.2 pts (0.15%): BUY above 6092.3, SELL below 6073.9
-                already broke UP at 08:00 earlier today - the rule is first break only, so no trade today
-  Germany 40    now 25378.5 - between the levels (waiting) [done for today]
-  France 40     now 8238.2 - ABOVE the buy level [done for today]
-  EU Stocks 50  now 6086.9 - between the levels (waiting) [done for today]
-  The day bot can watch the untriggered ones until 4pm.
 
-EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
+IG problem: GET /prices/IX.D.DAX.DAILY.IP -> 403: {"errorCode":"error.public-api.exceeded-account-historical-data-allowance"}
