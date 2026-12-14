@@ -1,18 +1,3 @@
 {
- "open": {
-  "GBP/USD|1m": {
-   "dealId": "DIAAAAY33J8SMBM",
-   "dir": "SELL",
-   "entry": 12855.5,
-   "hold_s": 180.0,
-   "limit": 12851.5,
-   "mf": 0.0333,
-   "size": 0.03,
-   "spread": 0.8999999999996362,
-   "stop": 12859.5,
-   "strategy": "1-min momentum",
-   "time": "15:54",
-   "ts": 1797263643.8629313
-  }
- }
+ "open": {}
 }
