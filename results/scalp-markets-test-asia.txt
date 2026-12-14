@@ -1,0 +1,44 @@
+SCALP MARKETS TEST - scalp.py's exact rules on all the intraday history Yahoo offers, AFTER IG's spread
+bp = basis points of the price (1bp = 0.01%). t = how sure (|t| over 2 = probably real, not luck). Made 2026-12-14 20:30 UTC
+
+Japan 225 (^N225, spread 1.40bp)  data: 2651 five-minute bars from 2026-10-19, 6640 one-minute bars from 2026-11-16
+   RSI 30/70            52 trades  win  46%  avg  -2.54bp  t=-0.90  1st half  +0.34  2nd half  -5.43  per £100 of exposure: -0.03 a trade
+   Stochastic 20/80    150 trades  win  44%  avg  -3.47bp  t=-1.98  1st half  -5.08  2nd half  -1.86  per £100 of exposure: -0.03 a trade
+   1-min momentum      560 trades  win  47%  avg  -0.65bp  t=-1.63  1st half  -0.81  2nd half  -0.49  per £100 of exposure: -0.01 a trade
+   ALL THREE           762 trades  win  46%  avg  -1.33bp  t=-2.70  1st half  -1.84  2nd half  -0.83  per £100 of exposure: -0.01 a trade
+
+Japan 225 (futures) (NIY=F, spread 1.40bp)  data: 10745 five-minute bars from 2026-10-18, 24096 one-minute bars from 2026-11-16
+   RSI 30/70            49 trades  win  41%  avg  -3.16bp  t=-1.09  1st half  -5.19  2nd half  -1.20  per £100 of exposure: -0.03 a trade
+   Stochastic 20/80    161 trades  win  42%  avg  -3.73bp  t=-2.54  1st half  -3.40  2nd half  -4.06  per £100 of exposure: -0.04 a trade
+   1-min momentum      529 trades  win  49%  avg  -0.97bp  t=-2.31  1st half  -1.20  2nd half  -0.74  per £100 of exposure: -0.01 a trade
+   ALL THREE           739 trades  win  47%  avg  -1.72bp  t=-3.57  1st half  -1.76  2nd half  -1.67  per £100 of exposure: -0.02 a trade
+
+Australia 200 (^AXJO, spread 1.20bp)  data: 3072 five-minute bars from 2026-10-18, 7789 one-minute bars from 2026-11-15
+   RSI 30/70            59 trades  win  39%  avg  -1.17bp  t=-1.12  1st half  +0.29  2nd half  -2.58  per £100 of exposure: -0.01 a trade
+   Stochastic 20/80    183 trades  win  46%  avg  -1.36bp  t=-2.76  1st half  -1.64  2nd half  -1.09  per £100 of exposure: -0.01 a trade
+   1-min momentum      683 trades  win  39%  avg  -0.98bp  t=-9.68  1st half  -1.07  2nd half  -0.89  per £100 of exposure: -0.01 a trade
+   ALL THREE           925 trades  win  40%  avg  -1.07bp  t=-7.63  1st half  -1.11  2nd half  -1.03  per £100 of exposure: -0.01 a trade
+
+Hong Kong 50 (^HSI, spread 4.00bp)  data: 2800 five-minute bars from 2026-10-20, 7247 one-minute bars from 2026-11-16
+   RSI 30/70            49 trades  win  53%  avg  -0.42bp  t=-0.20  1st half  +2.61  2nd half  -3.33  per £100 of exposure: -0.00 a trade
+   Stochastic 20/80    152 trades  win  45%  avg  -3.14bp  t=-3.49  1st half  -4.28  2nd half  -2.01  per £100 of exposure: -0.03 a trade
+   1-min momentum      683 trades  win  27%  avg  -3.61bp  t=-14.46  1st half  -3.90  2nd half  -3.32  per £100 of exposure: -0.04 a trade
+   ALL THREE           884 trades  win  32%  avg  -3.35bp  t=-12.25  1st half  -3.53  2nd half  -3.18  per £100 of exposure: -0.03 a trade
+
+
+VERDICT - market + strategy pairs that made money after costs in BOTH halves of the data, with 30+ trades:
+   none
+
+LOSERS (avg below zero):
+   Hong Kong 50     1-min momentum    avg -3.61bp t=-14.46 (683 trades)
+   Australia 200    1-min momentum    avg -0.98bp t=-9.68 (683 trades)
+   Hong Kong 50     Stochastic 20/80  avg -3.14bp t=-3.49 (152 trades)
+   Australia 200    Stochastic 20/80  avg -1.36bp t=-2.76 (183 trades)
+   Japan 225 (futures) Stochastic 20/80  avg -3.73bp t=-2.54 (161 trades)
+   Japan 225 (futures) 1-min momentum    avg -0.97bp t=-2.31 (529 trades)
+   Japan 225        Stochastic 20/80  avg -3.47bp t=-1.98 (150 trades)
+   Japan 225        1-min momentum    avg -0.65bp t=-1.63 (560 trades)
+   Australia 200    RSI 30/70         avg -1.17bp t=-1.12 (59 trades)
+   Japan 225 (futures) RSI 30/70         avg -3.16bp t=-1.09 (49 trades)
+   Japan 225        RSI 30/70         avg -2.54bp t=-0.90 (52 trades)
+   Hong Kong 50     RSI 30/70         avg -0.42bp t=-0.20 (49 trades)
