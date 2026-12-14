@@ -1,19 +1,5 @@
 {
  "open": {
-  "EUR/USD": {
-   "dealId": "DIAAAAY33MRQVBP",
-   "dir": "BUY",
-   "entry": 10742.9,
-   "hold_s": 1200.0,
-   "limit": 10746.3,
-   "mf": 0.0333,
-   "size": 0.04,
-   "spread": 0.6000000000003638,
-   "stop": 10739.5,
-   "strategy": "Stochastic 20/80",
-   "time": "16:05",
-   "ts": 1797264304.9393823
-  },
   "France 40|1m": {
    "dealId": "DIAAAAY33N6QZBZ",
    "dir": "BUY",
