@@ -423,6 +423,15 @@ def cmd_swing():
     stop_dist = max(10.0, s.swing_stop_atr * atr14)
     raw_stake = s.swing_risk / stop_dist
     stake = max(s.swing_min_stake, min(s.swing_max_stake, round(raw_stake, 2)))
+    try:  # small-account mode: IG's minimum bet x the compounding bankroll scale (see basket_bot.py)
+        import basket_bot
+        if basket_bot.paused():
+            print("No entry: bankroll below the safety level - paused.")
+            return
+        stake = round(s.swing_min_stake * basket_bot.scale(), 2)
+        print("  Bankroll £%.2f -> stake £%.2f/pt" % (basket_bot.bankroll(), stake))
+    except ImportError:
+        pass
 
     res = ig.open(s, "BUY", stop_d=stop_dist, limit_d=None, epic=s.swing_epic, stake=stake)
     if res.get("dealStatus") == "ACCEPTED":

@@ -36,7 +36,7 @@ DAILY_PROFIT_TARGET_POINTS=0
 # ---- US 500 Daily Swing Strategy (used by swing.py and `python bot.py swing`) ----
 SWING_EPIC=IX.D.SPTRD.DAILY.IP   # IG US 500 DFB epic (verify with "Find a market" -> US 500)
 SWING_RISK_GBP=50                # Target £ risk per trade (scaled by ATR stop distance)
-SWING_MIN_STAKE=0.5              # Minimum £/point stake on IG demo
+SWING_MIN_STAKE=0.04             # IG demo minimum £/point (grows with the bankroll - see basket_bot.py)
 SWING_MAX_STAKE=5.0              # Maximum £/point stake cap
 SWING_STOP_ATR=2.5               # Catastrophe stop-loss distance in 14-day ATR multiples
 SWING_RSI_MAX=8                  # Enter long when 2-day RSI closes below this on a down day

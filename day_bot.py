@@ -29,7 +29,6 @@ LOG = os.path.join(bot.HERE, "day_trades.csv")
 MARKETS = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40", "EXS1.DE"),
            ("France 40", "IX.D.CAC.DAILY.IP", "France 40", "CAC.PA"),
            ("EU Stocks 50", "IX.D.STXE.DAILY.IP", "EU Stocks 50", "EXW1.DE")]
-MARGIN_GBP = 100  # cash IG holds per trade (overridden by MARGIN_GBP_PER_TRADE in settings.txt)
 POLL_S = 20
 PART1_END, PART2_START, CLOSE_AT = dt.time(13, 30), dt.time(13, 20), dt.time(16, 0)
 
@@ -160,9 +159,10 @@ def check(ig, st, dry):
             continue
         mid = (sn["bid"] + sn["offer"]) / 2
         stop_d = round(abs(mid - (m["dn"] if side == "BUY" else m["up"])), 1)
-        stake = bb.size_for_margin(sn, mid, bb.cfg()["MARGIN_GBP_PER_TRADE"])
-        if stake is None:
-            print("%s %s broke, but IG's smallest bet needs more than £%.0f margin - skipped" % (dt.datetime.now(LDN).strftime("%H:%M"), name, bb.cfg()["MARGIN_GBP_PER_TRADE"]))
+        stake = bb.size_for(sn, mid)
+        if stake is None or bb.paused() or not bb.room_for(ig, stake * mid * 0.05):
+            why = "paused (bankroll too low)" if bb.paused() else "IG's smallest bet is too big for the bankroll" if stake is None else "total margin cap reached"
+            print("%s %s broke, but skipped: %s" % (dt.datetime.now(LDN).strftime("%H:%M"), name, why))
             m["traded"] = True
             continue
         print("%s %s broke %s: %s £%.2f/pt at ~%.1f, stop %.1f pts away (spread %.2f)"

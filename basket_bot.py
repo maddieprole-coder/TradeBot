@@ -35,7 +35,9 @@ BASKET = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500"), ("US Tech 100", "IX.D.NAS
 EXPIRY_EU = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40"), ("France 40", "IX.D.CAC.DAILY.IP", "France 40")]
 EXPIRY_US = BASKET[:3]
 
-DEFAULTS = {"MARGIN_GBP_PER_TRADE": 100, "BASKET_STOP_PCT": 3.0, "EXPIRY_STOP_PCT": 1.5, "BASKET_MAX_TRADES": 8}
+DEFAULTS = {"START_BANKROLL_GBP": 100, "MAX_MARGIN_PCT_PER_TRADE": 30, "MAX_MARGIN_PCT_TOTAL": 90, "PAUSE_BELOW_PCT": 50,
+            "BASKET_STOP_PCT": 3.0, "EXPIRY_STOP_PCT": 1.5, "BASKET_MAX_TRADES": 8}
+START_DATE = "2026-12-14"  # trades before this date don't count towards the £100 bankroll
 
 
 def cfg():
@@ -117,24 +119,72 @@ def snapshot(ig, epic):
             "margin": mf}
 
 
-def size_for_margin(sn, mid, margin_gbp):
-    """£/pt stake so IG's margin is about margin_gbp. None if even IG's smallest bet needs more than that."""
-    stake = int(margin_gbp / (mid * sn["margin"]) * 100) / 100
-    if stake < sn["min"]:
+def _profits():
+    """Every closed trade's £ result since START_DATE, from all three bots' logs."""
+    out = []
+    for path, pcol, dcol in ((LOG, "profit_gbp", "closed_uk"), (os.path.join(bot.HERE, "day_trades.csv"), "profit_gbp", "date")):
+        if os.path.exists(path):
+            with open(path) as f:
+                out += [float(r[pcol]) for r in csv.DictReader(f) if r.get(pcol) and r.get(dcol, "")[:10] >= START_DATE]
+    if os.path.exists(bot.TRADE_LOG):  # swing trades: points x stake
+        with open(bot.TRADE_LOG) as f:
+            for r in csv.DictReader(f):
+                if r.get("direction", "").startswith("SWING") and r.get("date_time_uk", "")[:10] >= START_DATE and r.get("points"):
+                    out.append(float(r["points"]) * float(r["stake"]))
+    return out
+
+
+def bankroll():
+    """Compounding balance: £100 start plus every closed trade's profit or loss."""
+    return cfg()["START_BANKROLL_GBP"] + sum(_profits())
+
+
+def scale():
+    """How many times IG's minimum bet to use: grows with the bankroll, never below 1."""
+    return max(1.0, bankroll() / cfg()["START_BANKROLL_GBP"])
+
+
+def paused():
+    c = cfg()
+    return bankroll() < c["START_BANKROLL_GBP"] * c["PAUSE_BELOW_PCT"] / 100
+
+
+def size_for(sn, mid):
+    """IG's minimum bet x the compounding scale, kept within the per-trade margin cap. None if even the minimum is too big."""
+    c, b = cfg(), bankroll()
+    cap = b * c["MAX_MARGIN_PCT_PER_TRADE"] / 100
+    per_pt_margin = mid * sn["margin"]
+    if sn["min"] * per_pt_margin > cap:
         return None
+    stake = max(sn["min"], int(sn["min"] * scale() * 100) / 100)
+    stake = min(stake, max(sn["min"], int(cap / per_pt_margin * 100) / 100))
     return stake
 
 
-def open_trade(ig, st, strategy, name, epic, side, margin_gbp, stop_pct, dry):
+def open_margin(ig):
+    """Margin IG is holding on all open positions (5% of exposure: a cautious estimate)."""
+    ps = ig.req("GET", "/positions", 2).get("positions", [])
+    return sum(float(p["position"]["size"]) * float(p["position"]["level"]) * 0.05 for p in ps)
+
+
+def room_for(ig, add):
+    c = cfg()
+    return open_margin(ig) + add <= bankroll() * c["MAX_MARGIN_PCT_TOTAL"] / 100
+
+
+def open_trade(ig, st, strategy, name, epic, side, stop_pct, dry):
     sn = snapshot(ig, epic)
     if sn["status"] != "TRADEABLE" or not sn["bid"] or not sn["offer"]:
         print("  %-13s not tradeable right now (%s)" % (name, sn["status"]))
         return
     mid = (sn["bid"] + sn["offer"]) / 2
     spread = sn["offer"] - sn["bid"]
-    stake = size_for_margin(sn, mid, margin_gbp)
+    stake = size_for(sn, mid)
     if stake is None:
-        print("  %-13s skipped: IG's smallest bet needs £%.0f margin, more than £%.0f" % (name, sn["min"] * mid * sn["margin"], margin_gbp))
+        print("  %-13s skipped: IG's smallest bet needs £%.0f margin, too much for a £%.0f bankroll" % (name, sn["min"] * mid * sn["margin"], bankroll()))
+        return
+    if not room_for(ig, stake * mid * 0.05):
+        print("  %-13s skipped: would take total margin over %.0f%% of the bankroll" % (name, cfg()["MAX_MARGIN_PCT_TOTAL"]))
         return
     stop_d = max(round(mid * stop_pct / 100, 1), 1.0)
     print("  %-13s %s £%.2f/pt at ~%.1f (margin ~£%.0f, exposure ~£%.0f), spread %.2f pts (%.1fbp), stop %.1f pts away (max loss ~£%.0f)"
@@ -225,8 +275,12 @@ def run(dry=False, now_utc=None):
     ig = bot.IG(bot.load_login())
     info = ig.login()
     print("Connected to IG DEMO (%s)%s" % (info.get("currentAccountId"), " - DRY RUN, no orders" if dry else ""))
+    print("Bankroll £%.2f -> bets %.2f x IG's minimum" % (bankroll(), scale()))
     for job, day in due:
         key = "%s %s" % (day.isoformat(), job)
+        if job.endswith("-open") and paused():
+            print("%s: PAUSED - bankroll below the safety level, no new trades" % job)
+            continue
         if st["done"].get(key):
             print("%s: already done today" % job)
             continue
@@ -248,7 +302,7 @@ def run(dry=False, now_utc=None):
                     print("  %-13s up today (%s%%), no trade" % (name, sn["pct"]))
                     continue
                 print("  %-13s fell today (%.2f%%)" % (name, sn["pct"]))
-                open_trade(ig, st, "overnight", name, epic, "BUY", c["MARGIN_GBP_PER_TRADE"], c["BASKET_STOP_PCT"], dry)
+                open_trade(ig, st, "overnight", name, epic, "BUY", c["BASKET_STOP_PCT"], dry)
                 n += 1
         elif job == "overnight-close":
             close_trades(ig, st, "overnight", dry)
@@ -256,7 +310,7 @@ def run(dry=False, now_utc=None):
             for name, guess, term in (EXPIRY_EU if job == "expiry-eu-open" else EXPIRY_US):
                 epic = resolve(ig, st, name, guess, term)
                 if epic:
-                    open_trade(ig, st, "expiry-friday", name, epic, "SELL", c["MARGIN_GBP_PER_TRADE"], c["EXPIRY_STOP_PCT"], dry)
+                    open_trade(ig, st, "expiry-friday", name, epic, "SELL", c["EXPIRY_STOP_PCT"], dry)
         elif job in ("expiry-eu-close", "expiry-us-close"):
             close_trades(ig, st, "expiry-friday", dry, [n for n, _, _ in (EXPIRY_EU if job == "expiry-eu-close" else EXPIRY_US)])
         if not dry:
@@ -301,15 +355,17 @@ def scan():
     ig = bot.IG(bot.load_login())
     print("Connected to IG DEMO (%s). SCAN - no trades. UK time %s\n" % (ig.login().get("currentAccountId"), dt.datetime.now(LDN).strftime("%a %d %b %H:%M")))
     st = load_state()
+    print("BANKROLL: £%.2f (started £%.0f, %d closed trades) -> bets are %.2f x IG's minimum%s\n"
+          % (bankroll(), c["START_BANKROLL_GBP"], len(_profits()), scale(), "  ** PAUSED: below the safety level **" if paused() else ""))
     print("OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):")
     for name, guess, term in BASKET:
         epic = resolve(ig, st, name, guess, term)
         sn = snapshot(ig, epic)
         mid = (sn["bid"] + sn["offer"]) / 2 if sn["bid"] else None
-        stake = size_for_margin(sn, mid, c["MARGIN_GBP_PER_TRADE"]) if mid else None
+        stake = size_for(sn, mid) if mid else None
         verdict = "would BUY tonight" if sn["pct"] is not None and sn["pct"] < 0 else "up today - no trade"
         if stake is None and mid:
-            verdict += " (but skipped: minimum bet needs more than £%.0f margin)" % c["MARGIN_GBP_PER_TRADE"]
+            verdict += " (but skipped: IG's minimum bet needs £%.0f margin - too big for the bankroll)" % (sn["min"] * mid * sn["margin"])
         print("  %-13s %+6.2f%% today  %s%s" % (name, sn["pct"] or 0, verdict, "  [£%.2f/pt]" % stake if stake and "BUY" in verdict else ""))
     print("\nDAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):")
     day_bot.scan(ig)
