@@ -1,0 +1,103 @@
+Downloading daily prices...
+  US 500   4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  US Tech 100 4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  Wall Street 4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  Germany 40 4811 days from Yahoo (2008-01-02 to 2026-12-14)
+  FTSE 100 4788 days from Yahoo (2008-01-02 to 2026-12-14)
+  Japan 225 4630 days from Yahoo (2008-01-04 to 2026-12-14)
+  EU Stocks 50 4754 days from Yahoo (2008-01-03 to 2026-12-14)
+  Australia 200 4788 days from Yahoo (2008-01-02 to 2026-12-14)
+  Hong Kong 50 4667 days from Yahoo (2008-01-02 to 2026-12-14)
+  AAPL     4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  MSFT     4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  AMZN     4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  GOOGL    4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  NVDA     4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  META     3663 days from Yahoo (2012-05-18 to 2026-12-11)
+  JPM      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  JNJ      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  XOM      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  V        4714 days from Yahoo (2008-03-19 to 2026-12-11)
+  PG       4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  KO       4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  WMT      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  HD       4767 days from Yahoo (2008-01-02 to 2026-12-11)
+  UNH      4767 days from Yahoo (2008-01-02 to 2026-12-11)
+
+====================================================================================================
+UNIVERSE: 9 stock indices (9 markets)
+
+  Walk-forward: tune on all earlier years, then trade the next years unseen
+  Unseen years   Settings picked by tuning                                Trades   R/trade   Current settings
+  2014-2017      RSI<15, sell RSI above 50, stop 2.0x, 100-day trend         405    +0.060   +0.059
+  2018-2021      RSI<15, sell RSI above 50, stop 3.0x, 100-day trend         330    -0.030   +0.002
+  2022-now       RSI<20, sell 5-day average, stop 2.0x, 100-day trend        546    +0.013   +0.045
+
+  All unseen years together (2014 to now):
+                         Trades Per year  Win %   R/trade  Total R  Worst R  Total £50/R
+  Tuned (walk-forward)     1281       99    67%    +0.017      +22     -2.7     £1082.13
+  Current settings          940       73    68%    +0.038      +35     -3.8     £1771.69
+
+  Top 8 settings over ALL years (for information - this is where overfitting hides):
+    RSI<15, sell RSI above 50, stop 2.0x, 200-day trend         1985 trades   69% wins  +0.053R/trade
+    RSI<15, sell 5-day average, stop 2.0x, 200-day trend        1912 trades   68% wins  +0.052R/trade
+    RSI<15, sell RSI above 50, stop 2.0x, 100-day trend         1672 trades   70% wins  +0.059R/trade
+    RSI<20, sell 5-day average, stop 2.0x, 200-day trend        2405 trades   67% wins  +0.039R/trade
+    RSI<20, sell 5-day average, stop 2.5x, 100-day trend        2019 trades   69% wins  +0.047R/trade
+    RSI<15, sell 5-day average, stop 2.0x, 100-day trend        1617 trades   68% wins  +0.058R/trade
+    RSI<20, sell 5-day average, stop 2.0x, 100-day trend        2068 trades   68% wins  +0.045R/trade
+    RSI<20, sell RSI above 50, stop 2.0x, 100-day trend         2172 trades   68% wins  +0.042R/trade
+    Current settings rank #45 of 96.
+
+  Tuned on 2022-now only: RSI<15, sell RSI above 70, no stop, 200-day trend
+                                     Trades  Win %   R/trade  Total R
+  Tuned settings, 2022-now (tuned on)    471    68%    +0.062      +29
+  Current settings, 2022-now            365    69%    +0.045      +17
+  Tuned settings, 2008-2021 (unseen)   1197    70%    +0.042      +50
+  Current settings, 2008-2021           914    68%    +0.061      +56
+  -> The 2022-now settings still made money on older years, but less than the current settings.
+
+  VERDICT for 9 stock indices:
+    KEEP CURRENT SETTINGS: tuning made +0.017R a trade on unseen years vs +0.038R for the current ones.
+    The 'better' settings were fitting the past. 
+    Tuning picked DIFFERENT settings each time (unstable - a warning sign).
+
+====================================================================================================
+UNIVERSE: all 24 markets (24 markets)
+
+  Walk-forward: tune on all earlier years, then trade the next years unseen
+  Unseen years   Settings picked by tuning                                Trades   R/trade   Current settings
+  2014-2017      RSI<15, sell 5-day average, stop 3.0x, 100-day trend        976    +0.041   +0.043
+  2018-2021      RSI<15, sell RSI above 70, no stop, 200-day trend           967    -0.009   -0.004
+  2022-now       RSI<15, sell RSI above 70, no stop, 200-day trend          1160    +0.049   +0.031
+
+  All unseen years together (2014 to now):
+                         Trades Per year  Win %   R/trade  Total R  Worst R  Total £50/R
+  Tuned (walk-forward)     3103      240    66%    +0.028      +88    -10.5     £4375.61
+  Current settings         2494      193    66%    +0.024      +60     -3.8     £3000.34
+
+  Top 8 settings over ALL years (for information - this is where overfitting hides):
+    RSI<15, sell RSI above 70, no stop, 200-day trend           4354 trades   68% wins  +0.051R/trade
+    RSI<10, sell RSI above 70, no stop, 200-day trend           3130 trades   69% wins  +0.064R/trade
+    RSI<20, sell RSI above 70, no stop, 200-day trend           5329 trades   67% wins  +0.037R/trade
+    RSI<15, sell RSI above 70, no stop, 100-day trend           3775 trades   68% wins  +0.052R/trade
+    RSI<15, sell 5-day average, no stop, 200-day trend          4646 trades   66% wins  +0.042R/trade
+    RSI<20, sell RSI above 70, no stop, 100-day trend           4734 trades   68% wins  +0.041R/trade
+    RSI<20, sell 5-day average, no stop, 200-day trend          5792 trades   66% wins  +0.031R/trade
+    RSI<15, sell 5-day average, no stop, 100-day trend          3999 trades   66% wins  +0.045R/trade
+    Current settings rank #34 of 96.
+
+  Tuned on 2022-now only: RSI<15, sell RSI above 70, no stop, 200-day trend
+                                     Trades  Win %   R/trade  Total R
+  Tuned settings, 2022-now (tuned on)   1160    67%    +0.049      +56
+  Current settings, 2022-now            909    66%    +0.031      +28
+  Tuned settings, 2008-2021 (unseen)   3194    68%    +0.051     +164
+  Current settings, 2008-2021          2474    66%    +0.036      +89
+  -> The 2022-now settings ALSO worked on the older years they never saw: a real improvement.
+
+  VERDICT for all 24 markets:
+    KEEP CURRENT SETTINGS: tuning made +0.028R a trade on unseen years vs +0.024R for the current ones.
+    The 'better' settings were fitting the past. 
+    Tuning picked DIFFERENT settings each time (unstable - a warning sign).
+
+Prices are from Yahoo/Stooq, not IG, and IG's costs are estimates, so treat this as a first filter.
