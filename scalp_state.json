@@ -27,20 +27,6 @@
    "strategy": "1-min momentum",
    "time": "16:44",
    "ts": 1797266647.5584898
-  },
-  "US Tech 100|1m": {
-   "dealId": "DIAAAAY33V87RA9",
-   "dir": "SELL",
-   "entry": 26383.2,
-   "hold_s": 180.0,
-   "limit": 26359.8,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26406.6,
-   "strategy": "1-min momentum",
-   "time": "16:43",
-   "ts": 1797266587.561071
   }
  }
 }
