@@ -545,6 +545,31 @@ def publish_live(tee, end, ig=None):
         sh("git", "push", "-f", "-q", "origin", commit + ":refs/heads/live")
 
 
+LIVE_TOPIC = "tradebot-live-bcb4eb2e2880"  # public ntfy topic for the dashboard's 20-second updates (no trading secrets in it)
+
+
+def publish_quick(tee, end):
+    """Every 20 seconds: a small status message the dashboard receives instantly through ntfy."""
+    import urllib.request
+    try:
+        import scalp
+        sc_open, sc_live, sc_pot = scalp.load().get("open", {}), scalp.LIVE, scalp.pot()
+    except Exception:  # noqa: BLE001
+        sc_open, sc_live, sc_pot = {}, {}, None
+    now = dt.datetime.now(dt.timezone.utc)
+    d = {"quick": 1, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "updated_uk": now.astimezone(LDN).strftime("%a %d %b %H:%M:%S"),
+         "watcher_until_uk": end.astimezone(LDN).strftime("%H:%M"), "bankroll": round(bankroll(), 2), "scale": round(scale(), 2),
+         "paused": paused(), "scalp_pot": None if sc_pot is None else round(sc_pot, 2), "open_main": load_state().get("open", []),
+         "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
+         "scalp_live": {k: dict(v, mins=v.get("mins", [])[-45:]) for k, v in sc_live.items()}, "log": tee.lines[-12:]}
+    body = json.dumps(d, default=str, separators=(",", ":"))
+    while len(body.encode()) > 3900 and d["log"]:
+        d["log"] = d["log"][1:]
+        body = json.dumps(d, default=str, separators=(",", ":"))
+    req = urllib.request.Request("https://ntfy.sh/" + LIVE_TOPIC, data=body.encode(), method="POST")
+    urllib.request.urlopen(req, timeout=5).read()
+
+
 def new_code():
     """True if GitHub has newer .py or settings files than the ones this watcher is running."""
     import subprocess
@@ -611,6 +636,10 @@ def watch(until_utc):
             if traded or t - last_save > 600:
                 git_save("Watcher %s" % dt.datetime.now(LDN).strftime("%H:%M"))
                 last_save = t
+            try:
+                publish_quick(tee, end)
+            except Exception:  # noqa: BLE001 - never let the dashboard stop trading
+                pass
             if traded or t - last_live > 55:  # live dashboard: about once a minute
                 try:
                     publish_live(tee, end)

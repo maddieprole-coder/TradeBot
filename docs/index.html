@@ -77,7 +77,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 </div>
 
 <details><summary>Latest full scan (every 5 minutes)</summary><pre id="scan"></pre></details>
-<p class="sub" style="font-size:14px;margin-top:30px">Demo account only. Updates come from the GitHub watcher about once a minute; this page checks every 60 seconds.</p>
+<p class="sub" style="font-size:14px;margin-top:30px">Demo account only. Updates come from the GitHub watcher about once a minute; prices and signals arrive every 20 seconds, the trade lists every minute.</p>
 </main>
 <script>
 {
@@ -86,7 +86,8 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gbp=v=>v==null||v===""||isNaN(+v)?"–":(+v<0?"−£":"£")+Math.abs(+v).toFixed(2);
 const cls=v=>+v>0?"up":+v<0?"down":"";
-let next=60,last=null;
+const LIVE="https://ntfy.sh/tradebot-live-bcb4eb2e2880";
+let next=60,last=null,D=null;
 
 function spark(a){
   if(!a||a.length<2)return '<div class="empty">Building the price chart…</div>';
@@ -157,13 +158,26 @@ async function load(){
   try{
     const r=await fetch(URL1+"&t="+Date.now(),{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});
     if(!r.ok)throw new Error(r.status===404?"No live data yet: the watcher publishes it once it is running.":r.status===403?"GitHub's hourly limit for this browser was reached; it will retry.":"GitHub said "+r.status);
-    render(await r.json());$("err").style.display="none";
+    const full=await r.json();
+    if(!D||new Date(full.updated_utc)>=new Date(D.updated_utc))D=full;else{D.trades_main=full.trades_main;D.trades_scalp=full.trades_scalp;D.trades_day=full.trades_day;D.scan=full.scan;D.day=full.day;}
+    render(D);$("err").style.display="none";
   }catch(e){$("err").textContent=e.message;$("err").style.display="block";}
   next=60;
 }
-setInterval(()=>{next--;$("cd").textContent="Next check in "+Math.max(0,next)+"s";if(next<=0)load();
+setInterval(()=>{next--;$("cd").textContent=last?"Updated "+Math.max(0,Math.round((Date.now()-last)/1000))+"s ago":"";if(next<=0)load();
   if(last){const a=(Date.now()-last)/1000;$("dot").className="dot"+(a<240?" on":"");}},1000);
-load();
+function quick(q){
+  if(!q||!q.quick)return;
+  if(D&&new Date(q.updated_utc)<new Date(D.updated_utc))return;
+  const keep=D?{trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100};
+  const log=D&&D.log?[...new Set([...D.log,...q.log])].slice(-60):q.log;
+  D={...keep,...q,log};render(D);
+}
+async function first(){
+  try{const r=await fetch(LIVE+"/json?poll=1&since=2m");const t=await r.text();const m=t.trim().split("\n").filter(Boolean).map(l=>JSON.parse(l)).filter(e=>e.event==="message");if(m.length)quick(JSON.parse(m[m.length-1].message));}catch(e){}
+  try{const es=new EventSource(LIVE+"/sse");es.onmessage=e=>{try{quick(JSON.parse(JSON.parse(e.data).message));}catch(x){}};}catch(e){}
+}
+load();first();
 }
 </script>
 </body>
