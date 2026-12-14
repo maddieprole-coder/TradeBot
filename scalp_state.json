@@ -14,20 +14,6 @@
    "time": "15:40",
    "ts": 1797262801.7449079
   },
-  "France 40|1m": {
-   "dealId": "DIAAAAY33JVCWA5",
-   "dir": "BUY",
-   "entry": 8241.5,
-   "hold_s": 180.0,
-   "limit": 8245.5,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8237.5,
-   "strategy": "1-min momentum",
-   "time": "15:39",
-   "ts": 1797262741.8499045
-  },
   "GBP/USD": {
    "dealId": "DIAAAAY33H3CDBQ",
    "dir": "BUY",
