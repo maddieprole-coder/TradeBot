@@ -13,20 +13,6 @@
    "strategy": "1-min momentum",
    "time": "15:51",
    "ts": 1797263462.896748
-  },
-  "GBP/USD|1m": {
-   "dealId": "DIAAAAY33KZ74BH",
-   "dir": "SELL",
-   "entry": 12861.2,
-   "hold_s": 180.0,
-   "limit": 12857.2,
-   "mf": 0.0333,
-   "size": 0.03,
-   "spread": 0.9000000000014552,
-   "stop": 12865.2,
-   "strategy": "1-min momentum",
-   "time": "15:50",
-   "ts": 1797263404.3621626
   }
  }
 }
