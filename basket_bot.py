@@ -573,21 +573,22 @@ def ig_account(ig):
 def profit_today():
     """Trades closed today (UK date) from the FULL logs, split into scalping and day trading. Matches IG's own totals."""
     day = dt.datetime.now(LDN).strftime("%Y-%m-%d")
-    out = {"scalp": [0.0, 0], "day": [0.0, 0]}
+    out = {"scalp": [0.0, 0], "day": [0.0, 0], "asia": [0.0, 0]}
     for grp, path, dcol in (("day", LOG, "closed_uk"), ("scalp", os.path.join(bot.HERE, "scalp_trades.csv"), "date_uk"),
                             ("day", os.path.join(bot.HERE, "day_trades.csv"), "date")):
         if os.path.exists(path):
             with open(path) as f:
                 for r in csv.DictReader(f):
                     if str(r.get(dcol, "")).startswith(day) and r.get("profit_gbp", "") != "" and r.get("strategy") != "test":
-                        out[grp][0] += float(r["profit_gbp"])
-                        out[grp][1] += 1
+                        g = "asia" if grp == "scalp" and r.get("strategy", "").endswith("(Asia)") else grp
+                        out[g][0] += float(r["profit_gbp"])
+                        out[g][1] += 1
     return {k: {"gbp": round(v[0], 2), "n": v[1]} for k, v in out.items()}
 
 
 def daily_totals():
     """Profit after costs per UK day, for each group, from the FULL logs (the running total for the calendar)."""
-    out = {"scalp": {}, "day": {}}
+    out = {"scalp": {}, "day": {}, "asia": {}}
     for grp, path, dcol in (("day", LOG, "closed_uk"), ("scalp", os.path.join(bot.HERE, "scalp_trades.csv"), "date_uk"),
                             ("day", os.path.join(bot.HERE, "day_trades.csv"), "date")):
         if os.path.exists(path):
@@ -596,7 +597,8 @@ def daily_totals():
                     if r.get("profit_gbp", "") == "" or r.get("strategy") == "test":
                         continue
                     d = str(r.get(dcol, ""))[:10]
-                    x = out[grp].setdefault(d, [0.0, 0, 0])
+                    g = "asia" if grp == "scalp" and r.get("strategy", "").endswith("(Asia)") else grp
+                    x = out[g].setdefault(d, [0.0, 0, 0])
                     x[0] += float(r["profit_gbp"])
                     x[1] += 1
                     x[2] += float(r["profit_gbp"]) > 0

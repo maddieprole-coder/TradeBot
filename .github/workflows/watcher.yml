@@ -7,6 +7,7 @@ on:
     - cron: "50 6 * * 1-5"     # ~7am-12:40pm UK
     - cron: "40 12 * * 1-5"    # ~12:40pm-6:30pm UK
     - cron: "30 18 * * 0-5"    # ~6:30pm-12:20am UK (Sunday-Friday evenings: the overnight basket buys at 11pm)
+    - cron: "40 23 * * 0-4"    # ~11:40pm-5:30am UK: night shift for Asia scalping (after the 23:00 basket is placed)
   workflow_dispatch:
   push:
     paths: [start_watcher.txt]

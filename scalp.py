@@ -37,12 +37,34 @@ MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(21,
            ("France 40", "IX.D.CAC.DAILY.IP", "France 40", "^FCHI", T(8, 10), T(16, 15)),
            ("FTSE 100", "IX.D.FTSE.DAILY.IP", "FTSE 100", "^FTSE", T(8, 10), T(16, 15)),
            ("EUR/USD", "CS.D.EURUSD.TODAY.IP", "EUR/USD", "EURUSD=X", T(8, 0), T(17, 0)),
-           ("GBP/USD", "CS.D.GBPUSD.TODAY.IP", "GBP/USD", "GBPUSD=X", T(8, 0), T(17, 0))]
+           ("GBP/USD", "CS.D.GBPUSD.TODAY.IP", "GBP/USD", "GBPUSD=X", T(8, 0), T(17, 0)),
+           # ASIA NIGHT SESSION (tracked separately; switch off with ASIA_SCALP=0 in settings.txt). Hours wrap past midnight.
+           ("Australia 200", "IX.D.ASX.MONTH1.IP", "Australia 200", "^AXJO", T(23, 5), T(5, 0))]
+ASIA = {"Australia 200"}  # Japan 225 left out: IG's smallest bet needs ~£117 margin, more than the scalp pot
 # Dropped after the 60-day history test: Gold (-1.95bp a trade) and EU Stocks 50 (-2.46bp a trade).
 # Stops at 21:55: IG charges overnight funding on trades open at 22:00, and US futures pause 22:00-23:00.
 # Widest spread allowed (points): about 1.5x the normal busy-hours spread. Wider than this = wait, don't trade.
 MAX_SPREAD = {"US 500": 0.8, "US Tech 100": 2.0, "Germany 40": 2.5, "France 40": 2.0, "EU Stocks 50": 2.5,
-              "FTSE 100": 1.6, "EUR/USD": 1.2, "GBP/USD": 2.0, "Gold": 1.3}
+              "FTSE 100": 1.6, "EUR/USD": 1.2, "GBP/USD": 2.0, "Gold": 1.3, "Australia 200": 1.6}
+
+
+def asia_on():
+    try:
+        return bot.read_kv(bot.SETTINGS_FILE).get("ASIA_SCALP", "1").strip() != "0"
+    except Exception:  # noqa: BLE001
+        return True
+
+
+def in_session(name, h0, h1, lt):
+    """Inside the market's scalping hours on a trading day. Sessions that wrap past midnight belong to the next day."""
+    if name in ASIA and not asia_on():
+        return False
+    t = lt.time()
+    if h0 < h1:
+        return h0 <= t < h1 and lt.weekday() < 5
+    if t >= h0:
+        return lt.weekday() in (6, 0, 1, 2, 3)  # Sun-Thu evening = Mon-Fri session
+    return t < h1 and lt.weekday() < 5
 DAILY_LOSS_LIMIT = 5    # £: the scalp pot's closed losses today reach this -> no more scalps until tomorrow
 SPIKE_SKIP = 6          # a 1-minute move over 6x normal = news shock: don't jump on it (prices slip, spreads blow out)
 MAX_MARGIN_PCT = 55   # skip a market if IG's smallest bet would tie up more than this % of the scalp pot
@@ -212,7 +234,7 @@ def tick(ig, dry=False):
     lt = dt.datetime.now(LDN)
     st = load()
     live = None
-    active = [m for m in MARKETS if (m[4] <= lt.time() < m[5] and lt.weekday() < 5)
+    active = [m for m in MARKETS if in_session(m[0], m[4], m[5], lt)
               or any(k.split("|")[0] == m[0] for k in st["open"])]
     for name in [n for n in LIVE if n not in {m[0] for m in active}]:
         del LIVE[name]
@@ -250,8 +272,8 @@ def tick(ig, dry=False):
                 _skip[name] = "smallest bet £%s/pt needs £%.0f margin - too big for the scalp pot" % (sn["min"], need)
                 print("  scalp: skipping %s today (%s)" % (name, _skip[name]))
             continue
-        busy = h0 <= lt.time() < h1 and sn["offer"] - sn["bid"] <= MAX_SPREAD.get(name, 9e9)
-        ok_day = busy and lt.weekday() < 5 and pot() >= POT_GBP / 2 and today_pl() > -DAILY_LOSS_LIMIT
+        busy = in_session(name, h0, h1, lt) and sn["offer"] - sn["bid"] <= MAX_SPREAD.get(name, 9e9)
+        ok_day = busy and pot() >= POT_GBP / 2 and today_pl() > -DAILY_LOSS_LIMIT
         # 5-minute reversal scalps
         if name not in st["open"] and closed5 and ok_day:
             b = _bars[name][:-1]
@@ -300,7 +322,7 @@ def look(name, sn, mid, lt, st, h0, h1):
     if len(b1) >= 22:
         usual = sum(abs(x["c"] - x["o"]) for x in b1[-22:-2]) / 20
         mom = abs(b1[-2]["c"] - b1[-2]["o"]) / usual if usual else None  # the last FINISHED minute (what the signal uses)
-    in5 = in1 = h0 <= lt.time() < h1 and lt.weekday() < 5
+    in5 = in1 = in_session(name, h0, h1, lt)
     LIVE[name] = {
         "bid": sn["bid"], "offer": sn["offer"], "spread": round(sn["offer"] - sn["bid"], 2), "mid": round(mid, 2),
         "rsi": None if r1 is None else round(r1, 1), "stoch_k": None if not s5 else round(s5[2], 1),
@@ -315,6 +337,8 @@ def look(name, sn, mid, lt, st, h0, h1):
 
 def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):
     strat, side = sig
+    if name in ASIA:
+        strat += " (Asia)"  # its own rows in the tracker and its own calendar
     d = round(max(a, (sn["offer"] - sn["bid"]) * 3, sn.get("min_stop", 0)), 1)
     used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values())
     if used + sn["min"] * mid * sn["margin"] > pot() * 0.9:

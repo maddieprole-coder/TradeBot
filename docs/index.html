@@ -82,10 +82,14 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 
 <section id="scalp" role="tabpanel" aria-labelledby="t-scalp">
 <div class="kpis" id="kS"></div>
-<h2>Results</h2>
+<h2>Results (day session)</h2>
 <div class="per" id="pS"></div>
 <div class="calh"><button id="cpS" aria-label="Previous month">‹</button><strong id="cmS"></strong><button id="cnS" aria-label="Next month">›</button></div>
 <div class="grid" id="cS"></div>
+<h2>Asia night scalping (Australia 200, 23:05–05:00 UK) · tracked on its own</h2>
+<div class="per" id="pA"></div>
+<div class="calh"><button id="cpA" aria-label="Previous month">‹</button><strong id="cmA"></strong><button id="cnA" aria-label="Next month">›</button></div>
+<div class="grid" id="cA"></div>
 <h2>What the scalper is watching right now</h2>
 <div class="mk" id="mk"><div class="empty">The scalpers start at 08:00 UK on weekdays.</div></div>
 <h2>Open scalp trades</h2>
@@ -96,7 +100,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <div class="scroll"><table id="rS"></table></div>
 <h2>How the scalper works</h2>
 <div class="plan">
-<div><b>Markets and hours (UK)</b>Germany 40, France 40, FTSE 100 08:10–16:15 · EUR/USD, GBP/USD 08:00–17:00 · US 500, US Tech 100 14:40–21:55. It only trades while the spread is normal.</div>
+<div><b>Markets and hours (UK)</b>Germany 40, France 40, FTSE 100 08:10–16:15 · EUR/USD, GBP/USD 08:00–17:00 · US 500, US Tech 100 14:40–21:55 · Australia 200 23:05–05:00 (Asia, tracked separately). It only trades while the spread is normal.</div>
 <div><b>5-minute reversals</b>RSI crossing back out of 30/70 and stochastic turning below 20 or above 80. Target and stop the same size; out after 20 minutes.</div>
 <div><b>1-minute momentum</b>A minute that moves 1.5× its usual size and breaks the last 5 minutes' high or low. Out after 3 minutes.</div>
 <div><b>Its own £100 pot</b>Smallest IG bets only, kept apart from the day-trading money so it can't shrink those bets.</div>
@@ -178,14 +182,14 @@ function render(d){
   $("dot").className="dot"+(age<240?" on":"");
   $("upd").textContent="Last update "+d.updated_uk+" UK";
   $("until").textContent=d.watcher_until_uk?"This watcher shift ends "+d.watcher_until_uk+" UK":"";
-  const T=d.today||{scalp:{gbp:0,n:0},day:{gbp:0,n:0}};
+  const T=Object.assign({scalp:{gbp:0,n:0},day:{gbp:0,n:0},asia:{gbp:0,n:0}},d.today||{});
   const kp=(el,list)=>{$(el).innerHTML=list.map(([b,s])=>`<div class="k"><b>${b}</b><span>${esc(s)}</span></div>`).join("")};
   const marg=list=>list.reduce((a,x)=>a+(+x.size||0)*(+x.level||+x.entry||0)*(+x.mf||0.05),0);
   /* ---------- scalping ---------- */
   const sc=d.trades_scalp||[], today=d.updated_utc.slice(0,10);
   const st=sc.filter(r=>r.date_uk===today), wins=st.filter(r=>+r.profit_gbp>0).length;
   kp("kS",[[gbp(d.scalp_pot),"Scalping pot (started £100)"],
-    [`<span class="${cls(T.scalp.gbp)}">${gbp(T.scalp.gbp)}</span>`,"Profit today ("+T.scalp.n+" trades)"],
+    [`<span class="${cls(T.scalp.gbp)}">${gbp(T.scalp.gbp)}</span>`,"Profit today, day session ("+T.scalp.n+" trades)"+(T.asia.n?" · Asia "+gbp(T.asia.gbp)+" ("+T.asia.n+")":"")],
     [gbp(marg(d.open_scalp)),"Held as margin now"],
     [d.open_scalp.length+"","Open scalp trades"]]);
   const mk=Object.entries(d.scalp_live||{});
@@ -228,10 +232,10 @@ function render(d){
     all.map(r=>`<tr><td>${esc(r.day)}</td><td>${esc(r.t)}</td><td>${esc(r.bot)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No day trades closed yet.");
   $("lD").textContent=(d.log||[]).filter(l=>!isS(l)).reverse().join("\n")||"Nothing yet.";
   $("scan").textContent=d.scan||"";
-  results("S",(d.daily||{}).scalp||{});results("D",(d.daily||{}).day||{});
+  results("S",(d.daily||{}).scalp||{});results("A",(d.daily||{}).asia||{});results("D",(d.daily||{}).day||{});
 }
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const CM={S:null,D:null};
+const CM={S:null,D:null,A:null};
 function sumRange(days,a,b){let g=0,n=0;for(const[k,v]of Object.entries(days))if(k>=a&&k<=b){g+=v[0];n+=v[1];}return[g,n]}
 function results(k,days){
   const now=new Date(),t=ymd(now);
@@ -255,7 +259,7 @@ function results(k,days){
   }
   $("c"+k).innerHTML=h;
 }
-for(const k of ["S","D"]){
+for(const k of ["S","D","A"]){
   $("cp"+k).addEventListener("click",()=>{CM[k]=new Date(CM[k].getFullYear(),CM[k].getMonth()-1,1);D&&render(D)});
   $("cn"+k).addEventListener("click",()=>{CM[k]=new Date(CM[k].getFullYear(),CM[k].getMonth()+1,1);D&&render(D)});
 }
