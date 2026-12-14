@@ -55,20 +55,6 @@
    "strategy": "1-min momentum",
    "time": "15:38",
    "ts": 1797262682.2014468
-  },
-  "US 500|1m": {
-   "dealId": "DIAAAAY33HZF5BH",
-   "dir": "SELL",
-   "entry": 7102.37,
-   "hold_s": 180.0,
-   "limit": 7096.47,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7108.27,
-   "strategy": "1-min momentum",
-   "time": "15:38",
-   "ts": 1797262681.506434
   }
  }
 }
