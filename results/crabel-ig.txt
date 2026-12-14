@@ -1,7 +1,8 @@
+  Germany 40: IG said GET /prices/IX.D.DAX.DAILY.IP -> 403: {"errorCode":"error.public-api.exceeded-account-historical-data-allowance"}
   Germany 40    IX.D.DAX.DAILY.IP: 129 hourly bars, 2026-12-04 to 2026-12-14
   France 40     IX.D.CAC.DAILY.IP: 16 hourly bars, 2026-12-13 to 2026-12-14
   EU Stocks 50  IX.D.STXE.CASH.IP: 16 hourly bars, 2026-12-13 to 2026-12-14
-  IG price-data allowance left this week: 73
+  IG price-data allowance left this week: None
 
 === Crabel stretch breakout on IG's own prices (bp per trade AFTER IG's real spread + 1.0bp slippage) ===
   Market / version                 Trades  Win%       bp      t  Halves  IG spread
