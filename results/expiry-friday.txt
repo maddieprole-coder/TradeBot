@@ -1,0 +1,98 @@
+SELL at the open, buy back at the close (bp AFTER 1bp cost; on £10,000, 1bp = £1)
+                                                  Days  Win%       bp      t
+
+ US 500 (1994-01-03 to 2026-12-11)
+  Expiry day: all                                  395   55%   +13.71   3.24
+    quarterly (triple witching)                    131   61%   +24.19   3.05
+    other months                                   264   52%    +8.51   1.73
+    1994-2004                                      132   53%   +12.26   1.69
+    2005-2014                                      120   57%   +15.55   2.15
+    2015-2020                                       72   51%   +14.09   1.30
+    2021-2026                                       71   56%   +12.89   1.26
+  Thursday before (same sell idea)                 395   45%    +0.30   0.06
+  Monday after (same sell idea)                    395   46%    -2.05  -0.42
+  Every other day (for comparison)                7863   46%    -2.41  -2.20
+
+ Nasdaq (1999-03-10 to 2026-12-11)
+  Expiry day: all                                  333   57%   +22.90   3.52
+    quarterly (triple witching)                    111   63%   +26.71   2.33
+    other months                                   222   55%   +20.99   2.65
+    1994-2004                                       70   60%   +28.70   1.48
+    2005-2014                                      120   54%   +15.51   1.87
+    2015-2020                                       72   61%   +29.94   2.33
+    2021-2026                                       71   56%   +22.52   1.57
+  Thursday before (same sell idea)                 333   47%    +3.37   0.44
+  Monday after (same sell idea)                    333   45%    -2.62  -0.33
+  Every other day (for comparison)                6627   46%    -2.27  -1.27
+
+ Wall St (1998-01-20 to 2026-12-11)
+  Expiry day: all                                  346   53%    +9.67   2.08
+    quarterly (triple witching)                    115   64%   +28.48   3.18
+    other months                                   231   48%    +0.31   0.06
+    1994-2004                                       83   49%    +8.23   0.74
+    2005-2014                                      120   58%   +13.26   1.80
+    2015-2020                                       72   46%   +11.77   1.08
+    2021-2026                                       71   56%    +3.15   0.39
+  Thursday before (same sell idea)                 346   44%    -2.24  -0.44
+  Monday after (same sell idea)                    346   49%    -2.17  -0.42
+  Every other day (for comparison)                6912   46%    -2.54  -2.26
+
+ Russell (2000-05-26 to 2026-12-11)
+  Expiry day: all                                  318   53%   +12.30   2.03
+    quarterly (triple witching)                    106   57%   +24.45   2.21
+    other months                                   212   50%    +6.22   0.87
+    1994-2004                                       55   51%   +11.43   0.82
+    2005-2014                                      120   54%   +19.38   1.89
+    2015-2020                                       72   49%    -3.36  -0.29
+    2021-2026                                       71   55%   +16.89   1.26
+  Thursday before (same sell idea)                 318   49%    +8.13   1.15
+  Monday after (same sell idea)                    318   47%    -1.97  -0.28
+  Every other day (for comparison)                6330   48%    -0.54  -0.34
+
+ Germany 40 (1994-01-03 to 2026-12-14)
+  Expiry day: all                                  395   52%   +13.33   2.30
+    quarterly (triple witching)                    131   53%   +15.63   1.55
+    other months                                   264   52%   +12.19   1.72
+    1994-2004                                      132   55%   +29.50   2.50
+    2005-2014                                      120   49%    +1.03   0.09
+    2015-2020                                       72   54%    +6.61   0.65
+    2021-2026                                       71   51%   +10.88   1.03
+  Thursday before (same sell idea)                 395   47%    +2.73   0.50
+  Monday after (same sell idea)                    395   48%    +1.04   0.15
+  Every other day (for comparison)                7951   47%    -1.47  -1.08
+
+ FTSE 100 (1994-01-04 to 2026-12-14)
+  Expiry day: all                                   97   57%   +17.93   1.78
+    quarterly (triple witching)                     31   71%   +44.00   2.59
+    other months                                    66   50%    +5.68   0.46
+    1994-2004                                       83   57%   +14.85   1.32
+    2005-2014                                        3   67%   +23.77   0.89
+    2015-2020                                        0
+    2021-2026                                       11   55%   +39.57   1.47
+  Thursday before (same sell idea)                  97   51%    -6.42  -0.70
+  Monday after (same sell idea)                     97   51%    -7.64  -0.85
+  Every other day (for comparison)                1683   47%    -5.37  -2.54
+
+ Euro 50 (2007-03-30 to 2026-12-14)
+  Expiry day: all                                  235   49%    -2.68  -0.34
+    quarterly (triple witching)                     77   49%    +1.43   0.10
+    other months                                   158   48%    -4.68  -0.51
+    1994-2004                                        0
+    2005-2014                                       92   47%    -9.06  -0.56
+    2015-2020                                       72   47%    -9.32  -0.82
+    2021-2026                                       71   52%   +12.32   1.19
+  Thursday before (same sell idea)                 235   46%    +2.31   0.33
+  Monday after (same sell idea)                    235   49%    +3.71   0.41
+  Every other day (for comparison)                4693   47%    -1.33  -0.75
+
+ France 40 (1994-01-03 to 2026-12-14)
+  Expiry day: all                                  393   51%    +8.51   1.58
+    quarterly (triple witching)                    131   53%   +18.34   2.09
+    other months                                   262   50%    +3.60   0.53
+    1994-2004                                      130   59%   +20.11   1.86
+    2005-2014                                      120   42%    -0.69  -0.06
+    2015-2020                                       72   50%    +3.36   0.38
+    2021-2026                                       71   51%    +8.07   0.87
+  Thursday before (same sell idea)                 393   50%    +1.81   0.38
+  Monday after (same sell idea)                    393   48%    +4.68   0.80
+  Every other day (for comparison)                7993   48%    -0.77  -0.63
