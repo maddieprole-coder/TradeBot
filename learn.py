@@ -131,7 +131,7 @@ def main():
     name = lambda v: "%s, sell: %s" % (v[0], v[1])
     print("\n=== Step 1: LEARN on the early years (2008 to mid-2017), all 24 markets ===")
     print("  %-46s %6s %6s %9s %8s %11s" % ("Version", "Trades", "Win %", "R/trade", "Total R", "Funding/tr"))
-    ranked = sorted(results, key=lambda v: results[v][0]["total"], reverse=True)
+    ranked = sorted(results, key=lambda v: (results[v][0]["n"] >= 100, results[v][0]["total"]), reverse=True)  # 100+ trades to count
     for v in ranked:
         e = results[v][0]
         tag = "  <- current rules" if v == BASE else ""
@@ -163,7 +163,7 @@ def main():
     print("    ...their later-years result:   %+.3fR a trade" % avg(bottom)["per"])
 
     print("\nWHAT WE LEARNED")
-    if lb["per"] > lc["per"] and lb["total"] > lc["total"] and lb["per"] > 0 and best != BASE:
+    if lb["n"] >= 30 and lb["per"] > lc["per"] and lb["total"] > lc["total"] and lb["per"] > 0 and best != BASE:
         print("  ADOPT: '%s' beat the current rules on years it never saw (%+.3fR vs %+.3fR a trade)." % (name(best), lb["per"], lc["per"]))
     elif best == BASE:
         print("  KEEP: the current rules were already the best on the early years, and held up later (%+.3fR a trade)." % lc["per"])
