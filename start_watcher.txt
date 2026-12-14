@@ -1,1 +1,1 @@
-start 2026-12-14 19:54 (NTFY_TOPIC added - test alert)
+start 2026-12-14 20:11 (restart after IG login refusal)

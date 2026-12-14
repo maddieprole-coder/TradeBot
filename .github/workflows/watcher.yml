@@ -40,6 +40,9 @@ jobs:
           # exit code 3 = new code was pushed: pull it and carry on watching in the same job
           for i in $(seq 1 50); do
             code=0; python -u basket_bot.py watch auto || code=$?
-            [ "$code" -eq 3 ] || exit "$code"
+            [ "$code" -eq 0 ] && exit 0
+            [ "$(date +%s)" -ge "$WATCH_END" ] && exit "$code"
+            # 3 = new code (pull it); anything else = a crash or IG trouble: wait a minute and start again
+            [ "$code" -eq 3 ] || { echo "Watcher stopped with code $code - restarting in 60 s"; sleep 60; }
             git pull -q --rebase origin main || git pull -q origin main
           done

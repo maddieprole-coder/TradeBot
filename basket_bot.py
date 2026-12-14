@@ -647,7 +647,15 @@ def watch(until_utc):
     tee = sys.stdout = _Tee(sys.stdout)
     last_live = 0.0
     ig = bot.IG(bot.load_login())
-    _ig_acct["id"] = ig.login().get("currentAccountId")
+    for attempt in range(10):  # IG sometimes refuses a login (e.g. after several restarts): wait and try again
+        try:
+            _ig_acct["id"] = ig.login().get("currentAccountId")
+            break
+        except (bot.IGError, OSError) as e:
+            print("  IG login refused (%s) - trying again in %d s" % (str(e)[:120], 30 * (attempt + 1)))
+            time.sleep(30 * (attempt + 1))
+    else:
+        raise bot.IGError("IG would not log in after 10 tries")
     print("Connected to IG DEMO (%s). Watching every 20 seconds until %s UK." % (_ig_acct["id"], end.astimezone(LDN).strftime("%H:%M")))
     flag = "/tmp/tradebot_started_note"
     if os.environ.get("GITHUB_EVENT_NAME") == "push" and not os.path.exists(flag):  # restarted by hand: say hello
