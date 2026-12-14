@@ -109,19 +109,19 @@ def already_broke(ig, epic, today, up, dn):
 
 
 def scan(ig):
+    """Show today's levels (as saved by the day bot) against live prices. Uses no price-history allowance."""
     now = dt.datetime.now(LDN)
-    if now.weekday() >= 5 or now.time() < dt.time(8, 1):
-        print("  (no levels yet - they're set at 8am UK on weekdays)")
+    st = load()
+    if st.get("date") != now.date().isoformat():
+        print("  (levels not set yet - the day bot sets them at 8am UK on weekdays)")
         return
-    st = {}
-    setup(ig, st, now.date(), True)
     for name, m in st.get("markets", {}).items():
         sn = bb.snapshot(ig, m["epic"])
-        mid = (sn["bid"] + sn["offer"]) / 2
-        where = "ABOVE the buy level" if mid >= m["up"] else "BELOW the sell level" if mid <= m["dn"] else "between the levels (waiting)"
-        print("  %-13s now %.1f - %s%s" % (name, mid, where, "" if not m["traded"] else " [done for today]"))
-    if now.time() < CLOSE_AT:
-        print("  The day bot can watch the untriggered ones until 4pm.")
+        mid = (sn["bid"] + sn["offer"]) / 2 if sn["bid"] else 0
+        where = "ABOVE the buy level" if mid >= m["up"] else "BELOW the sell level" if mid <= m["dn"] else "between the levels"
+        trade = ("in a %s trade from %s" % (m["dir"], m["entry"])) if m.get("dealId") and not m.get("closed") else \
+            "closed for today" if m.get("closed") else "done for today" if m["traded"] else "waiting for a break"
+        print("  %-13s BUY above %.1f / SELL below %.1f, now %.1f (%s) - %s" % (name, m["up"], m["dn"], mid, where, trade))
 
 
 def setup(ig, st, today, dry):
@@ -158,6 +158,7 @@ def setup(ig, st, today, dry):
             print("  %-13s already broke %s earlier today - the rule is first break only, so no trade today" % ("", broke))
     if not dry:
         save(st)
+        bb.git_save("Day bot levels", ["day_state.json"])
 
 
 def check(ig, st, dry):
@@ -192,6 +193,7 @@ def check(ig, st, dry):
                   "stopLevel": res.get("stopLevel"), "spread": sn["offer"] - sn["bid"],
                   "entry_time": dt.datetime.now(LDN).strftime("%H:%M")})
         save(st)
+        bb.git_save("Day bot trade", ["day_state.json"])
 
 
 def close_all(ig, st, dry):

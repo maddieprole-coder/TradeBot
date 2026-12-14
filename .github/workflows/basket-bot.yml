@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: demo-bot
+  group: watcher
   cancel-in-progress: false
 jobs:
   trade:

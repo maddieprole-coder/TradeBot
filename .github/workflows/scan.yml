@@ -1,8 +1,6 @@
 name: "Scan - what every strategy sees now (no trades)"
-# Every 30 minutes, 7am-10pm on weekdays. Writes results/scan.txt. Places no trades.
+# On demand only (the 20-second watcher keeps results/scan.txt fresh). Places no trades.
 on:
-  schedule:
-    - cron: "*/30 7-22 * * 1-5"
   workflow_dispatch:
   push:
     paths: [scan_now.txt, .github/workflows/scan.yml]

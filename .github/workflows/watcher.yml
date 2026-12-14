@@ -1,0 +1,38 @@
+name: "Demo bot - 20-second watcher (basket, expiry Friday, scalping experiment)"
+# IG DEMO only. Only trades if repository variable BOT_ENABLED is set to: yes
+# Runs back-to-back ~6-hour parts on weekdays (and Sunday evening), checking every 20 seconds. Each part
+# acts the moment a strategy is due, runs the scalping experiment, and refreshes results/scan.txt.
+on:
+  schedule:
+    - cron: "50 6 * * 1-5"     # ~7am-12:40pm UK
+    - cron: "40 12 * * 1-5"    # ~12:40pm-6:30pm UK
+    - cron: "30 18 * * 0-5"    # ~6:30pm-12:20am UK (Sunday-Friday evenings: the overnight basket buys at 11pm)
+  workflow_dispatch:
+  push:
+    paths: [start_watcher.txt]
+permissions:
+  contents: write
+concurrency:
+  group: watcher
+  cancel-in-progress: false
+jobs:
+  watch:
+    if: vars.BOT_ENABLED == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt yfinance
+      - name: Watch every 20 seconds on IG demo
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -u basket_bot.py watch auto

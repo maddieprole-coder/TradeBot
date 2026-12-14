@@ -30,7 +30,10 @@ jobs:
           IG_USERNAME: ${{ secrets.IG_USERNAME }}
           IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
           IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
-        run: python -u day_bot.py run
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -u day_bot.py run
       - name: Save state and trade log
         if: always()
         run: |

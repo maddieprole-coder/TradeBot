@@ -262,20 +262,28 @@ def jobs(now_utc):
     return out
 
 
-def run(dry=False, now_utc=None):
+def run(dry=False, now_utc=None, ig=None):
     if os.path.exists(bot.STOP_FILE):
-        print("STOP.txt found - basket bot paused.")
+        if ig is None:
+            print("STOP.txt found - basket bot paused.")
         return
     now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
     due = jobs(now_utc)
     st = load_state()
-    print("UK time %s. Due: %s" % (now_utc.astimezone(LDN).strftime("%a %d %b %H:%M"), ", ".join(j for j, _ in due) or "nothing"))
     if not due:
+        if ig is None:
+            print("UK time %s. Nothing due." % now_utc.astimezone(LDN).strftime("%a %d %b %H:%M"))
         return
+    if all(st["done"].get("%s %s" % (day.isoformat(), job)) for job, day in due):
+        if ig is None:
+            print("UK time %s. Already done: %s" % (now_utc.astimezone(LDN).strftime("%a %d %b %H:%M"), ", ".join(j for j, _ in due)))
+        return
+    print("UK time %s. Due: %s" % (now_utc.astimezone(LDN).strftime("%a %d %b %H:%M"), ", ".join(j for j, _ in due)))
     c = cfg()
-    ig = bot.IG(bot.load_login())
-    info = ig.login()
-    print("Connected to IG DEMO (%s)%s" % (info.get("currentAccountId"), " - DRY RUN, no orders" if dry else ""))
+    if ig is None:
+        ig = bot.IG(bot.load_login())
+        info = ig.login()
+        print("Connected to IG DEMO (%s)%s" % (info.get("currentAccountId"), " - DRY RUN, no orders" if dry else ""))
     print("Bankroll £%.2f -> bets %.2f x IG's minimum" % (bankroll(), scale()))
     for job, day in due:
         key = "%s %s" % (day.isoformat(), job)
@@ -349,12 +357,14 @@ def check():
             print("  %-13s %-26s %-11s (no price now)" % (name, epic, sn["status"]))
 
 
-def scan():
+def scan(ig=None):
     """What every strategy would do right now. Places no trades."""
     import day_bot
     c = cfg()
-    ig = bot.IG(bot.load_login())
-    print("Connected to IG DEMO (%s). SCAN - no trades. UK time %s\n" % (ig.login().get("currentAccountId"), dt.datetime.now(LDN).strftime("%a %d %b %H:%M")))
+    if ig is None:
+        ig = bot.IG(bot.load_login())
+        ig.login()
+    print("SCAN - UK time %s (updates every couple of minutes while the watcher runs)\n" % dt.datetime.now(LDN).strftime("%a %d %b %H:%M:%S"))
     st = load_state()
     print("BANKROLL: £%.2f (started £%.0f, %d closed trades) -> bets are %.2f x IG's minimum%s\n"
           % (bankroll(), c["START_BANKROLL_GBP"], len(_profits()), scale(), "  ** PAUSED: below the safety level **" if paused() else ""))
@@ -378,6 +388,11 @@ def scan():
     if tf < d:
         nxt = d.replace(day=28) + dt.timedelta(days=7)
         tf = third_friday(nxt.replace(day=1))
+    try:
+        import scalp
+        print("\n" + scalp.summary())
+    except Exception as e:  # noqa: BLE001
+        print("\n(scalp summary unavailable: %s)" % str(e)[:80])
     print("\nEXPIRY FRIDAY: next one is %s%s" % (tf.strftime("%a %d %b"), " (QUARTERLY - historically the strongest)" if tf.month in (3, 6, 9, 12) else ""))
     save_state(st)
 
@@ -419,6 +434,71 @@ def test_trade(name="Russell 2000", hold_s=60):
     save_state(st)
 
 
+def git_save(msg, files=None):
+    """Commit and push state, logs and the scan (only inside GitHub Actions)."""
+    import subprocess
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    files = [f for f in (files or ("strategy_state.json", "strategy_trades.csv", "results/scan.txt", "scalp_state.json", "scalp_trades.csv")) if os.path.exists(os.path.join(bot.HERE, f))]
+    sh = lambda *a: subprocess.run(a, cwd=bot.HERE, capture_output=True, text=True)  # noqa: E731
+    sh("git", "add", *files)
+    if sh("git", "diff", "--cached", "--quiet").returncode == 0:
+        return
+    sh("git", "commit", "-q", "-m", msg + " [skip ci]")
+    for _ in range(4):
+        if sh("git", "pull", "--rebase", "-q").returncode == 0 and sh("git", "push", "-q").returncode == 0:
+            return
+
+
+def watch(until_utc):
+    """Check every 20 seconds until until_utc (HH:MM, UTC): act the moment a job is due; refresh the scan."""
+    import contextlib
+    import io
+    import time
+    end = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=48)  # a GitHub job can run 6 hours
+    if until_utc != "auto":
+        hh, mm = (int(x) for x in until_utc.split(":"))
+        u = dt.datetime.now(dt.timezone.utc).replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if u <= dt.datetime.now(dt.timezone.utc):
+            u += dt.timedelta(days=1)
+        end = min(end, u)
+    ig = bot.IG(bot.load_login())
+    print("Connected to IG DEMO (%s). Watching every 20 seconds until %s UK." % (ig.login().get("currentAccountId"), end.astimezone(LDN).strftime("%H:%M")))
+    last_scan = last_save = last_login = 0.0
+    while dt.datetime.now(dt.timezone.utc) < end:
+        t = time.time()
+        try:
+            if t - last_login > 3 * 3600:
+                ig.login()
+                last_login = t
+            mt = lambda p: os.path.getmtime(p) if os.path.exists(p) else 0  # noqa: E731
+            before = (mt(LOG), mt(STATE))
+            run(ig=ig)
+            try:
+                import scalp
+                before = before + (mt(scalp.LOG),)
+                scalp.tick(ig)
+            except (bot.IGError, OSError, KeyError, ValueError) as e:
+                print("  (scalp hiccup: %s)" % str(e)[:120])
+            traded = (mt(LOG), mt(STATE), mt(os.path.join(bot.HERE, "scalp_trades.csv"))) != before
+            if t - last_scan > 120:
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    scan(ig)
+                os.makedirs(os.path.join(bot.HERE, "results"), exist_ok=True)
+                with open(os.path.join(bot.HERE, "results", "scan.txt"), "w") as f:
+                    f.write(buf.getvalue())
+                last_scan = t
+            if traded or t - last_save > 600:
+                git_save("Watcher %s" % dt.datetime.now(LDN).strftime("%H:%M"))
+                last_save = t
+        except (bot.IGError, OSError) as e:
+            print("  (hiccup: %s - carrying on)" % str(e)[:150])
+        time.sleep(max(1, 20 - (time.time() - t)))
+    git_save("Watcher end %s" % dt.datetime.now(LDN).strftime("%H:%M"))
+    print("Watcher part finished.")
+
+
 def status():
     st = load_state()
     print("Open basket-bot trades: %d" % len(st["open"]))
@@ -446,6 +526,8 @@ if __name__ == "__main__":
             check()
         elif a[:1] == ["scan"]:
             scan()
+        elif a[:1] == ["watch"]:
+            watch(a[1] if len(a) > 1 else "auto")
         elif a[:1] == ["testtrade"]:
             test_trade()
         else:
