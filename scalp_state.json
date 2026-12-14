@@ -1,3 +1,18 @@
 {
- "open": {}
+ "open": {
+  "Germany 40": {
+   "dealId": "DIAAAAY33KYXZB5",
+   "dir": "SELL",
+   "entry": 25429.8,
+   "hold_s": 1200.0,
+   "limit": 25404.4,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 25455.2,
+   "strategy": "Stochastic 20/80",
+   "time": "15:55",
+   "ts": 1797263703.0260348
+  }
+ }
 }

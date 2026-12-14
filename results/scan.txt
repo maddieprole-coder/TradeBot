@@ -1,24 +1,26 @@
-SCAN - UK time Mon 14 Dec 15:54:22 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Mon 14 Dec 15:59:23 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
-MONEY IN USE NOW: £19.28 held as margin on open trades (all bots), free £80.72
+MONEY IN USE NOW: £88.82 held as margin on open trades (all bots), free £11.18
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         +0.43% today  up today - no trade
-  US Tech 100    +0.80% today  up today - no trade
-  Russell 2000   +0.36% today  up today - no trade
-  Gold           -1.74% today  would BUY tonight (but skipped: IG's minimum bet needs £183 margin - too big for the bankroll)
-  EUR/GBP        +0.10% today  up today - no trade
-  USD/CAD        +0.43% today  up today - no trade
+  US 500         +0.41% today  up today - no trade
+  US Tech 100    +0.78% today  up today - no trade
+  Russell 2000   +0.35% today  up today - no trade
+  Gold           -1.67% today  would BUY tonight (but skipped: IG's minimum bet needs £183 margin - too big for the bankroll)
+  EUR/GBP        +0.08% today  up today - no trade
+  USD/CAD        +0.46% today  up today - no trade
   EUR/JPY        -0.04% today  would BUY tonight  [£0.04/pt]
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
 
-SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £100.88
+SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £100.76
   Stochastic 20/80     4 trades,  50% wins, total £0.39
   RSI 30/70            1 trades, 100% wins, total £0.69
-  1-min momentum      20 trades,  50% wins, total -£0.20
-  open: 1-min momentum GBP/USD SELL at 12855.5 since 15:54
+  1-min momentum      21 trades,  48% wins, total -£0.32
+  open: Stochastic 20/80 EUR/USD BUY at 10742.1 since 15:55
+  open: 1-min momentum France 40 BUY at 8237.1 since 15:58
+  open: Stochastic 20/80 Germany 40 SELL at 25429.8 since 15:55
 
 EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
