@@ -22,7 +22,11 @@ MARKETS = [("US 500", "ES=F", 0.71, 14.67, 21), ("US Tech 100", "NQ=F", 0.46, 14
            ("EU Stocks 50", "^STOXX50E", 2.46, 8.17, 16.25), ("FTSE 100", "^FTSE", 0.93, 8.17, 16.25),
            ("Gold (futures)", "GC=F", 2.17, 13.5, 21), ("EUR/USD", "EURUSD=X", 0.65, 8, 17), ("GBP/USD", "GBPUSD=X", 0.90, 8, 17),
            ("USD/JPY", "JPY=X", 0.50, 8, 17), ("Oil - US Crude", "CL=F", 5.0, 13.5, 19.5), ("Oil - Brent", "BZ=F", 5.0, 8, 19.5),
-           ("Natural Gas", "NG=F", 25.0, 13.5, 19.5)]
+           ("Natural Gas", "NG=F", 25.0, 13.5, 19.5),
+           # Asia (UK night). Spreads: IG's standard Asian-hours spreads (Japan 225 7pts, Australia 200 1pt, Hong Kong 50 10pts)
+           ("Japan 225", "^N225", 1.4, 0, 6), ("Japan 225 (futures)", "NIY=F", 1.4, 0, 6),
+           ("Australia 200", "^AXJO", 1.2, 23, 29), ("Hong Kong 50", "^HSI", 4.0, 1.5, 8)]
+ONLY = os.environ.get("ONLY")  # e.g. ONLY=Asia to test just the Asian markets
 
 
 def bars(sym, interval, days):
@@ -50,7 +54,9 @@ def bars(sym, interval, days):
 
 def busy(t, h0, h1):
     h = t.hour + t.minute / 60
-    return t.weekday() < 5 and h0 <= h < h1
+    if h1 > 24 and h < h1 - 24:  # session runs past midnight UTC (Australia)
+        h += 24
+    return t.weekday() < 6 and h0 <= h < h1
 
 
 def play(b, i, side, d, hold, spread_px):
@@ -145,7 +151,7 @@ def main():
     p = lines.append
     p("SCALP MARKETS TEST - scalp.py's exact rules on all the intraday history Yahoo offers, AFTER IG's spread")
     p("bp = basis points of the price (1bp = 0.01%%). t = how sure (|t| over 2 = probably real, not luck). Made %s UTC\n" % dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"))
-    for name, sym, sp, h0, h1 in MARKETS:
+    for name, sym, sp, h0, h1 in MARKETS[-4:] if ONLY == "Asia" else MARKETS:
         b5 = bars(sym, "5m", 59)
         b1 = bars(sym, "1m", 29)
         p("%s (%s, spread %.2fbp)  data: %d five-minute bars from %s, %d one-minute bars from %s"
@@ -173,7 +179,7 @@ def main():
     text = "\n".join(lines)
     print(text)
     os.makedirs("results", exist_ok=True)
-    with open(os.path.join("results", "scalp-markets-test.txt"), "w") as f:
+    with open(os.path.join("results", "scalp-markets-test%s.txt" % ("-asia" if ONLY == "Asia" else "")), "w") as f:
         f.write(text + "\n")
 
 

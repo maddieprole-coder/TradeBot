@@ -35,11 +35,10 @@ MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(21,
            ("US Tech 100", "IX.D.NASDAQ.CASH.IP", "US Tech 100", "^NDX", T(14, 40), T(21, 55)),
            ("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40", "^GDAXI", T(8, 10), T(16, 15)),
            ("France 40", "IX.D.CAC.DAILY.IP", "France 40", "^FCHI", T(8, 10), T(16, 15)),
-           ("EU Stocks 50", "IX.D.STXE.CASH.IP", "EU Stocks 50", "^STOXX50E", T(8, 10), T(16, 15)),
            ("FTSE 100", "IX.D.FTSE.DAILY.IP", "FTSE 100", "^FTSE", T(8, 10), T(16, 15)),
            ("EUR/USD", "CS.D.EURUSD.TODAY.IP", "EUR/USD", "EURUSD=X", T(8, 0), T(17, 0)),
-           ("GBP/USD", "CS.D.GBPUSD.TODAY.IP", "GBP/USD", "GBPUSD=X", T(8, 0), T(17, 0)),
-           ("Gold", "MT.D.GC.Month1.IP", "Gold", "GC=F", T(13, 30), T(21, 55))]
+           ("GBP/USD", "CS.D.GBPUSD.TODAY.IP", "GBP/USD", "GBPUSD=X", T(8, 0), T(17, 0))]
+# Dropped after the 60-day history test: Gold (-1.95bp a trade) and EU Stocks 50 (-2.46bp a trade).
 # Stops at 21:55: IG charges overnight funding on trades open at 22:00, and US futures pause 22:00-23:00.
 # Widest spread allowed (points): about 1.5x the normal busy-hours spread. Wider than this = wait, don't trade.
 MAX_SPREAD = {"US 500": 0.8, "US Tech 100": 2.0, "Germany 40": 2.5, "France 40": 2.0, "EU Stocks 50": 2.5,
