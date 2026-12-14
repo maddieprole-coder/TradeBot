@@ -125,7 +125,8 @@ def _profits():
     for path, pcol, dcol in ((LOG, "profit_gbp", "closed_uk"), (os.path.join(bot.HERE, "day_trades.csv"), "profit_gbp", "date")):
         if os.path.exists(path):
             with open(path) as f:
-                out += [float(r[pcol]) for r in csv.DictReader(f) if r.get(pcol) and r.get(dcol, "")[:10] >= START_DATE]
+                out += [float(r[pcol]) for r in csv.DictReader(f)
+                        if r.get(pcol) and r.get(dcol, "")[:10] >= START_DATE and r.get("strategy") != "test"]
     if os.path.exists(bot.TRADE_LOG):  # swing trades: points x stake
         with open(bot.TRADE_LOG) as f:
             for r in csv.DictReader(f):
@@ -378,6 +379,43 @@ def scan():
     save_state(st)
 
 
+def test_trade(name="Russell 2000", hold_s=60):
+    """One tiny round trip on IG DEMO to prove orders work end to end. Not counted in the bankroll."""
+    import time
+    ig = bot.IG(bot.load_login())
+    print("Connected to IG DEMO (%s). TEST TRADE on %s.\n" % (ig.login().get("currentAccountId"), name))
+    st = load_state()
+    g = next(x for x in BASKET if x[0] == name)
+    epic = resolve(ig, st, *g)
+    sn = snapshot(ig, epic)
+    print("Price now: bid %s / offer %s (spread %.2f pts), status %s, IG minimum bet £%s/pt"
+          % (sn["bid"], sn["offer"], sn["offer"] - sn["bid"], sn["status"], sn["min"]))
+    if sn["status"] != "TRADEABLE":
+        print("Market is not open for trading right now - try again during market hours.")
+        return
+    mid = (sn["bid"] + sn["offer"]) / 2
+    stop_d = round(mid * 0.02, 1)
+    res = ig.open(Order(), "BUY", stop_d=stop_d, epic=epic, stake=sn["min"])
+    print("OPEN : %s  deal %s  level %s  stop %s  (reason: %s)" % (res.get("dealStatus"), res.get("dealId"), res.get("level"),
+                                                                 res.get("stopLevel"), res.get("reason")))
+    if res.get("dealStatus") != "ACCEPTED":
+        return
+    opened = dt.datetime.now(LDN).strftime("%Y-%m-%d %H:%M")
+    print("Holding for %d seconds..." % hold_s)
+    time.sleep(hold_s)
+    cl = ig.close(res["dealId"], "BUY", sn["min"])
+    print("CLOSE: %s  level %s  (reason: %s)" % (cl.get("dealStatus"), cl.get("level"), cl.get("reason")))
+    if cl.get("dealStatus") == "ACCEPTED":
+        pts = float(cl["level"]) - float(res["level"])
+        print("\nResult: %+.2f pts x £%s/pt = %s. Real cost of the round trip (spread) was about £%.2f."
+              % (pts, sn["min"], bot.money(pts * sn["min"]), (sn["offer"] - sn["bid"]) * sn["min"]))
+        log(["test", name, "BUY", sn["min"], opened, res["level"], round(sn["offer"] - sn["bid"], 3),
+             round((sn["offer"] - sn["bid"]) / mid * 1e4, 2), dt.datetime.now(LDN).strftime("%Y-%m-%d %H:%M"), cl["level"],
+             round(pts, 2), round(pts * sn["min"], 2), round(pts / mid * 1e4, 2), "test trade"])
+        print("Everything works: GitHub -> IG demo -> order -> close -> log.")
+    save_state(st)
+
+
 def status():
     st = load_state()
     print("Open basket-bot trades: %d" % len(st["open"]))
@@ -405,6 +443,8 @@ if __name__ == "__main__":
             check()
         elif a[:1] == ["scan"]:
             scan()
+        elif a[:1] == ["testtrade"]:
+            test_trade()
         else:
             print(__doc__)
     except bot.IGError as e:

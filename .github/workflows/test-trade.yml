@@ -1,0 +1,39 @@
+name: "Demo bot - one test trade"
+# Opens IG's smallest Russell 2000 bet on the DEMO account, holds 60 seconds, closes it. Change test_trade_now.txt to run.
+on:
+  workflow_dispatch:
+  push:
+    paths: [test_trade_now.txt]
+permissions:
+  contents: write
+concurrency:
+  group: demo-bot
+  cancel-in-progress: false
+jobs:
+  trade:
+    if: vars.BOT_ENABLED == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Test trade on IG demo
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: python -u basket_bot.py testtrade 2>&1 | tee result.txt
+      - name: Save result and log
+        if: always()
+        run: |
+          mkdir -p results && cp result.txt results/test-trade.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/test-trade.txt strategy_trades.csv strategy_state.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Test trade $(date -u +'%F %H:%M') [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
