@@ -65,7 +65,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <h2>Live activity</h2>
 <pre id="log">…</pre>
 
-<h2>Recent trades (all bots)</h2>
+<h2>Last 30 trades (all bots)</h2>
 <div class="scroll"><table id="trades"></table></div>
 
 <h2>The plan for each day (UK time)</h2>
@@ -128,14 +128,14 @@ function render(d){
              ...d.trades_scalp.map(r=>({...r,bot:"Scalp: "+r.strategy,p:r.profit_gbp,day:r.date_uk})),
              ...d.trades_day.map(r=>({...r,bot:"Day breakout",p:r.profit_gbp,day:r.date_uk||(r.opened_uk||"").slice(0,10)}))];
   const today=d.updated_utc.slice(0,10);
-  const tp=all.filter(r=>r.day===today&&r.p!=="").reduce((a,r)=>a+(+r.p||0),0);
+  const tp=d.profit_today!=null?d.profit_today:all.filter(r=>r.day===today&&r.p!=="").reduce((a,r)=>a+(+r.p||0),0);
   const used=[...d.open_main,...d.open_scalp].reduce((a,x)=>a+(+x.size||0)*(+x.level||+x.entry||0)*0.05,0);
   $("kpis").innerHTML=[
     [gbp(d.bankroll),"Main pot: overnight, day, expiry (started "+gbp(d.start_bankroll)+")"],
     [gbp(d.scalp_pot),"Scalping pot (started £100)"],
     [gbp((d.ig_account||{}).balance),"Real IG demo balance (includes all past trades)"],
     [gbp(used),"Held as margin now · free "+gbp(d.bankroll-used)],
-    [`<span class="${cls(tp)}">${gbp(tp)}</span>`,"Profit today, all bots (matches IG)"],
+    [`<span class="${cls(tp)}">${gbp(tp)}</span>`,"Profit today, all bots"+(d.trades_today!=null?" ("+d.trades_today+" trades)":"")],
     [(d.open_main.length+d.open_scalp.length)+"","Open trades"],
     [d.scale.toFixed(2)+"×","Bet size vs IG minimum"]
   ].map(([b,s])=>`<div class="k"><b>${b}</b><span>${esc(s)}</span></div>`).join("");

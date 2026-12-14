@@ -511,6 +511,21 @@ def ig_account(ig):
                              "available": b.get("available"), "margin": b.get("deposit")})
 
 
+def profit_today():
+    """Every trade closed today (UK date), all bots, from the FULL logs: matches IG's own total."""
+    day = dt.datetime.now(LDN).strftime("%Y-%m-%d")
+    tot, n = 0.0, 0
+    for path, dcol in ((LOG, "closed_uk"), (os.path.join(bot.HERE, "scalp_trades.csv"), "date_uk"),
+                       (os.path.join(bot.HERE, "day_trades.csv"), "date")):
+        if os.path.exists(path):
+            with open(path) as f:
+                for r in csv.DictReader(f):
+                    if str(r.get(dcol, "")).startswith(day) and r.get("profit_gbp", "") != "":
+                        tot += float(r["profit_gbp"])
+                        n += 1
+    return round(tot, 2), n
+
+
 def publish_live(tee, end, ig=None):
     """Write results/live.json and force-push it alone to the 'live' branch (no history, no clutter on main)."""
     import subprocess
@@ -535,7 +550,7 @@ def publish_live(tee, end, ig=None):
     data = {
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "updated_uk": now.astimezone(LDN).strftime("%a %d %b %H:%M:%S"),
         "watcher_until_uk": end.astimezone(LDN).strftime("%H:%M"),
-        "ig_account": _ig_acct, "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
+        "profit_today": profit_today()[0], "trades_today": profit_today()[1], "ig_account": _ig_acct, "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
         "scalp_pot": None if sc_pot is None else round(sc_pot, 2),
         "open_main": load_state().get("open", []), "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
         "due_now": [j[0] for j in jobs(now)],
@@ -572,7 +587,8 @@ def publish_quick(tee, end):
     now = dt.datetime.now(dt.timezone.utc)
     d = {"quick": 1, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "updated_uk": now.astimezone(LDN).strftime("%a %d %b %H:%M:%S"),
          "watcher_until_uk": end.astimezone(LDN).strftime("%H:%M"), "bankroll": round(bankroll(), 2), "scale": round(scale(), 2),
-         "paused": paused(), "scalp_pot": None if sc_pot is None else round(sc_pot, 2), "open_main": load_state().get("open", []),
+         "paused": paused(), "profit_today": profit_today()[0], "trades_today": profit_today()[1],
+         "scalp_pot": None if sc_pot is None else round(sc_pot, 2), "open_main": load_state().get("open", []),
          "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
          "scalp_live": {k: dict(v, mins=v.get("mins", [])[-45:]) for k, v in sc_live.items()}, "log": tee.lines[-12:]}
     body = json.dumps(d, default=str, separators=(",", ":"))
