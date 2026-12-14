@@ -520,7 +520,8 @@ def git_save(msg, files=None):
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    files = [f for f in (files or ("strategy_state.json", "strategy_trades.csv", "results/scan.txt", "results/tracker.txt", "scalp_state.json", "scalp_trades.csv")) if os.path.exists(os.path.join(bot.HERE, f))]
+    files = [f for f in (files or ("strategy_state.json", "strategy_trades.csv", "results/scan.txt", "results/tracker.txt", "scalp_state.json", "scalp_trades.csv",
+                                     "pretend_state.json", "pretend_trades.csv")) if os.path.exists(os.path.join(bot.HERE, f))]
     sh = lambda *a: subprocess.run(a, cwd=bot.HERE, capture_output=True, text=True)  # noqa: E731
     sh("git", "add", *files)
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:
@@ -573,8 +574,9 @@ def ig_account(ig):
 def profit_today():
     """Trades closed today (UK date) from the FULL logs, split into scalping and day trading. Matches IG's own totals."""
     day = dt.datetime.now(LDN).strftime("%Y-%m-%d")
-    out = {"scalp": [0.0, 0], "day": [0.0, 0], "asia": [0.0, 0]}
+    out = {"scalp": [0.0, 0], "day": [0.0, 0], "asia": [0.0, 0], "pretend": [0.0, 0]}
     for grp, path, dcol in (("day", LOG, "closed_uk"), ("scalp", os.path.join(bot.HERE, "scalp_trades.csv"), "date_uk"),
+                            ("pretend", os.path.join(bot.HERE, "pretend_trades.csv"), "date_uk"),
                             ("day", os.path.join(bot.HERE, "day_trades.csv"), "date")):
         if os.path.exists(path):
             with open(path) as f:
@@ -588,8 +590,9 @@ def profit_today():
 
 def daily_totals():
     """Profit after costs per UK day, for each group, from the FULL logs (the running total for the calendar)."""
-    out = {"scalp": {}, "day": {}, "asia": {}}
+    out = {"scalp": {}, "day": {}, "asia": {}, "pretend": {}}
     for grp, path, dcol in (("day", LOG, "closed_uk"), ("scalp", os.path.join(bot.HERE, "scalp_trades.csv"), "date_uk"),
+                            ("pretend", os.path.join(bot.HERE, "pretend_trades.csv"), "date_uk"),
                             ("day", os.path.join(bot.HERE, "day_trades.csv"), "date")):
         if os.path.exists(path):
             with open(path) as f:
@@ -603,6 +606,15 @@ def daily_totals():
                     x[1] += 1
                     x[2] += float(r["profit_gbp"]) > 0
     return {g: {d: [round(v[0], 2), v[1], v[2]] for d, v in days.items()} for g, days in out.items()}
+
+
+def _pretend(n):
+    try:
+        import pretend
+        return {"pot": round(pretend.pot(), 2), "open": list(pretend.load()["open"].values()), "feed": pretend.FEED[-n:],
+                "trades": _rows(pretend.LOG, 40)}
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 def publish_live(tee, end, ig=None):
@@ -639,6 +651,7 @@ def publish_live(tee, end, ig=None):
         "scalp_live": sc_live, "day": day,
         "trades_main": _rows(LOG), "trades_scalp": _rows(os.path.join(bot.HERE, "scalp_trades.csv")),
         "trades_day": _rows(os.path.join(bot.HERE, "day_trades.csv")),
+        "pretend": _pretend(60),
         "log": tee.lines[-60:], "scan": scan_txt,
     }
     path = os.path.join(bot.HERE, "results", "live.json")
@@ -682,6 +695,8 @@ def publish_quick(tee, end):
          "scalp_pot": None if sc_pot is None else round(sc_pot, 2), "open_main": load_state().get("open", []),
          "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
          "scalp_live": {k: _squeeze(v, 30) for k, v in sc_live.items()}, "log": tee.lines[-12:]}
+    pr = _pretend(8)
+    d["pretend_q"] = {"pot": pr.get("pot"), "n_open": len(pr.get("open", [])), "feed": pr.get("feed", [])}
     body = json.dumps(d, default=str, separators=(",", ":"))
     keep = 30
     while len(body.encode()) > 3900 and (d["log"] or keep > 5):

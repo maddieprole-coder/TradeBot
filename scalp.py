@@ -244,8 +244,19 @@ def tick(ig, dry=False):
     for m in active:
         if m[0] not in _epics:
             _epics[m[0]] = bb.resolve(ig, {"epics": {}}, m[0], m[1], m[2])
-    epics = [_epics[m[0]] for m in active if _epics.get(m[0])]
-    sns = snaps(ig, epics) if epics else {}
+    try:
+        import pretend
+        extra = [m for m in pretend.EXTRA if in_session(m[0], m[4], m[5], lt)
+                 or any(p["market"] == m[0] for p in pretend.load()["open"].values())]
+        for m in extra:
+            if m[0] not in _epics:
+                _epics[m[0]] = bb.resolve(ig, {"epics": {}}, m[0], m[1], m[2])
+    except Exception as e:  # noqa: BLE001 - pretend trading must never stop real trading
+        print("  (pretend hiccup: %s)" % str(e)[:100])
+        pretend, extra = None, []
+    epics = [_epics[m[0]] for m in active + extra if _epics.get(m[0])]
+    sns = snaps(ig, list(dict.fromkeys(epics))) if epics else {}
+    prices = {}
     for name, guess, term, ysym, h0, h1 in active:
         epic = _epics.get(name)
         sn = sns.get(epic)
@@ -262,6 +273,8 @@ def tick(ig, dry=False):
             look(name, sn, mid, lt, st, h0, h1)
         except Exception as e:  # noqa: BLE001 - the dashboard must never stop trading
             LIVE[name] = {"error": str(e)[:80]}
+        if in_session(name, h0, h1, lt):
+            prices[name] = sn
         for key in [k for k in st["open"] if k.split("|")[0] == name]:
             if live is None:
                 live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
@@ -308,6 +321,23 @@ def tick(ig, dry=False):
                         enter(ig, st, name, k1m, epic, ("1-min momentum", "BUY"), sn, mid, 2 * rng, MOM_HOLD, dry)
                     elif move < 0 and last["c"] < min(x["l"] for x in prev):
                         enter(ig, st, name, k1m, epic, ("1-min momentum", "SELL"), sn, mid, 2 * rng, MOM_HOLD, dry)
+    if pretend:
+        try:
+            for name, guess, term, ysym, h0, h1 in extra:
+                sn = sns.get(_epics.get(name))
+                if not sn or not sn["bid"] or sn["status"] != "TRADEABLE":
+                    continue
+                mid = (sn["bid"] + sn["offer"]) / 2
+                if name not in _seeded:
+                    seed(name, ysym, mid, 300)
+                    seed(name, ysym, mid, 60)
+                    _seeded.add(name)
+                update(name, mid, now, 300)
+                update(name, mid, now, 60)
+                prices[name] = sn
+            pretend.step(prices, lt)
+        except Exception as e:  # noqa: BLE001
+            print("  (pretend hiccup: %s)" % str(e)[:100])
     if not dry:
         save(st)
 

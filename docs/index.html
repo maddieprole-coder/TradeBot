@@ -78,6 +78,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <div class="tabs" role="tablist">
 <button role="tab" id="t-scalp" aria-selected="true" aria-controls="scalp">Scalping</button>
 <button role="tab" id="t-day" aria-selected="false" aria-controls="day">Day trading</button>
+<button role="tab" id="t-pretend" aria-selected="false" aria-controls="pretend">Pretend</button>
 </div>
 
 <section id="scalp" role="tabpanel" aria-labelledby="t-scalp">
@@ -131,6 +132,29 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <div><b>Compounding</b>Bets grow with the main pot: at £200 they are twice IG's minimum. Pauses if the pot falls below £50.</div>
 </div>
 <details><summary>Latest full scan (every 5 minutes)</summary><pre id="scan"></pre></details>
+</section>
+
+<section id="pretend" role="tabpanel" aria-labelledby="t-pretend" hidden>
+<div class="kpis" id="kP"></div>
+<p class="say" id="vsP"></p>
+<h2>Live pretend action</h2>
+<pre id="fP">…</pre>
+<h2>Results</h2>
+<div class="per" id="pP"></div>
+<div class="calh"><button id="cpP" aria-label="Previous month">‹</button><strong id="cmP"></strong><button id="cnP" aria-label="Next month">›</button></div>
+<div class="grid" id="cP"></div>
+<h2>Open pretend trades</h2>
+<div class="scroll"><table id="oP"></table></div>
+<h2>Last 40 pretend trades</h2>
+<div class="scroll"><table id="rP"></table></div>
+<h2>How the pretend scalper works</h2>
+<div class="plan">
+<div><b>Nothing is real</b>It never sends an order to IG. It uses IG's live prices and pays the real spread, so its results are what these trades would really have made.</div>
+<div><b>Fast momentum</b>Any minute that moves more than usual: jump on it. Out after 2 minutes.</div>
+<div><b>Quick RSI 40/60</b>5-minute RSI crossing 40 or 60 (the real one waits for 30/70). Out after 15 minutes.</div>
+<div><b>Fade the spike</b>A minute that moves 2.5× normal: bet it snaps back. Out after 3 minutes.</div>
+<div><b>More markets</b>Everything the real scalper trades, plus Gold, EU Stocks 50, US crude oil and Japan 225 (midnight to 05:30).</div>
+</div>
 </section>
 
 <p class="sub" style="font-size:14px;margin-top:30px">Demo account only. Updates come from the GitHub watcher about once a minute; prices and signals refresh every minute and instantly on a trade; the trade lists and calendar every 5 minutes.</p>
@@ -232,10 +256,21 @@ function render(d){
     all.map(r=>`<tr><td>${esc(r.day)}</td><td>${esc(r.t)}</td><td>${esc(r.bot)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No day trades closed yet.");
   $("lD").textContent=(d.log||[]).filter(l=>!isS(l)).reverse().join("\n")||"Nothing yet.";
   $("scan").textContent=d.scan||"";
+  const P=d.pretend||{},tp=(T.pretend||{gbp:0,n:0});
+  kp("kP",[[gbp(P.pot),"Pretend pot (started £100)"],
+    [`<span class="${cls(tp.gbp)}">${gbp(tp.gbp)}</span>`,"Pretend profit today ("+tp.n+" trades)"],
+    [(P.open||[]).length+"","Pretend trades open now"]]);
+  $("vsP").innerHTML=tp.n?`Today: the pretend scalper made <b class="${cls(tp.gbp)}">${gbp(tp.gbp)}</b> from ${tp.n} trades; the real one made <b class="${cls(T.scalp.gbp)}">${gbp(T.scalp.gbp)}</b> from ${T.scalp.n}.`:"No pretend trades yet today. It starts with the first busy market.";
+  $("fP").textContent=(P.feed||[]).slice().reverse().join("\n")||"Waiting for the first pretend trade…";
+  table($("oP"),["Strategy","Market","Side","Entry","Target","Stop","Opened"],(P.open||[]).map(x=>"<tr>"+[x.strategy,x.market,x.dir,x.entry,x.target,x.stop,x.time].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No pretend trades open.");
+  const pr=(P.trades||[]).slice().reverse();
+  table($("rP"),["Closed","Strategy","Market","Side","Points","Profit","How it closed"],
+    pr.map(r=>`<tr><td>${esc(r.exit_time)}</td><td>${esc(r.strategy)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No pretend trades yet.");
+  results("P",(d.daily||{}).pretend||{});
   results("S",(d.daily||{}).scalp||{});results("A",(d.daily||{}).asia||{});results("D",(d.daily||{}).day||{});
 }
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const CM={S:null,D:null,A:null};
+const CM={S:null,D:null,A:null,P:null};
 function sumRange(days,a,b){let g=0,n=0;for(const[k,v]of Object.entries(days))if(k>=a&&k<=b){g+=v[0];n+=v[1];}return[g,n]}
 function results(k,days){
   const now=new Date(),t=ymd(now);
@@ -259,18 +294,20 @@ function results(k,days){
   }
   $("c"+k).innerHTML=h;
 }
-for(const k of ["S","D","A"]){
+for(const k of ["S","D","A","P"]){
   $("cp"+k).addEventListener("click",()=>{CM[k]=new Date(CM[k].getFullYear(),CM[k].getMonth()-1,1);D&&render(D)});
   $("cn"+k).addEventListener("click",()=>{CM[k]=new Date(CM[k].getFullYear(),CM[k].getMonth()+1,1);D&&render(D)});
 }
 function tab(id){
-  for(const t of ["scalp","day"]){const on=t===id;$(t).hidden=!on;$("t-"+t).setAttribute("aria-selected",on);}
+  for(const t of ["scalp","day","pretend"]){const on=t===id;$(t).hidden=!on;$("t-"+t).setAttribute("aria-selected",on);}
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
 }
 $("t-scalp").addEventListener("click",()=>tab("scalp"));
 $("t-day").addEventListener("click",()=>tab("day"));
-addEventListener("keydown",e=>{if(e.target.role==="tab"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const n=e.target.id==="t-scalp"?"day":"scalp";tab(n);$("t-"+n).focus();}});
-tab(location.hash==="#day"?"day":"scalp");
+$("t-pretend").addEventListener("click",()=>tab("pretend"));
+const TABS=["scalp","day","pretend"];
+addEventListener("keydown",e=>{if(e.target.getAttribute("role")==="tab"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const i=TABS.indexOf(e.target.id.slice(2)),n=TABS[(i+(e.key==="ArrowRight"?1:2))%3];tab(n);$("t-"+n).focus();}});
+tab(TABS.includes(location.hash.slice(1))?location.hash.slice(1):"scalp");
 async function load(){
   try{
     const r=await fetch(URL1+"&t="+Date.now(),{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});
@@ -286,9 +323,10 @@ setInterval(()=>{next--;$("cd").textContent=last?"Updated "+Math.max(0,Math.roun
 function quick(q){
   if(!q||!q.quick)return;
   if(D&&new Date(q.updated_utc)<new Date(D.updated_utc))return;
-  const keep=D?{trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
+  const keep=D?{trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily,pretend:D.pretend}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
   for(const v of Object.values(q.scalp_live||{}))if(v.mz&&!v.mins)v.mins=[v.mz[0],...v.mz.slice(1).map(x=>v.mz[0]+x/10)];
   const log=D&&D.log?[...new Set([...D.log,...q.log])].slice(-60):q.log;
+  if(q.pretend_q){keep.pretend=Object.assign({},keep.pretend||{},{pot:q.pretend_q.pot,feed:[...new Set([...((keep.pretend||{}).feed||[]),...q.pretend_q.feed])].slice(-60)});}
   D={...keep,...q,log};render(D);
 }
 async function first(){
