@@ -1,7 +1,15 @@
 {
- "done": {},
+ "done": {
+  "2026-12-14 overnight-close": true
+ },
  "epics": {
-  "Russell 2000": "IX.D.RUSSELL.DAILY.IP"
+  "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
+  "EUR/JPY": "CS.D.EURJPY.TODAY.IP",
+  "Gold": "CS.D.USCGC.TODAY.IP",
+  "Russell 2000": "IX.D.RUSSELL.DAILY.IP",
+  "US 500": "IX.D.SPTRD.DAILY.IP",
+  "US Tech 100": "IX.D.NASDAQ.CASH.IP",
+  "USD/CAD": "CS.D.USDCAD.TODAY.IP"
  },
  "open": []
 }

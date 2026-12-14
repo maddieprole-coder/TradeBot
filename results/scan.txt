@@ -1,17 +1,20 @@
-Connected to IG DEMO (Z6B2TG). SCAN - no trades. UK time Mon 14 Dec 14:36
+SCAN - UK time Mon 14 Dec 14:45:37 (updates every couple of minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         +0.65% today  up today - no trade
-  US Tech 100    +0.99% today  up today - no trade
-  Russell 2000   +0.64% today  up today - no trade
-  Gold           -1.14% today  would BUY tonight (but skipped: IG's minimum bet needs £184 margin - too big for the bankroll)
+  US 500         +0.82% today  up today - no trade
+  US Tech 100    +1.47% today  up today - no trade
+  Russell 2000   +0.90% today  up today - no trade
+  (IG says too many requests - waiting a minute)
+  Gold           -0.91% today  would BUY tonight (but skipped: IG's minimum bet needs £185 margin - too big for the bankroll)
   EUR/GBP        +0.10% today  up today - no trade
-  USD/CAD        +0.25% today  up today - no trade
-  EUR/JPY        +0.03% today  up today - no trade
+  USD/CAD        +0.27% today  up today - no trade
+  EUR/JPY        -0.02% today  would BUY tonight  [£0.04/pt]
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
-Setting up today's levels:
+  (levels not set yet - the day bot sets them at 8am UK on weekdays)
 
-IG problem: GET /prices/IX.D.DAX.DAILY.IP -> 403: {"errorCode":"error.public-api.exceeded-account-historical-data-allowance"}
+SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £100.00
+
+EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
