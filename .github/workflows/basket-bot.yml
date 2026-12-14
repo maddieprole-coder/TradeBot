@@ -1,0 +1,44 @@
+name: "Demo bot - overnight basket + expiry Friday"
+# IG DEMO only. Only trades if repository variable BOT_ENABLED is set to: yes
+# Each run works out what is due from the UK/New York time (GitHub's schedule can run late, so windows are wide).
+on:
+  schedule:
+    - cron: "7 22,23 * * 0-4"   # 11pm UK Sun-Thu: buy the basket markets that fell today
+    - cron: "7 13,14 * * 1-5"   # 2pm UK: sell the basket
+    - cron: "7 7,8 * * 5"       # expiry Friday: sell Germany 40 + France 40 at the European open
+    - cron: "37 13,14 * * 5"    # expiry Friday: sell US 500, US Tech 100, Russell at the US open
+    - cron: "20 15,16 * * 5"    # expiry Friday: close the European ones
+    - cron: "45 19,20 * * 5"    # expiry Friday: close the US ones
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: demo-bot
+  cancel-in-progress: false
+jobs:
+  trade:
+    if: vars.BOT_ENABLED == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run the basket bot on IG demo
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: python -u basket_bot.py auto
+      - name: Save state and trade log
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add strategy_state.json strategy_trades.csv 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Basket bot $(date -u +'%F %H:%M') [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done

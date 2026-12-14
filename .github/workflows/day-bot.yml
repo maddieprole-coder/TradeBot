@@ -1,0 +1,40 @@
+name: "Demo bot - day strategy (Crabel Europe)"
+# IG DEMO only. Only trades if repository variable BOT_ENABLED is set to: yes
+# Part 1 runs ~7:40am-1:30pm UK, part 2 ~1:20pm-4pm UK (a GitHub job can last at most 6 hours).
+on:
+  schedule:
+    - cron: "40 6,7 * * 1-5"
+    - cron: "20 12,13 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: day-bot
+  cancel-in-progress: false
+jobs:
+  trade:
+    if: vars.BOT_ENABLED == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt yfinance
+      - name: Run the day strategy on IG demo
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: python -u day_bot.py run
+      - name: Save state and trade log
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add day_state.json day_trades.csv 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Day bot $(date -u +'%F %H:%M') [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done

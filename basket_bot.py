@@ -1,0 +1,304 @@
+"""
+Basket bot (IG DEMO only). Runs from GitHub on a schedule and decides what to do from the current time.
+
+  OVERNIGHT BASKET  (Sunday-Thursday nights)
+    11pm UK : for each basket market that FELL today, BUY. (After IG's 10pm funding cut-off, and after the US
+              futures' 10-11pm break, so no overnight funding is charged.) Safety stop on every trade.
+    2pm UK  : sell them all, before the US open.
+  EXPIRY FRIDAY  (3rd Friday of each month)
+    8am UK        : SELL Germany 40 and France 40.   Close ~4:25pm UK.
+    9:30am NY     : SELL US 500, US Tech 100, Russell 2000.   Close ~3:50pm NY.
+
+Every trade is logged to strategy_trades.csv with IG's REAL spread at entry, so we learn the true costs.
+Commands:  python basket_bot.py auto      (what GitHub runs)
+           python basket_bot.py auto --dry   (show what it would do, place nothing)
+           python basket_bot.py status
+"""
+import csv
+import datetime as dt
+import json
+import os
+import sys
+from zoneinfo import ZoneInfo
+
+import bot
+
+LDN, NY = ZoneInfo("Europe/London"), ZoneInfo("America/New_York")
+STATE = os.path.join(bot.HERE, "strategy_state.json")
+LOG = os.path.join(bot.HERE, "strategy_trades.csv")
+
+# name, epic guess, search term. The bot checks each epic on IG and searches if the guess is wrong.
+BASKET = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500"), ("US Tech 100", "IX.D.NASDAQ.DAILY.IP", "US Tech 100"),
+          ("Russell 2000", "IX.D.RUSSELL.DAILY.IP", "US Russell 2000"), ("Gold", "CS.D.USCGC.TODAY.IP", "Spot Gold"),
+          ("Silver", "CS.D.USCSI.TODAY.IP", "Spot Silver"), ("EUR/GBP", "CS.D.EURGBP.TODAY.IP", "EUR/GBP"),
+          ("USD/CAD", "CS.D.USDCAD.TODAY.IP", "USD/CAD"), ("EUR/JPY", "CS.D.EURJPY.TODAY.IP", "EUR/JPY")]
+EXPIRY_EU = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40"), ("France 40", "IX.D.CAC.DAILY.IP", "France 40")]
+EXPIRY_US = BASKET[:3]
+
+DEFAULTS = {"BASKET_NOTIONAL_GBP": 2000, "BASKET_STOP_PCT": 3.0, "EXPIRY_NOTIONAL_GBP": 2000, "EXPIRY_STOP_PCT": 1.5,
+            "BASKET_MAX_TRADES": 8}
+
+
+def cfg():
+    d = dict(DEFAULTS)
+    for k, v in bot.read_kv(bot.SETTINGS_FILE).items() if os.path.exists(bot.SETTINGS_FILE) else []:
+        if k in d:
+            try:
+                d[k] = float(v)
+            except ValueError:
+                pass
+    return d
+
+
+# ---------------------------------------------------------------- state and log
+
+def load_state():
+    try:
+        with open(STATE) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"open": [], "done": {}, "epics": {}}
+
+
+def save_state(st):
+    st["done"] = {k: v for k, v in st["done"].items() if k >= (dt.date.today() - dt.timedelta(days=40)).isoformat()[:10] or not k[:4].isdigit()}
+    with open(STATE, "w") as f:
+        json.dump(st, f, indent=1, sort_keys=True)
+
+
+def log(row):
+    new = not os.path.exists(LOG)
+    with open(LOG, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["strategy", "market", "direction", "stake_gbp_per_pt", "opened_uk", "open_level", "spread_at_open",
+                        "spread_bp", "closed_uk", "close_level", "points", "profit_gbp", "result_bp", "how_closed"])
+        w.writerow(row)
+
+
+# ---------------------------------------------------------------- IG helpers
+
+class Order:  # what bot.IG.open() needs
+    expiry = "DFB"
+    currency = "GBP"
+    epic = None
+    stake = 0
+
+
+def resolve(ig, st, name, guess, term):
+    if name in st["epics"]:
+        return st["epics"][name]
+    epic = None
+    try:
+        ig.req("GET", "/markets/" + guess, 3)
+        epic = guess
+    except bot.IGError:
+        d = ig.req("GET", "/markets", 1, params={"searchTerm": term})
+        for m in d.get("markets", []):
+            if m.get("expiry") == "DFB" and m.get("instrumentName", "").lower().startswith(term.lower()):
+                epic = m["epic"]
+                break
+    if epic:
+        st["epics"][name] = epic
+    return epic
+
+
+def snapshot(ig, epic):
+    d = ig.req("GET", "/markets/" + epic, 3)
+    sn, rules = d.get("snapshot", {}), d.get("dealingRules", {})
+    return {"bid": sn.get("bid"), "offer": sn.get("offer"), "pct": sn.get("percentageChange"),
+            "status": sn.get("marketStatus"), "min": float((rules.get("minDealSize") or {}).get("value") or 0.5)}
+
+
+def open_trade(ig, st, strategy, name, epic, side, notional, stop_pct, dry):
+    sn = snapshot(ig, epic)
+    if sn["status"] != "TRADEABLE" or not sn["bid"] or not sn["offer"]:
+        print("  %-13s not tradeable right now (%s)" % (name, sn["status"]))
+        return
+    mid = (sn["bid"] + sn["offer"]) / 2
+    spread = sn["offer"] - sn["bid"]
+    stake = max(sn["min"], round(notional / mid, 2))
+    stop_d = max(round(mid * stop_pct / 100, 1), 1.0)
+    print("  %-13s %s £%.2f/pt at ~%.1f (about £%.0f), spread %.2f pts (%.1fbp), stop %.1f pts away"
+          % (name, side, stake, mid, stake * mid, spread, spread / mid * 1e4, stop_d))
+    if dry:
+        return
+    o = Order()
+    res = ig.open(o, side, stop_d=stop_d, epic=epic, stake=stake)
+    if res.get("dealStatus") != "ACCEPTED":
+        print("    IG rejected it: %s" % res.get("reason", res))
+        return
+    st["open"].append({"strategy": strategy, "market": name, "epic": epic, "dealId": res["dealId"], "direction": side,
+                       "size": stake, "level": res.get("level") or mid, "spread": spread, "stopLevel": res.get("stopLevel"),
+                       "opened": dt.datetime.now(LDN).strftime("%Y-%m-%d %H:%M")})
+    print("    done: deal %s at %s" % (res["dealId"], res.get("level")))
+
+
+def close_trades(ig, st, strategy, dry, markets=None):
+    mine = [x for x in st["open"] if x["strategy"] == strategy and (markets is None or x["market"] in markets)]
+    if not mine:
+        print("  nothing open for %s" % strategy)
+        return
+    live = {p["position"]["dealId"]: p for p in ig.req("GET", "/positions", 2).get("positions", [])}
+    for x in mine:
+        now = dt.datetime.now(LDN).strftime("%Y-%m-%d %H:%M")
+        d = 1 if x["direction"] == "BUY" else -1
+        if x["dealId"] not in live:
+            lvl, how = x.get("stopLevel"), "gone: safety stop hit or closed on IG"
+        elif dry:
+            print("  would close %s %s" % (x["market"], x["direction"]))
+            continue
+        else:
+            res = ig.close(x["dealId"], x["direction"], x["size"])
+            if res.get("dealStatus") != "ACCEPTED":
+                print("  %s: IG would not close it: %s" % (x["market"], res.get("reason", res)))
+                continue
+            lvl, how = res.get("level"), "planned exit"
+        pts = (float(lvl) - x["level"]) * d if lvl else None
+        gbp = pts * x["size"] if pts is not None else None
+        bp = pts / x["level"] * 1e4 if pts is not None else None
+        log([strategy, x["market"], x["direction"], x["size"], x["opened"], x["level"], round(x["spread"], 3),
+             round(x["spread"] / x["level"] * 1e4, 2), now, lvl, None if pts is None else round(pts, 2),
+             None if gbp is None else round(gbp, 2), None if bp is None else round(bp, 2), how])
+        print("  closed %-13s %s: %s pts = %s (%s)" % (x["market"], x["direction"], "?" if pts is None else "%+.1f" % pts,
+                                                     "?" if gbp is None else bot.money(gbp), how))
+        st["open"].remove(x)
+
+
+# ---------------------------------------------------------------- the schedule
+
+def third_friday(d):
+    first = d.replace(day=1)
+    return first + dt.timedelta(days=(4 - first.weekday()) % 7 + 14)
+
+
+def jobs(now_utc):
+    """Which jobs are due now. Generous windows, because GitHub's schedule can run late."""
+    lt, ny = now_utc.astimezone(LDN), now_utc.astimezone(NY)
+    out = []
+    if lt.weekday() in (6, 0, 1, 2, 3) and lt.hour == 23:
+        out.append(("overnight-open", lt.date()))
+    if lt.weekday() < 5 and 14 <= lt.hour < 16:
+        out.append(("overnight-close", lt.date()))
+    if lt.date() == third_friday(lt.date()):
+        if 8 <= lt.hour < 10:
+            out.append(("expiry-eu-open", lt.date()))
+        if (lt.hour, lt.minute) >= (16, 15) and lt.hour < 18:
+            out.append(("expiry-eu-close", lt.date()))
+    if ny.date() == third_friday(ny.date()):
+        if (ny.hour, ny.minute) >= (9, 30) and ny.hour < 11:
+            out.append(("expiry-us-open", ny.date()))
+        if (ny.hour, ny.minute) >= (15, 40) and ny.hour < 18:
+            out.append(("expiry-us-close", ny.date()))
+    return out
+
+
+def run(dry=False, now_utc=None):
+    if os.path.exists(bot.STOP_FILE):
+        print("STOP.txt found - basket bot paused.")
+        return
+    now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
+    due = jobs(now_utc)
+    st = load_state()
+    print("UK time %s. Due: %s" % (now_utc.astimezone(LDN).strftime("%a %d %b %H:%M"), ", ".join(j for j, _ in due) or "nothing"))
+    if not due:
+        return
+    c = cfg()
+    ig = bot.IG(bot.load_login())
+    info = ig.login()
+    print("Connected to IG DEMO (%s)%s" % (info.get("currentAccountId"), " - DRY RUN, no orders" if dry else ""))
+    for job, day in due:
+        key = "%s %s" % (day.isoformat(), job)
+        if st["done"].get(key):
+            print("%s: already done today" % job)
+            continue
+        print("\n%s:" % job)
+        if job == "overnight-open":
+            n = 0
+            for name, guess, term in BASKET:
+                if n >= c["BASKET_MAX_TRADES"]:
+                    break
+                epic = resolve(ig, st, name, guess, term)
+                if not epic:
+                    print("  %-13s not found on IG, skipped" % name)
+                    continue
+                if any(x["epic"] == epic and x["strategy"] == "overnight" for x in st["open"]):
+                    print("  %-13s already holding one" % name)
+                    continue
+                sn = snapshot(ig, epic)
+                if sn["pct"] is None or sn["pct"] >= 0:
+                    print("  %-13s up today (%s%%), no trade" % (name, sn["pct"]))
+                    continue
+                print("  %-13s fell today (%.2f%%)" % (name, sn["pct"]))
+                open_trade(ig, st, "overnight", name, epic, "BUY", c["BASKET_NOTIONAL_GBP"], c["BASKET_STOP_PCT"], dry)
+                n += 1
+        elif job == "overnight-close":
+            close_trades(ig, st, "overnight", dry)
+        elif job in ("expiry-eu-open", "expiry-us-open"):
+            for name, guess, term in (EXPIRY_EU if job == "expiry-eu-open" else EXPIRY_US):
+                epic = resolve(ig, st, name, guess, term)
+                if epic:
+                    open_trade(ig, st, "expiry-friday", name, epic, "SELL", c["EXPIRY_NOTIONAL_GBP"], c["EXPIRY_STOP_PCT"], dry)
+        elif job in ("expiry-eu-close", "expiry-us-close"):
+            close_trades(ig, st, "expiry-friday", dry, [n for n, _, _ in (EXPIRY_EU if job == "expiry-eu-close" else EXPIRY_US)])
+        if not dry:
+            st["done"][key] = True
+    if not dry:
+        save_state(st)
+
+
+def check():
+    """Find every market on IG and show price, spread and minimum stake. Places no trades."""
+    import day_bot
+    ig = bot.IG(bot.load_login())
+    print("Connected to IG DEMO (%s). Checking markets - no trades.\n" % ig.login().get("currentAccountId"))
+    st = {"open": [], "done": {}, "epics": {}}
+    print("  %-13s %-26s %-11s %12s %9s %8s %14s" % ("Market", "IG epic", "Status", "Price", "Spread", "Min £/pt", "Min position"))
+    seen = set()
+    for name, guess, term in BASKET + EXPIRY_EU + [(n, g, t) for n, g, t, _ in day_bot.MARKETS]:
+        if name in seen:
+            continue
+        seen.add(name)
+        epic = resolve(ig, st, name, guess, term)
+        if not epic:
+            print("  %-13s NOT FOUND on IG (search '%s')" % (name, term))
+            continue
+        sn = snapshot(ig, epic)
+        if sn["bid"] and sn["offer"]:
+            mid = (sn["bid"] + sn["offer"]) / 2
+            sp = sn["offer"] - sn["bid"]
+            print("  %-13s %-26s %-11s %12.2f %5.2f=%4.1fbp %7.2f %13s" % (name, epic, sn["status"], mid, sp, sp / mid * 1e4, sn["min"], "£%.0f" % (sn["min"] * mid)))
+        else:
+            print("  %-13s %-26s %-11s (no price now)" % (name, epic, sn["status"]))
+
+
+def status():
+    st = load_state()
+    print("Open basket-bot trades: %d" % len(st["open"]))
+    for x in st["open"]:
+        print("  %-14s %-13s %s £%s/pt at %s (opened %s)" % (x["strategy"], x["market"], x["direction"], x["size"], x["level"], x["opened"]))
+    if os.path.exists(LOG):
+        with open(LOG) as f:
+            rows = list(csv.DictReader(f))
+        by = {}
+        for r in rows:
+            if r["profit_gbp"]:
+                by.setdefault(r["strategy"], []).append((float(r["profit_gbp"]), float(r["spread_bp"])))
+        for k, v in by.items():
+            print("%s: %d closed trades, total %s, average spread %.1fbp" % (k, len(v), bot.money(sum(x for x, _ in v)), sum(y for _, y in v) / len(v)))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    try:
+        if a[:1] == ["auto"]:
+            run(dry="--dry" in a)
+        elif a[:1] == ["status"]:
+            status()
+        elif a[:1] == ["check"]:
+            check()
+        else:
+            print(__doc__)
+    except bot.IGError as e:
+        print("\nIG problem:", e)
+        sys.exit(1)

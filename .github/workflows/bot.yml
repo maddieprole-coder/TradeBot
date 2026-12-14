@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt yfinance
       - name: Run US 500 swing check on IG demo
         env:
           IG_API_KEY: ${{ secrets.IG_API_KEY }}

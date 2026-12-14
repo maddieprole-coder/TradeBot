@@ -22,7 +22,7 @@ LDN = ZoneInfo("Europe/London")
 CACHE = os.path.join(bot.HERE, "ig_cache")
 MARKETS = [("Germany 40", "IX.D.DAX.DAILY.IP"), ("France 40", "IX.D.CAC.DAILY.IP"), ("EU Stocks 50", "IX.D.STXE.DAILY.IP")]
 TARGET_DAYS = 520
-MIN_LEFT = 400
+MIN_LEFT = 150
 SLIP_BP = 1.0
 
 
@@ -90,7 +90,7 @@ def collect():
     # 1) bring each market up to date
     for name, e in eps:
         bars = data[e]
-        start = max(bars) + dt.timedelta(hours=1) if bars else now - dt.timedelta(days=7)
+        start = max(bars) + dt.timedelta(hours=1) if bars else now - dt.timedelta(days=1)
         if now - start > dt.timedelta(hours=2):
             try:
                 new, left = fetch(ig, e, start, now)
@@ -101,32 +101,37 @@ def collect():
                 if "allowance" in str(ex).lower():
                     break
             time.sleep(1)
-    # 2) go back in time a week at a time, taking turns between markets, until the allowance runs low
-    stop = False
-    while not stop:
-        progressed = False
+    # 2) go back in time ONE DAY at a time (cash hours only: 07:00-16:00 UTC covers 8am-4pm UK in summer and
+    #    winter), taking turns between markets, until the allowance runs low. ~10 points per market-day.
+    cursor = {}
+    for name, e in eps:
+        first = min(data[e]) if data[e] else now
+        cursor[e] = first.date() - dt.timedelta(days=1)
+    done = set()
+    while len(done) < len(eps):
         for name, e in eps:
-            bars = data[e]
-            first = min(bars) if bars else now
-            if (now - first).days >= TARGET_DAYS:
+            if e in done:
+                continue
+            d = cursor[e]
+            while d.weekday() >= 5:
+                d -= dt.timedelta(days=1)
+            if (now.date() - d).days >= TARGET_DAYS:
+                done.add(e)
                 continue
             if left is not None and left < MIN_LEFT:
-                stop = True
+                done = {x for _, x in eps}
                 break
+            a = dt.datetime(d.year, d.month, d.day, 7, tzinfo=dt.timezone.utc)
             try:
-                new, left = fetch(ig, e, first - dt.timedelta(days=7), first - dt.timedelta(hours=1))
+                new, left = fetch(ig, e, a, a + dt.timedelta(hours=9))
             except bot.IGError as ex:
                 print("  %s: IG said %s" % (name, str(ex)[:160]))
-                stop = True
+                done = {x for _, x in eps}
                 break
             for b in new:
-                bars[b["t"]] = b
-            progressed = progressed or bool(new)
-            if not new:  # nothing older available
-                bars.setdefault(first - dt.timedelta(days=TARGET_DAYS + 1), None)
-            time.sleep(1)
-        if not progressed:
-            break
+                data[e][b["t"]] = b
+            cursor[e] = d - dt.timedelta(days=1)
+            time.sleep(1.1)
     for name, e in eps:
         data[e] = {t: b for t, b in data[e].items() if b}
         save(e, data[e])

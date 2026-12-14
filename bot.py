@@ -11,6 +11,7 @@ This program only knows IG's demo address. It cannot trade a real-money account.
 Nothing here is financial advice; a past test does not promise future results.
 """
 import csv
+import json
 import datetime as dt
 import os
 import sys
@@ -314,6 +315,31 @@ def _atr_last(bars, n=14):
     return a
 
 
+def yahoo_daily(sym):
+    """Daily bars from Yahoo (used for signals only; orders always go to IG demo). Empty list if unavailable."""
+    try:
+        import yfinance as yf
+        df = yf.download(sym, period="2y", interval="1d", progress=False, auto_adjust=False)
+        if df is None or df.empty:
+            return []
+        if df.columns.nlevels > 1:
+            df.columns = df.columns.get_level_values(0)
+        return [{"t": t.to_pydatetime(), "o": float(r["Open"]), "h": float(r["High"]), "l": float(r["Low"]),
+                 "c": float(r["Close"])} for t, r in df.iterrows() if r["Close"] == r["Close"]]
+    except Exception as e:  # noqa: BLE001 - any Yahoo problem just means: use IG instead
+        print("  (Yahoo unavailable: %s - using IG prices)" % str(e)[:80])
+        return []
+
+
+def basket_deal_ids():
+    """Deal ids opened by basket_bot.py, so the swing manager never touches them."""
+    try:
+        with open(os.path.join(HERE, "strategy_state.json")) as f:
+            return {x["dealId"] for x in json.load(f).get("open", [])}
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
 def cmd_swing():
     """Run once per day near the US close (~20:55 UK time): manage open US 500 swing trade or enter a new dip."""
     if os.path.exists(STOP_FILE):
@@ -325,7 +351,11 @@ def cmd_swing():
     info = ig.login()
     print("Connected to IG DEMO (%s). Checking daily swing setup on %s..." % (info.get("currentAccountId"), s.swing_epic))
 
-    bars = ig.prices(s.swing_epic, max_points=260, resolution="DAY", quiet=True)
+    bars = yahoo_daily("^GSPC") if "SPTRD" in s.swing_epic else []
+    if len(bars) >= 215:
+        print("  Signals from Yahoo's S&P 500 daily prices (saves IG's weekly price-data allowance).")
+    else:
+        bars = ig.prices(s.swing_epic, max_points=260, resolution="DAY", quiet=True)
     if len(bars) < 215:
         print("Not enough daily bars (%d) to compute 200-SMA slope." % len(bars))
         return
@@ -342,7 +372,8 @@ def cmd_swing():
     print("  Price: %.1f | 200-SMA: %.1f (10d ago: %.1f) | 5-SMA: %.1f | RSI(2): %.1f | ATR(14): %.1f"
           % (last_c, s200_now, s200_prev, s5_now, rsi2_now, atr14))
 
-    open_pos = ig.positions(s.swing_epic)
+    basket_ids = basket_deal_ids()
+    open_pos = [p for p in ig.positions(s.swing_epic) if p["position"]["dealId"] not in basket_ids]
 
     # 1. Manage existing position (exit on close > 5-SMA or max hold days)
     if open_pos:

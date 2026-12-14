@@ -1,0 +1,35 @@
+name: "Demo bot - check markets (no trades)"
+on:
+  workflow_dispatch:
+  push:
+    paths: [basket_bot.py, day_bot.py, .github/workflows/bot-check.yml]
+permissions:
+  contents: write
+concurrency:
+  group: save-results
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt yfinance
+      - name: Check every market on IG demo
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: python -u basket_bot.py check 2>&1 | tee result.txt
+      - name: Save result
+        run: |
+          mkdir -p results && cp result.txt results/bot-check.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/bot-check.txt
+          git commit -m "Bot market check [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 5; done
