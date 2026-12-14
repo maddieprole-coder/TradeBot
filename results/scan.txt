@@ -1,23 +1,23 @@
-SCAN - UK time Mon 14 Dec 17:14:30 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Mon 14 Dec 17:24:31 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
 MONEY IN USE NOW: £0.00 held as margin on open trades (all bots), free £100.00
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         -0.30% today  would BUY tonight  [£0.04/pt]
-  US Tech 100    -0.25% today  would BUY tonight  [£0.01/pt]
-  Russell 2000   -0.36% today  would BUY tonight  [£0.04/pt]
-  Gold           -1.87% today  would BUY tonight (but skipped: IG's minimum bet needs £183 margin - too big for the bankroll)
-  EUR/GBP        +0.15% today  up today - no trade
-  USD/CAD        +0.31% today  up today - no trade
-  EUR/JPY        -0.12% today  would BUY tonight  [£0.04/pt]
+  US 500         -0.51% today  would BUY tonight  [£0.04/pt]
+  US Tech 100    -0.52% today  would BUY tonight  [£0.01/pt]
+  Russell 2000   -0.48% today  would BUY tonight  [£0.04/pt]
+  Gold           -1.91% today  would BUY tonight (but skipped: IG's minimum bet needs £183 margin - too big for the bankroll)
+  EUR/GBP        +0.18% today  up today - no trade
+  USD/CAD        +0.32% today  up today - no trade
+  EUR/JPY        -0.13% today  would BUY tonight  [£0.04/pt]
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
 
-SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £98.85
+SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £99.50
   Stochastic 20/80    11 trades,  27% wins, total -£1.76
   RSI 30/70            2 trades,  50% wins, total £0.32
-  1-min momentum      58 trades,  50% wins, total £0.29
+  1-min momentum      61 trades,  52% wins, total £0.94
 
 EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
