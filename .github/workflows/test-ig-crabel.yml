@@ -1,0 +1,49 @@
+name: "NEW - Crabel check on IG prices"
+# Pulls IG's own hourly prices from the DEMO account (within IG's weekly allowance) and checks Crabel's breakout.
+# Prices are kept in a private GitHub cache, never committed. Runs again every Monday to collect more history.
+on:
+  workflow_dispatch:
+  push:
+    paths: [ig_crabel.py, .github/workflows/test-ig-crabel.yml]
+  schedule:
+    - cron: "17 6 * * 1"
+permissions:
+  contents: write
+concurrency:
+  group: save-results
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: ig_cache
+          key: ig-prices-${{ github.run_id }}
+          restore-keys: ig-prices-
+      - name: Collect IG prices and test
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: python -u ig_crabel.py 2>&1 | tee result.txt
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ig_cache
+          key: ig-prices-${{ github.run_id }}
+      - name: Save result
+        run: |
+          mkdir -p results && cp result.txt results/crabel-ig.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/crabel-ig.txt
+          git commit -m "Crabel IG check result [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 5; done
