@@ -5,7 +5,7 @@
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
   "EUR/JPY": "CS.D.EURJPY.TODAY.IP",
-  "Gold": "CS.D.USCGC.TODAY.IP",
+  "Gold": "MT.D.GC.Month1.IP",
   "Russell 2000": "IX.D.RUSSELL.DAILY.IP",
   "US 500": "IX.D.SPTRD.DAILY.IP",
   "US Tech 100": "IX.D.NASDAQ.CASH.IP",
