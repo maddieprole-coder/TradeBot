@@ -1,1 +1,1 @@
-start 2026-12-14 15:06 (pick up NTFY_TOPIC)
+start 2026-12-14 19:54 (NTFY_TOPIC added - test alert)

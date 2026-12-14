@@ -599,6 +599,11 @@ def watch(until_utc):
     last_live = 0.0
     ig = bot.IG(bot.load_login())
     print("Connected to IG DEMO (%s). Watching every 20 seconds until %s UK." % (ig.login().get("currentAccountId"), end.astimezone(LDN).strftime("%H:%M")))
+    flag = "/tmp/tradebot_started_note"
+    if os.environ.get("GITHUB_EVENT_NAME") == "push" and not os.path.exists(flag):  # restarted by hand: say hello
+        open(flag, "w").close()
+        bot.notify("TradeBot is connected", "Test alert: notifications work.\nScanning IG demo every 20 seconds until %s UK.\n"
+                   "Main balance £%.2f. You'll get an alert each time a trade opens or closes." % (end.astimezone(LDN).strftime("%H:%M"), bankroll()), "bell")
     last_scan = last_save = last_login = 0.0
     last_code = time.time()
     while dt.datetime.now(dt.timezone.utc) < end:
