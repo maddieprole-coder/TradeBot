@@ -1,0 +1,54 @@
+Downloading 2 years of hourly prices...
+  US 500       728 days
+  Nasdaq       728 days
+  Wall St      728 days
+  Russell      728 days
+  AAPL         728 days
+  MSFT         728 days
+  NVDA         728 days
+  AMZN         728 days
+  META         728 days
+  GOOGL        728 days
+  TSLA         728 days
+  AMD          728 days
+  NFLX         728 days
+  AVGO         728 days
+  JPM          729 days
+  XOM          728 days
+  BA           728 days
+  COIN         728 days
+  PLTR         728 days
+  US 500 fut   721 days
+  Nasdaq fut   721 days
+  Wall St fut  721 days
+  EUR/USD      728 days
+  GBP/USD      728 days
+  AUD/USD      728 days
+  NZD/USD      728 days
+  USD/CAD      728 days
+  USD/CHF      729 days
+  USD/JPY      728 days
+
+=== Results (2024-01-18 to 2026-12-14, 758 trading days). bp = 0.01%; on a £10,000 position 1bp = £1 ===
+  Strategy                                                       Trades   /day  Win% bp before bp after t-stat  Halves
+  Last-hour momentum: first hour signal                            2836   3.74   46%    -0.48    -1.48  -1.09      no
+  Last-hour momentum: day-so-far signal                            2836   3.74   46%    -1.20    -2.20  -2.71      no
+  Last-hour momentum: big days only (>0.75%)                       1118   1.47   45%    -2.39    -3.39  -3.13      no
+  End-of-day reversal, single shares (>2% vs market)               2121   2.80   42%    -0.40   -10.40  -0.26      no
+  Overnight: buy 2am, sell 4am New York (Europe opens)             1776   2.34   48%    +1.88    -0.62   3.14      no
+  Overnight: buy 6pm, sell 9am New York                            1740   2.30   53%    +4.42    +1.92   2.79     YES
+  Overnight: same, only after a down day (>0.5%)                    262   0.35   52%    +2.21    -0.29   1.03      no
+  London fix: buy dollar 1pm-4pm                                   5062   6.68   46%    -0.88    -2.05  -2.50      no
+  London fix: sell dollar 4pm-6pm                                  4331   5.71   42%    -0.75    -1.98  -3.53      no
+  London fix: sell dollar 4-6pm, only after it rose >0.15% into fix    933   1.23   46%    -0.90    -2.14  -1.62      no
+  Tokyo fix: sell USD/JPY 10am-noon Tokyo                           723   0.95   43%    -0.55    -1.75  -0.91      no
+  Tokyo fix: buy USD/JPY 7am-10am Tokyo                             578   0.76   53%    +1.26    +0.06   1.58      no
+  Gotobi: buy USD/JPY 7am-10am Tokyo, gotobi days only              172   0.23   47%    -1.77    -2.97  -1.38      no
+  Gotobi: sell USD/JPY 10am-noon Tokyo, gotobi days only            200   0.26   44%    +0.98    -0.22   0.93      no
+
+  't-stat' = how unlikely the edge (before costs) is to be luck. Above 2 is the usual bar; with this many
+  strategies tested, about 1 in 20 can pass by luck, so above 3 is safer. 'Halves' = profit after costs
+  in both the first and second year.
+
+VERDICT
+  CLOSER LOOK  Overnight: buy 6pm, sell 9am New York: +1.92bp a trade after costs (= £1.92 on £10,000), 2.30 trades a day, t=2.8
