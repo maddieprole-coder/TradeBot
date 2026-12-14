@@ -1,5 +1,19 @@
 {
  "open": {
+  "GBP/USD|1m": {
+   "dealId": "DIAAAAY33TMFXA5",
+   "dir": "SELL",
+   "entry": 12867.9,
+   "hold_s": 180.0,
+   "limit": 12863.9,
+   "mf": 0.0333,
+   "size": 0.03,
+   "spread": 0.8999999999996362,
+   "stop": 12871.9,
+   "strategy": "1-min momentum",
+   "time": "16:17",
+   "ts": 1797265025.8840752
+  },
   "US 500": {
    "dealId": "DIAAAAY33MLTYBS",
    "dir": "BUY",
@@ -27,6 +41,20 @@
    "strategy": "Stochastic 20/80",
    "time": "16:05",
    "ts": 1797264304.2995412
+  },
+  "US Tech 100|1m": {
+   "dealId": "DIAAAAY33TQMUA6",
+   "dir": "BUY",
+   "entry": 26533.6,
+   "hold_s": 180.0,
+   "limit": 26553.6,
+   "mf": 0.05,
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 26513.6,
+   "strategy": "1-min momentum",
+   "time": "16:18",
+   "ts": 1797265085.5875037
   }
  }
 }
