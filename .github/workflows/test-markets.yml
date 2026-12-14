@@ -15,5 +15,5 @@ jobs:
       - run: pip install -r requirements.txt yfinance
       - name: Download prices and test
         run: |
-          python -u markets.py | tee result.txt
+          python -u markets.py 2>&1 | tee result.txt
           { echo '## Currencies, gold and US 500 test result'; echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
