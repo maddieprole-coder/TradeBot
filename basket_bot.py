@@ -503,14 +503,12 @@ _ig_acct = {}
 
 def ig_account(ig):
     """IG's real demo balance for the account the bots trade on (1 request; called every 5 minutes)."""
-    cur = ig.login_d.get("IG_ACCOUNT_ID") or getattr(ig, "account_id", None)
+    cur = _ig_acct.get("id")
     for a in ig.req("GET", "/accounts", 1).get("accounts", []):
-        if not cur or a.get("accountId") == cur or a.get("preferred"):
+        if a.get("accountId") == cur:
             b = a.get("balance") or {}
-            _ig_acct.update({"id": a.get("accountId"), "balance": b.get("balance"), "open_pl": b.get("profitLoss"),
+            _ig_acct.update({"balance": b.get("balance"), "open_pl": b.get("profitLoss"),
                              "available": b.get("available"), "margin": b.get("deposit")})
-            if not cur or a.get("accountId") == cur:
-                break
 
 
 def publish_live(tee, end, ig=None):
@@ -613,7 +611,8 @@ def watch(until_utc):
     tee = sys.stdout = _Tee(sys.stdout)
     last_live = 0.0
     ig = bot.IG(bot.load_login())
-    print("Connected to IG DEMO (%s). Watching every 20 seconds until %s UK." % (ig.login().get("currentAccountId"), end.astimezone(LDN).strftime("%H:%M")))
+    _ig_acct["id"] = ig.login().get("currentAccountId")
+    print("Connected to IG DEMO (%s). Watching every 20 seconds until %s UK." % (_ig_acct["id"], end.astimezone(LDN).strftime("%H:%M")))
     flag = "/tmp/tradebot_started_note"
     if os.environ.get("GITHUB_EVENT_NAME") == "push" and not os.path.exists(flag):  # restarted by hand: say hello
         open(flag, "w").close()
