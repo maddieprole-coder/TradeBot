@@ -1,16 +1,16 @@
-SCAN - UK time Mon 14 Dec 21:03:57 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Mon 14 Dec 21:13:57 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
-MONEY IN USE NOW: £0.00 held as margin on open trades (all bots), free £100.00
+MONEY IN USE NOW: £14.00 held as margin on open trades (all bots), free £86.00
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         +0.07% today  up today - no trade
-  US Tech 100    +0.04% today  up today - no trade
-  Russell 2000   +0.06% today  up today - no trade
-  Gold           -0.22% today  would BUY tonight  [£0.04/pt]
-  EUR/GBP        +0.22% today  up today - no trade
-  USD/CAD        +0.32% today  up today - no trade
-  EUR/JPY        -0.13% today  would BUY tonight  [£0.04/pt]
+  US 500         +0.28% today  up today - no trade
+  US Tech 100    +0.35% today  up today - no trade
+  Russell 2000   +0.34% today  up today - no trade
+  Gold           -0.08% today  would BUY tonight  [£0.04/pt]
+  EUR/GBP        +0.21% today  up today - no trade
+  USD/CAD        +0.31% today  up today - no trade
+  EUR/JPY        -0.14% today  would BUY tonight  [£0.04/pt]
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
@@ -19,5 +19,6 @@ SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £100.92
   Stochastic 20/80    16 trades,  44% wins, total -£0.29
   RSI 30/70            4 trades,  25% wins, total £0.27
   1-min momentum      61 trades,  52% wins, total £0.94
+  open: RSI 30/70 US 500 BUY at 7001.03 since 21:10
 
 EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
