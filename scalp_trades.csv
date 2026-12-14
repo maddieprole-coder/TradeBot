@@ -79,3 +79,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-14,RSI 30/70,US Tech 100,BUY,0.01,17:35,26147.6,1.2,17:55,26142.8,-4.8,-0.05,20-minute time limit
 2026-12-14,Stochastic 20/80,US 500,SELL,0.04,18:50,7045.46,0.5,19:06,7037.56,7.9,0.32,target hit
 2026-12-14,Stochastic 20/80,US Tech 100,SELL,0.01,18:55,26240.4,1.2,19:06,26205.6,34.8,0.35,target hit
+2026-12-14,Stochastic 20/80,US 500,BUY,0.04,20:30,7018.29,0.5,20:34,7012.09,-6.2,-0.25,stop hit

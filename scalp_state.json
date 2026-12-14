@@ -1,18 +1,3 @@
 {
- "open": {
-  "US 500": {
-   "dealId": "DIAAAAY34H9TXBH",
-   "dir": "BUY",
-   "entry": 7018.29,
-   "hold_s": 1200.0,
-   "limit": 7024.49,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7012.09,
-   "strategy": "Stochastic 20/80",
-   "time": "20:30",
-   "ts": 1797280202.2393148
-  }
- }
+ "open": {}
 }
