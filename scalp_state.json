@@ -1,18 +1,3 @@
 {
- "open": {
-  "US Tech 100": {
-   "dealId": "DIAAAAY34BA9EBC",
-   "dir": "SELL",
-   "entry": 26240.4,
-   "hold_s": 1200.0,
-   "limit": 26205.6,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26275.2,
-   "strategy": "Stochastic 20/80",
-   "time": "18:55",
-   "ts": 1797274520.1018822
-  }
- }
+ "open": {}
 }
