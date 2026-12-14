@@ -13,19 +13,6 @@
    "time": "21:02:13",
    "ts": 1797282133.338981
   },
-  "US 500|Fast momentum": {
-   "dir": "BUY",
-   "entry": 6981.03,
-   "hold_s": 120,
-   "market": "US 500",
-   "size": 0.04,
-   "spread": 0.6999999999998181,
-   "stop": 6977.39,
-   "strategy": "Fast momentum",
-   "target": 6984.67,
-   "time": "21:02:13",
-   "ts": 1797282133.3389523
-  },
   "US Tech 100|Fast momentum": {
    "dir": "BUY",
    "entry": 25945.6,
