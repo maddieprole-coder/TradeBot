@@ -1,23 +1,25 @@
-SCAN - UK time Mon 14 Dec 17:29:32 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Mon 14 Dec 17:39:33 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
-MONEY IN USE NOW: £0.00 held as margin on open trades (all bots), free £100.00
+MONEY IN USE NOW: £27.11 held as margin on open trades (all bots), free £72.89
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         -0.75% today  would BUY tonight  [£0.04/pt]
-  US Tech 100    -0.81% today  would BUY tonight  [£0.01/pt]
-  Russell 2000   -0.67% today  would BUY tonight  [£0.04/pt]
-  Gold           -1.95% today  would BUY tonight (but skipped: IG's minimum bet needs £183 margin - too big for the bankroll)
+  US 500         -0.53% today  would BUY tonight  [£0.04/pt]
+  US Tech 100    -0.41% today  would BUY tonight  [£0.01/pt]
+  Russell 2000   -0.56% today  would BUY tonight  [£0.04/pt]
+  Gold           -1.75% today  would BUY tonight (but skipped: IG's minimum bet needs £183 margin - too big for the bankroll)
   EUR/GBP        +0.22% today  up today - no trade
-  USD/CAD        +0.33% today  up today - no trade
-  EUR/JPY        -0.16% today  would BUY tonight  [£0.04/pt]
+  USD/CAD        +0.36% today  up today - no trade
+  EUR/JPY        -0.08% today  would BUY tonight  [£0.04/pt]
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
 
-SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £99.50
-  Stochastic 20/80    11 trades,  27% wins, total -£1.76
+SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £100.55
+  Stochastic 20/80    13 trades,  38% wins, total -£0.71
   RSI 30/70            2 trades,  50% wins, total £0.32
   1-min momentum      61 trades,  52% wins, total £0.94
+  open: RSI 30/70 US 500 BUY at 7018.75 since 17:35
+  open: RSI 30/70 US Tech 100 BUY at 26147.6 since 17:35
 
 EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
