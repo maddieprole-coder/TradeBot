@@ -40,3 +40,5 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-14,1-min momentum,US Tech 100,BUY,0.01,16:18,26533.6,1.2,16:21,26529.4,-4.2,-0.04,3-minute time limit
 2026-12-14,Stochastic 20/80,US 500,BUY,0.04,16:05,7096.45,0.5,16:25,7092.7,-3.75,-0.15,20-minute time limit
 2026-12-14,Stochastic 20/80,US Tech 100,BUY,0.01,16:05,26530.7,1.2,16:25,26495.0,-35.7,-0.36,20-minute time limit
+2026-12-14,1-min momentum,US 500,SELL,0.04,16:25,7092.7,0.5,16:26,7089.3,3.4,0.14,target hit
+2026-12-14,1-min momentum,US Tech 100,SELL,0.01,16:25,26494.3,1.2,16:26,26475.1,19.2,0.19,target hit
