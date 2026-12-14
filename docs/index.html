@@ -52,6 +52,22 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--sky);color:#0a2540}
 .tabs button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 [hidden]{display:none!important}
+.per{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.per div{background:var(--card);border-radius:10px;padding:10px 12px}
+.per b{display:block;font-size:22px;font-weight:600}
+.per span{color:var(--dim);font-size:13px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px}
+.calh strong{font-size:18px;font-weight:600;text-align:center;flex:1}
+.calh button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.grid .h{color:var(--dim);font-size:13px;text-align:center}
+.grid .d{aspect-ratio:1;border-radius:8px;background:var(--card);padding:5px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;overflow:hidden}
+.grid .d i{font-style:normal;color:var(--dim)}
+.grid .d b{font-size:13px;font-weight:600;color:#fff;line-height:1.1}
+.grid .d small{font-size:11px;color:rgba(255,255,255,.8)}
+.grid .d.now{outline:2px solid var(--sky)}
+.grid .x{visibility:hidden}
+@media(min-width:700px){.grid .d{font-size:13px;padding:8px}.grid .d b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -66,6 +82,10 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 
 <section id="scalp" role="tabpanel" aria-labelledby="t-scalp">
 <div class="kpis" id="kS"></div>
+<h2>Results</h2>
+<div class="per" id="pS"></div>
+<div class="calh"><button id="cpS" aria-label="Previous month">‹</button><strong id="cmS"></strong><button id="cnS" aria-label="Next month">›</button></div>
+<div class="grid" id="cS"></div>
 <h2>What the scalper is watching right now</h2>
 <div class="mk" id="mk"><div class="empty">The scalpers start at 08:00 UK on weekdays.</div></div>
 <h2>Open scalp trades</h2>
@@ -85,6 +105,10 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 
 <section id="day" role="tabpanel" aria-labelledby="t-day" hidden>
 <div class="kpis" id="kD"></div>
+<h2>Results</h2>
+<div class="per" id="pD"></div>
+<div class="calh"><button id="cpD" aria-label="Previous month">‹</button><strong id="cmD"></strong><button id="cnD" aria-label="Next month">›</button></div>
+<div class="grid" id="cD"></div>
 <h2>Day breakout today (Europe)</h2>
 <div class="scroll"><table id="bD"></table></div>
 <h2>Open day trades</h2>
@@ -196,6 +220,36 @@ function render(d){
     all.map(r=>`<tr><td>${esc(r.day)}</td><td>${esc(r.t)}</td><td>${esc(r.bot)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No day trades closed yet.");
   $("lD").textContent=(d.log||[]).filter(l=>!isS(l)).reverse().join("\n")||"Nothing yet.";
   $("scan").textContent=d.scan||"";
+  results("S",(d.daily||{}).scalp||{});results("D",(d.daily||{}).day||{});
+}
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const CM={S:null,D:null};
+function sumRange(days,a,b){let g=0,n=0;for(const[k,v]of Object.entries(days))if(k>=a&&k<=b){g+=v[0];n+=v[1];}return[g,n]}
+function results(k,days){
+  const now=new Date(),t=ymd(now);
+  const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const lmon=new Date(mon);lmon.setDate(mon.getDate()-7);const lsun=new Date(mon);lsun.setDate(mon.getDate()-1);
+  const m1=new Date(now.getFullYear(),now.getMonth(),1),lm1=new Date(now.getFullYear(),now.getMonth()-1,1),lmE=new Date(now.getFullYear(),now.getMonth(),0);
+  const P=[["Today",t,t],["This week",ymd(mon),t],["Last week",ymd(lmon),ymd(lsun)],["This month",ymd(m1),t],["Last month",ymd(lm1),ymd(lmE)],["All time","0000","9999"]];
+  $("p"+k).innerHTML=P.map(([l,a,b])=>{const[g,n]=sumRange(days,a,b);return`<div><b class="${cls(g)}">${gbp(g)}</b><span>${l} · ${n} trades</span></div>`}).join("");
+  if(!CM[k])CM[k]=new Date(now.getFullYear(),now.getMonth(),1);
+  const c=CM[k],y=c.getFullYear(),m=c.getMonth(),dim=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7;
+  const vals=[];for(let i=1;i<=dim;i++){const v=days[ymd(new Date(y,m,i))];if(v)vals.push(Math.abs(v[0]));}
+  const top=Math.max(0.01,...vals);
+  const[mg,mn]=sumRange(days,ymd(new Date(y,m,1)),ymd(new Date(y,m,dim)));
+  $("cm"+k).innerHTML=esc(c.toLocaleDateString("en-GB",{month:"long",year:"numeric"}))+` · <span class="${cls(mg)}">${gbp(mg)}</span>`;
+  let h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<div class="h">${x}</div>`).join("")+'<div class="d x"></div>'.repeat(lead);
+  for(let i=1;i<=dim;i++){
+    const key=ymd(new Date(y,m,i)),v=days[key];
+    let st="";
+    if(v){const a=(0.35+0.65*Math.min(1,Math.abs(v[0])/top)).toFixed(2);st=v[0]>0?`background:rgba(46,180,110,${a})`:v[0]<0?`background:rgba(230,60,100,${a})`:"background:#2a4a6e";}
+    h+=`<div class="d${key===t?" now":""}" style="${st}" title="${key}${v?": "+gbp(v[0])+", "+v[1]+" trades, "+v[2]+" wins":""}"><i>${i}</i>${v?`<b>${gbp(v[0])}</b><small>${v[1]} trades</small>`:""}</div>`;
+  }
+  $("c"+k).innerHTML=h;
+}
+for(const k of ["S","D"]){
+  $("cp"+k).addEventListener("click",()=>{CM[k]=new Date(CM[k].getFullYear(),CM[k].getMonth()-1,1);D&&render(D)});
+  $("cn"+k).addEventListener("click",()=>{CM[k]=new Date(CM[k].getFullYear(),CM[k].getMonth()+1,1);D&&render(D)});
 }
 function tab(id){
   for(const t of ["scalp","day"]){const on=t===id;$(t).hidden=!on;$("t-"+t).setAttribute("aria-selected",on);}
@@ -220,7 +274,7 @@ setInterval(()=>{next--;$("cd").textContent=last?"Updated "+Math.max(0,Math.roun
 function quick(q){
   if(!q||!q.quick)return;
   if(D&&new Date(q.updated_utc)<new Date(D.updated_utc))return;
-  const keep=D?{trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100};
+  const keep=D?{trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
   const log=D&&D.log?[...new Set([...D.log,...q.log])].slice(-60):q.log;
   D={...keep,...q,log};render(D);
 }

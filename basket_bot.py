@@ -528,6 +528,24 @@ def profit_today():
     return {k: {"gbp": round(v[0], 2), "n": v[1]} for k, v in out.items()}
 
 
+def daily_totals():
+    """Profit after costs per UK day, for each group, from the FULL logs (the running total for the calendar)."""
+    out = {"scalp": {}, "day": {}}
+    for grp, path, dcol in (("day", LOG, "closed_uk"), ("scalp", os.path.join(bot.HERE, "scalp_trades.csv"), "date_uk"),
+                            ("day", os.path.join(bot.HERE, "day_trades.csv"), "date")):
+        if os.path.exists(path):
+            with open(path) as f:
+                for r in csv.DictReader(f):
+                    if r.get("profit_gbp", "") == "" or r.get("strategy") == "test":
+                        continue
+                    d = str(r.get(dcol, ""))[:10]
+                    x = out[grp].setdefault(d, [0.0, 0, 0])
+                    x[0] += float(r["profit_gbp"])
+                    x[1] += 1
+                    x[2] += float(r["profit_gbp"]) > 0
+    return {g: {d: [round(v[0], 2), v[1], v[2]] for d, v in days.items()} for g, days in out.items()}
+
+
 def publish_live(tee, end, ig=None):
     """Write results/live.json and force-push it alone to the 'live' branch (no history, no clutter on main)."""
     import subprocess
@@ -552,7 +570,7 @@ def publish_live(tee, end, ig=None):
     data = {
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "updated_uk": now.astimezone(LDN).strftime("%a %d %b %H:%M:%S"),
         "watcher_until_uk": end.astimezone(LDN).strftime("%H:%M"),
-        "today": profit_today(), "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
+        "today": profit_today(), "daily": daily_totals(), "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
         "scalp_pot": None if sc_pot is None else round(sc_pot, 2),
         "open_main": load_state().get("open", []), "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
         "due_now": [j[0] for j in jobs(now)],
