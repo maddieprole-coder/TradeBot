@@ -93,13 +93,16 @@ def h24():
         for label, h in EXITS:
             xs = []
             for d0, d1 in zip(days, days[1:]):
-                if d0.weekday() >= 4 or (d1 - d0).days != 1:  # no Friday/weekend nights
+                if d0.weekday() in (4, 5) or (d1 - d0).days != 1:  # no Friday/Saturday nights (Sunday night kept)
                     continue
                 a, b = px.get((d0, 22)) or px.get((d0, 23)), px.get((d1, h))  # US futures close 10-11pm UK: buy at 11pm
                 if a and b:
                     xs.append((d1, (b / a - 1 - cost) * 1e4))
             if len(xs) < 50:
                 continue
+            if h == 14 and name in ("US 500", "Nasdaq", "Wall St", "Russell", "Gold"):
+                for wd, nm in ((6, "Sun"), (0, "Mon"), (1, "Tue"), (2, "Wed"), (3, "Thu")):
+                    line("   %s, %s night only" % (name, nm), [x for d, x in xs if (d - dt.timedelta(1)).weekday() == wd])
             mid = xs[0][0] + (xs[-1][0] - xs[0][0]) / 2
             h1 = sum(x for d, x in xs if d < mid)
             h2 = sum(x for d, x in xs if d >= mid)
