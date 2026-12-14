@@ -1,0 +1,26 @@
+Downloading daily prices since 1994...
+  US 500     8253 days
+  Nasdaq     6955 days
+  Wall St    7260 days
+  Russell    6643 days
+  Germany 40 8346 days
+  France 40  8386 days
+  Euro 50    4928 days
+
+=== Results AFTER costs (bp per trade). US = 4 US markets pooled by date; Europe = check on 3 other markets ===
+  Method                                         Trades   /day  Win%    US bp      t Halves |   Europe      t
+  Crabel stretch breakout, every day              28757   6.05   41%    -0.51  -0.67     no |    +7.41   9.30
+  Williams volatility breakout (0.5 x range)      22086   4.66   45%    -3.82  -4.52     no |    +3.28   3.71
+  Crabel breakout after an inside day              3077   0.66   42%    +3.31   1.72     no |   +11.26   5.37
+  Williams Oops! (sell side)                       4466   0.85   43%    -7.63  -3.78     no |    +1.91   0.88
+  Taylor 80-20 (sell side)                         2430   0.48   43%    -5.36  -2.08     no |    +1.24   0.44
+  Crabel breakout after an NR7 (quietest of 7)     4427   0.92   43%    +0.79   0.51     no |    +8.51   4.73
+  Williams Oops! (buy side)                        3000   0.58   48%   -12.18  -3.67     no |    +2.20   0.78
+  Raschke Turtle Soup (buy side)                    538   0.10   49%    -6.32  -0.54     no |    -5.42  -0.66
+  Raschke Turtle Soup (sell side)                  1484   0.26   45%    -1.36  -0.57     no |    +1.86   0.63
+  Taylor 80-20 (buy side)                          1301   0.27   47%   -16.88  -3.17     no |    +1.89   0.46
+
+  '/day' = trades a day across all 7 markets. 'Europe' = the same method on Germany, France, Euro 50.
+
+VERDICT (needs t >= 3 in the US, both halves, AND profit in Europe)
+  Nothing passed the strict bar.
