@@ -18,10 +18,10 @@ WORLD = [("US 500", "^GSPC"), ("Germany 40", "^GDAXI"), ("FTSE 100", "^FTSE"), (
          ("Spain 35", "^IBEX"), ("Netherlands", "^AEX"), ("Switzerland", "^SSMI")]
 # name, symbol, IG-style round-trip cost out of hours (fraction)
 H24 = [("US 500", "ES=F", 0.00025), ("Nasdaq", "NQ=F", 0.00025), ("Wall St", "YM=F", 0.00025), ("Russell", "RTY=F", 0.0004),
-       ("Gold", "GC=F", 0.0002), ("Silver", "SI=F", 0.0006), ("Oil", "CL=F", 0.0005),
+       ("Gold", "GC=F", 0.0002), ("Silver", "SI=F", 0.0006), ("Oil", "CL=F", 0.0005), ("Japan 225", "NKD=F", 0.0004),
        ("EUR/USD", "EURUSD=X", 0.0001), ("GBP/USD", "GBPUSD=X", 0.00012), ("USD/JPY", "JPY=X", 0.0001),
        ("AUD/USD", "AUDUSD=X", 0.00015), ("Bitcoin", "BTC-USD", 0.004)]
-EXITS = [("7am UK (Europe opens)", 7), ("9am UK", 9), ("1pm UK", 13), ("2pm UK (before US open)", 14)]
+EXITS = [("1am UK (Tokyo opens)", 1), ("7am UK (Europe opens)", 7), ("9am UK", 9), ("1pm UK", 13), ("2pm UK (before US open)", 14)]
 
 
 def dl(sym, **kw):
@@ -74,6 +74,7 @@ def world():
 
 
 def h24():
+    print("  (US futures, metals and oil close 10-11pm UK every night, so those are bought at 11pm)")
     print("\n=== 2. 24-HOUR MARKETS: buy 10pm UK (just after the funding cut-off), sell next day (AFTER costs, 2 years) ===")
     print("  %-44s %6s %6s %8s %6s %s" % ("Market / sell time", "Nights", "Win%", "bp", "t", "Halves"))
     best = []
@@ -94,7 +95,7 @@ def h24():
             for d0, d1 in zip(days, days[1:]):
                 if d0.weekday() >= 4 or (d1 - d0).days != 1:  # no Friday/weekend nights
                     continue
-                a, b = px.get((d0, 22)), px.get((d1, h))
+                a, b = px.get((d0, 22)) or px.get((d0, 23)), px.get((d1, h))  # US futures close 10-11pm UK: buy at 11pm
                 if a and b:
                     xs.append((d1, (b / a - 1 - cost) * 1e4))
             if len(xs) < 50:
