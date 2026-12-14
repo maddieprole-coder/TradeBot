@@ -1,19 +1,5 @@
 {
  "open": {
-  "France 40|1m": {
-   "dealId": "DIAAAAY33N6QZBZ",
-   "dir": "BUY",
-   "entry": 8242.3,
-   "hold_s": 180.0,
-   "limit": 8246.3,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8238.3,
-   "strategy": "1-min momentum",
-   "time": "16:08",
-   "ts": 1797264484.9186635
-  },
   "US 500": {
    "dealId": "DIAAAAY33MLTYBS",
    "dir": "BUY",
@@ -41,20 +27,6 @@
    "strategy": "Stochastic 20/80",
    "time": "16:05",
    "ts": 1797264304.2995412
-  },
-  "US Tech 100|1m": {
-   "dealId": "DIAAAAY33PZA6AV",
-   "dir": "BUY",
-   "entry": 26520.5,
-   "hold_s": 180.0,
-   "limit": 26540.1,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26500.9,
-   "strategy": "1-min momentum",
-   "time": "16:08",
-   "ts": 1797264484.384341
   }
  }
 }
