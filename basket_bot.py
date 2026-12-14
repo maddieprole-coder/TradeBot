@@ -364,7 +364,7 @@ def scan(ig=None):
     if ig is None:
         ig = bot.IG(bot.load_login())
         ig.login()
-    print("SCAN - UK time %s (updates every couple of minutes while the watcher runs)\n" % dt.datetime.now(LDN).strftime("%a %d %b %H:%M:%S"))
+    print("SCAN - UK time %s (updates every 5 minutes while the watcher runs)\n" % dt.datetime.now(LDN).strftime("%a %d %b %H:%M:%S"))
     st = load_state()
     print("BANKROLL: £%.2f (started £%.0f, %d closed trades) -> bets are %.2f x IG's minimum%s\n"
           % (bankroll(), c["START_BANKROLL_GBP"], len(_profits()), scale(), "  ** PAUSED: below the safety level **" if paused() else ""))
@@ -481,7 +481,7 @@ def watch(until_utc):
             except (bot.IGError, OSError, KeyError, ValueError) as e:
                 print("  (scalp hiccup: %s)" % str(e)[:120])
             traded = (mt(LOG), mt(STATE), mt(os.path.join(bot.HERE, "scalp_trades.csv"))) != before
-            if t - last_scan > 120:
+            if t - last_scan > 300:  # every 5 minutes (IG limits requests per minute)
                 buf = io.StringIO()
                 with contextlib.redirect_stdout(buf):
                     scan(ig)
