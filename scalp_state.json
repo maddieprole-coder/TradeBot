@@ -1,17 +1,32 @@
 {
  "open": {
-  "US Tech 100|1m": {
-   "dealId": "DIAAAAY33H4PGBG",
+  "EU Stocks 50": {
+   "dealId": "DIAAAAY33HRGZBF",
    "dir": "SELL",
-   "entry": 26609.5,
+   "entry": 6098.18,
+   "hold_s": 1200.0,
+   "limit": 6093.28,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 6103.08,
+   "strategy": "Stochastic 20/80",
+   "time": "15:30",
+   "ts": 1797262201.0115669
+  },
+  "FTSE 100|1m": {
+   "dealId": "DIAAAAY33H7MHBP",
+   "dir": "SELL",
+   "entry": 10793.7,
    "hold_s": 180.0,
-   "limit": 26574.1,
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26644.9,
+   "limit": 10786.9,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.0,
+   "stop": 10800.5,
    "strategy": "1-min momentum",
-   "time": "15:28",
-   "ts": 1797262096.18092
+   "time": "15:31",
+   "ts": 1797262261.2961574
   }
  }
 }
