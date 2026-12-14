@@ -162,7 +162,7 @@ class IG:
             where = "your GitHub secrets" if os.environ.get("GITHUB_ACTIONS") else "my_login.txt"
             hints = {
                 "identifier": "IG_USERNAME isn't a valid IG username. Use your DEMO username, not your email, with no spaces or quotes.",
-                "invalid.details": "IG doesn't recognise that username and password. Use your DEMO login, not your live one.",
+                "invalid-details": "IG doesn't recognise that username and password. Use your DEMO login, not your live one.",
                 "apikey": "IG_API_KEY isn't valid. Check it was created for your DEMO account and copied in full.",
                 "api-key": "IG_API_KEY isn't valid. Check it was created for your DEMO account and copied in full.",
             }
