@@ -1,4 +1,4 @@
-name: NEW - Test RSI(2) on currencies
+name: Test RSI(2) on currencies
 on:
   workflow_dispatch:
 permissions:
