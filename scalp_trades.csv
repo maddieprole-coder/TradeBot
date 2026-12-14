@@ -70,3 +70,5 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-14,RSI 30/70,US 500,BUY,0.04,17:05,7046.55,0.5,17:10,7037.35,-9.2,-0.37,stop hit
 2026-12-14,1-min momentum,US 500,SELL,0.04,17:10,7040.29,0.5,17:13,7041.42,-1.13,-0.05,3-minute time limit
 2026-12-14,1-min momentum,US Tech 100,SELL,0.01,17:10,26238.0,1.2,17:13,26235.9,2.1,0.02,3-minute time limit
+2026-12-14,1-min momentum,US 500,SELL,0.04,17:16,7033.54,0.5,17:17,7028.64,4.9,0.2,target hit
+2026-12-14,1-min momentum,US Tech 100,SELL,0.01,17:16,26198.7,1.2,17:17,26173.6,25.1,0.25,target hit
