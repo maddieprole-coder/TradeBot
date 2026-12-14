@@ -162,6 +162,16 @@ def size_for(sn, mid):
     return stake
 
 
+def money_msg(stake, level, stop, margin, max_loss, cost, balance, in_use, extra=""):
+    """What a new trade does to your balance, in plain words."""
+    return ("£%.2f/pt at %s, safety stop %s\n"
+            "Uses £%.2f of your balance as margin (held by IG, returned when the trade closes)\n"
+            "Most you can lose: £%.2f (if the stop is hit)\n"
+            "Cost: £%.2f spread%s\n"
+            "Balance £%.2f, in use now £%.2f, free £%.2f"
+            % (stake, level, stop, margin, max_loss, cost, (", " + extra) if extra else "", balance, in_use, balance - in_use))
+
+
 def open_margin(ig):
     """Margin IG is holding on all open positions (5% of exposure: a cautious estimate)."""
     ps = ig.req("GET", "/positions", 2).get("positions", [])
@@ -202,8 +212,9 @@ def open_trade(ig, st, strategy, name, epic, side, stop_pct, dry):
                        "opened": dt.datetime.now(LDN).strftime("%Y-%m-%d %H:%M")})
     print("    done: deal %s at %s" % (res["dealId"], res.get("level")))
     label = {"overnight": "overnight basket", "expiry-friday": "expiry Friday"}.get(strategy, strategy)
-    bot.notify("%s %s (%s)" % (side, name, label), "£%.2f/pt at %s, safety stop %s\nCost: spread %.2f pts x £%.2f = £%.2f (no overnight funding)"
-               % (stake, res.get("level"), res.get("stopLevel"), spread, stake, spread * stake),
+    mg = stake * mid * sn["margin"]
+    bot.notify("%s %s (%s)" % (side, name, label), money_msg(stake, res.get("level"), res.get("stopLevel"), mg, stake * stop_d,
+                                                             spread * stake, bankroll(), open_margin(ig), "no overnight funding"),
                "arrow_up" if side == "BUY" else "arrow_down")
 
 
@@ -236,9 +247,9 @@ def close_trades(ig, st, strategy, dry, markets=None):
         print("  closed %-13s %s: %s pts = %s (%s)" % (x["market"], x["direction"], "?" if pts is None else "%+.1f" % pts,
                                                      "?" if gbp is None else bot.money(gbp), how))
         bot.notify("CLOSED %s %s" % (x["market"], "?" if gbp is None else bot.money(gbp)),
-                   "%s pts (%s, %s)\nProfit after costs: %s (spread cost was £%.2f)\nBankroll £%.2f"
-                   % ("?" if pts is None else "%+.1f" % pts, strategy, how, "?" if gbp is None else bot.money(gbp),
-                      x["spread"] * x["size"], bankroll() + (gbp or 0)),
+                   "%s pts (%s, %s)\nMargin of £%.2f returned to your balance.\nResult after costs: %s (spread cost was £%.2f)\nBalance now £%.2f"
+                   % ("?" if pts is None else "%+.1f" % pts, strategy, how, x["size"] * x["level"] * 0.05,
+                      "?" if gbp is None else bot.money(gbp), x["spread"] * x["size"], bankroll() + (gbp or 0)),
                    "white_check_mark" if (gbp or 0) > 0 else "x")
         st["open"].remove(x)
 
@@ -375,8 +386,10 @@ def scan(ig=None):
         ig.login()
     print("SCAN - UK time %s (updates every 5 minutes while the watcher runs)\n" % dt.datetime.now(LDN).strftime("%a %d %b %H:%M:%S"))
     st = load_state()
-    print("BANKROLL: £%.2f (started £%.0f, %d closed trades) -> bets are %.2f x IG's minimum%s\n"
+    used = open_margin(ig)
+    print("BANKROLL: £%.2f (started £%.0f, %d closed trades) -> bets are %.2f x IG's minimum%s"
           % (bankroll(), c["START_BANKROLL_GBP"], len(_profits()), scale(), "  ** PAUSED: below the safety level **" if paused() else ""))
+    print("MONEY IN USE NOW: £%.2f held as margin on open trades (all bots), free £%.2f\n" % (used, bankroll() - used))
     print("OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):")
     for name, guess, term in BASKET:
         epic = resolve(ig, st, name, guess, term)
