@@ -1,0 +1,32 @@
+Downloading 5-minute prices (last 60 days)...
+  EUR/USD       16924 bars (2026-09-21 to 2026-12-14)
+  GBP/USD       16927 bars (2026-09-21 to 2026-12-14)
+  USD/JPY       16857 bars (2026-09-21 to 2026-12-14)
+  Gold          13440 bars (2026-10-05 to 2026-12-14)
+  US 500 (SPY)  4642 bars (2026-09-18 to 2026-12-11)
+  Nasdaq (QQQ)  4644 bars (2026-09-18 to 2026-12-11)
+  AAPL          4644 bars (2026-09-18 to 2026-12-11)
+  NVDA          4644 bars (2026-09-18 to 2026-12-11)
+  MSFT          4644 bars (2026-09-18 to 2026-12-11)
+  TSLA          4644 bars (2026-09-18 to 2026-12-11)
+
+=== Results, all markets together (2026-09-18 to 2026-12-14, 62 trading days) ===
+  Strategy                             Trades Per day  Win %   R before    R after  £10/trade  Halves
+  RSI 30/70 (investing)                  1281    20.7    43%     -0.027     -0.250      -2.50      no
+  EMA 5/20 cross (investing)             1948    31.4    42%     -0.032     -0.295      -2.95      no
+  Stochastic 20/80 (investing)           2942    47.5    44%     +0.005     -0.238      -2.38      no
+  Parabolic SAR (asktraders)             2155    34.8    34%     -0.037     -0.181      -1.81      no
+  Stochastic swing (asktraders)          3406    54.9    43%     +0.002     -0.200      -2.00      no
+  EMA-50 cross (asktraders)              2021    32.6    17%     -0.018     -0.163      -1.63      no
+  RSI momentum (asktraders)              2132    34.4    35%     -0.041     -0.240      -2.40      no
+  Opening range breakout (tradealgo)      177     2.9    44%     -0.060     -0.123      -1.23      no
+  VWAP reclaim (tradealgo)                458     7.4    47%     -0.022     -0.351      -3.51      no
+  Micro pullback (tradealgo)              692    11.2    35%     -0.051     -0.547      -5.47      no
+  Failed breakdown (tradealgo)            241     3.9    30%     -0.169     -0.510      -5.10      no
+
+  'R before' = edge with zero costs. 'R after' = after IG-style spread and slippage. '£10/trade' = average
+  result per trade when risking £10. 'Halves' = made money in both the first and second 30 days.
+
+VERDICT
+  None of the 11 article strategies made money after costs in both halves.
+  Compare 'R before' with 'R after' to see how much of each strategy's edge the spread takes.
