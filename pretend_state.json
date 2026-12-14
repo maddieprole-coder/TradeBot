@@ -1,3 +1,17 @@
 {
- "open": {}
+ "open": {
+  "Gold|Fade the spike": {
+   "dir": "BUY",
+   "entry": 3683.8,
+   "hold_s": 180,
+   "market": "Gold",
+   "size": 0.04,
+   "spread": 0.8000000000001819,
+   "stop": 3682.2,
+   "strategy": "Fade the spike",
+   "target": 3685.4,
+   "time": "20:58:12",
+   "ts": 1797281892.5254502
+  }
+ }
 }
