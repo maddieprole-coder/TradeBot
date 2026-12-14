@@ -1,3 +1,17 @@
 {
- "open": {}
+ "open": {
+  "US Tech 100|1m": {
+   "dealId": "DIAAAAY33H4PGBG",
+   "dir": "SELL",
+   "entry": 26609.5,
+   "hold_s": 180.0,
+   "limit": 26574.1,
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 26644.9,
+   "strategy": "1-min momentum",
+   "time": "15:28",
+   "ts": 1797262096.18092
+  }
+ }
 }
