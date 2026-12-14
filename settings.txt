@@ -49,3 +49,6 @@ FUNDING_LONG_PCT=6.5         # IG overnight funding for buying, % a year (roughl
 DAILY_HISTORY_POINTS=2500    # ~10 years of daily prices
 RISK_GBP=50                  # Fixed £ risk per 1R in swing.py backtest
 STOP_ATR_MULT=2.5            # Stop distance in ATR(14) multiples in swing.py backtest
+
+# Asia night scalping (Australia 200, 23:05-05:00 UK). 1 = on, 0 = off
+ASIA_SCALP=1
