@@ -1,0 +1,29 @@
+name: "NEW - Forgotten day strategies"
+on:
+  workflow_dispatch:
+  push:
+    paths: [rogue_test.py, odd_test.py, .github/workflows/test-rogue.yml]
+permissions:
+  contents: write
+concurrency:
+  group: save-results
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt yfinance pandas
+      - run: python -u rogue_test.py 2>&1 | tee result.txt
+      - name: Save result
+        run: |
+          mkdir -p results && cp result.txt results/forgotten-day.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/forgotten-day.txt
+          git commit -m "Forgotten day result [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 5; done
