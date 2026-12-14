@@ -1,5 +1,19 @@
 {
  "open": {
+  "France 40|1m": {
+   "dealId": "DIAAAAY33JN2NA4",
+   "dir": "SELL",
+   "entry": 8239.6,
+   "hold_s": 180.0,
+   "limit": 8235.6,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.1999999999989086,
+   "stop": 8243.6,
+   "strategy": "1-min momentum",
+   "time": "15:46",
+   "ts": 1797263162.5336735
+  },
   "GBP/USD": {
    "dealId": "DIAAAAY33H3CDBQ",
    "dir": "BUY",
@@ -13,20 +27,6 @@
    "strategy": "Stochastic 20/80",
    "time": "15:35",
    "ts": 1797262501.7763028
-  },
-  "GBP/USD|1m": {
-   "dealId": "DIAAAAY33JL32BY",
-   "dir": "BUY",
-   "entry": 12865.6,
-   "hold_s": 180.0,
-   "limit": 12870.1,
-   "mf": 0.0333,
-   "size": 0.03,
-   "spread": 1.5,
-   "stop": 12861.1,
-   "strategy": "1-min momentum",
-   "time": "15:43",
-   "ts": 1797262982.279233
   },
   "US 500|1m": {
    "dealId": "DIAAAAY33JZYRB4",
