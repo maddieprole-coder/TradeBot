@@ -1,19 +1,5 @@
 {
  "open": {
-  "US 500|1m": {
-   "dealId": "DIAAAAY33Z4YMA2",
-   "dir": "BUY",
-   "entry": 7051.55,
-   "hold_s": 180.0,
-   "limit": 7057.85,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7045.25,
-   "strategy": "1-min momentum",
-   "time": "17:01",
-   "ts": 1797267669.7839453
-  },
   "US Tech 100": {
    "dealId": "DIAAAAY33X522B4",
    "dir": "BUY",
