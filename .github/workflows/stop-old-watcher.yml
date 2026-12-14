@@ -1,0 +1,13 @@
+name: "One-off - stop the old watcher"
+# Joining the old watcher's group with cancel-in-progress cancels that old run. Does nothing else.
+on:
+  push:
+    paths: [stop_old_watcher.txt]
+concurrency:
+  group: watcher
+  cancel-in-progress: true
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Old watcher cancelled; the new watcher (group watcher-live) carries on."
