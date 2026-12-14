@@ -426,6 +426,19 @@ def cmd_test(offline):
     for name, m in (("First half", first), ("Second half", second)):
         print("  %-12s %s" % (name, "no trades" if not m else "%d trades, %.0f%% wins, %+.2f points per trade" % (m["n"], m["win"] * 100, m["per"])))
 
+    print("\nLonger holds and bigger targets (all filters on). 'Both halves' = made money in each half:")
+    print("  %-36s %6s %6s %10s %12s" % ("Version", "Trades", "Win %", "Pts/trade", "Both halves"))
+    for hold in (1, 2, 3):
+        for tgt in (1.0, 1.5, 2.0):
+            v = variant(hold=hold, target_atr=tgt)
+            m = summary(backtest(bars, v))
+            h1, h2 = summary(backtest(bars[:half], v)), summary(backtest(bars[half:], v))
+            ok = bool(h1 and h2 and h1["per"] > 0 and h2["per"] > 0)
+            name = "Hold up to %d min, target %gx stop" % (hold * 5, tgt)
+            if m:
+                print("  %-36s %6d %5.0f%% %10.2f %12s" % (name, m["n"], m["win"] * 100, m["per"], "YES" if ok else "no"))
+    print("  Nine versions were tried, so one looking good can still be luck. Treat a YES as worth a demo trial, nothing more.")
+
     print("\nVERDICT")
     if not mine or mine["n"] < 30:
         print("  Too few trades (%d) to judge. Collect more history or loosen the filters in settings.txt." % (mine["n"] if mine else 0))
