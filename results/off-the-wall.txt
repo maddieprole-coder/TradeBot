@@ -1,0 +1,36 @@
+Downloading daily prices since 1994...
+  US 500     8250 days
+  Nasdaq     6963 days
+  Wall St    7255 days
+  Russell    6649 days
+  Germany 40 8346 days
+
+=== Results. US markets pooled (each date averaged across the 4, so t is not inflated) ===
+  Idea                                           Days   /yr  Win% bp gross bp after      t Halves   Germany
+  Baseline: every day, buy open sell close       8275 251.3   52%    +0.26    -0.74   0.22     no     -1.23
+  Jobs-report Friday (first Friday)               372  11.3   55%    +8.63    +7.63   1.53    YES     +4.70
+  New moon (+-3 days)                            1969  59.8   52%    +1.41    +0.41   0.62    YES     +1.46
+  New moon (+-3 days), overnight                 1969  59.8   54%    +4.85    +2.05   3.28     no     +0.39
+  Day before a market holiday                     394  12.0   55%    +3.19    +2.19   0.70     no    +21.32
+  Night before a market holiday                   394  12.0   54%    -0.36    -3.16  -0.07     no     +9.42
+  Options-expiry week (Mon-Fri)                  1935  58.8   52%    +0.25    -0.75   0.11     no     -4.41
+  Options-expiry Friday                           387  11.8   44%   -15.92   -16.92  -3.55     no    -16.53
+  Week after options expiry                      1881  57.1   52%    +1.17    +0.17   0.48     no     +1.83
+  Full moon (+-3 days)                           1945  59.1   52%    +0.69    -0.31   0.29     no     -0.38
+  Full moon (+-3 days), overnight                1945  59.1   54%    +5.60    +2.80   3.38    YES     +2.93
+  Monday after a down Friday (>1%)                388  11.8   50%    +0.98    -0.02   0.13     no     +8.37
+  Day after a 2% fall                             839  25.5   53%   +13.89   +12.89   1.85    YES     -4.43
+  Gap down >0.5%: buy the open                   1752  53.2   50%    +0.35    -0.65   0.09     no    -12.08
+  Gap down >1%: buy the open                      778  23.6   50%    +7.30    +6.30   0.99    YES     -2.80
+  Triple witching Friday                          129   3.9   39%   -25.51   -26.51  -3.11     no    -18.14
+  Last days of a quarter (window dressing)        500  15.2   47%    -4.65    -5.65  -1.10     no     -1.40
+  Monday after the clocks change                   66   2.0   59%   -11.10   -12.10  -0.73     no    +25.05
+  Gap up >0.5%: sell the open                    2249  68.3   47%    +3.70    +2.70   1.30     no     -7.34
+  Friday the 13th                                  56   1.7   54%   +13.33   +12.33   1.04     no     +0.64
+  Santa rally (24 Dec - 3 Jan)                    191   5.8   45%    -0.27    -1.27  -0.03     no    +15.70
+
+  'bp after' = after IG costs. 'Germany' = same idea on the German market (bp after costs), a check
+  on a market the idea was not designed for (US calendar dates don't always apply there).
+
+VERDICT (needs t >= 3, profit after costs, and both halves)
+  PASS  Full moon (+-3 days), overnight              +2.80bp a trade after costs, 59 a year, t=3.4, Germany +2.93
