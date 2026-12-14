@@ -1,4 +1,4 @@
-name: NEW - Learn: perfect storm test
+name: "NEW - Perfect storm test"
 on:
   workflow_dispatch:
 permissions:

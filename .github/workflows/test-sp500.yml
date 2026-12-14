@@ -1,4 +1,4 @@
-name: NEW - Test 500 US shares (10 trades a day)
+name: "NEW - Test 500 US shares (10 trades a day)"
 on:
   workflow_dispatch:
 permissions:
