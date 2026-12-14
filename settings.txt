@@ -1,12 +1,12 @@
 # Bot settings. Change ONE thing at a time, then run "2 - Test the strategy" again.
 # Anything after # is a note and is ignored.
 
-EPIC=IX.D.FTSE.DAILY.IP      # FTSE 100 daily spread bet. Use "Find a market" to get codes for other markets.
+EPIC=IX.D.FTSE.DAILY.IP      # FTSE 100 daily spread bet (used by the 5-minute scalp bot).
 EXPIRY=DFB                   # DFB for daily spread bets. "Find a market" shows the right value.
 CURRENCY=GBP
-STAKE=1                      # pounds per point
+STAKE=1                      # pounds per point (used by the 5-minute scalp bot)
 
-# The strategy: trade WITH the bigger trend, entering when price dips through the
+# The 5-minute scalp strategy: trade WITH the bigger trend, entering when price dips through the
 # fast average and closes back across it. Exit at the stop, the target, or after HOLD_BARS.
 TREND_BARS=100               # bigger trend = average of the last 100 five-minute bars (about a day)
 FAST_BARS=20                 # fast average
@@ -15,14 +15,14 @@ STOP_ATR=1.0                 # stop distance, in typical 5-minute ranges
 TARGET_ATR=1.0               # target distance, in typical 5-minute ranges
 HOLD_BARS=1                  # close after this many 5-minute bars if neither stop nor target is hit
 
-# Filters most people skip
+# Filters most people skip (5-minute scalp bot)
 USE_TIME_FILTER=yes
 SESSIONS=08:15-11:30,14:30-16:00   # UK time: London morning, and the US open
 USE_TREND_FILTER=yes
 USE_VOLATILITY_FILTER=yes
 MIN_RANGE_VS_SPREAD=4        # only trade when the typical 5-minute range is at least 4x the spread
 
-# Safety limits (the bot stops opening trades for the day when one is hit)
+# Safety limits (the 5-minute bot stops opening trades for the day when one is hit)
 MAX_TRADES_PER_DAY=8
 DAILY_LOSS_LIMIT_POINTS=40
 MAX_LOSSES_IN_A_ROW=3
@@ -31,11 +31,21 @@ MAX_LOSSES_IN_A_ROW=3
 HISTORY_POINTS=8000
 
 # Stop for the day once this many points up, to lock in a green day. 0 = off.
-# This turns more days green, but it can't make a losing strategy win.
 DAILY_PROFIT_TARGET_POINTS=0
 
-# ---- Swing strategy test (swing.py) ----
+# ---- US 500 Daily Swing Strategy (used by swing.py and `python bot.py swing`) ----
+SWING_EPIC=IX.D.SPTRD.DAILY.IP   # IG US 500 DFB epic (verify with "Find a market" -> US 500)
+SWING_RISK_GBP=50                # Target £ risk per trade (scaled by ATR stop distance)
+SWING_MIN_STAKE=0.5              # Minimum £/point stake on IG demo
+SWING_MAX_STAKE=5.0              # Maximum £/point stake cap
+SWING_STOP_ATR=2.5               # Catastrophe stop-loss distance in 14-day ATR multiples
+SWING_RSI_MAX=8                  # Enter long when 2-day RSI closes below this on a down day
+SWING_MAX_HOLD_DAYS=8            # Time stop: exit after 8 trading days if 5-SMA hasn't been reached
+
+# ---- Swing backtest settings (swing.py) ----
 SPREAD_MIN_POINTS=1          # IG's spread is at least this, per trade
 SLIPPAGE_POINTS=1            # extra cost per trade for not getting the exact price
 FUNDING_LONG_PCT=6.5         # IG overnight funding for buying, % a year (roughly SONIA + 2.5%)
-DAILY_HISTORY_POINTS=1500    # about 6 years of daily prices
+DAILY_HISTORY_POINTS=2500    # ~10 years of daily prices
+RISK_GBP=50                  # Fixed £ risk per 1R in swing.py backtest
+STOP_ATR_MULT=2.5            # Stop distance in ATR(14) multiples in swing.py backtest
