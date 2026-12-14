@@ -15,7 +15,8 @@ If both the buy and sell levels are hit in a day we can't tell which came first,
 import odd_test as o  # noqa
 
 MKTS = [("US 500", "SPY"), ("Nasdaq", "QQQ"), ("Wall St", "DIA"), ("Russell", "IWM"),
-        ("Germany 40", "^GDAXI"), ("France 40", "^FCHI"), ("Euro 50", "^STOXX50E")]
+        ("Germany 40", "^GDAXI"), ("France 40", "^FCHI"), ("Euro 50", "^STOXX50E"),
+        ("Germany ETF", "EXS1.DE"), ("Euro 50 ETF", "EXW1.DE"), ("France ETF", "CAC.PA")]
 COST = 1.5  # bp: spread + a little slippage on stop entries
 
 
@@ -84,8 +85,9 @@ def main():
             allr.setdefault(k, {})[name] = v
     us = ["US 500", "Nasdaq", "Wall St", "Russell"]
     eu = ["Germany 40", "France 40", "Euro 50"]
+    etf = ["Germany ETF", "Euro 50 ETF", "France ETF"]  # real traded prices: the index 'open' can be stale
     print("\n=== Results AFTER costs (bp per trade). US = 4 US markets pooled by date; Europe = check on 3 other markets ===")
-    print("  %-46s %6s %6s %5s %8s %6s %6s | %8s %6s" % ("Method", "Trades", "/day", "Win%", "US bp", "t", "Halves", "Europe", "t"))
+    print("  %-46s %6s %6s %5s %8s %6s %6s | %8s %6s" % ("Method", "Trades", "/day", "Win%", "US bp", "t", "Halves", "Europe", "t", "EU ETFs", "t"))
     passes = []
     for k, per in allr.items():
         def pooled(names):
@@ -104,9 +106,11 @@ def main():
         win = sum(1 for v in xs if v > 0) / n
         _, ex, _ = pooled(eu)
         _, em, et = o.stat(ex)
+        _, fx_, _ = pooled(etf)
+        _, fm, ft = o.stat(fx_)
         yrs = max(span.get(x, 1) for x in us)
         per_day = (ntr + sum(len(per.get(e, [])) for e in eu)) / (yrs * 252)
-        print("  %-46s %6d %6.2f %4.0f%% %+8.2f %6.2f %6s | %+8.2f %6.2f" % (k, ntr, per_day, win * 100, m, t, "YES" if ok else "no", em, et))
+        print("  %-46s %6d %6.2f %4.0f%% %+8.2f %6.2f %6s | %+8.2f %6.2f | %+8.2f %6.2f" % (k, ntr, per_day, win * 100, m, t, "YES" if ok else "no", em, et, fm, ft))
         if m > 0 and t >= 3 and ok and em > 0:
             passes.append((t, k, m, em, per_day))
     print("\n  '/day' = trades a day across all 7 markets. 'Europe' = the same method on Germany, France, Euro 50.")
