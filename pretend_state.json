@@ -26,19 +26,6 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Fade the spike": {
-   "dir": "BUY",
-   "entry": 6029.08,
-   "hold_s": 180,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 6026.08,
-   "strategy": "Fade the spike",
-   "target": 6032.08,
-   "time": "13:25:04",
-   "ts": 1797341104.0047984
-  },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 10733.5,
