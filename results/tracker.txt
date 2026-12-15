@@ -1,12 +1,12 @@
-TRACKER - every strategy, real IG demo fills. Updated Tue 15 Dec 09:11 UK
+TRACKER - every strategy, real IG demo fills. Updated Tue 15 Dec 09:14 UK
 
 MAIN BANKROLL (compounds): £100.00 (started £100, +0.00 after £0.00 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
   (no closed trades yet)
 
-SCALPING EXPERIMENT (separate pot): £99.13 (started £100, -0.87 after £3.55 of costs)
+SCALPING EXPERIMENT (separate pot): £99.15 (started £100, -0.85 after £3.60 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
-  1-min momentum               76    45%     -0.28    -0.00     2.25    0.9bp    +0.27    -0.21     -0.28  unclear so far (t=-0.2)
+  1-min momentum               77    45%     -0.26    -0.00     2.29    0.9bp    +0.27    -0.21     -0.26  unclear so far (t=-0.2)
   1-min momentum (Asia)         9    33%     -0.30    -0.03     0.36    1.1bp    +0.28    -0.32     -0.30  too early (9 of 30+ trades needed)
   RSI 30/70                     5    40%     +0.44    +0.09     0.09    0.7bp    +0.69    -0.37     +0.44  too early (5 of 30+ trades needed)
   Stochastic 20/80             24    46%     -0.39    -0.02     0.77    0.8bp    +0.85    -1.11     -0.39  too early (24 of 30+ trades needed)
@@ -14,7 +14,7 @@ SCALPING EXPERIMENT (separate pot): £99.13 (started £100, -0.87 after £3.55 o
 
 BY DAY (last 10 trading days):
   2026-12-14   main   +0.00   scalp   +1.09   trades 82
-  2026-12-15   main   +0.00   scalp   -1.96   trades 34
+  2026-12-15   main   +0.00   scalp   -1.94   trades 35
 
 'Total £' is AFTER costs. 'Costs £' = the spread paid (IG's only charge here: trades avoid overnight funding).
 'Verdict' needs 30+ trades. t = how sure we are it isn't luck (2+ = fairly sure).
