@@ -1,0 +1,49 @@
+name: "Stocks in play + 5-min ORB (top 5 UK and US shares each morning, 3 years of 1-minute prices, no trades)"
+# On demand only. Places no trades and needs no IG login: prices come from Dukascopy.
+on:
+  workflow_dispatch:
+  push:
+    paths: [scalp_stocks_now.txt]
+permissions:
+  contents: write
+concurrency:
+  group: scalpstocks
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r requirements.txt
+      - name: Download 1-minute share prices with volume (2024 to Dec 2026)
+        run: |
+          mkdir -p data
+          npm i -g dukascopy-node@1.52.0 >/dev/null 2>&1
+          get() {
+            for try in 1 2; do
+              dukascopy-node -i "$1" -from 2024-01-01 -to 2026-12-12 -t m1 -p bid -v -f csv \
+                -dir data -fn "$1" -bs 20 -bp 300 -r 3 -s >/dev/null 2>&1 && [ -s "data/$1.csv" ] && { echo "ok $1 $(wc -l < data/$1.csv)"; return; }
+              sleep 5
+            done
+            echo "FAILED $1"
+          }
+          export -f get
+          echo aaplususd amznususd msftususd nvdaususd tslaususd fbususd googlususd amdususd nflxususd intcususd baususd disususd jpmususd bacususd cususd wfcususd gsususd msususd xomususd cvxususd pfeususd mrkususd jnjususd koususd pepususd wmtususd costususd hdususd lowususd nkeususd sbuxususd mcdususd uberususd pyplususd crmususd orclususd adbeususd cscoususd qcomususd avgoususd muususd amatususd lrcxususd pltrususd rokuususd zmususd docuususd etsyususd enphususd fcxususd catususd deususd fususd gmususd cclususd ualususd dalususd aalususd mrnaususd byndususd babaususd biduususd nioususd sqususd snapususd mdbususd oktaususd teamususd nowususd panwususd zsususd snowususd dellususd hpqususd ibmususd tususd vzususd tmusususd cmcsaususd luluususd tgtususd bbyususd kssususd mususd gpsususd ultaususd elususd moususd pmususd llyususd bmyususd gildususd amgnususd regnususd vrtxususd biibususd isrgususd unhususd cvsususd ciususd humususd aalgbgbx abfgbgbx admgbgbx agesgbgbx ahtgbgbx antogbgbx avgbgbx azngbgbx babgbgbx bagbgbx barcgbgbx batsgbgbx bdevgbgbx blndgbgbx bltgbgbx bnzlgbgbx brbygbgbx btgbgbx cclgbgbx cnagbgbx cpggbgbx cpigbgbx crdagbgbx crhgbgbx csh2gbgbx cysegbgbx dccgbgbx dgegbgbx ecmgbgbx expngbgbx ezjgbgbx fresgbgbx glengbgbx glgggbgbx gskgbgbx hikgbgbx hlmagbgbx hmsogbgbx hsbagbgbx iaggbgbx icpgbgbx ihggbgbx iiigbgbx imtgbgbx intlgbgbx itrkgbgbx itvgbgbx kgfgbgbx landgbgbx lgengbgbx lloygbgbx lsegbgbx mksgbgbx mndigbgbx mnggbgbx nggbgbx nxtgbgbx ocdogbgbx phnxgbgbx prugbgbx psngbgbx psongbgbx rbgbgbx rbsgbgbx rdsbgbgbx relgbgbx riogbgbx rmvgbgbx rrgbgbx rtogbgbx sbrygbgbx sdrgbgbx sgegbgbx sgrogbgbx slagbgbx smingbgbx smtgbgbx sngbgbx spxgbgbx ssegbgbx stangbgbx stjgbgbx suusgbgbx svtgbgbx tategbgbx tlwgbgbx tpkgbgbx tscogbgbx twgbgbx ulvrgbgbx uugbgbx vodgbgbx weirgbgbx wosgbgbx wppgbgbx wtbgbgbx xdergbgbx xs6rgbgbx  | tr ' ' '\n' | grep . | xargs -P 8 -I{} bash -c 'get {}'
+          ls data | wc -l
+      - name: Test
+        run: python -u scalp_stocks.py
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/scalp-stocks.txt 2>/dev/null || true
+          git commit -q -m "Stocks in play test $(date -u +'%F %H:%M') [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
