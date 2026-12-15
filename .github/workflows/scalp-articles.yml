@@ -1,0 +1,45 @@
+name: "Scalp research round 3 - published setups (TradeZella, TradingSim) on 3 years of 1-minute prices (no trades)"
+# On demand only. Places no trades and needs no IG login: prices come from Dukascopy.
+on:
+  workflow_dispatch:
+  push:
+    paths: [scalp_articles_now.txt]
+permissions:
+  contents: write
+concurrency:
+  group: scalparticles
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r requirements.txt
+      - name: Download 1-minute prices (2024 to Dec 2026, the 8 live markets)
+        run: |
+          mkdir -p data
+          for inst in usa500idxusd usatechidxusd deuidxeur fraidxeur gbridxgbp eurusd gbpusd ausidxaud; do
+            for try in 1 2; do
+              npx -y dukascopy-node@1.52.0 -i "$inst" -from 2024-01-01 -to 2026-12-12 -t m1 -p bid -f csv \
+                -dir data -fn "$inst" -bs 20 -bp 300 -r 3 -s && [ -s "data/$inst.csv" ] && break
+              echo "$inst: download try $try failed"; sleep 10
+            done
+            ls -la "data/$inst.csv" 2>/dev/null && head -2 "data/$inst.csv"
+          done
+      - name: Search
+        run: python -u scalp_articles.py usa500idxusd usatechidxusd deuidxeur fraidxeur gbridxgbp eurusd gbpusd ausidxaud
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/scalp-articles.txt 2>/dev/null || true
+          git commit -q -m "Scalp articles test $(date -u +'%F %H:%M') [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
