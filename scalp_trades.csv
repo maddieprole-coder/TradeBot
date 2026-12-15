@@ -91,3 +91,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,1-min momentum (Asia),Australia 200,SELL,0.04,01:12,8826.7,1.0,01:15,8828.2,-1.5,-0.06,3-minute time limit
 2026-12-15,1-min momentum (Asia),Australia 200,BUY,0.04,01:30,8834.3,1.0,01:33,8840.0,5.7,0.23,3-minute time limit
 2026-12-15,1-min momentum (Asia),Australia 200,BUY,0.04,01:48,8848.4,1.0,01:51,8848.4,0.0,0.0,3-minute time limit
+2026-12-15,1-min momentum (Asia),Australia 200,SELL,0.04,01:53,8843.9,1.0,01:56,8849.4,-5.5,-0.22,3-minute time limit
