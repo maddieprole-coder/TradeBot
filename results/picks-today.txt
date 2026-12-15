@@ -1,0 +1,16 @@
+STOCKS IN PLAY on 2026-12-15 (made 12:02 UTC). ORB so far = first-bar direction, stop at the other end of the bar, from 6th minute to the latest price, before costs.
+
+UK - TOP 5 BY FIRST-5-MIN VOLUME vs normal (the paper's rule, needs 1x or more) (28 shares had data)
+   GSK    volume  1.6x  gap +0.00%  first bar  0.85% DOWN  ORB so far -31bp
+   LGEN   volume  1.6x  gap +0.00%  first bar  1.13% DOWN  ORB so far -52bp
+   BATS   volume  1.4x  gap +0.02%  first bar  0.68% DOWN  ORB so far +66bp
+   HLMA   volume  1.3x  gap +0.00%  first bar  1.36% DOWN  ORB so far +69bp
+   HSBA   volume  1.2x  gap +0.00%  first bar  1.15% DOWN  ORB so far +202bp
+UK - TOP 5 BY OPENING GAP (28 shares had data)
+   HMSO   volume  0.8x  gap +1.60%  first bar  1.15% UP    ORB so far +41bp
+   BARC   volume  1.1x  gap +1.32%  first bar  0.52% DOWN  ORB so far -51bp
+   INTL   volume  1.2x  gap +1.26%  first bar  0.18% UP    ORB so far -13bp
+   FRES   volume  0.6x  gap +0.91%  first bar  0.48% DOWN  ORB so far +82bp
+   ITV    volume  0.6x  gap +0.78%  first bar  0.34% UP    ORB so far -34bp
+
+US: no data for today yet (market not open, or the first hour not in the data yet)
