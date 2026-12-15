@@ -51,6 +51,19 @@
    "target": 8194.48,
    "time": "09:25:04",
    "ts": 1797326704.7760415
+  },
+  "Germany 40|Fast momentum": {
+   "dir": "BUY",
+   "entry": 25292.5,
+   "hold_s": 120,
+   "market": "Germany 40",
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 25282.04,
+   "strategy": "Fast momentum",
+   "target": 25302.96,
+   "time": "09:29:08",
+   "ts": 1797326948.2240589
   }
  }
 }
