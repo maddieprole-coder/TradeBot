@@ -966,3 +966,19 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Fast momentum,Oil - US Crude,SELL,0.04,16:36:17,7540.5,6.0,16:38:18,7548.0,-7.5,-0.3,2-min time limit
 2026-12-15,Fade the spike,US 500,BUY,0.04,16:35:17,6956.69,0.5,16:38:18,6955.21,-1.48,-0.06,3-min time limit
 2026-12-15,Fade the spike,Gold,SELL,0.04,16:36:17,3720.1,0.8,16:38:38,3718.5,1.6,0.06,target hit
+2026-12-15,Fast momentum,Gold,SELL,0.04,16:39:18,3716.55,0.8,16:41:18,3715.4,1.15,0.05,2-min time limit
+2026-12-15,Fast momentum,Oil - US Crude,BUY,0.04,16:39:18,7551.0,6.0,16:41:18,7539.0,-12.0,-0.48,stop hit
+2026-12-15,Fast momentum,Gold,SELL,0.04,16:41:18,3714.6,0.8,16:43:18,3714.95,-0.35,-0.01,2-min time limit
+2026-12-15,Fast momentum,Oil - US Crude,SELL,0.04,16:41:18,7539.0,6.0,16:43:18,7542.5,-3.5,-0.14,2-min time limit
+2026-12-15,Fast momentum,US 500,SELL,0.04,16:42:18,6946.76,0.5,16:43:58,6950.13,-3.37,-0.13,stop hit
+2026-12-15,Fast momentum,Gold,SELL,0.04,16:43:18,3714.15,0.8,16:44:38,3716.0,-1.85,-0.07,stop hit
+2026-12-15,Fast momentum,Oil - US Crude,BUY,0.04,16:43:18,7542.5,6.0,16:45:18,7538.0,-4.5,-0.18,2-min time limit
+2026-12-15,Fade the spike,US 500,SELL,0.04,16:45:18,6951.28,0.5,16:45:58,6948.53,2.75,0.11,target hit
+2026-12-15,Fade the spike,US Tech 100,SELL,0.01,16:45:18,26014.6,1.2,16:45:58,26002.3,12.3,0.12,target hit
+2026-12-15,Fast momentum,Oil - US Crude,BUY,0.04,16:45:18,7544.0,6.0,16:46:18,7529.5,-14.5,-0.58,stop hit
+2026-12-15,Fast momentum,US 500,SELL,0.04,16:46:18,6947.87,0.5,16:46:59,6952.65,-4.78,-0.19,stop hit
+2026-12-15,Fast momentum,US Tech 100,SELL,0.01,16:46:18,26001.0,1.2,16:46:59,26025.6,-24.6,-0.25,stop hit
+2026-12-15,Fast momentum,Gold,BUY,0.04,16:45:18,3714.8,0.8,16:47:18,3716.45,1.65,0.07,target hit
+2026-12-15,Fast momentum,US 500,BUY,0.04,16:47:18,6952.05,0.5,16:49:19,6951.9,-0.15,-0.01,2-min time limit
+2026-12-15,Fast momentum,Oil - US Crude,BUY,0.04,16:49:19,7547.0,6.0,16:50:19,7533.0,-14.0,-0.56,stop hit
+2026-12-15,Fade the spike,US Tech 100,SELL,0.01,16:47:18,26020.9,1.2,16:50:19,26007.4,13.5,0.14,target hit
