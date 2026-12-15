@@ -1,0 +1,51 @@
+name: "Scalp long test - years of 1-minute prices (no trades)"
+# On demand only. Places no trades and needs no IG login: prices come from Dukascopy.
+on:
+  workflow_dispatch:
+  push:
+    paths: [scalp_long_test.py, scalp_long_now.txt]
+permissions:
+  contents: write
+concurrency:
+  group: scalplongtest
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r requirements.txt
+      - name: Keep downloaded prices between runs
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: dukascopy-m1-2023-01-01-2026-12-12-v1
+      - name: Download 1-minute prices (2023 to Dec 2026)
+        run: |
+          mkdir -p data
+          for inst in usa500idxusd usatechidxusd deuidxeur fraidxeur gbridxgbp eurusd gbpusd ausidxaud xauusd eusidxeur; do
+            if [ -s "data/$inst.csv" ]; then echo "$inst: already have it"; continue; fi
+            for try in 1 2 3; do
+              npx -y dukascopy-node@1.52.0 -i "$inst" -from 2023-01-01 -to 2026-12-12 -t m1 -p bid -f csv \
+                -dir data -fn "$inst" -bs 15 -bp 500 -r 3 -s && [ -s "data/$inst.csv" ] && break
+              echo "$inst: download try $try failed"; sleep 20
+            done
+            ls -la "data/$inst.csv" 2>/dev/null && head -3 "data/$inst.csv"
+          done
+      - name: Test
+        run: python -u scalp_long_test.py
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/scalp-long-test.txt 2>/dev/null || true
+          git commit -q -m "Scalp long test $(date -u +'%F %H:%M') [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
