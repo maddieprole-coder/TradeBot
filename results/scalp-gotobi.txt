@@ -1,0 +1,89 @@
+GOTOBI DEEP CHECK - sell USD/JPY after the 9:55 Tokyo fix (00:55 UK) on gotobi days. After IG's spread.
+Made 2026-12-15 10:09 UTC. Japanese holidays known: yes
+
+0. FAKE RANDOM PRICES (no pattern; must show about -cost)
+   gotobi sell 9:55-11:00, cost 0.7               ALL  314 trades avg  -0.63bp t=-1.17 win  48% | BEFORE 2023  314 trades avg  -0.63bp t=-1.17 win  48% | 2023 ON    0 trades
+   control sell 9:55-11:00, cost 0.7              ALL  696 trades avg  -0.56bp t=-1.50 win  48% | BEFORE 2023  696 trades avg  -0.56bp t=-1.50 win  48% | 2023 ON    0 trades
+
+====================================================================================================
+USD/JPY  (2018-01-01 to 2026-12-11, IG day spread 0.70bp)
+1. THE IDEA vs NORMAL DAYS (sell 9:55-11:00 Tokyo)
+   gotobi days (business-day rule)                ALL  686 trades avg  +1.99bp t=+4.56 win  58% | BEFORE 2023  383 trades avg  +2.15bp t=+4.22 win  60% | 2023 ON  303 trades avg  +1.78bp t=+2.37 win  55%
+   gotobi days (plain dates)                      ALL  485 trades avg  +2.32bp t=+4.57 win  59% | BEFORE 2023  271 trades avg  +1.95bp t=+3.12 win  58% | 2023 ON  214 trades avg  +2.78bp t=+3.34 win  60%
+   NORMAL days (control)                          ALL 1514 trades avg  +0.31bp t=+0.92 win  50% | BEFORE 2023  846 trades avg  +0.70bp t=+1.54 win  51% | 2023 ON  668 trades avg  -0.17bp t=-0.34 win  50%
+   gotobi, no cost at all                         ALL  686 trades avg  +2.69bp t=+6.16 win  61% | BEFORE 2023  383 trades avg  +2.85bp t=+5.59 win  65% | 2023 ON  303 trades avg  +2.48bp t=+3.31 win  56%
+   NORMAL days, no cost at all                    ALL 1514 trades avg  +1.01bp t=+2.99 win  54% | BEFORE 2023  846 trades avg  +1.40bp t=+3.09 win  55% | 2023 ON  668 trades avg  +0.53bp t=+1.03 win  53%
+2. TIMING (gotobi days)
+   in 09:55 out 10:15 Tokyo                       ALL  686 trades avg  +1.78bp t=+5.95 win  57% | BEFORE 2023  383 trades avg  +1.26bp t=+3.69 win  55% | 2023 ON  303 trades avg  +2.44bp t=+4.69 win  59%
+   in 09:55 out 10:30 Tokyo                       ALL  686 trades avg  +1.71bp t=+4.72 win  59% | BEFORE 2023  383 trades avg  +1.60bp t=+3.73 win  61% | 2023 ON  303 trades avg  +1.84bp t=+2.99 win  56%
+   in 09:55 out 11:00 Tokyo                       ALL  686 trades avg  +1.99bp t=+4.56 win  58% | BEFORE 2023  383 trades avg  +2.15bp t=+4.22 win  60% | 2023 ON  303 trades avg  +1.78bp t=+2.37 win  55%
+   in 09:55 out 12:00 Tokyo                       ALL  686 trades avg  +1.99bp t=+3.67 win  54% | BEFORE 2023  383 trades avg  +2.16bp t=+3.51 win  55% | 2023 ON  303 trades avg  +1.77bp t=+1.86 win  52%
+   in 09:56 out 10:15 Tokyo                       ALL  686 trades avg  +0.80bp t=+2.95 win  53% | BEFORE 2023  383 trades avg  +0.52bp t=+1.69 win  51% | 2023 ON  303 trades avg  +1.16bp t=+2.44 win  56%
+   in 09:56 out 10:30 Tokyo                       ALL  686 trades avg  +0.73bp t=+2.17 win  54% | BEFORE 2023  383 trades avg  +0.86bp t=+2.17 win  56% | 2023 ON  303 trades avg  +0.56bp t=+0.98 win  52%
+   in 09:56 out 11:00 Tokyo                       ALL  686 trades avg  +1.01bp t=+2.42 win  55% | BEFORE 2023  383 trades avg  +1.41bp t=+2.93 win  58% | 2023 ON  303 trades avg  +0.50bp t=+0.69 win  51%
+   in 09:56 out 12:00 Tokyo                       ALL  686 trades avg  +1.01bp t=+1.91 win  51% | BEFORE 2023  383 trades avg  +1.42bp t=+2.38 win  53% | 2023 ON  303 trades avg  +0.49bp t=+0.52 win  49%
+   in 10:00 out 10:15 Tokyo                       ALL  686 trades avg  +0.21bp t=+0.87 win  49% | BEFORE 2023  383 trades avg  -0.04bp t=-0.14 win  50% | 2023 ON  303 trades avg  +0.53bp t=+1.22 win  48%
+   in 10:00 out 10:30 Tokyo                       ALL  686 trades avg  +0.14bp t=+0.45 win  49% | BEFORE 2023  383 trades avg  +0.31bp t=+0.83 win  51% | 2023 ON  303 trades avg  -0.07bp t=-0.14 win  46%
+   in 10:00 out 11:00 Tokyo                       ALL  686 trades avg  +0.42bp t=+1.07 win  51% | BEFORE 2023  383 trades avg  +0.86bp t=+1.86 win  55% | 2023 ON  303 trades avg  -0.13bp t=-0.20 win  45%
+   in 10:00 out 12:00 Tokyo                       ALL  686 trades avg  +0.42bp t=+0.83 win  50% | BEFORE 2023  383 trades avg  +0.87bp t=+1.49 win  53% | 2023 ON  303 trades avg  -0.14bp t=-0.16 win  45%
+3. COST (in 9:55 out 11:00) - night spreads can be wider than the day spread
+   cost 0.7bp                                     ALL  686 trades avg  +1.99bp t=+4.56 win  58% | BEFORE 2023  383 trades avg  +2.15bp t=+4.22 win  60% | 2023 ON  303 trades avg  +1.78bp t=+2.37 win  55%
+   cost 1.0bp                                     ALL  686 trades avg  +1.69bp t=+3.87 win  57% | BEFORE 2023  383 trades avg  +1.85bp t=+3.63 win  59% | 2023 ON  303 trades avg  +1.48bp t=+1.97 win  54%
+   cost 1.5bp                                     ALL  686 trades avg  +1.19bp t=+2.72 win  54% | BEFORE 2023  383 trades avg  +1.35bp t=+2.65 win  56% | 2023 ON  303 trades avg  +0.98bp t=+1.31 win  52%
+   cost 2.0bp                                     ALL  686 trades avg  +0.69bp t=+1.58 win  51% | BEFORE 2023  383 trades avg  +0.85bp t=+1.67 win  52% | 2023 ON  303 trades avg  +0.48bp t=+0.64 win  50%
+4. EACH YEAR (in 9:55 out 11:00, cost 0.70)
+   2018    78 trades avg  +1.33bp t=+1.16 win  54%  total  +103.7bp
+   2019    76 trades avg  +1.45bp t=+1.53 win  66%  total  +110.2bp
+   2020    77 trades avg  +3.45bp t=+3.35 win  57%  total  +265.3bp
+   2021    75 trades avg  +1.22bp t=+1.56 win  59%  total   +91.6bp
+   2022    77 trades avg  +3.30bp t=+2.06 win  64%  total  +254.1bp
+   2023    78 trades avg  +0.52bp t=+0.31 win  55%  total   +40.7bp
+   2024    77 trades avg  +3.76bp t=+2.48 win  58%  total  +289.5bp
+   2025    77 trades avg  +3.03bp t=+2.11 win  61%  total  +233.2bp
+   2026    71 trades avg  -0.33bp t=-0.27 win  45%  total   -23.7bp
+   years that won: 8 of 9
+5. WHICH DATES
+   05           71 trades avg  -0.09bp t=-0.07 win  51%
+   10           75 trades avg  +0.42bp t=+0.33 win  52%
+   15           73 trades avg  +1.43bp t=+1.09 win  60%
+   20           71 trades avg  +3.86bp t=+2.75 win  61%
+   25           76 trades avg  +3.66bp t=+3.21 win  62%
+   30           45 trades avg  +1.56bp t=+1.10 win  60%
+   month end    74 trades avg  +5.02bp t=+3.72 win  68%
+   moved day   201 trades avg  +1.20bp t=+1.41 win  55%
+6. RISK (in 9:55 out 11:00)
+   worst trade -53.6bp, best +54.5bp, worst losing run -120.1bp
+   move against us during the hold: median 4.0bp, 90% 17.1bp, worst 58.2bp
+   stop 10bp:  686 trades avg  +1.93bp t=+4.81 win  55%
+   stop 15bp:  686 trades avg  +1.91bp t=+4.54 win  57%
+   stop 20bp:  686 trades avg  +1.80bp t=+4.14 win  57%
+   stop 30bp:  686 trades avg  +1.90bp t=+4.32 win  58%
+
+====================================================================================================
+EUR/JPY  (2018-01-01 to 2026-12-11, IG day spread 0.95bp)
+1. THE IDEA vs NORMAL DAYS (sell 9:55-11:00 Tokyo)
+   gotobi days (business-day rule)                ALL  686 trades avg  +1.78bp t=+4.20 win  59% | BEFORE 2023  383 trades avg  +0.72bp t=+1.39 win  57% | 2023 ON  303 trades avg  +3.12bp t=+4.48 win  61%
+   gotobi days (plain dates)                      ALL  485 trades avg  +2.30bp t=+4.74 win  60% | BEFORE 2023  271 trades avg  +0.80bp t=+1.29 win  56% | 2023 ON  214 trades avg  +4.19bp t=+5.62 win  65%
+   NORMAL days (control)                          ALL 1514 trades avg  -0.21bp t=-0.70 win  47% | BEFORE 2023  846 trades avg  +0.21bp t=+0.51 win  47% | 2023 ON  668 trades avg  -0.74bp t=-1.69 win  46%
+   gotobi, no cost at all                         ALL  686 trades avg  +2.73bp t=+6.45 win  61% | BEFORE 2023  383 trades avg  +1.67bp t=+3.24 win  60% | 2023 ON  303 trades avg  +4.07bp t=+5.85 win  63%
+   NORMAL days, no cost at all                    ALL 1514 trades avg  +0.74bp t=+2.46 win  52% | BEFORE 2023  846 trades avg  +1.16bp t=+2.82 win  52% | 2023 ON  668 trades avg  +0.21bp t=+0.48 win  51%
+
+====================================================================================================
+GBP/JPY  (2018-01-01 to 2026-12-11, IG day spread 1.30bp)
+1. THE IDEA vs NORMAL DAYS (sell 9:55-11:00 Tokyo)
+   gotobi days (business-day rule)                ALL  686 trades avg  +1.13bp t=+2.48 win  55% | BEFORE 2023  383 trades avg  +0.52bp t=+0.83 win  56% | 2023 ON  303 trades avg  +1.91bp t=+2.84 win  53%
+   gotobi days (plain dates)                      ALL  485 trades avg  +1.53bp t=+3.01 win  57% | BEFORE 2023  271 trades avg  +0.47bp t=+0.66 win  55% | 2023 ON  214 trades avg  +2.87bp t=+4.03 win  58%
+   NORMAL days (control)                          ALL 1514 trades avg  -0.39bp t=-1.15 win  46% | BEFORE 2023  846 trades avg  +0.19bp t=+0.39 win  48% | 2023 ON  668 trades avg  -1.12bp t=-2.48 win  44%
+   gotobi, no cost at all                         ALL  686 trades avg  +2.43bp t=+5.34 win  61% | BEFORE 2023  383 trades avg  +1.82bp t=+2.93 win  60% | 2023 ON  303 trades avg  +3.21bp t=+4.78 win  62%
+   NORMAL days, no cost at all                    ALL 1514 trades avg  +0.91bp t=+2.70 win  53% | BEFORE 2023  846 trades avg  +1.49bp t=+3.06 win  54% | 2023 ON  668 trades avg  +0.18bp t=+0.39 win  52%
+
+====================================================================================================
+AUD/JPY  (2018-01-01 to 2026-12-11, IG day spread 1.10bp)
+1. THE IDEA vs NORMAL DAYS (sell 9:55-11:00 Tokyo)
+   gotobi days (business-day rule)                ALL  686 trades avg  +0.98bp t=+1.21 win  52% | BEFORE 2023  383 trades avg  +0.69bp t=+0.56 win  52% | 2023 ON  303 trades avg  +1.35bp t=+1.40 win  52%
+   gotobi days (plain dates)                      ALL  485 trades avg  +0.80bp t=+0.98 win  54% | BEFORE 2023  271 trades avg  -0.38bp t=-0.32 win  53% | 2023 ON  214 trades avg  +2.28bp t=+2.09 win  55%
+   NORMAL days (control)                          ALL 1514 trades avg  -0.72bp t=-1.35 win  48% | BEFORE 2023  846 trades avg  +0.36bp t=+0.45 win  49% | 2023 ON  668 trades avg  -2.09bp t=-3.14 win  46%
+   gotobi, no cost at all                         ALL  686 trades avg  +2.08bp t=+2.56 win  54% | BEFORE 2023  383 trades avg  +1.79bp t=+1.45 win  54% | 2023 ON  303 trades avg  +2.45bp t=+2.54 win  55%
+   NORMAL days, no cost at all                    ALL 1514 trades avg  +0.38bp t=+0.71 win  50% | BEFORE 2023  846 trades avg  +1.46bp t=+1.83 win  52% | 2023 ON  668 trades avg  -0.99bp t=-1.48 win  49%
+
+1bp on USD/JPY at 155 = about 1.55 pips. A pip at £1 a point = £1.
