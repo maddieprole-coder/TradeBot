@@ -1,0 +1,141 @@
+SECONDS SCALPING TEST - every tick, in and out within seconds, after IG's spread. Made 2026-12-15 09:21 UTC
+bp = 0.01%% of the price. 'no cost' = before IG's spread. delay = signal to fill (0 s is impossible for us; ~1 s is realistic).
+t over +2 = probably real. A usable idea must still be positive AFTER the spread, at a realistic delay, in the SECOND half.
+
+FAKE RANDOM TICKS (no pattern; cost 0.65bp): 600000 price changes
+   idea            delay   hold   FIRST HALF (no cost | after spread)          SECOND HALF after spread
+   ticks-follow 3  0.00s   30s    no cost +0.011bp |   3166 trades avg -0.639bp t=-15.29 |   3166 trades avg -0.603bp t=-13.89
+   ticks-follow 3  0.25s   30s    no cost +0.059bp |   3109 trades avg -0.591bp t=-14.06 |   3105 trades avg -0.645bp t=-14.85
+   ticks-follow 3  1.00s   15s    no cost +0.005bp |   5575 trades avg -0.645bp t=-28.91 |   5577 trades avg -0.644bp t=-28.36
+   ticks-fade 3    0.00s   15s    no cost +0.026bp |   6025 trades avg -0.624bp t=-28.90 |   6030 trades avg -0.628bp t=-28.25
+   ticks-fade 3    0.25s   2s     no cost -0.002bp |  23644 trades avg -0.652bp t=-164.24 |  23708 trades avg -0.646bp t=-159.47
+   ticks-fade 3    1.00s   30s    no cost +0.067bp |   3046 trades avg -0.583bp t=-13.83 |   3033 trades avg -0.628bp t=-14.28
+   ticks-follow 5  0.00s   30s    no cost +0.019bp |   2584 trades avg -0.631bp t=-13.15 |   2544 trades avg -0.612bp t=-12.64
+   ticks-follow 5  0.25s   30s    no cost +0.052bp |   2534 trades avg -0.598bp t=-12.42 |   2507 trades avg -0.584bp t=-11.99
+   ticks-follow 5  1.00s   30s    no cost +0.061bp |   2487 trades avg -0.589bp t=-12.22 |   2463 trades avg -0.609bp t=-12.46
+   ticks-fade 5    0.00s   15s    no cost +0.015bp |   4193 trades avg -0.635bp t=-24.14 |   4146 trades avg -0.685bp t=-25.12
+   ticks-fade 5    0.25s   15s    no cost +0.012bp |   4084 trades avg -0.638bp t=-23.87 |   4062 trades avg -0.683bp t=-24.80
+   ticks-fade 5    1.00s   15s    no cost +0.039bp |   3966 trades avg -0.611bp t=-22.53 |   3934 trades avg -0.697bp t=-24.83
+   ticks-follow 8  0.00s   30s    no cost +0.108bp |    881 trades avg -0.542bp t= -6.96 |    858 trades avg -0.543bp t= -6.58
+   ticks-follow 8  0.25s   30s    no cost +0.104bp |    877 trades avg -0.546bp t= -6.95 |    852 trades avg -0.549bp t= -6.61
+   ticks-follow 8  1.00s   30s    no cost +0.112bp |    875 trades avg -0.538bp t= -6.80 |    848 trades avg -0.561bp t= -6.75
+   ticks-fade 8    0.00s   2s     no cost +0.013bp |   1149 trades avg -0.637bp t=-35.12 |   1126 trades avg -0.607bp t=-32.68
+   ticks-fade 8    0.25s   2s     no cost +0.012bp |   1152 trades avg -0.638bp t=-34.99 |   1122 trades avg -0.607bp t=-32.96
+   ticks-fade 8    1.00s   2s     no cost +0.008bp |   1144 trades avg -0.642bp t=-35.12 |   1119 trades avg -0.639bp t=-34.05
+   jump-follow     0.00s   30s    no cost +0.072bp |   1972 trades avg -0.578bp t=-10.69 |   1937 trades avg -0.596bp t=-10.92
+   jump-follow     0.25s   30s    no cost +0.055bp |   1949 trades avg -0.595bp t=-10.98 |   1917 trades avg -0.660bp t=-12.10
+   jump-follow     1.00s   30s    no cost +0.098bp |   1917 trades avg -0.552bp t=-10.11 |   1889 trades avg -0.651bp t=-11.94
+   jump-fade       0.00s   5s     no cost +0.016bp |   4071 trades avg -0.634bp t=-41.44 |   3983 trades avg -0.655bp t=-42.03
+   jump-fade       0.25s   15s    no cost +0.017bp |   2780 trades avg -0.633bp t=-19.61 |   2733 trades avg -0.686bp t=-20.85
+   jump-fade       1.00s   15s    no cost +0.003bp |   2717 trades avg -0.647bp t=-19.86 |   2664 trades avg -0.703bp t=-21.10
+
+EUR/USD (IG spread 0.65bp): 755574 price changes
+   idea            delay   hold   FIRST HALF (no cost | after spread)          SECOND HALF after spread
+   ticks-follow 3  0.00s   2s     no cost +0.008bp |  30032 trades avg -0.642bp t=-370.42 |  30965 trades avg -0.641bp t=-395.18
+   ticks-follow 3  0.25s   15s    no cost +0.010bp |   8324 trades avg -0.640bp t=-80.17 |   8643 trades avg -0.641bp t=-90.61
+   ticks-follow 3  1.00s   5s     no cost +0.004bp |  16212 trades avg -0.646bp t=-180.53 |  16673 trades avg -0.651bp t=-201.91
+   ticks-fade 3    0.00s   15s    no cost -0.004bp |   8749 trades avg -0.654bp t=-87.32 |   9099 trades avg -0.659bp t=-94.08
+   ticks-fade 3    0.25s   30s    no cost +0.002bp |   4666 trades avg -0.648bp t=-42.25 |   4818 trades avg -0.642bp t=-47.67
+   ticks-fade 3    1.00s   30s    no cost +0.021bp |   4551 trades avg -0.629bp t=-41.39 |   4705 trades avg -0.660bp t=-50.38
+   ticks-follow 5  0.00s   5s     no cost +0.016bp |   7937 trades avg -0.634bp t=-101.05 |   8543 trades avg -0.635bp t=-135.14
+   ticks-follow 5  0.25s   5s     no cost +0.006bp |   7645 trades avg -0.644bp t=-104.17 |   8203 trades avg -0.645bp t=-135.14
+   ticks-follow 5  1.00s   5s     no cost +0.000bp |   7319 trades avg -0.650bp t=-98.18 |   7783 trades avg -0.648bp t=-133.36
+   ticks-fade 5    0.00s   30s    no cost +0.013bp |   3404 trades avg -0.637bp t=-31.08 |   3586 trades avg -0.663bp t=-42.00
+   ticks-fade 5    0.25s   30s    no cost +0.012bp |   3344 trades avg -0.638bp t=-31.23 |   3513 trades avg -0.661bp t=-41.36
+   ticks-fade 5    1.00s   30s    no cost +0.025bp |   3277 trades avg -0.625bp t=-30.96 |   3436 trades avg -0.675bp t=-41.63
+   ticks-follow 8  0.00s   30s    no cost +0.061bp |    997 trades avg -0.589bp t=-16.81 |   1090 trades avg -0.607bp t=-17.34
+   ticks-follow 8  0.25s   30s    no cost +0.052bp |    987 trades avg -0.598bp t=-16.97 |   1081 trades avg -0.637bp t=-17.85
+   ticks-follow 8  1.00s   30s    no cost +0.047bp |    979 trades avg -0.603bp t=-17.64 |   1065 trades avg -0.645bp t=-17.50
+   ticks-fade 8    0.00s   2s     no cost -0.019bp |   1242 trades avg -0.669bp t=-63.41 |   1415 trades avg -0.685bp t=-81.45
+   ticks-fade 8    0.25s   2s     no cost -0.014bp |   1224 trades avg -0.664bp t=-62.51 |   1377 trades avg -0.653bp t=-77.34
+   ticks-fade 8    1.00s   2s     no cost -0.014bp |   1215 trades avg -0.664bp t=-67.07 |   1349 trades avg -0.646bp t=-70.68
+   jump-follow     0.00s   2s     no cost +0.024bp |   7505 trades avg -0.626bp t=-141.02 |   7838 trades avg -0.625bp t=-170.33
+   jump-follow     0.25s   2s     no cost +0.009bp |   7164 trades avg -0.641bp t=-173.93 |   7493 trades avg -0.645bp t=-185.50
+   jump-follow     1.00s   2s     no cost +0.002bp |   6722 trades avg -0.648bp t=-157.83 |   6979 trades avg -0.652bp t=-205.07
+   jump-fade       0.00s   15s    no cost +0.002bp |   4435 trades avg -0.648bp t=-48.57 |   4693 trades avg -0.654bp t=-66.93
+   jump-fade       0.25s   15s    no cost +0.014bp |   4342 trades avg -0.636bp t=-48.42 |   4591 trades avg -0.634bp t=-64.93
+   jump-fade       1.00s   15s    no cost +0.024bp |   4214 trades avg -0.626bp t=-46.43 |   4445 trades avg -0.629bp t=-61.23
+
+US 500 (IG spread 0.71bp): 872651 price changes
+   idea            delay   hold   FIRST HALF (no cost | after spread)          SECOND HALF after spread
+   ticks-follow 3  0.00s   30s    no cost +0.013bp |   3663 trades avg -0.697bp t=-15.12 |   3379 trades avg -0.702bp t=-12.32
+   ticks-follow 3  0.25s   2s     no cost -0.006bp |  26026 trades avg -0.716bp t=-146.57 |  24968 trades avg -0.705bp t=-122.41
+   ticks-follow 3  1.00s   30s    no cost +0.030bp |   3533 trades avg -0.680bp t=-14.47 |   3259 trades avg -0.764bp t=-13.35
+   ticks-fade 3    0.00s   5s     no cost +0.040bp |  16359 trades avg -0.670bp t=-71.21 |  15388 trades avg -0.700bp t=-62.57
+   ticks-fade 3    0.25s   30s    no cost +0.067bp |   3612 trades avg -0.643bp t=-13.75 |   3324 trades avg -0.855bp t=-15.02
+   ticks-fade 3    1.00s   5s     no cost +0.006bp |  13940 trades avg -0.704bp t=-68.89 |  13171 trades avg -0.698bp t=-58.95
+   ticks-follow 5  0.00s   30s    no cost +0.019bp |   2345 trades avg -0.691bp t=-10.94 |   2271 trades avg -0.609bp t= -8.14
+   ticks-follow 5  0.25s   30s    no cost +0.053bp |   2325 trades avg -0.657bp t=-10.38 |   2252 trades avg -0.623bp t= -8.43
+   ticks-follow 5  1.00s   30s    no cost +0.084bp |   2290 trades avg -0.626bp t= -9.78 |   2210 trades avg -0.605bp t= -8.12
+   ticks-fade 5    0.00s   5s     no cost +0.053bp |   5407 trades avg -0.657bp t=-34.96 |   5494 trades avg -0.660bp t=-31.21
+   ticks-fade 5    0.25s   5s     no cost +0.019bp |   5303 trades avg -0.691bp t=-36.64 |   5384 trades avg -0.686bp t=-32.69
+   ticks-fade 5    1.00s   5s     no cost +0.017bp |   5060 trades avg -0.693bp t=-35.05 |   5126 trades avg -0.710bp t=-33.21
+   ticks-follow 8  0.00s   5s     no cost -0.082bp |    579 trades avg -0.792bp t=-12.10 |    641 trades avg -0.684bp t= -9.15
+   ticks-follow 8  0.25s   2s     no cost -0.060bp |    585 trades avg -0.770bp t=-19.30 |    659 trades avg -0.684bp t=-14.93
+   ticks-follow 8  1.00s   2s     no cost +0.024bp |    584 trades avg -0.686bp t=-16.86 |    653 trades avg -0.706bp t=-15.04
+   ticks-fade 8    0.00s   30s    no cost +0.196bp |    478 trades avg -0.514bp t= -3.39 |    505 trades avg -0.783bp t= -4.21
+   ticks-fade 8    0.25s   30s    no cost +0.204bp |    476 trades avg -0.506bp t= -3.31 |    504 trades avg -0.837bp t= -4.48
+   ticks-fade 8    1.00s   15s    no cost +0.158bp |    526 trades avg -0.552bp t= -5.08 |    561 trades avg -0.734bp t= -5.63
+   jump-follow     0.00s   30s    no cost +0.008bp |   2608 trades avg -0.702bp t=-12.88 |   2432 trades avg -0.759bp t=-11.48
+   jump-follow     0.25s   30s    no cost +0.058bp |   2584 trades avg -0.652bp t=-11.93 |   2408 trades avg -0.756bp t=-11.52
+   jump-follow     1.00s   30s    no cost +0.066bp |   2539 trades avg -0.644bp t=-11.80 |   2375 trades avg -0.805bp t=-12.16
+   jump-fade       0.00s   5s     no cost +0.062bp |   6115 trades avg -0.648bp t=-41.71 |   5732 trades avg -0.676bp t=-34.67
+   jump-fade       0.25s   2s     no cost +0.027bp |   7202 trades avg -0.683bp t=-72.12 |   6802 trades avg -0.701bp t=-63.70
+   jump-fade       1.00s   5s     no cost +0.011bp |   5725 trades avg -0.699bp t=-43.68 |   5358 trades avg -0.713bp t=-37.47
+
+US Tech 100 (IG spread 0.46bp): 1712172 price changes
+   idea            delay   hold   FIRST HALF (no cost | after spread)          SECOND HALF after spread
+   ticks-follow 3  0.00s   15s    no cost +0.028bp |   7357 trades avg -0.432bp t=-12.84 |   7158 trades avg -0.500bp t=-12.90
+   ticks-follow 3  0.25s   2s     no cost -0.013bp |  38414 trades avg -0.473bp t=-84.74 |  37484 trades avg -0.469bp t=-73.13
+   ticks-follow 3  1.00s   30s    no cost +0.081bp |   3642 trades avg -0.379bp t= -5.52 |   3540 trades avg -0.406bp t= -5.19
+   ticks-fade 3    0.00s   5s     no cost +0.027bp |  20256 trades avg -0.433bp t=-35.76 |  19695 trades avg -0.458bp t=-33.36
+   ticks-fade 3    0.25s   30s    no cost +0.057bp |   3732 trades avg -0.403bp t= -5.92 |   3624 trades avg -0.566bp t= -7.31
+   ticks-fade 3    1.00s   5s     no cost +0.041bp |  17043 trades avg -0.419bp t=-31.39 |  16609 trades avg -0.469bp t=-31.39
+   ticks-follow 5  0.00s   30s    no cost +0.032bp |   3333 trades avg -0.428bp t= -5.95 |   3243 trades avg -0.367bp t= -4.37
+   ticks-follow 5  0.25s   15s    no cost +0.006bp |   5792 trades avg -0.454bp t=-11.78 |   5642 trades avg -0.436bp t= -9.51
+   ticks-follow 5  1.00s   30s    no cost +0.161bp |   3233 trades avg -0.299bp t= -4.16 |   3153 trades avg -0.447bp t= -5.23
+   ticks-fade 5    0.00s   15s    no cost +0.023bp |   5892 trades avg -0.437bp t=-11.39 |   5733 trades avg -0.435bp t= -9.65
+   ticks-fade 5    0.25s   30s    no cost +0.031bp |   3300 trades avg -0.429bp t= -5.96 |   3219 trades avg -0.548bp t= -6.57
+   ticks-fade 5    1.00s   15s    no cost +0.012bp |   5579 trades avg -0.448bp t=-11.24 |   5441 trades avg -0.431bp t= -9.28
+   ticks-follow 8  0.00s   15s    no cost -0.007bp |   1851 trades avg -0.467bp t= -6.16 |   1770 trades avg -0.406bp t= -4.58
+   ticks-follow 8  0.25s   2s     no cost -0.002bp |   2369 trades avg -0.462bp t=-19.24 |   2296 trades avg -0.485bp t=-16.49
+   ticks-follow 8  1.00s   2s     no cost +0.017bp |   2321 trades avg -0.443bp t=-18.07 |   2256 trades avg -0.445bp t=-15.47
+   ticks-fade 8    0.00s   30s    no cost +0.068bp |   1485 trades avg -0.392bp t= -3.30 |   1438 trades avg -0.425bp t= -3.04
+   ticks-fade 8    0.25s   30s    no cost +0.086bp |   1481 trades avg -0.374bp t= -3.17 |   1430 trades avg -0.366bp t= -2.60
+   ticks-fade 8    1.00s   30s    no cost +0.108bp |   1467 trades avg -0.352bp t= -2.99 |   1419 trades avg -0.388bp t= -2.74
+   jump-follow     0.00s   15s    no cost +0.096bp |   4289 trades avg -0.364bp t= -8.16 |   4299 trades avg -0.511bp t= -9.61
+   jump-follow     0.25s   15s    no cost +0.098bp |   4241 trades avg -0.362bp t= -8.13 |   4251 trades avg -0.534bp t=-10.00
+   jump-follow     1.00s   15s    no cost +0.079bp |   4105 trades avg -0.381bp t= -8.56 |   4128 trades avg -0.528bp t= -9.95
+   jump-fade       0.00s   2s     no cost +0.000bp |   8543 trades avg -0.460bp t=-35.99 |   8808 trades avg -0.438bp t=-30.22
+   jump-fade       0.25s   2s     no cost +0.014bp |   8334 trades avg -0.446bp t=-36.43 |   8587 trades avg -0.432bp t=-31.21
+   jump-fade       1.00s   2s     no cost -0.011bp |   7882 trades avg -0.471bp t=-38.45 |   8030 trades avg -0.453bp t=-32.73
+
+Germany 40 (IG spread 0.59bp): 603438 price changes
+   idea            delay   hold   FIRST HALF (no cost | after spread)          SECOND HALF after spread
+   ticks-follow 3  0.00s   30s    no cost +0.025bp |   4419 trades avg -0.565bp t=-20.01 |   3921 trades avg -0.641bp t=-18.50
+   ticks-follow 3  0.25s   30s    no cost +0.043bp |   4288 trades avg -0.547bp t=-19.11 |   3822 trades avg -0.529bp t=-15.12
+   ticks-follow 3  1.00s   15s    no cost -0.001bp |   7076 trades avg -0.591bp t=-36.61 |   6376 trades avg -0.564bp t=-28.91
+   ticks-fade 3    0.00s   5s     no cost +0.030bp |  15608 trades avg -0.560bp t=-84.45 |  14534 trades avg -0.567bp t=-71.21
+   ticks-fade 3    0.25s   5s     no cost -0.007bp |  14378 trades avg -0.597bp t=-86.11 |  13461 trades avg -0.604bp t=-73.98
+   ticks-fade 3    1.00s   30s    no cost +0.021bp |   4195 trades avg -0.569bp t=-19.56 |   3730 trades avg -0.619bp t=-17.54
+   ticks-follow 5  0.00s   30s    no cost +0.042bp |   2401 trades avg -0.548bp t=-13.70 |   2277 trades avg -0.507bp t=-10.44
+   ticks-follow 5  0.25s   30s    no cost +0.080bp |   2357 trades avg -0.510bp t=-12.61 |   2245 trades avg -0.506bp t=-10.45
+   ticks-follow 5  1.00s   30s    no cost +0.045bp |   2325 trades avg -0.545bp t=-13.34 |   2210 trades avg -0.521bp t=-10.74
+   ticks-fade 5    0.00s   5s     no cost +0.010bp |   4154 trades avg -0.580bp t=-42.74 |   4405 trades avg -0.600bp t=-38.21
+   ticks-fade 5    0.25s   5s     no cost -0.027bp |   4051 trades avg -0.617bp t=-45.42 |   4297 trades avg -0.615bp t=-39.14
+   ticks-fade 5    1.00s   2s     no cost +0.002bp |   4206 trades avg -0.588bp t=-67.85 |   4627 trades avg -0.605bp t=-62.40
+   ticks-follow 8  0.00s   5s     no cost -0.020bp |    385 trades avg -0.610bp t=-11.62 |    463 trades avg -0.662bp t=-11.95
+   ticks-follow 8  0.25s   2s     no cost +0.029bp |    386 trades avg -0.561bp t=-18.06 |    455 trades avg -0.670bp t=-18.94
+   ticks-follow 8  1.00s   2s     no cost +0.010bp |    379 trades avg -0.580bp t=-18.41 |    456 trades avg -0.652bp t=-18.07
+   ticks-fade 8    0.00s   15s    no cost +0.070bp |    374 trades avg -0.520bp t= -6.55 |    431 trades avg -0.583bp t= -6.15
+   ticks-fade 8    0.25s   15s    no cost +0.070bp |    369 trades avg -0.520bp t= -6.45 |    427 trades avg -0.587bp t= -6.42
+   ticks-fade 8    1.00s   15s    no cost +0.097bp |    368 trades avg -0.493bp t= -6.43 |    425 trades avg -0.655bp t= -7.28
+   jump-follow     0.00s   30s    no cost -0.030bp |   3144 trades avg -0.620bp t=-17.79 |   2821 trades avg -0.615bp t=-15.19
+   jump-follow     0.25s   30s    no cost +0.033bp |   3069 trades avg -0.557bp t=-16.00 |   2761 trades avg -0.586bp t=-14.54
+   jump-follow     1.00s   30s    no cost +0.027bp |   3021 trades avg -0.563bp t=-16.21 |   2705 trades avg -0.596bp t=-14.42
+   jump-fade       0.00s   15s    no cost +0.047bp |   4573 trades avg -0.543bp t=-26.52 |   4098 trades avg -0.552bp t=-22.76
+   jump-fade       0.25s   15s    no cost -0.001bp |   4429 trades avg -0.591bp t=-28.60 |   3994 trades avg -0.581bp t=-24.03
+   jump-fade       1.00s   15s    no cost +0.015bp |   4330 trades avg -0.575bp t=-27.90 |   3903 trades avg -0.563bp t=-23.28
+
+VERDICT - ideas positive after IG's spread at a realistic delay (0.25 s or more), in BOTH halves, t over 2 in the second:
+   none
