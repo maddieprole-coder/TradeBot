@@ -1,0 +1,62 @@
+LONG SCALP TEST - the live scalper's exact rules on years of 1-minute prices (Dukascopy), AFTER IG's spread
+bp = basis points (1bp = 0.01%% of the price). t = how sure: over +2 or under -2 means probably real, not luck.
+'no cost' = the same trades if IG charged nothing: shows whether there is any edge before the spread. Made 2026-12-15 09:09 UTC
+
+CHECK ON FAKE RANDOM PRICES (no pattern exists, cost set to 1.0bp): should be ~0 with no cost and ~-1.0 after cost
+   1-min momentum     15505 trades  win  41%  avg  -0.97bp  t=-34.02  | no cost +0.03bp | by year: 2024 -0.97  2025 -1.10
+   RSI 30/70            456 trades  win  48%  avg  -1.13bp  t= -3.58  | no cost -0.13bp | by year: 2024 -1.10  2025 -1.63
+   Stochastic 20/80    1775 trades  win  47%  avg  -1.21bp  t= -7.40  | no cost -0.21bp | by year: 2024 -1.26  2025 -0.27
+
+US 500 (spread 0.71bp, hours 14:40-21:55 UK)  219792 one-minute bars, 2026-06-12 to 2026-12-11
+   1-min momentum      4539 trades  win  41%  avg  -0.74bp  t= -8.91  | no cost -0.03bp | by year: 2026 -0.74
+   RSI 30/70            151 trades  win  49%  avg  -0.65bp  t= -0.70  | no cost +0.06bp | by year: 2026 -0.65
+   Stochastic 20/80     561 trades  win  45%  avg  -0.84bp  t= -1.98  | no cost -0.13bp | by year: 2026 -0.84
+   ALL THREE           5251 trades  win  42%  avg  -0.75bp  t= -8.41  | no cost -0.04bp | by year: 2026 -0.75
+
+US Tech 100 (spread 0.46bp, hours 14:40-21:55 UK)  219790 one-minute bars, 2026-06-12 to 2026-12-11
+   1-min momentum      4539 trades  win  45%  avg  -0.57bp  t= -4.45  | no cost -0.11bp | by year: 2026 -0.57
+   RSI 30/70            151 trades  win  47%  avg  -1.15bp  t= -0.84  | no cost -0.69bp | by year: 2026 -1.15
+   Stochastic 20/80     550 trades  win  49%  avg  +0.56bp  t= +0.81  | no cost +1.02bp | by year: 2026 +0.56
+   ALL THREE           5240 trades  win  46%  avg  -0.47bp  t= -3.37  | no cost -0.01bp | by year: 2026 -0.47
+
+Germany 40 (spread 0.59bp, hours 08:10-16:15 UK)  220018 one-minute bars, 2026-06-12 to 2026-12-11
+   1-min momentum      5972 trades  win  44%  avg  -0.71bp  t=-11.35  | no cost -0.12bp | by year: 2026 -0.71
+   RSI 30/70            213 trades  win  48%  avg  -0.67bp  t= -1.02  | no cost -0.08bp | by year: 2026 -0.67
+   Stochastic 20/80     723 trades  win  46%  avg  -1.18bp  t= -3.40  | no cost -0.59bp | by year: 2026 -1.18
+   ALL THREE           6908 trades  win  44%  avg  -0.75bp  t=-11.10  | no cost -0.16bp | by year: 2026 -0.75
+
+France 40 (spread 1.46bp, hours 08:10-16:15 UK)  159300 one-minute bars, 2026-06-12 to 2026-12-11
+   1-min momentum      5911 trades  win  36%  avg  -1.47bp  t=-25.54  | no cost -0.01bp | by year: 2026 -1.47
+   RSI 30/70            245 trades  win  49%  avg  -1.30bp  t= -2.20  | no cost +0.16bp | by year: 2026 -1.30
+   Stochastic 20/80     646 trades  win  47%  avg  -1.34bp  t= -4.00  | no cost +0.12bp | by year: 2026 -1.34
+   ALL THREE           6802 trades  win  37%  avg  -1.45bp  t=-23.02  | no cost +0.01bp | by year: 2026 -1.45
+
+FTSE 100 (spread 0.93bp, hours 08:10-16:15 UK)  219965 one-minute bars, 2026-06-12 to 2026-12-11
+   1-min momentum      5904 trades  win  41%  avg  -0.89bp  t=-16.44  | no cost +0.04bp | by year: 2026 -0.89
+   RSI 30/70            223 trades  win  45%  avg  -1.46bp  t= -2.62  | no cost -0.53bp | by year: 2026 -1.46
+   Stochastic 20/80     697 trades  win  46%  avg  -1.14bp  t= -3.86  | no cost -0.21bp | by year: 2026 -1.14
+   ALL THREE           6824 trades  win  42%  avg  -0.93bp  t=-15.93  | no cost -0.00bp | by year: 2026 -0.93
+
+EUR/USD (spread 0.65bp, hours 08:00-17:00 UK)  221578 one-minute bars, 2026-06-12 to 2026-12-11
+   1-min momentum      6413 trades  win  33%  avg  -0.65bp  t=-30.37  | no cost -0.00bp | by year: 2026 -0.65
+   RSI 30/70            243 trades  win  45%  avg  -0.73bp  t= -3.32  | no cost -0.08bp | by year: 2026 -0.73
+   Stochastic 20/80     708 trades  win  43%  avg  -0.80bp  t= -6.51  | no cost -0.15bp | by year: 2026 -0.80
+   ALL THREE           7364 trades  win  35%  avg  -0.67bp  t=-28.73  | no cost -0.02bp | by year: 2026 -0.67
+
+GBP/USD (spread 0.90bp, hours 08:00-17:00 UK)  221579 one-minute bars, 2026-06-12 to 2026-12-11
+   1-min momentum      6561 trades  win  29%  avg  -0.94bp  t=-41.19  | no cost -0.04bp | by year: 2026 -0.94
+   RSI 30/70            233 trades  win  47%  avg  -1.03bp  t= -4.21  | no cost -0.13bp | by year: 2026 -1.03
+   Stochastic 20/80     714 trades  win  46%  avg  -0.90bp  t= -6.88  | no cost +0.00bp | by year: 2026 -0.90
+   ALL THREE           7508 trades  win  31%  avg  -0.93bp  t=-38.01  | no cost -0.03bp | by year: 2026 -0.93
+
+Australia 200 (spread 1.20bp, hours 23:05-05:00 UK)  220620 one-minute bars, 2026-06-12 to 2026-12-11
+   1-min momentum      3174 trades  win  38%  avg  -1.12bp  t=-14.59  | no cost +0.08bp | by year: 2026 -1.12
+   RSI 30/70            237 trades  win  41%  avg  -1.77bp  t= -3.54  | no cost -0.57bp | by year: 2026 -1.77
+   Stochastic 20/80     377 trades  win  53%  avg  -0.32bp  t= -0.79  | no cost +0.88bp | by year: 2026 -0.32
+   ALL THREE           3788 trades  win  40%  avg  -1.08bp  t=-13.09  | no cost +0.12bp | by year: 2026 -1.08
+
+VERDICT - market + strategy pairs that made money after costs in BOTH halves AND every full year, 200+ trades:
+   US Tech 100    Stochastic 20/80  avg +0.56bp t=+0.81 (550 trades)  (could still be luck)
+
+BEFORE COSTS - pairs with a real edge before IG's spread (no-cost avg > 0 and t over 2 with no cost):
+   Australia 200  Stochastic 20/80  no cost +0.88bp (t=+2.14), after IG's spread -0.32bp (377 trades)
