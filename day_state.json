@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-15",
+ "markets": {
+  "EU Stocks 50": {
+   "dn": 6045.1,
+   "epic": "IX.D.STXE.CASH.IP",
+   "open": 6054.2,
+   "stretch": 9.12,
+   "traded": false,
+   "up": 6063.3
+  },
+  "France 40": {
+   "dn": 8179.7,
+   "epic": "IX.D.CAC.DAILY.IP",
+   "open": 8193.2,
+   "stretch": 13.51,
+   "traded": false,
+   "up": 8206.7
+  },
+  "Germany 40": {
+   "dn": 25237.8,
+   "epic": "IX.D.DAX.DAILY.IP",
+   "open": 25287.65,
+   "stretch": 49.8,
+   "traded": false,
+   "up": 25337.5
+  }
+ }
+}
