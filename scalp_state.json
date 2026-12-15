@@ -1,5 +1,20 @@
 {
  "open": {
+  "Gold|trial|walk": {
+   "close_reason": "12-minute time limit",
+   "dealId": "DIAAAAY4LR5APA4",
+   "dir": "BUY",
+   "entry": 3700.38,
+   "hold_s": 720.0,
+   "limit": 3954.58,
+   "mf": 0.05,
+   "size": 1.0,
+   "spread": 0.5,
+   "stop": 3687.68,
+   "strategy": "Trial: Gold walk the band",
+   "time": "14:52",
+   "ts": 1797346325.069017
+  },
   "US 500|trial|US 500 15-min breakout": {
    "close_reason": "15:59 session close",
    "dealId": "DIAAAAY4LQWBKAY",
@@ -68,17 +83,17 @@
   "Russell 15-min breakout": {
    "c": 2628.85,
    "day": "2026-12-15",
-   "done": false,
+   "done": true,
    "h": 2637.05,
    "l": 2626.75,
    "o": 2633.05
   },
   "Russell 30-min ORB": {
-   "c": 2631.15,
+   "c": 2630.05,
    "day": "2026-12-15",
    "done": false,
    "h": 2637.05,
-   "l": 2626.75,
+   "l": 2624.25,
    "o": 2633.05
   },
   "Spain 35 5-min ORB": {
