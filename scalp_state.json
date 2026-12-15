@@ -1,18 +1,18 @@
 {
  "open": {
-  "Australia 200": {
-   "dealId": "DIAAAAY34Z92ZBK",
-   "dir": "SELL",
-   "entry": 8840.7,
-   "hold_s": 1200.0,
-   "limit": 8832.7,
+  "Australia 200|1m": {
+   "dealId": "DIAAAAY34Z5ZNA3",
+   "dir": "BUY",
+   "entry": 8848.5,
+   "hold_s": 180.0,
+   "limit": 8856.5,
    "mf": 0.05,
    "size": 0.04,
    "spread": 1.0,
-   "stop": 8848.7,
-   "strategy": "Stochastic 20/80 (Asia)",
-   "time": "00:30",
-   "ts": 1797294621.115893
+   "stop": 8840.5,
+   "strategy": "1-min momentum (Asia)",
+   "time": "00:31",
+   "ts": 1797294681.3971488
   }
  }
 }
