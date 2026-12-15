@@ -65,32 +65,6 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
-  "FTSE 100|Fast momentum": {
-   "dir": "BUY",
-   "entry": 10749.9,
-   "hold_s": 120,
-   "market": "FTSE 100",
-   "size": 0.04,
-   "spread": 1.0,
-   "stop": 10746.67,
-   "strategy": "Fast momentum",
-   "target": 10753.13,
-   "time": "09:34:09",
-   "ts": 1797327249.7278671
-  },
-  "France 40|Fast momentum": {
-   "dir": "BUY",
-   "entry": 8201.5,
-   "hold_s": 120,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8199.1,
-   "strategy": "Fast momentum",
-   "target": 8203.9,
-   "time": "09:34:09",
-   "ts": 1797327249.7278395
-  },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 12824.8,

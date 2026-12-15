@@ -304,3 +304,5 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Fast momentum,EU Stocks 50,BUY,0.04,09:33:08,6058.46,1.5,09:35:10,6058.96,0.5,0.02,2-min time limit
 2026-12-15,Fast momentum,EUR/USD,BUY,0.04,09:33:08,10732.8,0.9,09:35:10,10733.3,0.5,0.02,2-min time limit
 2026-12-15,Fast momentum,Germany 40,BUY,0.04,09:33:08,25322.4,1.5,09:35:10,25332.5,10.1,0.4,target hit
+2026-12-15,Fast momentum,FTSE 100,BUY,0.04,09:34:09,10749.9,1.0,09:36:14,10747.4,-2.5,-0.1,2-min time limit
+2026-12-15,Fast momentum,France 40,BUY,0.04,09:34:09,8201.5,1.2,09:36:14,8199.5,-2.0,-0.08,2-min time limit

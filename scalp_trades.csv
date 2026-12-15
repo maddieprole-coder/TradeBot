@@ -123,3 +123,5 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,1-min momentum,Germany 40,BUY,0.04,09:30,25306.9,1.5,09:31,25320.1,13.2,0.53,target hit
 2026-12-15,1-min momentum,France 40,BUY,0.04,09:30,8194.4,1.2,09:31,8198.4,4.0,0.16,target hit
 2026-12-15,Stochastic 20/80,FTSE 100,BUY,0.04,09:15,10744.9,1.0,09:35,10750.4,5.5,0.22,20-minute time limit
+2026-12-15,1-min momentum,FTSE 100,BUY,0.04,09:34,10750.2,1.0,09:36,10747.4,-2.8,-0.11,closed at the 5-min ORB restart
+2026-12-15,Stochastic 20/80,EUR/USD,BUY,0.04,09:35,10734.0,0.9,09:36,10733.8,-0.2,-0.01,closed at the 5-min ORB restart

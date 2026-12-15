@@ -1,20 +1,20 @@
-TRACKER - every strategy, real IG demo fills. Updated Tue 15 Dec 09:33 UK
+TRACKER - every strategy, real IG demo fills. Updated Tue 15 Dec 09:36 UK
 
 MAIN BANKROLL (compounds): £100.00 (started £100, +0.00 after £0.00 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
   (no closed trades yet)
 
-SCALPING EXPERIMENT (separate pot): £98.71 (started £100, -1.29 after £3.91 of costs)
+SCALPING EXPERIMENT (separate pot): £98.81 (started £100, -1.19 after £4.03 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
-  1-min momentum               81    47%     +0.43    +0.01     2.50    0.9bp    +0.53    -0.21     +0.43  unclear so far (t=0.3)
+  1-min momentum               82    46%     +0.32    +0.00     2.54    0.9bp    +0.53    -0.21     +0.32  unclear so far (t=0.2)
   1-min momentum (Asia)         9    33%     -0.30    -0.03     0.36    1.1bp    +0.28    -0.32     -0.30  too early (9 of 30+ trades needed)
   RSI 30/70                     6    33%     -0.81    -0.14     0.15    0.7bp    +0.69    -1.25     -0.81  too early (6 of 30+ trades needed)
-  Stochastic 20/80             25    48%     -0.27    -0.01     0.82    0.8bp    +0.85    -1.11     -0.27  too early (25 of 30+ trades needed)
+  Stochastic 20/80             27    48%     -0.06    -0.00     0.90    0.8bp    +0.85    -1.11     -0.06  too early (27 of 30+ trades needed)
   Stochastic 20/80 (Asia)       2     0%     -0.34    -0.17     0.08    1.1bp    -0.02    -0.32     -0.34  too early (2 of 30+ trades needed)
 
 BY DAY (last 10 trading days):
   2026-12-14   main   +0.00   scalp   +1.09   trades 82
-  2026-12-15   main   +0.00   scalp   -2.38   trades 41
+  2026-12-15   main   +0.00   scalp   -2.28   trades 44
 
 'Total £' is AFTER costs. 'Costs £' = the spread paid (IG's only charge here: trades avoid overnight funding).
 'Verdict' needs 30+ trades. t = how sure we are it isn't luck (2+ = fairly sure).
