@@ -1,0 +1,14 @@
+OVERNIGHT BASKET: TAKE-PROFIT OR NOT? 1817 trades (down-day nights, all 7 markets), 2024-03-01 to 2026-12-11, after costs
+bp = 0.01% of the trade. Year 1 = before 2025-08-26, year 2 = from then on.
+
+Take-profit       bp/trade       t    Year 1    Year 2     TP hit
+none (now)           +4.31   +2.50     +1.84     +6.75         -
++0.25%               +0.65   +0.64     -0.10     +1.38       56%
++0.50%               +1.24   +0.97     -0.18     +2.65       32%
++0.75%               +2.38   +1.67     +0.58     +4.16       19%
++1.00%               +2.81   +1.83     +1.48     +4.12       13%
++1.50%               +3.82   +2.32     +2.36     +5.27        5%
++2.00%               +4.03   +2.40     +2.23     +5.82        2%
+
+Fair test: year 1 picks +1.50%; in year 2 that made +5.27bp a trade vs +6.75bp with no take-profit.
+VERDICT: keep NO take-profit (time exit at 14:00).
