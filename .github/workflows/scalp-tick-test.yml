@@ -1,0 +1,45 @@
+name: "Seconds scalping test - 2 weeks of every tick (no trades)"
+# On demand only. Places no trades and needs no IG login: prices come from Dukascopy.
+on:
+  workflow_dispatch:
+  push:
+    paths: [scalp_tick_now.txt]
+permissions:
+  contents: write
+concurrency:
+  group: scalptick
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r requirements.txt
+      - name: Download every tick (last 2 weeks, 4 markets)
+        run: |
+          mkdir -p ticks
+          for inst in eurusd usa500idxusd usatechidxusd deuidxeur; do
+            for try in 1 2; do
+              npx -y dukascopy-node@1.52.0 -i "$inst" -from 2026-11-30 -to 2026-12-12 -t tick -f csv \
+                -dir ticks -fn "$inst" -bs 20 -bp 300 -r 3 -s && [ -s "ticks/$inst.csv" ] && break
+              echo "$inst: download try $try failed"; sleep 10
+            done
+            ls -la "ticks/$inst.csv" 2>/dev/null && head -2 "ticks/$inst.csv"
+          done
+      - name: Test
+        run: python -u scalp_tick_test.py
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/scalp-tick-test.txt 2>/dev/null || true
+          git commit -q -m "Seconds scalping test $(date -u +'%F %H:%M') [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
