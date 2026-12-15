@@ -92,43 +92,43 @@
    "ts": 1797351015.6988828
   },
   "Gold|Fast momentum": {
-   "dir": "BUY",
-   "entry": 3724.4,
+   "dir": "SELL",
+   "entry": 3720.05,
    "hold_s": 120,
    "market": "Gold",
    "size": 0.04,
-   "spread": 0.8000000000001819,
-   "stop": 3722.78,
+   "spread": 0.7999999999997272,
+   "stop": 3721.65,
    "strategy": "Fast momentum",
-   "target": 3726.02,
-   "time": "16:19:16",
-   "ts": 1797351556.5270548
+   "target": 3718.45,
+   "time": "16:29:18",
+   "ts": 1797352158.0153763
   },
-  "US 500|Fade the spike": {
+  "Gold|Quick RSI 40/60": {
    "dir": "SELL",
-   "entry": 6969.55,
-   "hold_s": 180,
-   "market": "US 500",
+   "entry": 3721.3,
+   "hold_s": 900,
+   "market": "Gold",
    "size": 0.04,
-   "spread": 0.5,
-   "stop": 6972.53,
-   "strategy": "Fade the spike",
-   "target": 6966.57,
-   "time": "16:20:16",
-   "ts": 1797351616.5247133
+   "spread": 0.7999999999997272,
+   "stop": 3724.78,
+   "strategy": "Quick RSI 40/60",
+   "target": 3717.82,
+   "time": "16:25:17",
+   "ts": 1797351917.0491507
   },
-  "US Tech 100|Fade the spike": {
+  "Oil - US Crude|Fade the spike": {
    "dir": "SELL",
-   "entry": 26081.8,
+   "entry": 7550.0,
    "hold_s": 180,
-   "market": "US Tech 100",
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26096.55,
+   "market": "Oil - US Crude",
+   "size": 0.04,
+   "spread": 6.0,
+   "stop": 7562.0,
    "strategy": "Fade the spike",
-   "target": 26067.05,
-   "time": "16:20:16",
-   "ts": 1797351616.5249374
+   "target": 7538.0,
+   "time": "16:29:18",
+   "ts": 1797352158.0154088
   }
  }
 }
