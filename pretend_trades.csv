@@ -234,3 +234,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Fast momentum,EUR/USD,SELL,0.04,08:54:13,10740.9,0.9,08:56:33,10742.9,-2.0,-0.08,stop hit
 2026-12-15,Quick RSI 40/60,EUR/USD,SELL,0.04,08:55:13,10740.9,0.9,08:56:33,10742.9,-2.0,-0.08,stop hit
 2026-12-15,Fade the spike,GBP/USD,BUY,0.03,08:54:13,12839.7,0.9,08:57:34,12837.9,-1.8,-0.05,stop hit
+2026-12-15,Fast momentum,FTSE 100,BUY,0.04,08:59:14,10745.5,1.0,08:59:53,10741.2,-4.3,-0.17,stop hit
