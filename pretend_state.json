@@ -1,17 +1,30 @@
 {
  "open": {
   "Australia 200|Fast momentum": {
-   "dir": "BUY",
-   "entry": 8850.4,
+   "dir": "SELL",
+   "entry": 8844.4,
    "hold_s": 120,
    "market": "Australia 200",
    "size": 0.04,
    "spread": 1.0,
-   "stop": 8848.05,
+   "stop": 8846.75,
    "strategy": "Fast momentum",
-   "target": 8852.75,
-   "time": "01:55:10",
-   "ts": 1797299710.5458927
+   "target": 8842.05,
+   "time": "01:59:10",
+   "ts": 1797299950.3419087
+  },
+  "Australia 200|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 8845.4,
+   "hold_s": 900,
+   "market": "Australia 200",
+   "size": 0.04,
+   "spread": 1.0,
+   "stop": 8850.34,
+   "strategy": "Quick RSI 40/60",
+   "target": 8840.46,
+   "time": "02:00:10",
+   "ts": 1797300010.3273551
   }
  }
 }
