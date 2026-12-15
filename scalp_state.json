@@ -1,18 +1,18 @@
 {
  "open": {
-  "France 40": {
-   "dealId": "DIAAAAY38FMF8BP",
+  "FTSE 100": {
+   "dealId": "DIAAAAY38GTKCBJ",
    "dir": "BUY",
-   "entry": 8187.3,
+   "entry": 10744.9,
    "hold_s": 1200.0,
-   "limit": 8196.4,
+   "limit": 10755.3,
    "mf": 0.05,
    "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8178.2,
+   "spread": 1.0,
+   "stop": 10734.5,
    "strategy": "Stochastic 20/80",
-   "time": "09:00",
-   "ts": 1797325214.2868586
+   "time": "09:15",
+   "ts": 1797326101.7088752
   },
   "Germany 40": {
    "dealId": "DIAAAAY38GXZDB3",
