@@ -1,0 +1,278 @@
+STOCKS IN PLAY + 5-MIN ORB - top 5 UK and top 5 US shares each morning. Made 2026-12-15 11:36 UTC
+t-stats use one number a day (the day's average trade). TRAIN before 2025-07-01, TEST after (unseen).
+
+FAKE RANDOM SHARES (no pattern: must show about -cost)  (20 shares with data, 506 days)
+   rel volume  bar stop, hold  cost 10bp  TRAIN  1883 trades avg   -8.5bp t=-5.58 | TEST   645 trades avg   -1.5bp t=-0.49
+   rel volume  bar stop, 10R   cost 10bp  TRAIN  1883 trades avg   -8.7bp t=-6.34 | TEST   645 trades avg   -1.3bp t=-0.46
+   rel volume  ATR stop, hold  cost 10bp  TRAIN  1883 trades avg   -9.8bp t=-6.31 | TEST   645 trades avg   -1.1bp t=-0.33
+
+   gap         bar stop, hold  cost 10bp  TRAIN  1885 trades avg   -9.4bp t=-6.48 | TEST   645 trades avg   -5.6bp t=-1.99
+   gap         bar stop, 10R   cost 10bp  TRAIN  1885 trades avg   -8.5bp t=-6.45 | TEST   645 trades avg   -6.4bp t=-2.54
+   gap         ATR stop, hold  cost 10bp  TRAIN  1885 trades avg   -8.8bp t=-5.40 | TEST   645 trades avg   -4.5bp t=-1.32
+
+   ATR%        bar stop, hold  cost 10bp  TRAIN  1885 trades avg   -6.5bp t=-3.98 | TEST   645 trades avg   -1.2bp t=-0.46
+   ATR%        bar stop, 10R   cost 10bp  TRAIN  1885 trades avg   -7.1bp t=-5.11 | TEST   645 trades avg   -3.5bp t=-1.53
+   ATR%        ATR stop, hold  cost 10bp  TRAIN  1885 trades avg   -6.9bp t=-3.64 | TEST   645 trades avg   -2.6bp t=-0.85
+
+   bar range   bar stop, hold  cost 10bp  TRAIN  1885 trades avg   -8.8bp t=-4.67 | TEST   645 trades avg   -1.0bp t=-0.26
+   bar range   bar stop, 10R   cost 10bp  TRAIN  1885 trades avg   -8.1bp t=-4.30 | TEST   645 trades avg   -1.3bp t=-0.37
+   bar range   ATR stop, hold  cost 10bp  TRAIN  1885 trades avg  -10.9bp t=-6.68 | TEST   645 trades avg   -6.0bp t=-1.88
+
+   random 5    bar stop, hold  cost 10bp  TRAIN  1885 trades avg   -8.3bp t=-5.52 | TEST   645 trades avg   -4.7bp t=-1.70
+   random 5    bar stop, 10R   cost 10bp  TRAIN  1885 trades avg   -7.9bp t=-5.88 | TEST   645 trades avg   -6.6bp t=-2.75
+   random 5    ATR stop, hold  cost 10bp  TRAIN  1885 trades avg   -7.7bp t=-4.44 | TEST   645 trades avg   -8.7bp t=-3.13
+
+   all shares  bar stop, hold  cost 10bp  TRAIN  7540 trades avg   -8.2bp t=-10.67 | TEST  2580 trades avg   -5.0bp t=-3.60
+   all shares  bar stop, 10R   cost 10bp  TRAIN  7540 trades avg   -8.3bp t=-11.98 | TEST  2580 trades avg   -5.9bp t=-5.03
+   all shares  ATR stop, hold  cost 10bp  TRAIN  7540 trades avg   -7.6bp t=-8.49 | TEST  2580 trades avg   -4.9bp t=-3.11
+
+US shares with usable data: 57
+US SHARES  (57 shares with data, 726 days)
+   rel volume  bar stop, hold  cost  5bp  TRAIN  1789 trades avg   -1.1bp t=-0.29 | TEST  1826 trades avg   +1.6bp t=+0.30
+   rel volume  bar stop, hold  cost 10bp  TRAIN  1789 trades avg   -6.1bp t=-1.66 | TEST  1826 trades avg   -3.4bp t=-0.67
+   rel volume  bar stop, hold  cost 20bp  TRAIN  1789 trades avg  -16.1bp t=-4.40 | TEST  1826 trades avg  -13.4bp t=-2.62
+   rel volume  bar stop, 10R   cost  5bp  TRAIN  1789 trades avg   -0.3bp t=-0.08 | TEST  1826 trades avg   +0.7bp t=+0.16
+   rel volume  bar stop, 10R   cost 10bp  TRAIN  1789 trades avg   -5.3bp t=-1.43 | TEST  1826 trades avg   -4.3bp t=-0.93
+   rel volume  bar stop, 10R   cost 20bp  TRAIN  1789 trades avg  -15.3bp t=-4.14 | TEST  1826 trades avg  -14.3bp t=-3.10
+   rel volume  ATR stop, hold  cost  5bp  TRAIN  1797 trades avg   -2.9bp t=-1.34 | TEST  1826 trades avg   +2.5bp t=+0.67
+   rel volume  ATR stop, hold  cost 10bp  TRAIN  1797 trades avg   -7.9bp t=-3.62 | TEST  1826 trades avg   -2.5bp t=-0.68
+   rel volume  ATR stop, hold  cost 20bp  TRAIN  1797 trades avg  -17.9bp t=-8.19 | TEST  1826 trades avg  -12.5bp t=-3.38
+
+   gap         bar stop, hold  cost  5bp  TRAIN  1796 trades avg   +0.8bp t=+0.15 | TEST  1829 trades avg   +1.7bp t=+0.29
+   gap         bar stop, hold  cost 10bp  TRAIN  1796 trades avg   -4.2bp t=-0.79 | TEST  1829 trades avg   -3.3bp t=-0.54
+   gap         bar stop, hold  cost 20bp  TRAIN  1796 trades avg  -14.2bp t=-2.67 | TEST  1829 trades avg  -13.3bp t=-2.19
+   gap         bar stop, 10R   cost  5bp  TRAIN  1796 trades avg   +1.8bp t=+0.34 | TEST  1829 trades avg   +0.9bp t=+0.17
+   gap         bar stop, 10R   cost 10bp  TRAIN  1796 trades avg   -3.2bp t=-0.59 | TEST  1829 trades avg   -4.1bp t=-0.73
+   gap         bar stop, 10R   cost 20bp  TRAIN  1796 trades avg  -13.2bp t=-2.46 | TEST  1829 trades avg  -14.1bp t=-2.52
+   gap         ATR stop, hold  cost  5bp  TRAIN  1800 trades avg   -2.2bp t=-0.68 | TEST  1830 trades avg   +5.6bp t=+1.27
+   gap         ATR stop, hold  cost 10bp  TRAIN  1800 trades avg   -7.2bp t=-2.18 | TEST  1830 trades avg   +0.6bp t=+0.14
+   gap         ATR stop, hold  cost 20bp  TRAIN  1800 trades avg  -17.2bp t=-5.18 | TEST  1830 trades avg   -9.4bp t=-2.12
+
+   ATR%        bar stop, hold  cost  5bp  TRAIN  1794 trades avg   -9.0bp t=-1.56 | TEST  1827 trades avg   +2.8bp t=+0.43
+   ATR%        bar stop, hold  cost 10bp  TRAIN  1794 trades avg  -14.0bp t=-2.42 | TEST  1827 trades avg   -2.2bp t=-0.35
+   ATR%        bar stop, hold  cost 20bp  TRAIN  1794 trades avg  -24.0bp t=-4.15 | TEST  1827 trades avg  -12.2bp t=-1.90
+   ATR%        bar stop, 10R   cost  5bp  TRAIN  1794 trades avg   -9.1bp t=-1.63 | TEST  1827 trades avg   +2.5bp t=+0.39
+   ATR%        bar stop, 10R   cost 10bp  TRAIN  1794 trades avg  -14.1bp t=-2.53 | TEST  1827 trades avg   -2.5bp t=-0.40
+   ATR%        bar stop, 10R   cost 20bp  TRAIN  1794 trades avg  -24.1bp t=-4.33 | TEST  1827 trades avg  -12.5bp t=-1.97
+   ATR%        ATR stop, hold  cost  5bp  TRAIN  1800 trades avg   -0.6bp t=-0.15 | TEST  1830 trades avg   +2.8bp t=+0.65
+   ATR%        ATR stop, hold  cost 10bp  TRAIN  1800 trades avg   -5.6bp t=-1.28 | TEST  1830 trades avg   -2.2bp t=-0.52
+   ATR%        ATR stop, hold  cost 20bp  TRAIN  1800 trades avg  -15.6bp t=-3.56 | TEST  1830 trades avg  -12.2bp t=-2.86
+
+   bar range   bar stop, hold  cost  5bp  TRAIN  1799 trades avg   -5.7bp t=-0.98 | TEST  1829 trades avg   +6.9bp t=+0.96
+   bar range   bar stop, hold  cost 10bp  TRAIN  1799 trades avg  -10.7bp t=-1.83 | TEST  1829 trades avg   +1.9bp t=+0.26
+   bar range   bar stop, hold  cost 20bp  TRAIN  1799 trades avg  -20.7bp t=-3.53 | TEST  1829 trades avg   -8.1bp t=-1.13
+   bar range   bar stop, 10R   cost  5bp  TRAIN  1799 trades avg   -5.3bp t=-0.91 | TEST  1829 trades avg   +5.5bp t=+0.83
+   bar range   bar stop, 10R   cost 10bp  TRAIN  1799 trades avg  -10.3bp t=-1.76 | TEST  1829 trades avg   +0.5bp t=+0.08
+   bar range   bar stop, 10R   cost 20bp  TRAIN  1799 trades avg  -20.3bp t=-3.46 | TEST  1829 trades avg   -9.5bp t=-1.41
+   bar range   ATR stop, hold  cost  5bp  TRAIN  1800 trades avg   -2.1bp t=-0.64 | TEST  1830 trades avg   +4.8bp t=+1.05
+   bar range   ATR stop, hold  cost 10bp  TRAIN  1800 trades avg   -7.1bp t=-2.14 | TEST  1830 trades avg   -0.2bp t=-0.05
+   bar range   ATR stop, hold  cost 20bp  TRAIN  1800 trades avg  -17.1bp t=-5.15 | TEST  1830 trades avg  -10.2bp t=-2.24
+
+   random 5    bar stop, hold  cost  5bp  TRAIN  1790 trades avg   -3.6bp t=-1.15 | TEST  1828 trades avg   -0.4bp t=-0.10
+   random 5    bar stop, hold  cost 10bp  TRAIN  1790 trades avg   -8.6bp t=-2.73 | TEST  1828 trades avg   -5.4bp t=-1.45
+   random 5    bar stop, hold  cost 20bp  TRAIN  1790 trades avg  -18.6bp t=-5.89 | TEST  1828 trades avg  -15.4bp t=-4.15
+   random 5    bar stop, 10R   cost  5bp  TRAIN  1790 trades avg   -3.4bp t=-1.09 | TEST  1828 trades avg   -0.4bp t=-0.10
+   random 5    bar stop, 10R   cost 10bp  TRAIN  1790 trades avg   -8.4bp t=-2.67 | TEST  1828 trades avg   -5.4bp t=-1.46
+   random 5    bar stop, 10R   cost 20bp  TRAIN  1790 trades avg  -18.4bp t=-5.85 | TEST  1828 trades avg  -15.4bp t=-4.18
+   random 5    ATR stop, hold  cost  5bp  TRAIN  1800 trades avg   -1.9bp t=-0.86 | TEST  1830 trades avg   -2.9bp t=-1.19
+   random 5    ATR stop, hold  cost 10bp  TRAIN  1800 trades avg   -6.9bp t=-3.17 | TEST  1830 trades avg   -7.9bp t=-3.24
+   random 5    ATR stop, hold  cost 20bp  TRAIN  1800 trades avg  -16.9bp t=-7.78 | TEST  1830 trades avg  -17.9bp t=-7.34
+
+   all shares  bar stop, hold  cost  5bp  TRAIN 20286 trades avg   -3.8bp t=-2.75 | TEST 20601 trades avg   -3.0bp t=-1.90
+   all shares  bar stop, hold  cost 10bp  TRAIN 20286 trades avg   -8.8bp t=-6.35 | TEST 20601 trades avg   -8.0bp t=-5.05
+   all shares  bar stop, hold  cost 20bp  TRAIN 20286 trades avg  -18.8bp t=-13.57 | TEST 20601 trades avg  -18.0bp t=-11.34
+   all shares  bar stop, 10R   cost  5bp  TRAIN 20286 trades avg   -3.8bp t=-2.86 | TEST 20601 trades avg   -3.2bp t=-2.08
+   all shares  bar stop, 10R   cost 10bp  TRAIN 20286 trades avg   -8.8bp t=-6.58 | TEST 20601 trades avg   -8.2bp t=-5.31
+   all shares  bar stop, 10R   cost 20bp  TRAIN 20286 trades avg  -18.8bp t=-14.03 | TEST 20601 trades avg  -18.2bp t=-11.79
+   all shares  ATR stop, hold  cost  5bp  TRAIN 20369 trades avg   -3.3bp t=-3.45 | TEST 20645 trades avg   -3.9bp t=-3.81
+   all shares  ATR stop, hold  cost 10bp  TRAIN 20369 trades avg   -8.3bp t=-8.73 | TEST 20645 trades avg   -8.9bp t=-8.67
+   all shares  ATR stop, hold  cost 20bp  TRAIN 20369 trades avg  -18.3bp t=-19.30 | TEST 20645 trades avg  -18.9bp t=-18.39
+
+US CHEAP shares (price up to 11.5): 1 shares
+US CHEAP SHARES (smallest IG bet fits the £100 pot)  (1 shares with data, 578 days)
+   rel volume  bar stop, hold  cost 20bp  TRAIN   114 trades avg  -26.9bp t=-0.90 | TEST   100 trades avg  -13.3bp t=-0.56
+   rel volume  bar stop, hold  cost 30bp  TRAIN   114 trades avg  -36.9bp t=-1.24 | TEST   100 trades avg  -23.3bp t=-0.97
+   rel volume  bar stop, hold  cost 50bp  TRAIN   114 trades avg  -56.9bp t=-1.92 | TEST   100 trades avg  -43.3bp t=-1.81
+   rel volume  bar stop, 10R   cost 20bp  TRAIN   114 trades avg  -26.3bp t=-0.88 | TEST   100 trades avg  -13.3bp t=-0.56
+   rel volume  bar stop, 10R   cost 30bp  TRAIN   114 trades avg  -36.3bp t=-1.22 | TEST   100 trades avg  -23.3bp t=-0.97
+   rel volume  bar stop, 10R   cost 50bp  TRAIN   114 trades avg  -56.3bp t=-1.89 | TEST   100 trades avg  -43.3bp t=-1.81
+   rel volume  ATR stop, hold  cost 20bp  TRAIN   114 trades avg   +0.5bp t=+0.02 | TEST   100 trades avg  -17.8bp t=-1.35
+   rel volume  ATR stop, hold  cost 30bp  TRAIN   114 trades avg   -9.5bp t=-0.46 | TEST   100 trades avg  -27.8bp t=-2.12
+   rel volume  ATR stop, hold  cost 50bp  TRAIN   114 trades avg  -29.5bp t=-1.43 | TEST   100 trades avg  -47.8bp t=-3.64
+
+   gap         bar stop, hold  cost 20bp  TRAIN   300 trades avg  -28.7bp t=-1.98 | TEST   273 trades avg   -6.6bp t=-0.53
+   gap         bar stop, hold  cost 30bp  TRAIN   300 trades avg  -38.7bp t=-2.67 | TEST   273 trades avg  -16.6bp t=-1.33
+   gap         bar stop, hold  cost 50bp  TRAIN   300 trades avg  -58.7bp t=-4.05 | TEST   273 trades avg  -36.6bp t=-2.93
+   gap         bar stop, 10R   cost 20bp  TRAIN   300 trades avg  -26.9bp t=-1.84 | TEST   273 trades avg   -6.0bp t=-0.48
+   gap         bar stop, 10R   cost 30bp  TRAIN   300 trades avg  -36.9bp t=-2.52 | TEST   273 trades avg  -16.0bp t=-1.28
+   gap         bar stop, 10R   cost 50bp  TRAIN   300 trades avg  -56.9bp t=-3.89 | TEST   273 trades avg  -36.0bp t=-2.87
+   gap         ATR stop, hold  cost 20bp  TRAIN   303 trades avg   -3.9bp t=-0.38 | TEST   275 trades avg  -15.7bp t=-2.07
+   gap         ATR stop, hold  cost 30bp  TRAIN   303 trades avg  -13.9bp t=-1.34 | TEST   275 trades avg  -25.7bp t=-3.39
+   gap         ATR stop, hold  cost 50bp  TRAIN   303 trades avg  -33.9bp t=-3.27 | TEST   275 trades avg  -45.7bp t=-6.02
+
+   ATR%        bar stop, hold  cost 20bp  TRAIN   300 trades avg  -28.7bp t=-1.98 | TEST   273 trades avg   -6.6bp t=-0.53
+   ATR%        bar stop, hold  cost 30bp  TRAIN   300 trades avg  -38.7bp t=-2.67 | TEST   273 trades avg  -16.6bp t=-1.33
+   ATR%        bar stop, hold  cost 50bp  TRAIN   300 trades avg  -58.7bp t=-4.05 | TEST   273 trades avg  -36.6bp t=-2.93
+   ATR%        bar stop, 10R   cost 20bp  TRAIN   300 trades avg  -26.9bp t=-1.84 | TEST   273 trades avg   -6.0bp t=-0.48
+   ATR%        bar stop, 10R   cost 30bp  TRAIN   300 trades avg  -36.9bp t=-2.52 | TEST   273 trades avg  -16.0bp t=-1.28
+   ATR%        bar stop, 10R   cost 50bp  TRAIN   300 trades avg  -56.9bp t=-3.89 | TEST   273 trades avg  -36.0bp t=-2.87
+   ATR%        ATR stop, hold  cost 20bp  TRAIN   303 trades avg   -3.9bp t=-0.38 | TEST   275 trades avg  -15.7bp t=-2.07
+   ATR%        ATR stop, hold  cost 30bp  TRAIN   303 trades avg  -13.9bp t=-1.34 | TEST   275 trades avg  -25.7bp t=-3.39
+   ATR%        ATR stop, hold  cost 50bp  TRAIN   303 trades avg  -33.9bp t=-3.27 | TEST   275 trades avg  -45.7bp t=-6.02
+
+   bar range   bar stop, hold  cost 20bp  TRAIN   300 trades avg  -28.7bp t=-1.98 | TEST   273 trades avg   -6.6bp t=-0.53
+   bar range   bar stop, hold  cost 30bp  TRAIN   300 trades avg  -38.7bp t=-2.67 | TEST   273 trades avg  -16.6bp t=-1.33
+   bar range   bar stop, hold  cost 50bp  TRAIN   300 trades avg  -58.7bp t=-4.05 | TEST   273 trades avg  -36.6bp t=-2.93
+   bar range   bar stop, 10R   cost 20bp  TRAIN   300 trades avg  -26.9bp t=-1.84 | TEST   273 trades avg   -6.0bp t=-0.48
+   bar range   bar stop, 10R   cost 30bp  TRAIN   300 trades avg  -36.9bp t=-2.52 | TEST   273 trades avg  -16.0bp t=-1.28
+   bar range   bar stop, 10R   cost 50bp  TRAIN   300 trades avg  -56.9bp t=-3.89 | TEST   273 trades avg  -36.0bp t=-2.87
+   bar range   ATR stop, hold  cost 20bp  TRAIN   303 trades avg   -3.9bp t=-0.38 | TEST   275 trades avg  -15.7bp t=-2.07
+   bar range   ATR stop, hold  cost 30bp  TRAIN   303 trades avg  -13.9bp t=-1.34 | TEST   275 trades avg  -25.7bp t=-3.39
+   bar range   ATR stop, hold  cost 50bp  TRAIN   303 trades avg  -33.9bp t=-3.27 | TEST   275 trades avg  -45.7bp t=-6.02
+
+   random 5    bar stop, hold  cost 20bp  TRAIN   300 trades avg  -28.7bp t=-1.98 | TEST   273 trades avg   -6.6bp t=-0.53
+   random 5    bar stop, hold  cost 30bp  TRAIN   300 trades avg  -38.7bp t=-2.67 | TEST   273 trades avg  -16.6bp t=-1.33
+   random 5    bar stop, hold  cost 50bp  TRAIN   300 trades avg  -58.7bp t=-4.05 | TEST   273 trades avg  -36.6bp t=-2.93
+   random 5    bar stop, 10R   cost 20bp  TRAIN   300 trades avg  -26.9bp t=-1.84 | TEST   273 trades avg   -6.0bp t=-0.48
+   random 5    bar stop, 10R   cost 30bp  TRAIN   300 trades avg  -36.9bp t=-2.52 | TEST   273 trades avg  -16.0bp t=-1.28
+   random 5    bar stop, 10R   cost 50bp  TRAIN   300 trades avg  -56.9bp t=-3.89 | TEST   273 trades avg  -36.0bp t=-2.87
+   random 5    ATR stop, hold  cost 20bp  TRAIN   303 trades avg   -3.9bp t=-0.38 | TEST   275 trades avg  -15.7bp t=-2.07
+   random 5    ATR stop, hold  cost 30bp  TRAIN   303 trades avg  -13.9bp t=-1.34 | TEST   275 trades avg  -25.7bp t=-3.39
+   random 5    ATR stop, hold  cost 50bp  TRAIN   303 trades avg  -33.9bp t=-3.27 | TEST   275 trades avg  -45.7bp t=-6.02
+
+   all shares  bar stop, hold  cost 20bp  TRAIN   300 trades avg  -28.7bp t=-1.98 | TEST   273 trades avg   -6.6bp t=-0.53
+   all shares  bar stop, hold  cost 30bp  TRAIN   300 trades avg  -38.7bp t=-2.67 | TEST   273 trades avg  -16.6bp t=-1.33
+   all shares  bar stop, hold  cost 50bp  TRAIN   300 trades avg  -58.7bp t=-4.05 | TEST   273 trades avg  -36.6bp t=-2.93
+   all shares  bar stop, 10R   cost 20bp  TRAIN   300 trades avg  -26.9bp t=-1.84 | TEST   273 trades avg   -6.0bp t=-0.48
+   all shares  bar stop, 10R   cost 30bp  TRAIN   300 trades avg  -36.9bp t=-2.52 | TEST   273 trades avg  -16.0bp t=-1.28
+   all shares  bar stop, 10R   cost 50bp  TRAIN   300 trades avg  -56.9bp t=-3.89 | TEST   273 trades avg  -36.0bp t=-2.87
+   all shares  ATR stop, hold  cost 20bp  TRAIN   303 trades avg   -3.9bp t=-0.38 | TEST   275 trades avg  -15.7bp t=-2.07
+   all shares  ATR stop, hold  cost 30bp  TRAIN   303 trades avg  -13.9bp t=-1.34 | TEST   275 trades avg  -25.7bp t=-3.39
+   all shares  ATR stop, hold  cost 50bp  TRAIN   303 trades avg  -33.9bp t=-3.27 | TEST   275 trades avg  -45.7bp t=-6.02
+
+UK shares with usable data: 33
+UK SHARES  (33 shares with data, 734 days)
+   rel volume  bar stop, hold  cost  5bp  TRAIN  1535 trades avg   -5.6bp t=-1.53 | TEST  1649 trades avg  -10.1bp t=-2.69
+   rel volume  bar stop, hold  cost 10bp  TRAIN  1535 trades avg  -10.6bp t=-2.89 | TEST  1649 trades avg  -15.1bp t=-4.02
+   rel volume  bar stop, hold  cost 20bp  TRAIN  1535 trades avg  -20.6bp t=-5.61 | TEST  1649 trades avg  -25.1bp t=-6.70
+   rel volume  bar stop, 10R   cost  5bp  TRAIN  1535 trades avg   -5.7bp t=-1.57 | TEST  1649 trades avg   -9.6bp t=-2.60
+   rel volume  bar stop, 10R   cost 10bp  TRAIN  1535 trades avg  -10.7bp t=-2.94 | TEST  1649 trades avg  -14.6bp t=-3.96
+   rel volume  bar stop, 10R   cost 20bp  TRAIN  1535 trades avg  -20.7bp t=-5.69 | TEST  1649 trades avg  -24.6bp t=-6.66
+   rel volume  ATR stop, hold  cost  5bp  TRAIN  1544 trades avg   -2.5bp t=-1.20 | TEST  1653 trades avg   -4.7bp t=-2.48
+   rel volume  ATR stop, hold  cost 10bp  TRAIN  1544 trades avg   -7.5bp t=-3.61 | TEST  1653 trades avg   -9.7bp t=-5.12
+   rel volume  ATR stop, hold  cost 20bp  TRAIN  1544 trades avg  -17.5bp t=-8.43 | TEST  1653 trades avg  -19.7bp t=-10.40
+
+   gap         bar stop, hold  cost  5bp  TRAIN  1804 trades avg   -3.3bp t=-1.12 | TEST  1842 trades avg   -5.9bp t=-2.40
+   gap         bar stop, hold  cost 10bp  TRAIN  1804 trades avg   -8.3bp t=-2.82 | TEST  1842 trades avg  -10.9bp t=-4.42
+   gap         bar stop, hold  cost 20bp  TRAIN  1804 trades avg  -18.3bp t=-6.24 | TEST  1842 trades avg  -20.9bp t=-8.46
+   gap         bar stop, 10R   cost  5bp  TRAIN  1804 trades avg   -2.8bp t=-0.95 | TEST  1842 trades avg   -5.3bp t=-2.15
+   gap         bar stop, 10R   cost 10bp  TRAIN  1804 trades avg   -7.8bp t=-2.66 | TEST  1842 trades avg  -10.3bp t=-4.19
+   gap         bar stop, 10R   cost 20bp  TRAIN  1804 trades avg  -17.8bp t=-6.07 | TEST  1842 trades avg  -20.3bp t=-8.27
+   gap         ATR stop, hold  cost  5bp  TRAIN  1820 trades avg   -0.3bp t=-0.16 | TEST  1850 trades avg   -3.3bp t=-1.66
+   gap         ATR stop, hold  cost 10bp  TRAIN  1820 trades avg   -5.3bp t=-2.50 | TEST  1850 trades avg   -8.3bp t=-4.18
+   gap         ATR stop, hold  cost 20bp  TRAIN  1820 trades avg  -15.3bp t=-7.17 | TEST  1850 trades avg  -18.3bp t=-9.23
+
+   ATR%        bar stop, hold  cost  5bp  TRAIN  1813 trades avg   -6.2bp t=-1.68 | TEST  1848 trades avg  -10.8bp t=-2.62
+   ATR%        bar stop, hold  cost 10bp  TRAIN  1813 trades avg  -11.2bp t=-3.05 | TEST  1848 trades avg  -15.8bp t=-3.82
+   ATR%        bar stop, hold  cost 20bp  TRAIN  1813 trades avg  -21.2bp t=-5.78 | TEST  1848 trades avg  -25.8bp t=-6.24
+   ATR%        bar stop, 10R   cost  5bp  TRAIN  1813 trades avg   -6.1bp t=-1.70 | TEST  1848 trades avg  -10.3bp t=-2.52
+   ATR%        bar stop, 10R   cost 10bp  TRAIN  1813 trades avg  -11.1bp t=-3.09 | TEST  1848 trades avg  -15.3bp t=-3.75
+   ATR%        bar stop, 10R   cost 20bp  TRAIN  1813 trades avg  -21.1bp t=-5.87 | TEST  1848 trades avg  -25.3bp t=-6.20
+   ATR%        ATR stop, hold  cost  5bp  TRAIN  1820 trades avg   -5.1bp t=-2.45 | TEST  1850 trades avg   -8.1bp t=-3.26
+   ATR%        ATR stop, hold  cost 10bp  TRAIN  1820 trades avg  -10.1bp t=-4.83 | TEST  1850 trades avg  -13.1bp t=-5.26
+   ATR%        ATR stop, hold  cost 20bp  TRAIN  1820 trades avg  -20.1bp t=-9.60 | TEST  1850 trades avg  -23.1bp t=-9.26
+
+   bar range   bar stop, hold  cost  5bp  TRAIN  1819 trades avg   -9.6bp t=-2.04 | TEST  1850 trades avg   -8.7bp t=-1.76
+   bar range   bar stop, hold  cost 10bp  TRAIN  1819 trades avg  -14.6bp t=-3.10 | TEST  1850 trades avg  -13.7bp t=-2.77
+   bar range   bar stop, hold  cost 20bp  TRAIN  1819 trades avg  -24.6bp t=-5.22 | TEST  1850 trades avg  -23.7bp t=-4.80
+   bar range   bar stop, 10R   cost  5bp  TRAIN  1819 trades avg   -9.8bp t=-2.09 | TEST  1850 trades avg   -8.7bp t=-1.75
+   bar range   bar stop, 10R   cost 10bp  TRAIN  1819 trades avg  -14.8bp t=-3.15 | TEST  1850 trades avg  -13.7bp t=-2.75
+   bar range   bar stop, 10R   cost 20bp  TRAIN  1819 trades avg  -24.8bp t=-5.28 | TEST  1850 trades avg  -23.7bp t=-4.77
+   bar range   ATR stop, hold  cost  5bp  TRAIN  1820 trades avg   -3.2bp t=-1.54 | TEST  1850 trades avg   -4.6bp t=-1.94
+   bar range   ATR stop, hold  cost 10bp  TRAIN  1820 trades avg   -8.2bp t=-3.98 | TEST  1850 trades avg   -9.6bp t=-4.07
+   bar range   ATR stop, hold  cost 20bp  TRAIN  1820 trades avg  -18.2bp t=-8.86 | TEST  1850 trades avg  -19.6bp t=-8.32
+
+   random 5    bar stop, hold  cost  5bp  TRAIN  1807 trades avg   -7.1bp t=-2.50 | TEST  1838 trades avg   -7.4bp t=-2.71
+   random 5    bar stop, hold  cost 10bp  TRAIN  1807 trades avg  -12.1bp t=-4.27 | TEST  1838 trades avg  -12.4bp t=-4.53
+   random 5    bar stop, hold  cost 20bp  TRAIN  1807 trades avg  -22.1bp t=-7.82 | TEST  1838 trades avg  -22.4bp t=-8.17
+   random 5    bar stop, 10R   cost  5bp  TRAIN  1807 trades avg   -6.9bp t=-2.44 | TEST  1838 trades avg   -8.1bp t=-3.03
+   random 5    bar stop, 10R   cost 10bp  TRAIN  1807 trades avg  -11.9bp t=-4.21 | TEST  1838 trades avg  -13.1bp t=-4.91
+   random 5    bar stop, 10R   cost 20bp  TRAIN  1807 trades avg  -21.9bp t=-7.76 | TEST  1838 trades avg  -23.1bp t=-8.66
+   random 5    ATR stop, hold  cost  5bp  TRAIN  1820 trades avg   -1.6bp t=-0.86 | TEST  1850 trades avg   -4.6bp t=-2.41
+   random 5    ATR stop, hold  cost 10bp  TRAIN  1820 trades avg   -6.6bp t=-3.56 | TEST  1850 trades avg   -9.6bp t=-5.04
+   random 5    ATR stop, hold  cost 20bp  TRAIN  1820 trades avg  -16.6bp t=-8.96 | TEST  1850 trades avg  -19.6bp t=-10.29
+
+   all shares  bar stop, hold  cost  5bp  TRAIN 11142 trades avg   -7.6bp t=-4.64 | TEST 11633 trades avg   -7.6bp t=-5.16
+   all shares  bar stop, hold  cost 10bp  TRAIN 11142 trades avg  -12.6bp t=-7.70 | TEST 11633 trades avg  -12.6bp t=-8.53
+   all shares  bar stop, hold  cost 20bp  TRAIN 11142 trades avg  -22.6bp t=-13.80 | TEST 11633 trades avg  -22.6bp t=-15.29
+   all shares  bar stop, 10R   cost  5bp  TRAIN 11142 trades avg   -7.5bp t=-4.59 | TEST 11633 trades avg   -7.5bp t=-5.15
+   all shares  bar stop, 10R   cost 10bp  TRAIN 11142 trades avg  -12.5bp t=-7.66 | TEST 11633 trades avg  -12.5bp t=-8.59
+   all shares  bar stop, 10R   cost 20bp  TRAIN 11142 trades avg  -22.5bp t=-13.81 | TEST 11633 trades avg  -22.5bp t=-15.47
+   all shares  ATR stop, hold  cost  5bp  TRAIN 11222 trades avg   -5.4bp t=-6.88 | TEST 11708 trades avg   -5.4bp t=-6.54
+   all shares  ATR stop, hold  cost 10bp  TRAIN 11222 trades avg  -10.4bp t=-13.24 | TEST 11708 trades avg  -10.4bp t=-12.56
+   all shares  ATR stop, hold  cost 20bp  TRAIN 11222 trades avg  -20.4bp t=-25.98 | TEST 11708 trades avg  -20.4bp t=-24.60
+
+UK CHEAP shares (price up to 275.0): 9 shares
+UK CHEAP SHARES (smallest IG bet fits the £100 pot)  (9 shares with data, 734 days)
+   rel volume  bar stop, hold  cost 20bp  TRAIN   960 trades avg  -24.7bp t=-5.21 | TEST   611 trades avg  -31.9bp t=-6.86
+   rel volume  bar stop, hold  cost 30bp  TRAIN   960 trades avg  -34.7bp t=-7.32 | TEST   611 trades avg  -41.9bp t=-9.00
+   rel volume  bar stop, hold  cost 50bp  TRAIN   960 trades avg  -54.7bp t=-11.55 | TEST   611 trades avg  -61.9bp t=-13.30
+   rel volume  bar stop, 10R   cost 20bp  TRAIN   960 trades avg  -23.9bp t=-4.94 | TEST   611 trades avg  -31.6bp t=-6.76
+   rel volume  bar stop, 10R   cost 30bp  TRAIN   960 trades avg  -33.9bp t=-7.00 | TEST   611 trades avg  -41.6bp t=-8.90
+   rel volume  bar stop, 10R   cost 50bp  TRAIN   960 trades avg  -53.9bp t=-11.14 | TEST   611 trades avg  -61.6bp t=-13.18
+   rel volume  ATR stop, hold  cost 20bp  TRAIN   960 trades avg  -23.2bp t=-10.03 | TEST   611 trades avg  -23.0bp t=-9.25
+   rel volume  ATR stop, hold  cost 30bp  TRAIN   960 trades avg  -33.2bp t=-14.36 | TEST   611 trades avg  -33.0bp t=-13.28
+   rel volume  ATR stop, hold  cost 50bp  TRAIN   960 trades avg  -53.2bp t=-23.01 | TEST   611 trades avg  -53.0bp t=-21.33
+
+   gap         bar stop, hold  cost 20bp  TRAIN  1800 trades avg  -22.2bp t=-9.07 | TEST  1378 trades avg  -24.8bp t=-9.39
+   gap         bar stop, hold  cost 30bp  TRAIN  1800 trades avg  -32.2bp t=-13.15 | TEST  1378 trades avg  -34.8bp t=-13.17
+   gap         bar stop, hold  cost 50bp  TRAIN  1800 trades avg  -52.2bp t=-21.30 | TEST  1378 trades avg  -54.8bp t=-20.74
+   gap         bar stop, 10R   cost 20bp  TRAIN  1800 trades avg  -21.9bp t=-8.94 | TEST  1378 trades avg  -24.5bp t=-9.29
+   gap         bar stop, 10R   cost 30bp  TRAIN  1800 trades avg  -31.9bp t=-13.03 | TEST  1378 trades avg  -34.5bp t=-13.08
+   gap         bar stop, 10R   cost 50bp  TRAIN  1800 trades avg  -51.9bp t=-21.19 | TEST  1378 trades avg  -54.5bp t=-20.65
+   gap         ATR stop, hold  cost 20bp  TRAIN  1805 trades avg  -21.3bp t=-13.16 | TEST  1382 trades avg  -21.1bp t=-12.65
+   gap         ATR stop, hold  cost 30bp  TRAIN  1805 trades avg  -31.3bp t=-19.35 | TEST  1382 trades avg  -31.1bp t=-18.65
+   gap         ATR stop, hold  cost 50bp  TRAIN  1805 trades avg  -51.3bp t=-31.73 | TEST  1382 trades avg  -51.1bp t=-30.65
+
+   ATR%        bar stop, hold  cost 20bp  TRAIN  1804 trades avg  -21.7bp t=-7.69 | TEST  1378 trades avg  -24.8bp t=-9.38
+   ATR%        bar stop, hold  cost 30bp  TRAIN  1804 trades avg  -31.7bp t=-11.23 | TEST  1378 trades avg  -34.8bp t=-13.16
+   ATR%        bar stop, hold  cost 50bp  TRAIN  1804 trades avg  -51.7bp t=-18.30 | TEST  1378 trades avg  -54.8bp t=-20.71
+   ATR%        bar stop, 10R   cost 20bp  TRAIN  1804 trades avg  -21.4bp t=-7.53 | TEST  1378 trades avg  -24.6bp t=-9.28
+   ATR%        bar stop, 10R   cost 30bp  TRAIN  1804 trades avg  -31.4bp t=-11.05 | TEST  1378 trades avg  -34.6bp t=-13.07
+   ATR%        bar stop, 10R   cost 50bp  TRAIN  1804 trades avg  -51.4bp t=-18.08 | TEST  1378 trades avg  -54.6bp t=-20.63
+   ATR%        ATR stop, hold  cost 20bp  TRAIN  1805 trades avg  -22.6bp t=-13.59 | TEST  1382 trades avg  -21.1bp t=-12.65
+   ATR%        ATR stop, hold  cost 30bp  TRAIN  1805 trades avg  -32.6bp t=-19.61 | TEST  1382 trades avg  -31.1bp t=-18.65
+   ATR%        ATR stop, hold  cost 50bp  TRAIN  1805 trades avg  -52.6bp t=-31.65 | TEST  1382 trades avg  -51.1bp t=-30.65
+
+   bar range   bar stop, hold  cost 20bp  TRAIN  1803 trades avg  -23.3bp t=-7.15 | TEST  1378 trades avg  -24.8bp t=-9.39
+   bar range   bar stop, hold  cost 30bp  TRAIN  1803 trades avg  -33.3bp t=-10.22 | TEST  1378 trades avg  -34.8bp t=-13.17
+   bar range   bar stop, hold  cost 50bp  TRAIN  1803 trades avg  -53.3bp t=-16.36 | TEST  1378 trades avg  -54.8bp t=-20.72
+   bar range   bar stop, 10R   cost 20bp  TRAIN  1803 trades avg  -23.2bp t=-7.15 | TEST  1378 trades avg  -24.6bp t=-9.29
+   bar range   bar stop, 10R   cost 30bp  TRAIN  1803 trades avg  -33.2bp t=-10.23 | TEST  1378 trades avg  -34.6bp t=-13.07
+   bar range   bar stop, 10R   cost 50bp  TRAIN  1803 trades avg  -53.2bp t=-16.39 | TEST  1378 trades avg  -54.6bp t=-20.64
+   bar range   ATR stop, hold  cost 20bp  TRAIN  1805 trades avg  -22.0bp t=-13.46 | TEST  1382 trades avg  -21.1bp t=-12.65
+   bar range   ATR stop, hold  cost 30bp  TRAIN  1805 trades avg  -32.0bp t=-19.56 | TEST  1382 trades avg  -31.1bp t=-18.65
+   bar range   ATR stop, hold  cost 50bp  TRAIN  1805 trades avg  -52.0bp t=-31.77 | TEST  1382 trades avg  -51.1bp t=-30.65
+
+   random 5    bar stop, hold  cost 20bp  TRAIN  1801 trades avg  -23.0bp t=-8.38 | TEST  1379 trades avg  -25.0bp t=-9.44
+   random 5    bar stop, hold  cost 30bp  TRAIN  1801 trades avg  -33.0bp t=-12.04 | TEST  1379 trades avg  -35.0bp t=-13.22
+   random 5    bar stop, hold  cost 50bp  TRAIN  1801 trades avg  -53.0bp t=-19.34 | TEST  1379 trades avg  -55.0bp t=-20.77
+   random 5    bar stop, 10R   cost 20bp  TRAIN  1801 trades avg  -22.9bp t=-8.47 | TEST  1379 trades avg  -24.7bp t=-9.34
+   random 5    bar stop, 10R   cost 30bp  TRAIN  1801 trades avg  -32.9bp t=-12.16 | TEST  1379 trades avg  -34.7bp t=-13.12
+   random 5    bar stop, 10R   cost 50bp  TRAIN  1801 trades avg  -52.9bp t=-19.55 | TEST  1379 trades avg  -54.7bp t=-20.69
+   random 5    ATR stop, hold  cost 20bp  TRAIN  1805 trades avg  -21.3bp t=-13.27 | TEST  1382 trades avg  -21.2bp t=-12.73
+   random 5    ATR stop, hold  cost 30bp  TRAIN  1805 trades avg  -31.3bp t=-19.49 | TEST  1382 trades avg  -31.2bp t=-18.73
+   random 5    ATR stop, hold  cost 50bp  TRAIN  1805 trades avg  -51.3bp t=-31.93 | TEST  1382 trades avg  -51.2bp t=-30.74
+
+   all shares  bar stop, hold  cost 20bp  TRAIN  2485 trades avg  -22.6bp t=-8.99 | TEST  1382 trades avg  -24.9bp t=-9.41
+   all shares  bar stop, hold  cost 30bp  TRAIN  2485 trades avg  -32.6bp t=-12.98 | TEST  1382 trades avg  -34.9bp t=-13.19
+   all shares  bar stop, hold  cost 50bp  TRAIN  2485 trades avg  -52.6bp t=-20.95 | TEST  1382 trades avg  -54.9bp t=-20.75
+   all shares  bar stop, 10R   cost 20bp  TRAIN  2485 trades avg  -22.3bp t=-8.89 | TEST  1382 trades avg  -24.6bp t=-9.31
+   all shares  bar stop, 10R   cost 30bp  TRAIN  2485 trades avg  -32.3bp t=-12.88 | TEST  1382 trades avg  -34.6bp t=-13.10
+   all shares  bar stop, 10R   cost 50bp  TRAIN  2485 trades avg  -52.3bp t=-20.85 | TEST  1382 trades avg  -54.6bp t=-20.67
+   all shares  ATR stop, hold  cost 20bp  TRAIN  2490 trades avg  -22.2bp t=-16.01 | TEST  1386 trades avg  -21.1bp t=-12.68
+   all shares  ATR stop, hold  cost 30bp  TRAIN  2490 trades avg  -32.2bp t=-23.22 | TEST  1386 trades avg  -31.1bp t=-18.69
+   all shares  ATR stop, hold  cost 50bp  TRAIN  2490 trades avg  -52.2bp t=-37.63 | TEST  1386 trades avg  -51.1bp t=-30.71
+
+VERDICT - won on TRAIN and again on the unseen TEST period (t over 2), after the spread:
+   none
