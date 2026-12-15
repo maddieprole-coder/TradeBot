@@ -26,19 +26,6 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EUR/USD|Fade the spike": {
-   "dir": "SELL",
-   "entry": 10734.7,
-   "hold_s": 180,
-   "market": "EUR/USD",
-   "size": 0.04,
-   "spread": 0.8999999999996362,
-   "stop": 10736.5,
-   "strategy": "Fade the spike",
-   "target": 10732.9,
-   "time": "09:24:05",
-   "ts": 1797326645.5442686
-  },
   "FTSE 100|Quick RSI 40/60": {
    "dir": "BUY",
    "entry": 10743.8,
@@ -52,19 +39,6 @@
    "time": "09:25:04",
    "ts": 1797326704.7761683
   },
-  "France 40|Fast momentum": {
-   "dir": "BUY",
-   "entry": 8192.0,
-   "hold_s": 120,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.199999999999818,
-   "stop": 8189.49,
-   "strategy": "Fast momentum",
-   "target": 8194.51,
-   "time": "09:26:05",
-   "ts": 1797326765.0466604
-  },
   "France 40|Quick RSI 40/60": {
    "dir": "BUY",
    "entry": 8189.6,
@@ -77,19 +51,6 @@
    "target": 8194.48,
    "time": "09:25:04",
    "ts": 1797326704.7760415
-  },
-  "GBP/USD|Fade the spike": {
-   "dir": "SELL",
-   "entry": 12827.7,
-   "hold_s": 180,
-   "market": "GBP/USD",
-   "size": 0.03,
-   "spread": 1.5,
-   "stop": 12830.7,
-   "strategy": "Fade the spike",
-   "target": 12824.7,
-   "time": "09:24:05",
-   "ts": 1797326645.5442803
   }
  }
 }
