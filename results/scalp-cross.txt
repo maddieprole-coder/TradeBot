@@ -1,0 +1,127 @@
+CROSS-MARKET / VWAP SNAP / QUIET SESSION - 3 years of 1-minute prices, AFTER IG's spread. Made 2026-12-15 10:10 UTC
+TRAIN before 2025-07-01, TEST after (unseen). A winner must be positive on TRAIN and positive with t over 2 on TEST.
+
+FAKE RANDOM PRICES (no pattern; cost 1bp - must show about -1)
+   night fade, out after 15m                TRAIN  6134 trades avg  -0.98bp t=-17.64 | TEST   609 trades avg  -0.78bp t=-4.64
+   night fade, out after 5m                 TRAIN  6134 trades avg  -0.99bp t=-30.64 | TEST   609 trades avg  -0.96bp t=-9.32
+
+data Australia 200    861175 bars, volume yes
+data Germany 40       992730 bars, volume yes
+data EUR/USD         1097656 bars, volume yes
+data France 40        626112 bars, volume yes
+data GBP/USD         1096155 bars, volume yes
+data FTSE 100         994584 bars, volume yes
+data Japan 225        991652 bars, volume yes
+data US 500           999065 bars, volume yes
+data US Tech 100     1008102 bars, volume yes
+data USD/JPY         1097933 bars, volume yes
+
+--- LEAD-LAG: the lead market jumps, the follow market has not yet; trade the follow market
+US Tech 100 leads -> trade US 500 (spread 0.71bp)
+   hold 5m                                  TRAIN   120 trades avg  +0.42bp t=+0.22 | TEST    97 trades avg  +0.29bp t=+0.38
+   hold 3m                                  TRAIN   120 trades avg  +0.03bp t=+0.03 | TEST    97 trades avg  -0.19bp t=-0.30
+   hold 1m                                  TRAIN   120 trades avg  -0.32bp t=-0.72 | TEST    97 trades avg  -0.52bp t=-1.62
+
+US 500 leads -> trade US Tech 100 (spread 0.46bp)
+   hold 1m                                  TRAIN    68 trades avg  +1.03bp t=+0.67 | TEST    86 trades avg  +0.46bp t=+0.70
+   hold 5m                                  TRAIN    68 trades avg  +2.28bp t=+0.59 | TEST    86 trades avg  +0.17bp t=+0.13
+   hold 3m                                  TRAIN    68 trades avg  +1.15bp t=+0.39 | TEST    86 trades avg  +0.78bp t=+0.74
+
+US 500 leads -> trade Germany 40 (spread 0.59bp)
+   hold 5m                                  TRAIN   480 trades avg  -0.26bp t=-0.66 | TEST   574 trades avg  -1.00bp t=-2.72
+   hold 3m                                  TRAIN   480 trades avg  -0.55bp t=-1.98 | TEST   574 trades avg  -1.10bp t=-3.58
+   hold 1m                                  TRAIN   480 trades avg  -1.07bp t=-4.07 | TEST   574 trades avg  -0.85bp t=-5.65
+
+US Tech 100 leads -> trade Germany 40 (spread 0.59bp)
+   hold 5m                                  TRAIN   695 trades avg  -0.84bp t=-2.62 | TEST   728 trades avg  -1.21bp t=-3.95
+   hold 3m                                  TRAIN   695 trades avg  -0.93bp t=-3.96 | TEST   728 trades avg  -1.04bp t=-4.30
+   hold 1m                                  TRAIN   695 trades avg  -1.03bp t=-5.29 | TEST   728 trades avg  -0.72bp t=-5.11
+
+US 500 leads -> trade France 40 (spread 1.46bp)
+   hold 5m                                  TRAIN   587 trades avg  -0.97bp t=-2.94 | TEST   762 trades avg  -1.88bp t=-7.36
+   hold 3m                                  TRAIN   587 trades avg  -1.46bp t=-5.73 | TEST   762 trades avg  -1.81bp t=-8.89
+   hold 1m                                  TRAIN   587 trades avg  -1.48bp t=-9.97 | TEST   762 trades avg  -1.73bp t=-14.07
+
+US 500 leads -> trade FTSE 100 (spread 0.93bp)
+   hold 5m                                  TRAIN   721 trades avg  -0.62bp t=-2.50 | TEST   844 trades avg  -1.36bp t=-5.36
+   hold 3m                                  TRAIN   721 trades avg  -0.79bp t=-4.38 | TEST   844 trades avg  -1.23bp t=-6.12
+   hold 1m                                  TRAIN   721 trades avg  -1.07bp t=-8.71 | TEST   844 trades avg  -1.08bp t=-8.76
+
+Germany 40 leads -> trade France 40 (spread 1.46bp)
+   hold 5m                                  TRAIN   369 trades avg  -1.61bp t=-2.80 | TEST   566 trades avg  -1.67bp t=-3.56
+   hold 3m                                  TRAIN   369 trades avg  -1.55bp t=-3.32 | TEST   566 trades avg  -1.58bp t=-4.42
+   hold 1m                                  TRAIN   369 trades avg  -1.78bp t=-6.79 | TEST   566 trades avg  -1.54bp t=-7.45
+
+Germany 40 leads -> trade FTSE 100 (spread 0.93bp)
+   hold 5m                                  TRAIN  1176 trades avg  -0.69bp t=-3.67 | TEST  1095 trades avg  -0.84bp t=-3.98
+   hold 3m                                  TRAIN  1176 trades avg  -0.73bp t=-4.68 | TEST  1095 trades avg  -0.84bp t=-5.09
+   hold 1m                                  TRAIN  1176 trades avg  -0.84bp t=-8.32 | TEST  1095 trades avg  -1.04bp t=-10.04
+
+France 40 leads -> trade Germany 40 (spread 0.59bp)
+   hold 3m                                  TRAIN   373 trades avg  -0.25bp t=-0.62 | TEST   515 trades avg  -0.72bp t=-1.89
+   hold 5m                                  TRAIN   373 trades avg  -0.97bp t=-1.89 | TEST   515 trades avg  -1.16bp t=-2.59
+   hold 1m                                  TRAIN   373 trades avg  -0.66bp t=-2.62 | TEST   515 trades avg  -0.82bp t=-3.52
+
+EUR/USD leads -> trade GBP/USD (spread 0.90bp)
+   hold 5m                                  TRAIN   492 trades avg  -1.12bp t=-4.32 | TEST   380 trades avg  -1.05bp t=-5.37
+   hold 3m                                  TRAIN   492 trades avg  -0.99bp t=-5.07 | TEST   380 trades avg  -1.07bp t=-7.83
+   hold 1m                                  TRAIN   492 trades avg  -0.88bp t=-9.59 | TEST   380 trades avg  -1.07bp t=-12.04
+
+GBP/USD leads -> trade EUR/USD (spread 0.65bp)
+   hold 5m                                  TRAIN   704 trades avg  -0.46bp t=-2.90 | TEST   614 trades avg  -0.99bp t=-4.33
+   hold 3m                                  TRAIN   704 trades avg  -0.51bp t=-4.52 | TEST   614 trades avg  -1.05bp t=-5.31
+   hold 1m                                  TRAIN   704 trades avg  -0.64bp t=-8.76 | TEST   614 trades avg  -0.86bp t=-7.15
+
+US 500 leads -> trade USD/JPY (spread 0.70bp)
+   hold 5m                                  TRAIN  2604 trades avg  -0.71bp t=-6.97 | TEST  2713 trades avg  -0.64bp t=-9.06
+   hold 3m                                  TRAIN  2604 trades avg  -0.66bp t=-8.12 | TEST  2713 trades avg  -0.70bp t=-12.59
+   hold 1m                                  TRAIN  2604 trades avg  -0.73bp t=-15.75 | TEST  2713 trades avg  -0.69bp t=-20.27
+
+Japan 225 leads -> trade USD/JPY (spread 0.70bp)
+   hold 5m                                  TRAIN  2029 trades avg  -0.58bp t=-6.32 | TEST  2443 trades avg  -0.63bp t=-11.43
+   hold 3m                                  TRAIN  2029 trades avg  -0.59bp t=-8.15 | TEST  2443 trades avg  -0.67bp t=-15.32
+   hold 1m                                  TRAIN  2029 trades avg  -0.59bp t=-14.15 | TEST  2443 trades avg  -0.63bp t=-22.44
+
+USD/JPY leads -> trade Japan 225 (spread 1.80bp)
+   hold 5m                                  TRAIN  1599 trades avg  -1.51bp t=-5.21 | TEST  1610 trades avg  -1.93bp t=-5.29
+   hold 3m                                  TRAIN  1599 trades avg  -1.65bp t=-7.75 | TEST  1610 trades avg  -1.88bp t=-6.75
+   hold 1m                                  TRAIN  1599 trades avg  -1.61bp t=-14.24 | TEST  1610 trades avg  -1.90bp t=-11.52
+
+--- VWAP SNAP: trend day, pullback to VWAP, volume spike back in the trend
+US 500 (spread 0.71bp)
+   vwap snap, target 2R                     TRAIN    29 trades avg  -0.67bp t=-0.18 | TEST    35 trades avg  +6.17bp t=+2.44
+   vwap snap, hold to close                 TRAIN    29 trades avg  -0.73bp t=-0.19 | TEST    35 trades avg  +4.42bp t=+1.49
+
+US Tech 100 (spread 0.46bp)
+   (too few trades)
+
+Germany 40 (spread 0.59bp)
+   vwap snap, target 2R                     TRAIN    27 trades avg  +1.99bp t=+1.00 | TEST    35 trades avg  -2.86bp t=-1.18
+   vwap snap, hold to close                 TRAIN    27 trades avg  -1.02bp t=-0.32 | TEST    35 trades avg  -3.08bp t=-1.01
+
+France 40 (spread 1.46bp)
+   (too few trades)
+
+FTSE 100 (spread 0.93bp)
+   vwap snap, target 2R                     TRAIN    68 trades avg  -0.46bp t=-0.35 | TEST    46 trades avg  +1.16bp t=+0.67
+   vwap snap, hold to close                 TRAIN    68 trades avg  -1.82bp t=-1.12 | TEST    46 trades avg  +0.32bp t=+0.12
+
+--- QUIET SESSION: Asian night 00:00-06:00 UK, fade a break of the last 30 minutes
+USD/JPY (night spread 1.00bp)
+   night fade, out after 15m                TRAIN  4717 trades avg  -1.03bp t=-9.74 | TEST  4546 trades avg  -1.02bp t=-14.31
+   night fade, out after 5m                 TRAIN  4717 trades avg  -1.01bp t=-16.06 | TEST  4546 trades avg  -1.03bp t=-24.55
+
+Australia 200 (night spread 1.20bp)
+   night fade, out after 15m                TRAIN  2711 trades avg  -1.20bp t=-6.78 | TEST  2927 trades avg  -1.45bp t=-7.81
+   night fade, out after 5m                 TRAIN  2711 trades avg  -1.18bp t=-11.38 | TEST  2927 trades avg  -1.39bp t=-12.82
+
+Japan 225 (night spread 1.80bp)
+   night fade, out after 15m                TRAIN  4409 trades avg  -2.04bp t=-7.20 | TEST  4356 trades avg  -1.91bp t=-5.74
+   night fade, out after 5m                 TRAIN  4409 trades avg  -2.15bp t=-12.99 | TEST  4356 trades avg  -1.64bp t=-8.37
+
+EUR/USD (night spread 1.20bp)
+   night fade, out after 15m                TRAIN  4741 trades avg  -1.18bp t=-23.28 | TEST  4595 trades avg  -1.17bp t=-28.57
+   night fade, out after 5m                 TRAIN  4741 trades avg  -1.19bp t=-40.56 | TEST  4595 trades avg  -1.21bp t=-48.42
+
+VERDICT - won on TRAIN and again on the unseen TEST period (t over 2, 20+ test trades), after IG's spread:
+   none
