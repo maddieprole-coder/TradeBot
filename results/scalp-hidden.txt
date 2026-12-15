@@ -1,0 +1,104 @@
+HIDDEN SCALPS - less-known short-term effects, 3 years of 1-minute prices, AFTER IG's spread. Made 2026-12-15 09:59 UTC
+TRAIN before 2025-07-01, TEST after (unseen). A winner must be positive on TRAIN and positive with t over 2 on TEST.
+
+FAKE RANDOM PRICES (no pattern exists; cost 1bp)
+   london breakout follow, stop other side, target 1x range TRAIN   253 trades avg  +0.22bp t=+0.11 | TEST   149 trades avg  -0.45bp t=-0.14
+   london breakout follow, stop other side, target 2x range TRAIN   253 trades avg  -0.16bp t=-0.08 | TEST   149 trades avg  -0.83bp t=-0.26
+   gap fill, gap over 0.6%, first hour                  TRAIN   136 trades avg  -0.34bp t=-0.24 | TEST   106 trades avg  -1.25bp t=-0.62
+   london breakout follow, stop mid, target 1x range    TRAIN   253 trades avg  -0.47bp t=-0.25 | TEST   149 trades avg  -0.51bp t=-0.17
+   london breakout follow, stop mid, target 2x range    TRAIN   253 trades avg  -0.84bp t=-0.45 | TEST   149 trades avg  -0.90bp t=-0.30
+   gap fill, gap over 0.3%, first hour                  TRAIN   261 trades avg  -0.84bp t=-0.83 | TEST   174 trades avg  +0.62bp t=+0.42
+   london breakout fade, stop mid, target 1x range      TRAIN   253 trades avg  -2.52bp t=-1.40 | TEST   149 trades avg  -1.82bp t=-0.63
+   london breakout fade, stop other side, target 1x range TRAIN   253 trades avg  -2.52bp t=-1.40 | TEST   149 trades avg  -1.82bp t=-0.63
+   EU last 30: day's direction 16:00-16:30              TRAIN   391 trades avg  -0.83bp t=-1.42 | TEST   253 trades avg  -0.49bp t=-0.58
+   london breakout fade, stop mid, target 2x range      TRAIN   253 trades avg  -2.81bp t=-1.56 | TEST   149 trades avg  -2.82bp t=-1.01
+   london breakout fade, stop other side, target 2x range TRAIN   253 trades avg  -2.81bp t=-1.56 | TEST   149 trades avg  -2.82bp t=-1.01
+   round number magnet (within 2% of a step)            TRAIN   963 trades avg  -1.07bp t=-18.31 | TEST   694 trades avg  -1.25bp t=-14.76
+   round number magnet (within 1% of a step)            TRAIN   823 trades avg  -1.16bp t=-36.97 | TEST   596 trades avg  -1.20bp t=-26.72
+
+US 500 (spread 0.71bp)
+   10am continue: follow it, 10:00-10:30                TRAIN   385 trades avg  -0.28bp t=-0.22 | TEST   376 trades avg  -2.08bp t=-1.65
+   gap fill, gap over 0.3%, first hour                  TRAIN   175 trades avg  -2.25bp t=-0.79 | TEST   179 trades avg  +0.57bp t=+0.21
+   10am reversal: fade 9:30-10:00 move, 10:00-10:30     TRAIN   385 trades avg  -1.14bp t=-0.88 | TEST   376 trades avg  +0.66bp t=+0.53
+   gap fill, gap over 0.6%, first hour                  TRAIN    86 trades avg  -6.34bp t=-1.29 | TEST    71 trades avg  +0.10bp t=+0.02
+   round number magnet (within 2% of a step)            TRAIN   616 trades avg  -1.46bp t=-10.71 | TEST   710 trades avg  -1.09bp t=-11.03
+   round number magnet (within 1% of a step)            TRAIN   504 trades avg  -1.26bp t=-16.99 | TEST   588 trades avg  -1.11bp t=-21.38
+
+US Tech 100 (spread 0.46bp)
+   10am continue: follow it, 10:00-10:30                TRAIN   385 trades avg  +0.08bp t=+0.04 | TEST   376 trades avg  -2.77bp t=-1.46
+   10am reversal: fade 9:30-10:00 move, 10:00-10:30     TRAIN   385 trades avg  -1.00bp t=-0.56 | TEST   376 trades avg  +1.85bp t=+0.98
+   gap fill, gap over 0.3%, first hour                  TRAIN   224 trades avg  -2.03bp t=-0.60 | TEST   238 trades avg  +2.13bp t=+0.61
+   gap fill, gap over 0.6%, first hour                  TRAIN   129 trades avg  -3.21bp t=-0.61 | TEST   148 trades avg  +4.83bp t=+0.95
+   round number magnet (within 2% of a step)            TRAIN   637 trades avg  -0.76bp t=-3.94 | TEST   782 trades avg  -1.15bp t=-9.16
+   round number magnet (within 1% of a step)            TRAIN   527 trades avg  -1.10bp t=-10.94 | TEST   631 trades avg  -1.14bp t=-17.25
+
+Germany 40 (spread 0.59bp)
+   gap fill, gap over 0.6%, first hour                  TRAIN    76 trades avg  +4.36bp t=+0.71 | TEST    80 trades avg  -6.13bp t=-1.38
+   US first 5-min bar -> trade it here, hold 60m        TRAIN   384 trades avg  +0.48bp t=+0.28 | TEST   376 trades avg  -2.67bp t=-1.92
+   US first 5-min bar -> trade it here, hold 30m        TRAIN   384 trades avg  -0.02bp t=-0.02 | TEST   376 trades avg  -2.35bp t=-2.23
+   gap fill, gap over 0.3%, first hour                  TRAIN   181 trades avg  -0.19bp t=-0.06 | TEST   180 trades avg  -1.70bp t=-0.69
+   US first 5-min bar -> trade it here, hold 15m        TRAIN   384 trades avg  -0.16bp t=-0.19 | TEST   376 trades avg  -1.52bp t=-1.86
+   EU last 30: day's direction 16:00-16:30              TRAIN   385 trades avg  -0.23bp t=-0.27 | TEST   376 trades avg  -0.80bp t=-0.94
+   round number magnet (within 2% of a step)            TRAIN   715 trades avg  -0.72bp t=-4.04 | TEST   724 trades avg  -0.69bp t=-5.11
+   round number magnet (within 1% of a step)            TRAIN   576 trades avg  -0.91bp t=-9.55 | TEST   609 trades avg  -0.97bp t=-13.06
+
+France 40 (spread 1.46bp)
+   gap fill, gap over 0.6%, first hour                  TRAIN    86 trades avg +10.67bp t=+1.92 | TEST    73 trades avg  -1.88bp t=-0.43
+   gap fill, gap over 0.3%, first hour                  TRAIN   204 trades avg  +4.36bp t=+1.51 | TEST   187 trades avg  -4.88bp t=-2.11
+   EU last 30: day's direction 16:00-16:30              TRAIN   379 trades avg  -0.57bp t=-0.64 | TEST   371 trades avg  -2.21bp t=-2.59
+   US first 5-min bar -> trade it here, hold 60m        TRAIN   377 trades avg  -1.41bp t=-0.89 | TEST   371 trades avg  -2.18bp t=-1.70
+   US first 5-min bar -> trade it here, hold 30m        TRAIN   377 trades avg  -1.44bp t=-1.22 | TEST   371 trades avg  -2.32bp t=-2.49
+   US first 5-min bar -> trade it here, hold 15m        TRAIN   377 trades avg  -1.63bp t=-2.00 | TEST   371 trades avg  -2.10bp t=-3.01
+   round number magnet (within 2% of a step)            TRAIN  1026 trades avg  -1.95bp t=-24.19 | TEST  1023 trades avg  -1.86bp t=-26.41
+   round number magnet (within 1% of a step)            TRAIN   869 trades avg  -1.93bp t=-36.04 | TEST   861 trades avg  -1.89bp t=-48.29
+
+FTSE 100 (spread 0.93bp)
+   gap fill, gap over 0.6%, first hour                  TRAIN    47 trades avg  +0.30bp t=+0.06 | TEST    39 trades avg  -8.82bp t=-1.50
+   gap fill, gap over 0.3%, first hour                  TRAIN   153 trades avg  +0.11bp t=+0.05 | TEST   129 trades avg  -4.89bp t=-1.89
+   US first 5-min bar -> trade it here, hold 15m        TRAIN   384 trades avg  -0.57bp t=-0.87 | TEST   375 trades avg  -2.19bp t=-3.10
+   US first 5-min bar -> trade it here, hold 60m        TRAIN   384 trades avg  -1.19bp t=-0.97 | TEST   375 trades avg  -2.85bp t=-2.39
+   US first 5-min bar -> trade it here, hold 30m        TRAIN   384 trades avg  -1.13bp t=-1.19 | TEST   375 trades avg  -2.54bp t=-2.81
+   EU last 30: day's direction 16:00-16:30              TRAIN   385 trades avg  -1.27bp t=-1.61 | TEST   375 trades avg  -1.64bp t=-2.29
+   round number magnet (within 2% of a step)            TRAIN   805 trades avg  -1.34bp t=-16.82 | TEST  1041 trades avg  -1.21bp t=-22.03
+   round number magnet (within 1% of a step)            TRAIN   670 trades avg  -1.31bp t=-31.19 | TEST   875 trades avg  -1.29bp t=-43.21
+
+EUR/USD (spread 0.65bp)
+   month-end 4pm fix (USD vs stock month)               TRAIN    17 trades avg  +4.04bp t=+1.23 | TEST    18 trades avg  +3.46bp t=+1.18
+   london breakout fade, stop mid, target 2x range      TRAIN   353 trades avg  +0.56bp t=+0.69 | TEST   314 trades avg  +0.30bp t=+0.39
+   london breakout fade, stop other side, target 2x range TRAIN   353 trades avg  +0.56bp t=+0.69 | TEST   314 trades avg  +0.30bp t=+0.39
+   london breakout fade, stop mid, target 1x range      TRAIN   353 trades avg  +0.41bp t=+0.54 | TEST   314 trades avg  -0.18bp t=-0.27
+   london breakout fade, stop other side, target 1x range TRAIN   353 trades avg  +0.41bp t=+0.54 | TEST   314 trades avg  -0.18bp t=-0.27
+   london breakout follow, stop mid, target 2x range    TRAIN   353 trades avg  -0.68bp t=-0.76 | TEST   314 trades avg  -0.58bp t=-0.76
+   london breakout follow, stop mid, target 1x range    TRAIN   353 trades avg  -0.81bp t=-1.01 | TEST   314 trades avg  -0.39bp t=-0.57
+   london breakout follow, stop other side, target 2x range TRAIN   353 trades avg  -1.24bp t=-1.24 | TEST   314 trades avg  -1.37bp t=-1.53
+   london breakout follow, stop other side, target 1x range TRAIN   353 trades avg  -1.26bp t=-1.38 | TEST   314 trades avg  -1.13bp t=-1.36
+   round number magnet (within 2% of a step)            TRAIN   791 trades avg  -0.82bp t=-12.86 | TEST   697 trades avg  -0.79bp t=-12.17
+   round number magnet (within 1% of a step)            TRAIN   656 trades avg  -0.84bp t=-24.26 | TEST   567 trades avg  -0.92bp t=-26.58
+
+GBP/USD (spread 0.90bp)
+   month-end 4pm fix (USD vs stock month)               TRAIN    17 trades avg  +3.15bp t=+0.95 | TEST    18 trades avg  +6.02bp t=+1.32
+   london breakout follow, stop other side, target 2x range TRAIN   356 trades avg  -0.08bp t=-0.08 | TEST   345 trades avg  -1.40bp t=-1.61
+   london breakout follow, stop other side, target 1x range TRAIN   356 trades avg  -0.09bp t=-0.10 | TEST   345 trades avg  -1.12bp t=-1.34
+   london breakout follow, stop mid, target 1x range    TRAIN   356 trades avg  -0.23bp t=-0.28 | TEST   345 trades avg  -1.10bp t=-1.55
+   london breakout follow, stop mid, target 2x range    TRAIN   356 trades avg  -0.30bp t=-0.35 | TEST   345 trades avg  -1.30bp t=-1.74
+   london breakout fade, stop mid, target 2x range      TRAIN   356 trades avg  -1.42bp t=-1.85 | TEST   345 trades avg  -0.11bp t=-0.14
+   london breakout fade, stop other side, target 2x range TRAIN   356 trades avg  -1.42bp t=-1.85 | TEST   345 trades avg  -0.11bp t=-0.14
+   london breakout fade, stop mid, target 1x range      TRAIN   356 trades avg  -1.51bp t=-2.15 | TEST   345 trades avg  -0.26bp t=-0.37
+   london breakout fade, stop other side, target 1x range TRAIN   356 trades avg  -1.51bp t=-2.15 | TEST   345 trades avg  -0.26bp t=-0.37
+   round number magnet (within 2% of a step)            TRAIN   834 trades avg  -1.05bp t=-20.51 | TEST   772 trades avg  -1.11bp t=-21.32
+   round number magnet (within 1% of a step)            TRAIN   692 trades avg  -1.08bp t=-38.15 | TEST   637 trades avg  -1.14bp t=-40.46
+
+USD/JPY (spread 0.70bp)
+   gotobi: sell after the fix 9:55-11:00 Tokyo          TRAIN    86 trades avg  +4.09bp t=+3.16 | TEST    80 trades avg  +2.44bp t=+2.20  <- HELD UP
+   NOT gotobi (control): buy 9:00-9:55 Tokyo            TRAIN   305 trades avg  -0.58bp t=-0.64 | TEST   299 trades avg  -0.48bp t=-0.68
+   gotobi: buy 9:00 Tokyo, sell at the 9:55 fix         TRAIN    86 trades avg  -1.20bp t=-0.72 | TEST    80 trades avg  -1.51bp t=-1.26
+   month-end 4pm fix (USD vs stock month)               TRAIN    17 trades avg  -9.45bp t=-2.37 | TEST    18 trades avg  +3.90bp t=+1.83
+   round number magnet (within 2% of a step)            TRAIN  1853 trades avg  -0.96bp t=-34.30 | TEST  1448 trades avg  -0.88bp t=-27.85
+   round number magnet (within 1% of a step)            TRAIN  1505 trades avg  -1.00bp t=-59.24 | TEST  1181 trades avg  -0.91bp t=-47.66
+
+Australia 200 (spread 1.20bp)
+   round number magnet (within 2% of a step)            TRAIN   490 trades avg  -1.62bp t=-15.26 | TEST   582 trades avg  -1.40bp t=-15.86
+   round number magnet (within 1% of a step)            TRAIN   407 trades avg  -1.61bp t=-26.03 | TEST   493 trades avg  -1.49bp t=-27.62
+
+VERDICT - won on TRAIN and again on the unseen TEST period (t over 2, 20+ test trades), after IG's spread:
+   USD/JPY (spread 0.70bp) gotobi: sell after the fix 9:55-11:00 Tokyo          TEST    80 trades avg  +2.44bp t=+2.20
