@@ -1,0 +1,25 @@
+CALENDAR FLOWS - 3 years, AFTER IG's spread and overnight funding. Made 2026-12-15 14:11 UTC
+TRAIN before 2025-07-01, TEST after (unseen). Few trades = treat with care (FOMC: 8 a year, turn of month: 12 a year).
+
+FAKE RANDOM PRICES (no pattern; must be about -cost)
+   intraday momentum: first half hour -> last half hour TRAIN   390 trades avg  -1.16bp t=-1.90 | TEST   181 trades avg  -0.12bp t=-0.11
+   intraday momentum, first move over 0.5%              TRAIN   177 trades avg  -0.44bp t=-0.46 | TEST    89 trades avg  +2.04bp t=+1.37
+   turn of month: 2nd-last close -> 3rd day close       TRAIN    18 trades avg -12.86bp t=-0.29 | TEST     8 trades avg -117.22bp t=-2.02
+
+US 500 (spread 0.71bp)
+   turn of month: 2nd-last close -> 3rd day close       TRAIN    18 trades avg -18.42bp t=-0.47 | TEST    17 trades avg +61.97bp t=+1.65
+   pre-FOMC: 14:00 day before -> 14:00                  TRAIN    12 trades avg +22.14bp t=+1.04 | TEST    12 trades avg -13.47bp t=-1.49
+   pre-FOMC: 9:30 -> 14:00 same day                     TRAIN    12 trades avg  +1.61bp t=+0.27 | TEST    12 trades avg  -8.17bp t=-1.62
+   intraday momentum: first half hour -> last half hour TRAIN   384 trades avg  -1.07bp t=-0.82 | TEST   366 trades avg  -1.34bp t=-1.50
+   intraday momentum, first move over 0.5%              TRAIN   128 trades avg  -5.16bp t=-1.98 | TEST   114 trades avg  -3.87bp t=-2.39
+
+US Tech 100 (spread 0.46bp)
+   turn of month: 2nd-last close -> 3rd day close       TRAIN    18 trades avg  +6.60bp t=+0.13 | TEST    17 trades avg +73.34bp t=+1.14
+   pre-FOMC: 14:00 day before -> 14:00                  TRAIN    12 trades avg +32.20bp t=+1.00 | TEST    12 trades avg  +2.47bp t=+0.18
+   pre-FOMC: 9:30 -> 14:00 same day                     TRAIN    12 trades avg  +3.82bp t=+0.34 | TEST    12 trades avg  -4.96bp t=-0.47
+   intraday momentum: first half hour -> last half hour TRAIN   384 trades avg  -1.66bp t=-1.06 | TEST   366 trades avg  +0.36bp t=+0.30
+   intraday momentum, first move over 0.5%              TRAIN   174 trades avg  -3.52bp t=-1.37 | TEST   197 trades avg  +0.41bp t=+0.21
+
+Germany 40 (spread 0.59bp)
+   turn of month: 2nd-last close -> 3rd day close       TRAIN    18 trades avg -25.97bp t=-0.47 | TEST    17 trades avg +36.33bp t=+0.68
+
