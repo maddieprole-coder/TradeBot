@@ -46,6 +46,34 @@ def rolling(b, cost, h0, h1, W, k, Rm):
     return out
 
 
+def day_bias(b, cost, inst, W, Rm, need_side):
+    """Opening-bar direction = the bias for the WHOLE session. Every W minutes after the first bar, take a trade that
+    way: stop at the last 5 minutes' low (high), target R x the risk, out at the end of the block.
+    need_side: only when price is still beyond the opening bar's high (low) - the day is still going our way."""
+    import scalp_articles as A
+    out = []
+    for s in A.sessions(b, inst):
+        if len(s) < W + 10:
+            continue
+        o, c = s[0]["o"], s[4]["c"]
+        if c == o:
+            continue
+        side = 1 if c > o else -1
+        hi, lo = max(x["h"] for x in s[:5]), min(x["l"] for x in s[:5])
+        for st in range(5, len(s) - W, W):
+            e = s[st]["o"]
+            if need_side and not ((e > hi) if side > 0 else (e < lo)):
+                continue
+            w = s[st - 5:st]
+            stop = min(x["l"] for x in w) if side > 0 else max(x["h"] for x in w)
+            risk = (e - stop) * side
+            if risk <= e * cost / 1e4:
+                continue
+            r = R.exit_path(s, st, side, stop, e + side * Rm * risk, st + W - 1)
+            out.append((s[st]["t"], r - cost))
+    return out
+
+
 def main():
     lines, picks = [], []
     p = lines.append
@@ -61,6 +89,15 @@ def main():
             p("%s: no data\n" % name)
             continue
         rows = []
+        if inst in ("usa500idxusd", "usatechidxusd", "deuidxeur", "fraidxeur", "gbridxgbp", "eurusd", "gbpusd", "ausidxaud", None):
+            for W in (20, 30):
+                for Rm in (2, 5):
+                    for need in (False, True):
+                        res = day_bias(b, sp, inst, W, Rm, need)
+                        tr = [r for t, r in res if t < SPLIT]
+                        te = [r for t, r in res if t >= SPLIT]
+                        if len(tr) > 30 and len(te) > 30:
+                            rows.append(("DAY BIAS every %dm, target %dR%s" % (W, Rm, ", still beyond bar" if need else ""), tr, te))
         for W, k, Rm in settings:
             res = rolling(b, sp, h0, h1, W, k, Rm)
             tr = [r for t, r in res if t < SPLIT]
@@ -70,7 +107,7 @@ def main():
         del b
         rows.sort(key=lambda r: -L.tstat(r[1]))
         p(name)
-        for k_, tr, te in rows[:6]:
+        for k_, tr, te in rows[:8]:
             ok = stats.mean(tr) > 0 and stats.mean(te) > 0 and L.tstat(te) >= 2
             p("   %-38s TRAIN %s | TEST %s%s" % (k_, R.fmt(tr), R.fmt(te), "  <- HELD UP" if ok else ""))
             if ok and inst:
