@@ -26,32 +26,6 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Fast momentum": {
-   "dir": "BUY",
-   "entry": 6018.93,
-   "hold_s": 120,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 6015.93,
-   "strategy": "Fast momentum",
-   "target": 6021.93,
-   "time": "16:10:15",
-   "ts": 1797351015.6993039
-  },
-  "EU Stocks 50|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 6018.93,
-   "hold_s": 900,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 6013.46,
-   "strategy": "Quick RSI 40/60",
-   "target": 6024.4,
-   "time": "16:10:15",
-   "ts": 1797351015.6995208
-  },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 10733.5,
@@ -91,32 +65,6 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
-  "France 40|Fast momentum": {
-   "dir": "BUY",
-   "entry": 8124.6,
-   "hold_s": 120,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8121.89,
-   "strategy": "Fast momentum",
-   "target": 8127.32,
-   "time": "16:10:15",
-   "ts": 1797351015.6989086
-  },
-  "France 40|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 8124.6,
-   "hold_s": 900,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8118.4,
-   "strategy": "Quick RSI 40/60",
-   "target": 8130.8,
-   "time": "16:10:15",
-   "ts": 1797351015.6990862
-  },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 12824.8,
@@ -129,19 +77,6 @@
    "target": 12821.8,
    "time": "09:34:09",
    "ts": 1797327249.7278926
-  },
-  "Germany 40|Fade the spike": {
-   "dir": "BUY",
-   "entry": 25135.1,
-   "hold_s": 180,
-   "market": "Germany 40",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 25128.77,
-   "strategy": "Fade the spike",
-   "target": 25141.42,
-   "time": "16:09:23",
-   "ts": 1797350963.9953883
   },
   "Germany 40|Quick RSI 40/60": {
    "dir": "BUY",
@@ -157,82 +92,43 @@
    "ts": 1797351015.6988828
   },
   "Gold|Fast momentum": {
-   "dir": "SELL",
-   "entry": 3716.55,
+   "dir": "BUY",
+   "entry": 3724.4,
    "hold_s": 120,
-   "market": "Gold",
-   "size": 0.04,
-   "spread": 0.7999999999997272,
-   "stop": 3718.41,
-   "strategy": "Fast momentum",
-   "target": 3714.69,
-   "time": "16:10:15",
-   "ts": 1797351015.6991096
-  },
-  "Gold|Quick RSI 40/60": {
-   "dir": "SELL",
-   "entry": 3718.1,
-   "hold_s": 900,
    "market": "Gold",
    "size": 0.04,
    "spread": 0.8000000000001819,
-   "stop": 3723.01,
-   "strategy": "Quick RSI 40/60",
-   "target": 3713.19,
-   "time": "16:00:15",
-   "ts": 1797350415.1233225
-  },
-  "Oil - US Crude|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 7585.5,
-   "hold_s": 900,
-   "market": "Oil - US Crude",
-   "size": 0.04,
-   "spread": 6.0,
-   "stop": 7573.5,
-   "strategy": "Quick RSI 40/60",
-   "target": 7597.5,
-   "time": "16:10:15",
-   "ts": 1797351015.6997342
-  },
-  "US 500|Fast momentum": {
-   "dir": "SELL",
-   "entry": 6966.75,
-   "hold_s": 120,
-   "market": "US 500",
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 6971.45,
+   "stop": 3722.78,
    "strategy": "Fast momentum",
-   "target": 6962.05,
-   "time": "16:09:23",
-   "ts": 1797350963.9953356
+   "target": 3726.02,
+   "time": "16:19:16",
+   "ts": 1797351556.5270548
   },
-  "US 500|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 6970.26,
-   "hold_s": 900,
+  "US 500|Fade the spike": {
+   "dir": "SELL",
+   "entry": 6969.55,
+   "hold_s": 180,
    "market": "US 500",
    "size": 0.04,
    "spread": 0.5,
-   "stop": 6960.95,
-   "strategy": "Quick RSI 40/60",
-   "target": 6979.57,
-   "time": "16:10:15",
-   "ts": 1797351015.6985083
+   "stop": 6972.53,
+   "strategy": "Fade the spike",
+   "target": 6966.57,
+   "time": "16:20:16",
+   "ts": 1797351616.5247133
   },
-  "US Tech 100|Fast momentum": {
+  "US Tech 100|Fade the spike": {
    "dir": "SELL",
-   "entry": 26066.2,
-   "hold_s": 120,
+   "entry": 26081.8,
+   "hold_s": 180,
    "market": "US Tech 100",
    "size": 0.01,
    "spread": 1.2000000000007276,
-   "stop": 26089.98,
-   "strategy": "Fast momentum",
-   "target": 26042.42,
-   "time": "16:09:23",
-   "ts": 1797350963.9953647
+   "stop": 26096.55,
+   "strategy": "Fade the spike",
+   "target": 26067.05,
+   "time": "16:20:16",
+   "ts": 1797351616.5249374
   }
  }
 }
