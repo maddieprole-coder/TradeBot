@@ -1,4 +1,4 @@
-TRACKER - every strategy, real IG demo fills. Updated Tue 15 Dec 13:03 UK
+TRACKER - every strategy, real IG demo fills. Updated Tue 15 Dec 13:13 UK
 
 MAIN BANKROLL (compounds): £100.00 (started £100, +0.00 after £0.00 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
