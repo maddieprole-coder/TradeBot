@@ -34,6 +34,7 @@ NY, LDN = ZoneInfo("America/New_York"), ZoneInfo("Europe/London")
 MKT = {"US": (NY, 9 * 60 + 30, 16 * 60), "UK": (LDN, 8 * 60, 16 * 60 + 30)}
 COSTS = (5, 10, 20)  # bp per round trip. IG share spread bets: roughly 0.1% (10bp) on big UK and US shares
 TOP = 5
+CHEAP = {"UK": 275.0, "US": 11.5}  # pence / dollars. IG spreads on these were 25-110bp on 15 Dec 2026
 VARIANTS = ("bar stop, hold", "bar stop, 10R", "ATR stop, hold")
 
 
@@ -77,7 +78,7 @@ def stock_days(days):
                 res["bar stop, hold"] = run_path(bars, 5, side, stop_bar, None)
                 res["bar stop, 10R"] = run_path(bars, 5, side, stop_bar, e + side * 10 * risk)
             res["ATR stop, hold"] = run_path(bars, 5, side, e - side * 0.1 * atr, None)
-            rec = {"d": d, "side": side, "rvol": v5 / avgv5, "gap": abs(o / prev_close - 1), "atrp": atr / o, "barp": (h - l) / o,
+            rec = {"d": d, "px": o, "side": side, "rvol": v5 / avgv5, "gap": abs(o / prev_close - 1), "atrp": atr / o, "barp": (h - l) / o,
                    "res": res}
         out.append(rec) if rec else None
         v5hist.append(v5)
@@ -225,6 +226,12 @@ def main():
         p("%s shares with usable data: %d" % (mkt, len({r["sym"] for r in recs})))
         if recs:
             report(mkt + " SHARES", recs, p, picks)
+            # CHEAP shares only: IG's smallest bet (UK £1/pt, US £0.24/pt per cent) at 20% margin fits under £55
+            cap = CHEAP[mkt]
+            cheap = [r for r in recs if r["px"] <= cap]
+            p("%s CHEAP shares (price up to %s): %d shares" % (mkt, cap, len({r["sym"] for r in cheap})))
+            if cheap:
+                report(mkt + " CHEAP SHARES (smallest IG bet fits the £100 pot)", cheap, p, picks, (20, 30, 50))
     p("VERDICT - won on TRAIN and again on the unseen TEST period (t over 2), after the spread:")
     for w in picks:
         p("   " + w)
