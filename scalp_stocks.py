@@ -94,6 +94,8 @@ def load_stock(args):
     try:
         with open(path) as fh:
             head = fh.readline().strip().split(",")
+            if not all(k in head for k in ("timestamp", "open", "high", "low", "close")):
+                return os.path.basename(path).split(".")[0], []  # empty or failed download
             ix = [head.index(k) for k in ("timestamp", "open", "high", "low", "close")]
             iv = head.index("volume") if "volume" in head else None
             for line in fh:
