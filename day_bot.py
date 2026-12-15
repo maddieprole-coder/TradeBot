@@ -173,7 +173,7 @@ def check(ig, st, dry):
             continue
         mid = (sn["bid"] + sn["offer"]) / 2
         stop_d = round(abs(mid - (m["dn"] if side == "BUY" else m["up"])), 1)
-        stake = bb.size_for(sn, mid)
+        stake = bb.size_for(sn, mid, "main|" + name)
         if stake is None or bb.paused() or not bb.room_for(ig, stake * mid * 0.05):
             why = "paused (bankroll too low)" if bb.paused() else "IG's smallest bet is too big for the bankroll" if stake is None else "total margin cap reached"
             print("%s %s broke, but skipped: %s" % (dt.datetime.now(LDN).strftime("%H:%M"), name, why))
@@ -194,6 +194,7 @@ def check(ig, st, dry):
         if res.get("dealStatus") != "ACCEPTED":
             print("  IG rejected it: %s" % res.get("reason", res))
             continue
+        bb.carry_commit("main|" + name, sn["min"] * bb.scale(), sn["min"], stake)
         m.update({"dealId": res["dealId"], "dir": side, "size": stake, "entry": res.get("level") or mid,
                   "stopLevel": res.get("stopLevel"), "spread": sn["offer"] - sn["bid"],
                   "entry_time": dt.datetime.now(LDN).strftime("%H:%M")})

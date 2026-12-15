@@ -119,9 +119,14 @@ def start_pot(asia=False):
     return pot(asia, dt.datetime.now(LDN).strftime("%Y-%m-%d"))
 
 
-def stake_for(sn, asia=False):
-    """Compounding: IG's smallest bet x (start-of-day pot / £100), rounded down to the penny, never below the minimum."""
-    return max(sn["min"], int(sn["min"] * start_pot(asia) / POT_GBP * 100 + 1e-9) / 100)
+def exact_stake(sn, asia=False):
+    """Compounding: IG's smallest bet x (start-of-day pot / £100)."""
+    return sn["min"] * start_pot(asia) / POT_GBP
+
+
+def stake_for(sn, asia=False, name=""):
+    """The exact stake in IG's 1p steps, with the penny carry (see basket_bot.carry_peek)."""
+    return bb.carry_peek(("asia|" if asia else "scalp|") + name, exact_stake(sn, asia), sn["min"])
 
 
 # ---------------------------------------------------------------- indicators
@@ -385,7 +390,7 @@ def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):
         strat += " (Asia)"  # its own rows in the tracker and its own calendar
     d = round(max(a, (sn["offer"] - sn["bid"]) * 3, sn.get("min_stop", 0)), 1)
     asia = name in ASIA
-    size = stake_for(sn, asia)
+    size = stake_for(sn, asia, name)
     used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values())
     if used + size * mid * sn["margin"] > pot(asia) * 0.9:
         print("  scalp: %s signal skipped - not enough free money in the scalp pot" % name)
@@ -398,6 +403,7 @@ def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):
     if res.get("dealStatus") != "ACCEPTED":
         print("  IG rejected it: %s" % res.get("reason", res))
         return
+    bb.carry_commit(("asia|" if asia else "scalp|") + name, exact_stake(sn, asia), sn["min"], size)
     sp = sn["offer"] - sn["bid"]
     bot.notify("%s %s (scalp: %s)" % (side, name, strat),
                bb.money_msg(size, res.get("level"), res.get("stopLevel"), size * mid * sn["margin"], size * d,

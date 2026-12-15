@@ -192,14 +192,45 @@ def paused():
     return bankroll() < c["START_BANKROLL_GBP"] * c["PAUSE_BELOW_PCT"] / 100
 
 
-def size_for(sn, mid):
-    """IG's minimum bet x the compounding scale, kept within the per-trade margin cap. None if even the minimum is too big."""
+CARRY = os.path.join(bot.HERE, "compound_carry.json")
+
+
+def _carry():
+    try:
+        with open(CARRY) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def carry_peek(key, exact, minimum):
+    """Exact compounding with IG's 1p steps: each market keeps a running tab of the fraction of a penny it
+    was owed; when the tab reaches 1p, that bet is 1p bigger. On average the bet is exactly min x pot/£100."""
+    base = max(minimum, int(exact * 100 + 1e-9) / 100)
+    if exact <= minimum or not key:
+        return round(base, 2)
+    return round(base + 0.01, 2) if _carry().get(key, 0) + exact - base >= 0.01 - 1e-9 else round(base, 2)
+
+
+def carry_commit(key, exact, minimum, stake):
+    """Call once the bet is really placed."""
+    if not key:
+        return
+    d = _carry()
+    d[key] = 0.0 if exact <= minimum else round(min(0.01, max(-0.01, d.get(key, 0) + exact - stake)), 6)
+    with open(CARRY, "w") as f:
+        json.dump(d, f, indent=1, sort_keys=True)
+
+
+def size_for(sn, mid, carry_key=None):
+    """IG's minimum bet x the compounding scale (with the penny carry), kept within the per-trade margin cap.
+    None if even the minimum is too big."""
     c, b = cfg(), bankroll()
     cap = b * c["MAX_MARGIN_PCT_PER_TRADE"] / 100
     per_pt_margin = mid * sn["margin"]
     if sn["min"] * per_pt_margin > cap:
         return None
-    stake = max(sn["min"], int(sn["min"] * scale() * 100) / 100)
+    stake = carry_peek(carry_key, sn["min"] * scale(), sn["min"])
     stake = min(stake, max(sn["min"], int(cap / per_pt_margin * 100) / 100))
     return stake
 
@@ -270,7 +301,8 @@ def open_trade(ig, st, strategy, name, epic, side, stop_pct, dry):
         return
     mid = (sn["bid"] + sn["offer"]) / 2
     spread = sn["offer"] - sn["bid"]
-    stake = size_for(sn, mid)
+    ckey = "main|" + name
+    stake = size_for(sn, mid, ckey)
     if stake is None:
         print("  %-13s skipped: IG's smallest bet needs £%.0f margin, too much for a £%.0f bankroll" % (name, sn["min"] * mid * sn["margin"], bankroll()))
         return
@@ -292,6 +324,7 @@ def open_trade(ig, st, strategy, name, epic, side, stop_pct, dry):
     if res.get("dealStatus") != "ACCEPTED":
         print("    IG rejected it: %s" % res.get("reason", res))
         return
+    carry_commit(ckey, sn["min"] * scale(), sn["min"], stake)
     st["open"].append({"strategy": strategy, "market": name, "epic": epic, "dealId": res["dealId"], "direction": side,
                        "size": stake, "level": res.get("level") or mid, "spread": spread, "stopLevel": res.get("stopLevel"),
                        "guaranteed": bool(res.get("guaranteed")),
@@ -595,7 +628,7 @@ def git_save(msg, files=None):
     if not os.environ.get("GITHUB_ACTIONS"):
         return
     files = [f for f in (files or ("strategy_state.json", "strategy_trades.csv", "results/scan.txt", "results/tracker.txt", "scalp_state.json", "scalp_trades.csv",
-                                     "pretend_state.json", "pretend_trades.csv")) if os.path.exists(os.path.join(bot.HERE, f))]
+                                     "pretend_state.json", "pretend_trades.csv", "compound_carry.json")) if os.path.exists(os.path.join(bot.HERE, f))]
     sh = lambda *a: subprocess.run(a, cwd=bot.HERE, capture_output=True, text=True)  # noqa: E731
     sh("git", "add", *files)
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:
