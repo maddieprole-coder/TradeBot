@@ -1,0 +1,133 @@
+MORE SCALPS AT THE US OPEN - 3 years of 1-minute prices, AFTER IG's spread. Made 2026-12-15 13:27 UTC
+TRAIN before 2025-07-01, TEST after (unseen). Held up = positive on TRAIN (t 1.5+) and positive with t 2+ on TEST.
+
+US Tech 100 (spread 0.46bp) - top 6 of 23: 23 ideas/settings
+   15-min ORB, hold                                     TRAIN   383 trades avg  +8.89bp t=+2.02 | TEST   370 trades avg  -1.75bp t=-0.57
+   30-min ORB, hold                                     TRAIN   383 trades avg  +7.69bp t=+1.84 | TEST   370 trades avg  -1.78bp t=-0.56
+   30-min ORB, target 5R                                TRAIN   383 trades avg  +6.35bp t=+1.79 | TEST   370 trades avg  -1.23bp t=-0.38
+   30-min ORB, target 2R                                TRAIN   383 trades avg  +4.65bp t=+1.60 | TEST   370 trades avg  +0.28bp t=+0.09
+    3-min ORB, target 5R                                TRAIN   383 trades avg  +4.03bp t=+1.59 | TEST   370 trades avg  +2.04bp t=+0.84
+    3-min ORB, hold                                     TRAIN   383 trades avg  +6.17bp t=+1.57 | TEST   370 trades avg  +2.36bp t=+0.86
+
+       1-min ORB, hold                               TRAIN   383 trades avg  +4.37bp t=+1.20 | TEST   368 trades avg  +1.90bp t=+0.77
+       1-min ORB, target 2R                          TRAIN   383 trades avg  -0.52bp t=-0.58 | TEST   368 trades avg  +0.52bp t=+0.41
+       1-min ORB, target 5R                          TRAIN   383 trades avg  +0.32bp t=+0.23 | TEST   368 trades avg  +0.92bp t=+0.48
+       3-min ORB, hold                               TRAIN   383 trades avg  +6.17bp t=+1.57 | TEST   370 trades avg  +2.36bp t=+0.86
+       3-min ORB, target 2R                          TRAIN   383 trades avg  +1.57bp t=+1.00 | TEST   370 trades avg  +1.50bp t=+0.84
+       3-min ORB, target 5R                          TRAIN   383 trades avg  +4.03bp t=+1.59 | TEST   370 trades avg  +2.04bp t=+0.84
+       5-min ORB, hold                               TRAIN   383 trades avg  +4.31bp t=+1.07 | TEST   370 trades avg  +0.71bp t=+0.25
+       5-min ORB, target 2R                          TRAIN   383 trades avg  +0.92bp t=+0.49 | TEST   370 trades avg  -0.32bp t=-0.15
+       5-min ORB, target 5R                          TRAIN   383 trades avg  +1.80bp t=+0.72 | TEST   370 trades avg  +2.69bp t=+0.91
+       5-min range breakout, stop mid, hold          TRAIN   383 trades avg  -1.52bp t=-0.67 | TEST   370 trades avg  +2.51bp t=+0.87
+       5-min range breakout, stop mid, target 2R     TRAIN   383 trades avg  +0.20bp t=+0.13 | TEST   370 trades avg  +2.13bp t=+1.22
+      15-min ORB, hold                               TRAIN   383 trades avg  +8.89bp t=+2.02 | TEST   370 trades avg  -1.75bp t=-0.57
+      15-min ORB, target 2R                          TRAIN   383 trades avg  +3.60bp t=+1.37 | TEST   370 trades avg  -0.32bp t=-0.11
+      15-min ORB, target 5R                          TRAIN   383 trades avg  +5.13bp t=+1.50 | TEST   370 trades avg  -1.53bp t=-0.50
+      15-min range breakout, stop mid, hold          TRAIN   383 trades avg  +1.94bp t=+0.68 | TEST   369 trades avg  -2.63bp t=-0.94
+      15-min range breakout, stop mid, target 2R     TRAIN   383 trades avg  +3.23bp t=+1.51 | TEST   369 trades avg  -1.02bp t=-0.44
+      30-min ORB, hold                               TRAIN   383 trades avg  +7.69bp t=+1.84 | TEST   370 trades avg  -1.78bp t=-0.56
+      30-min ORB, target 2R                          TRAIN   383 trades avg  +4.65bp t=+1.60 | TEST   370 trades avg  +0.28bp t=+0.09
+      30-min ORB, target 5R                          TRAIN   383 trades avg  +6.35bp t=+1.79 | TEST   370 trades avg  -1.23bp t=-0.38
+      30-min range breakout, stop mid, hold          TRAIN   382 trades avg  +0.35bp t=+0.12 | TEST   364 trades avg  -2.50bp t=-0.82
+      30-min range breakout, stop mid, target 2R     TRAIN   382 trades avg  +2.82bp t=+1.08 | TEST   364 trades avg  -2.45bp t=-0.92
+      stop & reverse (per day, up to 4 trades)       TRAIN   383 trades avg  +5.88bp t=+1.04 | TEST   370 trades avg  -0.63bp t=-0.14
+      stop & reverse (per trade)                     TRAIN   906 trades avg  +2.49bp t=+1.03 | TEST   822 trades avg  -0.28bp t=-0.13
+
+US 500 (spread 0.71bp) - top 6 of 23: 23 ideas/settings
+   30-min ORB, target 2R                                TRAIN   383 trades avg  +2.82bp t=+1.26 | TEST   370 trades avg  -2.04bp t=-0.97
+   15-min range breakout, stop mid, target 2R           TRAIN   383 trades avg  +1.47bp t=+0.98 | TEST   369 trades avg  +0.39bp t=+0.27
+   15-min range breakout, stop mid, hold                TRAIN   383 trades avg  +1.84bp t=+0.88 | TEST   369 trades avg  +0.36bp t=+0.18
+   30-min ORB, hold                                     TRAIN   383 trades avg  +1.60bp t=+0.65 | TEST   370 trades avg  -1.29bp t=-0.55
+   30-min ORB, target 5R                                TRAIN   383 trades avg  +1.24bp t=+0.53 | TEST   370 trades avg  -1.55bp t=-0.67
+    5-min ORB, target 2R                                TRAIN   382 trades avg  +0.46bp t=+0.39 | TEST   370 trades avg  -0.29bp t=-0.23
+
+       1-min ORB, hold                               TRAIN   380 trades avg  -2.05bp t=-1.63 | TEST   370 trades avg  +0.35bp t=+0.21
+       1-min ORB, target 2R                          TRAIN   380 trades avg  -0.65bp t=-0.96 | TEST   370 trades avg  -0.37bp t=-0.51
+       1-min ORB, target 5R                          TRAIN   380 trades avg  -0.46bp t=-0.44 | TEST   370 trades avg  -0.03bp t=-0.03
+       3-min ORB, hold                               TRAIN   380 trades avg  -1.90bp t=-1.21 | TEST   370 trades avg  +1.24bp t=+0.66
+       3-min ORB, target 2R                          TRAIN   380 trades avg  -0.21bp t=-0.20 | TEST   370 trades avg  +0.55bp t=+0.52
+       3-min ORB, target 5R                          TRAIN   380 trades avg  -0.66bp t=-0.49 | TEST   370 trades avg  +0.91bp t=+0.61
+       5-min ORB, hold                               TRAIN   382 trades avg  -1.76bp t=-1.04 | TEST   370 trades avg  +0.55bp t=+0.29
+       5-min ORB, target 2R                          TRAIN   382 trades avg  +0.46bp t=+0.39 | TEST   370 trades avg  -0.29bp t=-0.23
+       5-min ORB, target 5R                          TRAIN   382 trades avg  -1.31bp t=-0.84 | TEST   370 trades avg  +0.88bp t=+0.50
+       5-min range breakout, stop mid, hold          TRAIN   383 trades avg  -0.76bp t=-0.48 | TEST   370 trades avg  +0.54bp t=+0.29
+       5-min range breakout, stop mid, target 2R     TRAIN   383 trades avg  -0.49bp t=-0.52 | TEST   370 trades avg  -0.26bp t=-0.26
+      15-min ORB, hold                               TRAIN   383 trades avg  -1.14bp t=-0.52 | TEST   370 trades avg  -0.53bp t=-0.26
+      15-min ORB, target 2R                          TRAIN   383 trades avg  -1.58bp t=-0.90 | TEST   370 trades avg  -0.87bp t=-0.50
+      15-min ORB, target 5R                          TRAIN   383 trades avg  -1.11bp t=-0.50 | TEST   370 trades avg  -0.35bp t=-0.17
+      15-min range breakout, stop mid, hold          TRAIN   383 trades avg  +1.84bp t=+0.88 | TEST   369 trades avg  +0.36bp t=+0.18
+      15-min range breakout, stop mid, target 2R     TRAIN   383 trades avg  +1.47bp t=+0.98 | TEST   369 trades avg  +0.39bp t=+0.27
+      30-min ORB, hold                               TRAIN   383 trades avg  +1.60bp t=+0.65 | TEST   370 trades avg  -1.29bp t=-0.55
+      30-min ORB, target 2R                          TRAIN   383 trades avg  +2.82bp t=+1.26 | TEST   370 trades avg  -2.04bp t=-0.97
+      30-min ORB, target 5R                          TRAIN   383 trades avg  +1.24bp t=+0.53 | TEST   370 trades avg  -1.55bp t=-0.67
+      30-min range breakout, stop mid, hold          TRAIN   382 trades avg  +0.01bp t=+0.00 | TEST   366 trades avg  +1.35bp t=+0.62
+      30-min range breakout, stop mid, target 2R     TRAIN   382 trades avg  +0.41bp t=+0.22 | TEST   366 trades avg  +0.33bp t=+0.19
+      stop & reverse (per day, up to 4 trades)       TRAIN   382 trades avg  +1.31bp t=+0.34 | TEST   370 trades avg  -0.62bp t=-0.18
+      stop & reverse (per trade)                     TRAIN   969 trades avg  +0.52bp t=+0.31 | TEST   895 trades avg  -0.26bp t=-0.18
+
+Wall Street (spread 0.55bp) - top 6 of 23: 23 ideas/settings
+   30-min range breakout, stop mid, target 2R           TRAIN   376 trades avg  +0.60bp t=+0.33 | TEST   361 trades avg  -0.43bp t=-0.23
+    5-min ORB, target 2R                                TRAIN   383 trades avg  +0.42bp t=+0.27 | TEST   370 trades avg  -0.96bp t=-0.62
+   stop & reverse (per day, up to 4 trades)             TRAIN   383 trades avg  +0.25bp t=+0.06 | TEST   370 trades avg  +1.70bp t=+0.52
+   stop & reverse (per trade)                           TRAIN   844 trades avg  +0.11bp t=+0.06 | TEST   763 trades avg  +0.83bp t=+0.51
+    1-min ORB, hold                                     TRAIN   381 trades avg  +0.02bp t=+0.01 | TEST   368 trades avg  +0.48bp t=+0.25
+   15-min ORB, target 5R                                TRAIN   383 trades avg  -0.26bp t=-0.10 | TEST   370 trades avg  -1.09bp t=-0.48
+
+       1-min ORB, hold                               TRAIN   381 trades avg  +0.02bp t=+0.01 | TEST   368 trades avg  +0.48bp t=+0.25
+       1-min ORB, target 2R                          TRAIN   381 trades avg  -0.50bp t=-0.56 | TEST   368 trades avg  -0.29bp t=-0.28
+       1-min ORB, target 5R                          TRAIN   381 trades avg  -1.73bp t=-1.44 | TEST   368 trades avg  +0.15bp t=+0.10
+       3-min ORB, hold                               TRAIN   383 trades avg  -0.52bp t=-0.19 | TEST   370 trades avg  +0.13bp t=+0.06
+       3-min ORB, target 2R                          TRAIN   383 trades avg  -0.74bp t=-0.54 | TEST   370 trades avg  -0.64bp t=-0.46
+       3-min ORB, target 5R                          TRAIN   383 trades avg  -1.17bp t=-0.61 | TEST   370 trades avg  -0.37bp t=-0.20
+       5-min ORB, hold                               TRAIN   383 trades avg  -0.54bp t=-0.19 | TEST   370 trades avg  -0.20bp t=-0.09
+       5-min ORB, target 2R                          TRAIN   383 trades avg  +0.42bp t=+0.27 | TEST   370 trades avg  -0.96bp t=-0.62
+       5-min ORB, target 5R                          TRAIN   383 trades avg  -1.65bp t=-0.83 | TEST   370 trades avg  -1.04bp t=-0.53
+       5-min range breakout, stop mid, hold          TRAIN   383 trades avg  -0.86bp t=-0.46 | TEST   369 trades avg  -0.53bp t=-0.25
+       5-min range breakout, stop mid, target 2R     TRAIN   383 trades avg  -1.23bp t=-0.98 | TEST   369 trades avg  -1.93bp t=-1.48
+      15-min ORB, hold                               TRAIN   383 trades avg  -1.21bp t=-0.42 | TEST   370 trades avg  -0.85bp t=-0.37
+      15-min ORB, target 2R                          TRAIN   383 trades avg  -1.40bp t=-0.72 | TEST   370 trades avg  -2.51bp t=-1.32
+      15-min ORB, target 5R                          TRAIN   383 trades avg  -0.26bp t=-0.10 | TEST   370 trades avg  -1.09bp t=-0.48
+      15-min range breakout, stop mid, hold          TRAIN   383 trades avg  -2.36bp t=-1.20 | TEST   368 trades avg  -0.12bp t=-0.06
+      15-min range breakout, stop mid, target 2R     TRAIN   383 trades avg  -0.40bp t=-0.25 | TEST   368 trades avg  -1.99bp t=-1.24
+      30-min ORB, hold                               TRAIN   382 trades avg  -1.49bp t=-0.50 | TEST   370 trades avg  +0.46bp t=+0.19
+      30-min ORB, target 2R                          TRAIN   382 trades avg  -1.11bp t=-0.45 | TEST   370 trades avg  +0.65bp t=+0.28
+      30-min ORB, target 5R                          TRAIN   382 trades avg  -1.16bp t=-0.38 | TEST   370 trades avg  +0.83bp t=+0.34
+      30-min range breakout, stop mid, hold          TRAIN   376 trades avg  -1.82bp t=-0.94 | TEST   361 trades avg  -0.22bp t=-0.10
+      30-min range breakout, stop mid, target 2R     TRAIN   376 trades avg  +0.60bp t=+0.33 | TEST   361 trades avg  -0.43bp t=-0.23
+      stop & reverse (per day, up to 4 trades)       TRAIN   383 trades avg  +0.25bp t=+0.06 | TEST   370 trades avg  +1.70bp t=+0.52
+      stop & reverse (per trade)                     TRAIN   844 trades avg  +0.11bp t=+0.06 | TEST   763 trades avg  +0.83bp t=+0.51
+
+Russell 2000 (spread 1.30bp) - top 6 of 23: 23 ideas/settings
+   15-min range breakout, stop mid, hold                TRAIN   378 trades avg  +2.11bp t=+0.60 | TEST   370 trades avg  +2.47bp t=+0.79
+   15-min range breakout, stop mid, target 2R           TRAIN   378 trades avg  +0.99bp t=+0.38 | TEST   370 trades avg  +1.90bp t=+0.79
+   30-min ORB, target 2R                                TRAIN   383 trades avg  +1.04bp t=+0.27 | TEST   370 trades avg  +2.46bp t=+0.70
+   30-min ORB, hold                                     TRAIN   383 trades avg  +1.05bp t=+0.25 | TEST   370 trades avg  +2.56bp t=+0.68
+    5-min range breakout, stop mid, target 2R           TRAIN   383 trades avg  -0.06bp t=-0.03 | TEST   370 trades avg  +1.01bp t=+0.53
+   30-min range breakout, stop mid, target 2R           TRAIN   376 trades avg  -0.30bp t=-0.10 | TEST   365 trades avg  +1.73bp t=+0.63
+
+       1-min ORB, hold                               TRAIN   383 trades avg  -2.82bp t=-1.02 | TEST   370 trades avg  -3.48bp t=-1.56
+       1-min ORB, target 2R                          TRAIN   383 trades avg  -3.95bp t=-3.05 | TEST   370 trades avg  -2.42bp t=-1.74
+       1-min ORB, target 5R                          TRAIN   383 trades avg  -2.99bp t=-1.58 | TEST   370 trades avg  -1.87bp t=-0.91
+       3-min ORB, hold                               TRAIN   382 trades avg  -3.85bp t=-1.24 | TEST   369 trades avg  +1.20bp t=+0.42
+       3-min ORB, target 2R                          TRAIN   382 trades avg  -2.47bp t=-1.13 | TEST   369 trades avg  +1.63bp t=+0.80
+       3-min ORB, target 5R                          TRAIN   382 trades avg  -2.29bp t=-0.76 | TEST   369 trades avg  +0.50bp t=+0.20
+       5-min ORB, hold                               TRAIN   383 trades avg  -5.10bp t=-1.58 | TEST   370 trades avg  -0.01bp t=-0.00
+       5-min ORB, target 2R                          TRAIN   383 trades avg  -4.31bp t=-1.74 | TEST   370 trades avg  +1.60bp t=+0.70
+       5-min ORB, target 5R                          TRAIN   383 trades avg  -5.58bp t=-1.86 | TEST   370 trades avg  -0.94bp t=-0.35
+       5-min range breakout, stop mid, hold          TRAIN   383 trades avg  -2.16bp t=-0.75 | TEST   370 trades avg  +1.57bp t=+0.52
+       5-min range breakout, stop mid, target 2R     TRAIN   383 trades avg  -0.06bp t=-0.03 | TEST   370 trades avg  +1.01bp t=+0.53
+      15-min ORB, hold                               TRAIN   383 trades avg  -7.35bp t=-2.09 | TEST   370 trades avg  +3.46bp t=+0.94
+      15-min ORB, target 2R                          TRAIN   383 trades avg  -7.38bp t=-2.47 | TEST   370 trades avg  -0.05bp t=-0.02
+      15-min ORB, target 5R                          TRAIN   383 trades avg  -8.02bp t=-2.39 | TEST   370 trades avg  +1.66bp t=+0.49
+      15-min range breakout, stop mid, hold          TRAIN   378 trades avg  +2.11bp t=+0.60 | TEST   370 trades avg  +2.47bp t=+0.79
+      15-min range breakout, stop mid, target 2R     TRAIN   378 trades avg  +0.99bp t=+0.38 | TEST   370 trades avg  +1.90bp t=+0.79
+      30-min ORB, hold                               TRAIN   383 trades avg  +1.05bp t=+0.25 | TEST   370 trades avg  +2.56bp t=+0.68
+      30-min ORB, target 2R                          TRAIN   383 trades avg  +1.04bp t=+0.27 | TEST   370 trades avg  +2.46bp t=+0.70
+      30-min ORB, target 5R                          TRAIN   383 trades avg  -1.76bp t=-0.49 | TEST   370 trades avg  +2.50bp t=+0.67
+      30-min range breakout, stop mid, hold          TRAIN   376 trades avg  -1.61bp t=-0.49 | TEST   365 trades avg  +2.09bp t=+0.66
+      30-min range breakout, stop mid, target 2R     TRAIN   376 trades avg  -0.30bp t=-0.10 | TEST   365 trades avg  +1.73bp t=+0.63
+      stop & reverse (per day, up to 4 trades)       TRAIN   383 trades avg  -6.74bp t=-1.27 | TEST   370 trades avg  +6.47bp t=+1.32
+      stop & reverse (per trade)                     TRAIN   849 trades avg  -3.04bp t=-1.23 | TEST   785 trades avg  +3.05bp t=+1.30
+
+VERDICT - held up (after IG's spread):
+   none
