@@ -27,6 +27,20 @@
    "strategy": "Stochastic 20/80",
    "time": "09:00",
    "ts": 1797325214.2868586
+  },
+  "Germany 40": {
+   "dealId": "DIAAAAY38GXZDB3",
+   "dir": "BUY",
+   "entry": 25310.8,
+   "hold_s": 1200.0,
+   "limit": 25342.1,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 25279.5,
+   "strategy": "RSI 30/70",
+   "time": "09:05",
+   "ts": 1797325515.082626
   }
  }
 }
