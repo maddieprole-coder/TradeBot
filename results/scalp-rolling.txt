@@ -1,0 +1,77 @@
+ROLLING OPENING-RANGE TEST - the 5-min ORB repeated every W minutes (20 = 3 trades an hour), after IG's spread.
+Made 2026-12-15 09:41 UTC. TRAIN before 2025-07-01, TEST after (unseen). t over 2 = probably real.
+
+FAKE RANDOM PRICES (no pattern; cost 1bp)
+   every 60m, first 3m bar, target 10R    TRAIN  2969 trades avg  -0.61bp t=-3.52 | TEST  1938 trades avg  -0.46bp t=-1.90
+   every 60m, first 5m bar, target 10R    TRAIN  3041 trades avg  -0.75bp t=-4.07 | TEST  1985 trades avg  -0.39bp t=-1.45
+   every 60m, first 5m bar, target 5R     TRAIN  3041 trades avg  -0.86bp t=-4.97 | TEST  1985 trades avg  -0.45bp t=-1.74
+   every 60m, first 3m bar, target 5R     TRAIN  2969 trades avg  -0.82bp t=-5.42 | TEST  1938 trades avg  -0.51bp t=-2.30
+   every 30m, first 3m bar, target 10R    TRAIN  6297 trades avg  -0.64bp t=-6.95 | TEST  4125 trades avg  -0.45bp t=-3.35
+   every 60m, first 5m bar, target 2R     TRAIN  3041 trades avg  -1.05bp t=-7.60 | TEST  1985 trades avg  -0.57bp t=-2.79
+
+US 500
+   every 60m, first 3m bar, target 5R     TRAIN  2223 trades avg  -0.22bp t=-0.60 | TEST  2165 trades avg  -0.16bp t=-0.50
+   every 60m, first 3m bar, target 10R    TRAIN  2223 trades avg  -0.36bp t=-0.93 | TEST  2165 trades avg  -0.26bp t=-0.81
+   every 60m, first 5m bar, target 5R     TRAIN  2246 trades avg  -0.38bp t=-0.98 | TEST  2183 trades avg  -0.34bp t=-1.01
+   every 60m, first 5m bar, target 10R    TRAIN  2246 trades avg  -0.46bp t=-1.16 | TEST  2183 trades avg  -0.38bp t=-1.10
+   every 60m, first 3m bar, target 2R     TRAIN  2223 trades avg  -0.41bp t=-1.44 | TEST  2165 trades avg  -0.56bp t=-2.32
+   every 60m, first 5m bar, target 2R     TRAIN  2246 trades avg  -0.57bp t=-1.81 | TEST  2183 trades avg  -0.48bp t=-1.76
+
+US Tech 100
+   every 60m, first 3m bar, target 5R     TRAIN  2258 trades avg  +0.27bp t=+0.59 | TEST  2201 trades avg  +0.15bp t=+0.33
+   every 60m, first 5m bar, target 2R     TRAIN  2257 trades avg  +0.06bp t=+0.15 | TEST  2203 trades avg  -0.20bp t=-0.52
+   every 60m, first 5m bar, target 5R     TRAIN  2257 trades avg  -0.00bp t=-0.00 | TEST  2203 trades avg  -0.35bp t=-0.77
+   every 60m, first 3m bar, target 2R     TRAIN  2258 trades avg  -0.03bp t=-0.08 | TEST  2201 trades avg  -0.09bp t=-0.28
+   every 60m, first 3m bar, target 10R    TRAIN  2258 trades avg  -0.05bp t=-0.10 | TEST  2201 trades avg  +0.03bp t=+0.06
+   every 60m, first 5m bar, target 10R    TRAIN  2257 trades avg  -0.14bp t=-0.29 | TEST  2203 trades avg  -0.42bp t=-0.90
+
+Germany 40
+   every 60m, first 5m bar, target 10R    TRAIN  2686 trades avg  +0.07bp t=+0.21 | TEST  2611 trades avg  -0.35bp t=-1.11
+   every 60m, first 5m bar, target 5R     TRAIN  2686 trades avg  -0.10bp t=-0.37 | TEST  2611 trades avg  -0.37bp t=-1.26
+   every 60m, first 3m bar, target 5R     TRAIN  2654 trades avg  -0.23bp t=-0.91 | TEST  2607 trades avg  -0.57bp t=-2.16
+   every 60m, first 5m bar, target 2R     TRAIN  2686 trades avg  -0.22bp t=-0.93 | TEST  2611 trades avg  -0.48bp t=-1.97
+   every 60m, first 3m bar, target 10R    TRAIN  2654 trades avg  -0.28bp t=-1.06 | TEST  2607 trades avg  -0.47bp t=-1.60
+   every 60m, first 3m bar, target 2R     TRAIN  2654 trades avg  -0.27bp t=-1.29 | TEST  2607 trades avg  -0.48bp t=-2.30
+
+France 40
+   every 60m, first 5m bar, target 10R    TRAIN  2585 trades avg  -1.34bp t=-4.33 | TEST  2537 trades avg  -0.90bp t=-3.10
+   every 60m, first 5m bar, target 5R     TRAIN  2585 trades avg  -1.50bp t=-5.40 | TEST  2537 trades avg  -0.98bp t=-3.54
+   every 60m, first 5m bar, target 2R     TRAIN  2585 trades avg  -1.44bp t=-5.93 | TEST  2537 trades avg  -1.04bp t=-4.64
+   every 60m, first 3m bar, target 5R     TRAIN  2527 trades avg  -1.54bp t=-6.03 | TEST  2474 trades avg  -1.19bp t=-4.78
+   every 60m, first 3m bar, target 10R    TRAIN  2527 trades avg  -1.60bp t=-6.06 | TEST  2474 trades avg  -1.05bp t=-3.82
+   every 60m, first 3m bar, target 2R     TRAIN  2527 trades avg  -1.45bp t=-6.83 | TEST  2474 trades avg  -1.13bp t=-5.71
+
+FTSE 100
+   every 60m, first 3m bar, target 2R     TRAIN  2618 trades avg  -0.85bp t=-5.20 | TEST  2545 trades avg  -1.00bp t=-6.01
+   every 60m, first 5m bar, target 2R     TRAIN  2636 trades avg  -1.07bp t=-5.70 | TEST  2571 trades avg  -0.69bp t=-3.53
+   every 60m, first 3m bar, target 5R     TRAIN  2618 trades avg  -1.13bp t=-5.88 | TEST  2545 trades avg  -0.70bp t=-3.29
+   every 60m, first 5m bar, target 10R    TRAIN  2636 trades avg  -1.27bp t=-5.91 | TEST  2571 trades avg  -0.42bp t=-1.71
+   every 60m, first 3m bar, target 10R    TRAIN  2618 trades avg  -1.20bp t=-6.02 | TEST  2545 trades avg  -0.54bp t=-2.31
+   every 60m, first 5m bar, target 5R     TRAIN  2636 trades avg  -1.30bp t=-6.29 | TEST  2571 trades avg  -0.51bp t=-2.17
+
+EUR/USD
+   every 60m, first 3m bar, target 10R    TRAIN  3264 trades avg  -0.42bp t=-3.35 | TEST  3158 trades avg  -0.59bp t=-6.05
+   every 60m, first 3m bar, target 5R     TRAIN  3264 trades avg  -0.43bp t=-3.72 | TEST  3158 trades avg  -0.64bp t=-7.04
+   every 60m, first 5m bar, target 10R    TRAIN  3348 trades avg  -0.52bp t=-3.90 | TEST  3269 trades avg  -0.68bp t=-6.63
+   every 60m, first 5m bar, target 5R     TRAIN  3348 trades avg  -0.54bp t=-4.28 | TEST  3269 trades avg  -0.66bp t=-6.56
+   every 60m, first 3m bar, target 2R     TRAIN  3264 trades avg  -0.45bp t=-4.83 | TEST  3158 trades avg  -0.62bp t=-8.57
+   every 60m, first 5m bar, target 2R     TRAIN  3348 trades avg  -0.59bp t=-5.74 | TEST  3269 trades avg  -0.71bp t=-8.43
+
+GBP/USD
+   every 60m, first 3m bar, target 10R    TRAIN  3209 trades avg  -0.64bp t=-5.19 | TEST  3056 trades avg  -0.80bp t=-7.14
+   every 60m, first 5m bar, target 10R    TRAIN  3330 trades avg  -0.76bp t=-5.82 | TEST  3223 trades avg  -0.75bp t=-6.25
+   every 60m, first 3m bar, target 5R     TRAIN  3209 trades avg  -0.68bp t=-5.93 | TEST  3056 trades avg  -0.77bp t=-7.14
+   every 60m, first 5m bar, target 5R     TRAIN  3330 trades avg  -0.81bp t=-6.61 | TEST  3223 trades avg  -0.80bp t=-7.15
+   every 60m, first 5m bar, target 2R     TRAIN  3330 trades avg  -0.88bp t=-8.55 | TEST  3223 trades avg  -0.89bp t=-9.42
+   every 60m, first 3m bar, target 2R     TRAIN  3209 trades avg  -0.79bp t=-8.69 | TEST  3056 trades avg  -0.89bp t=-10.76
+
+Australia 200
+   every 60m, first 5m bar, target 10R    TRAIN  1593 trades avg  -1.19bp t=-3.71 | TEST  1573 trades avg  -1.10bp t=-3.18
+   every 60m, first 5m bar, target 5R     TRAIN  1593 trades avg  -1.23bp t=-4.05 | TEST  1573 trades avg  -0.98bp t=-2.83
+   every 60m, first 3m bar, target 10R    TRAIN  1528 trades avg  -1.29bp t=-4.17 | TEST  1520 trades avg  -0.75bp t=-2.18
+   every 60m, first 3m bar, target 5R     TRAIN  1528 trades avg  -1.38bp t=-4.69 | TEST  1520 trades avg  -0.58bp t=-1.69
+   every 60m, first 5m bar, target 2R     TRAIN  1593 trades avg  -1.20bp t=-4.77 | TEST  1573 trades avg  -0.94bp t=-3.09
+   every 60m, first 3m bar, target 2R     TRAIN  1528 trades avg  -1.35bp t=-5.69 | TEST  1520 trades avg  -0.61bp t=-2.18
+
+VERDICT - settings that won on TRAIN and again on the unseen TEST period (t over 2), after IG's spread:
+   none
