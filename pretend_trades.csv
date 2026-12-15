@@ -192,3 +192,13 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Fast momentum,GBP/USD,BUY,0.03,08:25:21,12845.4,1.5,08:27:45,12845.2,-0.2,-0.01,2-min time limit
 2026-12-15,Fast momentum,EUR/USD,BUY,0.04,08:26:20,10744.0,0.9,08:28:00,10742.1,-1.9,-0.08,stop hit
 2026-12-15,Fade the spike,GBP/USD,SELL,0.03,08:26:20,12847.0,1.5,08:29:22,12844.5,2.5,0.07,3-min time limit
+2026-12-15,Fade the spike,EUR/USD,BUY,0.04,08:30:08,10741.2,0.9,08:33:10,10740.8,-0.4,-0.02,3-min time limit
+2026-12-15,Fade the spike,GBP/USD,SELL,0.03,08:30:08,12842.4,1.5,08:33:10,12842.4,-0.0,-0.0,3-min time limit
+2026-12-15,Fast momentum,EU Stocks 50,BUY,0.04,08:36:10,6063.19,1.5,08:36:30,6059.69,-3.5,-0.14,stop hit
+2026-12-15,Fade the spike,EUR/USD,SELL,0.04,08:34:11,10740.7,0.9,08:37:30,10741.9,-1.2,-0.05,3-min time limit
+2026-12-15,Fade the spike,GBP/USD,SELL,0.03,08:34:11,12842.7,1.5,08:37:30,12842.6,0.1,0.0,3-min time limit
+2026-12-15,Fast momentum,EU Stocks 50,SELL,0.04,08:37:10,6058.69,1.5,08:38:31,6062.19,-3.5,-0.14,stop hit
+2026-12-15,Fast momentum,France 40,SELL,0.04,08:37:10,8194.4,1.2,08:39:11,8199.3,-4.9,-0.2,stop hit
+2026-12-15,Fast momentum,EU Stocks 50,BUY,0.04,08:39:11,6063.19,1.5,08:39:31,6059.69,-3.5,-0.14,stop hit
+2026-12-15,Fade the spike,EUR/USD,SELL,0.04,08:39:11,10740.3,0.9,08:39:31,10742.4,-2.1,-0.08,stop hit
+2026-12-15,Fast momentum,France 40,BUY,0.04,08:39:11,8199.3,1.2,08:39:31,8194.9,-4.4,-0.18,stop hit
