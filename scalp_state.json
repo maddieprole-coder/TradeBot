@@ -1,5 +1,19 @@
 {
  "open": {
+  "EUR/USD|1m": {
+   "dealId": "DIAAAAY38E7L4BQ",
+   "dir": "SELL",
+   "entry": 10741.9,
+   "hold_s": 180.0,
+   "limit": 10739.2,
+   "mf": 0.0333,
+   "size": 0.04,
+   "spread": 0.8999999999996362,
+   "stop": 10744.6,
+   "strategy": "1-min momentum",
+   "time": "08:46",
+   "ts": 1797324372.7110202
+  },
   "France 40|1m": {
    "dealId": "DIAAAAY38EK6XBP",
    "dir": "SELL",
@@ -13,20 +27,6 @@
    "strategy": "1-min momentum",
    "time": "08:43",
    "ts": 1797324192.4373477
-  },
-  "Germany 40": {
-   "dealId": "DIAAAAY38EC62BY",
-   "dir": "BUY",
-   "entry": 25331.4,
-   "hold_s": 1200.0,
-   "limit": 25359.1,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 25303.7,
-   "strategy": "Stochastic 20/80",
-   "time": "08:30",
-   "ts": 1797323408.0495703
   }
  }
 }
