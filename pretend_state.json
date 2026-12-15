@@ -26,18 +26,18 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Quick RSI 40/60": {
+  "EU Stocks 50|Fast momentum": {
    "dir": "BUY",
-   "entry": 6011.85,
-   "hold_s": 900,
+   "entry": 6008.85,
+   "hold_s": 120,
    "market": "EU Stocks 50",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 6006.94,
-   "strategy": "Quick RSI 40/60",
-   "target": 6016.76,
-   "time": "15:40:13",
-   "ts": 1797349213.0617929
+   "stop": 6005.85,
+   "strategy": "Fast momentum",
+   "target": 6011.85,
+   "time": "15:49:14",
+   "ts": 1797349754.0266638
   },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
@@ -91,31 +91,44 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Gold|Fast momentum": {
+  "Germany 40|Fast momentum": {
    "dir": "BUY",
-   "entry": 3712.75,
+   "entry": 25126.2,
    "hold_s": 120,
-   "market": "Gold",
+   "market": "Germany 40",
    "size": 0.04,
-   "spread": 0.8000000000001819,
-   "stop": 3710.57,
+   "spread": 1.5,
+   "stop": 25117.4,
    "strategy": "Fast momentum",
-   "target": 3714.93,
-   "time": "15:40:13",
-   "ts": 1797349213.0614269
+   "target": 25135.01,
+   "time": "15:49:14",
+   "ts": 1797349754.0266206
   },
-  "Oil - US Crude|Fast momentum": {
-   "dir": "SELL",
-   "entry": 7569.0,
+  "US Tech 100|Fast momentum": {
+   "dir": "BUY",
+   "entry": 25996.1,
    "hold_s": 120,
-   "market": "Oil - US Crude",
-   "size": 0.04,
-   "spread": 6.0,
-   "stop": 7581.0,
+   "market": "US Tech 100",
+   "size": 0.01,
+   "spread": 1.1999999999970896,
+   "stop": 25975.14,
    "strategy": "Fast momentum",
-   "target": 7557.0,
-   "time": "15:39:13",
-   "ts": 1797349153.1813173
+   "target": 26017.06,
+   "time": "15:49:14",
+   "ts": 1797349754.0265844
+  },
+  "US Tech 100|Quick RSI 40/60": {
+   "dir": "BUY",
+   "entry": 25982.1,
+   "hold_s": 900,
+   "market": "US Tech 100",
+   "size": 0.01,
+   "spread": 1.1999999999970896,
+   "stop": 25929.19,
+   "strategy": "Quick RSI 40/60",
+   "target": 26035.01,
+   "time": "15:45:13",
+   "ts": 1797349513.829973
   }
  }
 }
