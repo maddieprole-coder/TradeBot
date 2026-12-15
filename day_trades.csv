@@ -1,0 +1,2 @@
+date,market,direction,stake_gbp_per_pt,open_8am,stretch,entry_time_uk,entry,spread_at_entry,spread_bp,exit_time_uk,exit,points,profit_gbp,result_bp,how_closed
+2026-12-15,France 40,SELL,0.04,8193.2,13.51,08:53,8179.7,1.2,1.47,16:00,8206.1,-26.4,-1.06,-32.28,stop hit (the other level)

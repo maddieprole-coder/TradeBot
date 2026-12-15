@@ -10,6 +10,7 @@
    "up": 6063.3
   },
   "France 40": {
+   "closed": true,
    "dealId": "DIAAAAY38FPW7BH",
    "dir": "SELL",
    "dn": 8179.7,
