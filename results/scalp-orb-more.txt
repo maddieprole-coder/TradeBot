@@ -1,0 +1,145 @@
+5-MIN ORB ON MORE MARKETS - 3 years of 1-minute prices, AFTER IG's spread. Made 2026-12-15 12:35 UTC
+Direction of the first 5-minute bar; stop at its other end; target 2/5/10x the risk or hold to the close.
+TRAIN before 2025-07-01, TEST after (unseen). Held up = positive on TRAIN and positive with t over 2 on TEST.
+
+FAKE RANDOM PRICES (cost 1bp: must show about -1): 4 ideas/settings
+   orb5 stop at bar end, target 10R                     TRAIN   391 trades avg  +0.29bp t=+0.31 | TEST   109 trades avg  +0.20bp t=+0.10
+   orb5 stop at bar end, hold to close                  TRAIN   391 trades avg  -0.14bp t=-0.14 | TEST   109 trades avg  +0.44bp t=+0.18
+   orb5 stop at bar end, target 5R                      TRAIN   391 trades avg  -0.59bp t=-0.91 | TEST   109 trades avg  -0.47bp t=-0.32
+   orb5 stop at bar end, target 2R                      TRAIN   391 trades avg  -0.66bp t=-1.56 | TEST   109 trades avg  -1.43bp t=-1.54
+
+US 500 (live now) (spread 0.71bp): 5 ideas/settings
+   orb5 stop at bar end, target 2R                      TRAIN   382 trades avg  +0.44bp t=+0.38 | TEST   370 trades avg  -0.33bp t=-0.26
+   orb5 stop at bar end, target 10R                     TRAIN   382 trades avg  -0.24bp t=-0.13 | TEST   370 trades avg  +0.93bp t=+0.48
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   382 trades avg  -1.04bp t=-0.62 | TEST   370 trades avg  +1.58bp t=+0.82
+   orb5 stop at bar end, target 5R                      TRAIN   382 trades avg  -1.32bp t=-0.85 | TEST   370 trades avg  +1.03bp t=+0.58
+   orb5 stop at bar end, hold to close                  TRAIN   382 trades avg  -1.75bp t=-1.04 | TEST   370 trades avg  +0.87bp t=+0.45
+
+US Tech 100 (live now) (spread 0.46bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   383 trades avg  +4.74bp t=+1.18 | TEST   370 trades avg  +1.42bp t=+0.50
+   orb5 stop at bar end, hold to close                  TRAIN   383 trades avg  +4.28bp t=+1.06 | TEST   370 trades avg  +0.96bp t=+0.34
+   orb5 stop at bar end, target 5R                      TRAIN   383 trades avg  +1.75bp t=+0.70 | TEST   370 trades avg  +2.86bp t=+0.97
+   orb5 stop at bar end, target 10R                     TRAIN   383 trades avg  +1.76bp t=+0.62 | TEST   370 trades avg  +0.83bp t=+0.29
+   orb5 stop at bar end, target 2R                      TRAIN   383 trades avg  +0.90bp t=+0.48 | TEST   370 trades avg  -0.23bp t=-0.11
+
+Germany 40 (live now) (spread 0.59bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   385 trades avg  +1.31bp t=+0.62 | TEST   376 trades avg  +3.35bp t=+1.42
+   orb5 stop at bar end, target 5R                      TRAIN   385 trades avg  +0.94bp t=+0.49 | TEST   376 trades avg  +1.44bp t=+0.71
+   orb5 stop at bar end, hold to close                  TRAIN   385 trades avg  +0.72bp t=+0.34 | TEST   376 trades avg  +2.76bp t=+1.17
+   orb5 stop at bar end, target 10R                     TRAIN   385 trades avg  +0.56bp t=+0.27 | TEST   376 trades avg  +2.87bp t=+1.21
+   orb5 stop at bar end, target 2R                      TRAIN   385 trades avg  +0.19bp t=+0.15 | TEST   376 trades avg  +0.21bp t=+0.14
+
+France 40 (live now) (spread 1.46bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   379 trades avg  +3.14bp t=+1.38 | TEST   370 trades avg  +5.14bp t=+2.11
+   orb5 stop at bar end, hold to close                  TRAIN   379 trades avg  +1.68bp t=+0.74 | TEST   370 trades avg  +3.68bp t=+1.51
+   orb5 stop at bar end, target 10R                     TRAIN   379 trades avg  +1.05bp t=+0.49 | TEST   370 trades avg  +3.63bp t=+1.52
+   orb5 stop at bar end, target 5R                      TRAIN   379 trades avg  +0.78bp t=+0.39 | TEST   370 trades avg  +3.42bp t=+1.59
+   orb5 stop at bar end, target 2R                      TRAIN   379 trades avg  +0.30bp t=+0.20 | TEST   370 trades avg  +1.23bp t=+0.78
+
+Wall Street (US 30) (spread 0.55bp): 5 ideas/settings
+   orb5 stop at bar end, target 2R                      TRAIN   383 trades avg  +0.52bp t=+0.33 | TEST   370 trades avg  -0.97bp t=-0.62
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   383 trades avg  +0.13bp t=+0.04 | TEST   370 trades avg  +0.56bp t=+0.25
+   orb5 stop at bar end, hold to close                  TRAIN   383 trades avg  -0.42bp t=-0.15 | TEST   370 trades avg  +0.01bp t=+0.01
+   orb5 stop at bar end, target 10R                     TRAIN   383 trades avg  -0.83bp t=-0.34 | TEST   370 trades avg  -0.57bp t=-0.27
+   orb5 stop at bar end, target 5R                      TRAIN   383 trades avg  -1.52bp t=-0.77 | TEST   370 trades avg  -0.87bp t=-0.44
+
+US Russell 2000 (spread 1.30bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   383 trades avg  -3.31bp t=-1.00 | TEST   370 trades avg  +1.58bp t=+0.52
+   orb5 stop at bar end, target 10R                     TRAIN   383 trades avg  -4.00bp t=-1.18 | TEST   370 trades avg  +0.17bp t=+0.06
+   orb5 stop at bar end, hold to close                  TRAIN   383 trades avg  -4.61bp t=-1.40 | TEST   370 trades avg  +0.28bp t=+0.09
+   orb5 stop at bar end, target 2R                      TRAIN   383 trades avg  -4.23bp t=-1.70 | TEST   370 trades avg  +1.63bp t=+0.72
+   orb5 stop at bar end, target 5R                      TRAIN   383 trades avg  -5.32bp t=-1.76 | TEST   370 trades avg  -0.66bp t=-0.24
+
+FTSE 100 (spread 0.93bp): 5 ideas/settings
+   orb5 stop at bar end, target 2R                      TRAIN   385 trades avg  -0.97bp t=-0.75 | TEST   375 trades avg  -0.08bp t=-0.06
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   385 trades avg  -1.63bp t=-0.96 | TEST   375 trades avg  +2.37bp t=+1.17
+   orb5 stop at bar end, target 5R                      TRAIN   385 trades avg  -1.98bp t=-1.35 | TEST   375 trades avg  +0.71bp t=+0.39
+   orb5 stop at bar end, hold to close                  TRAIN   385 trades avg  -2.56bp t=-1.50 | TEST   375 trades avg  +1.44bp t=+0.71
+   orb5 stop at bar end, target 10R                     TRAIN   385 trades avg  -3.25bp t=-2.28 | TEST   375 trades avg  +1.43bp t=+0.70
+
+EU Stocks 50 (spread 2.00bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   374 trades avg  +1.06bp t=+0.49 | TEST   371 trades avg  +5.77bp t=+2.40
+   orb5 stop at bar end, target 5R                      TRAIN   374 trades avg  -0.12bp t=-0.06 | TEST   371 trades avg  +2.78bp t=+1.36
+   orb5 stop at bar end, hold to close                  TRAIN   374 trades avg  -0.94bp t=-0.43 | TEST   371 trades avg  +3.77bp t=+1.57
+   orb5 stop at bar end, target 10R                     TRAIN   374 trades avg  -1.03bp t=-0.48 | TEST   371 trades avg  +4.14bp t=+1.70
+   orb5 stop at bar end, target 2R                      TRAIN   374 trades avg  -1.20bp t=-0.89 | TEST   371 trades avg  -0.69bp t=-0.53
+
+Spain 35 (spread 3.00bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   379 trades avg  +4.32bp t=+1.56 | TEST   370 trades avg  +2.41bp t=+0.88
+   orb5 stop at bar end, target 5R                      TRAIN   379 trades avg  +2.02bp t=+0.75 | TEST   370 trades avg  +1.50bp t=+0.56
+   orb5 stop at bar end, target 10R                     TRAIN   379 trades avg  +2.01bp t=+0.72 | TEST   370 trades avg  -0.03bp t=-0.01
+   orb5 stop at bar end, hold to close                  TRAIN   379 trades avg  +1.32bp t=+0.48 | TEST   370 trades avg  -0.59bp t=-0.22
+   orb5 stop at bar end, target 2R                      TRAIN   379 trades avg  -0.74bp t=-0.37 | TEST   370 trades avg  -0.73bp t=-0.38
+
+Netherlands 25 (spread 3.20bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   379 trades avg  +0.17bp t=+0.08 | TEST   370 trades avg  +3.64bp t=+1.52
+   orb5 stop at bar end, hold to close                  TRAIN   379 trades avg  -3.03bp t=-1.48 | TEST   370 trades avg  +0.44bp t=+0.18
+   orb5 stop at bar end, target 10R                     TRAIN   379 trades avg  -3.13bp t=-1.54 | TEST   370 trades avg  +0.35bp t=+0.15
+   orb5 stop at bar end, target 5R                      TRAIN   379 trades avg  -3.61bp t=-1.88 | TEST   370 trades avg  +0.37bp t=+0.16
+   orb5 stop at bar end, target 2R                      TRAIN   379 trades avg  -2.94bp t=-1.97 | TEST   370 trades avg  -1.92bp t=-1.16
+
+Switzerland 20 (spread 3.50bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   369 trades avg  +0.20bp t=+0.08 | TEST   366 trades avg  +4.74bp t=+2.02
+   orb5 stop at bar end, hold to close                  TRAIN   369 trades avg  -3.30bp t=-1.43 | TEST   366 trades avg  +1.24bp t=+0.53
+   orb5 stop at bar end, target 5R                      TRAIN   369 trades avg  -3.31bp t=-1.45 | TEST   366 trades avg  -0.43bp t=-0.20
+   orb5 stop at bar end, target 10R                     TRAIN   369 trades avg  -3.55bp t=-1.55 | TEST   366 trades avg  +1.41bp t=+0.60
+   orb5 stop at bar end, target 2R                      TRAIN   369 trades avg  -6.63bp t=-4.31 | TEST   366 trades avg  -1.71bp t=-1.04
+
+Italy 40 (spread 2.80bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   368 trades avg  +3.86bp t=+1.32 | TEST   369 trades avg  +4.98bp t=+1.90
+   orb5 stop at bar end, hold to close                  TRAIN   368 trades avg  +1.06bp t=+0.36 | TEST   369 trades avg  +2.18bp t=+0.83
+   orb5 stop at bar end, target 5R                      TRAIN   368 trades avg  +0.51bp t=+0.20 | TEST   369 trades avg  +0.88bp t=+0.37
+   orb5 stop at bar end, target 10R                     TRAIN   368 trades avg  +0.36bp t=+0.13 | TEST   369 trades avg  +2.10bp t=+0.81
+   orb5 stop at bar end, target 2R                      TRAIN   368 trades avg  +0.02bp t=+0.01 | TEST   369 trades avg  -0.40bp t=-0.20
+
+Australia 200 (spread 1.20bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   368 trades avg  +0.90bp t=+0.60 | TEST   366 trades avg  -0.44bp t=-0.29
+   orb5 stop at bar end, hold to close                  TRAIN   368 trades avg  -0.30bp t=-0.20 | TEST   366 trades avg  -1.64bp t=-1.09
+   orb5 stop at bar end, target 10R                     TRAIN   368 trades avg  -0.32bp t=-0.22 | TEST   366 trades avg  -1.59bp t=-1.06
+   orb5 stop at bar end, target 5R                      TRAIN   368 trades avg  -0.42bp t=-0.31 | TEST   366 trades avg  -1.85bp t=-1.29
+   orb5 stop at bar end, target 2R                      TRAIN   368 trades avg  -1.03bp t=-1.05 | TEST   366 trades avg  -1.06bp t=-0.91
+
+Japan 225 (spread 1.80bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   380 trades avg  +0.64bp t=+0.26 | TEST   376 trades avg  +0.70bp t=+0.23
+   orb5 stop at bar end, target 10R                     TRAIN   380 trades avg  -0.37bp t=-0.15 | TEST   376 trades avg  -1.14bp t=-0.38
+   orb5 stop at bar end, target 5R                      TRAIN   380 trades avg  -0.39bp t=-0.16 | TEST   376 trades avg  -1.58bp t=-0.57
+   orb5 stop at bar end, hold to close                  TRAIN   380 trades avg  -1.16bp t=-0.48 | TEST   376 trades avg  -1.10bp t=-0.37
+   orb5 stop at bar end, target 2R                      TRAIN   380 trades avg  -1.72bp t=-0.87 | TEST   376 trades avg  -0.12bp t=-0.05
+
+Hong Kong 50 (spread 3.00bp): 5 ideas/settings
+   orb5 stop at bar end, target 2R                      TRAIN   362 trades avg  +2.47bp t=+0.70 | TEST   355 trades avg  -4.95bp t=-2.05
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   362 trades avg  +2.44bp t=+0.58 | TEST   355 trades avg  -2.12bp t=-0.74
+   orb5 stop at bar end, target 10R                     TRAIN   362 trades avg  -0.36bp t=-0.08 | TEST   355 trades avg  -5.48bp t=-1.95
+   orb5 stop at bar end, hold to close                  TRAIN   362 trades avg  -0.56bp t=-0.13 | TEST   355 trades avg  -5.12bp t=-1.79
+   orb5 stop at bar end, target 5R                      TRAIN   362 trades avg  -0.71bp t=-0.17 | TEST   355 trades avg  -5.38bp t=-1.91
+
+Gold, US open (spread 0.75bp): 5 ideas/settings
+   orb5 stop at bar end, target 2R                      TRAIN   386 trades avg  +0.33bp t=+0.38 | TEST   373 trades avg  +0.20bp t=+0.16
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   386 trades avg  +0.27bp t=+0.18 | TEST   373 trades avg  +2.05bp t=+0.83
+   orb5 stop at bar end, target 5R                      TRAIN   386 trades avg  -0.15bp t=-0.12 | TEST   373 trades avg  -0.61bp t=-0.37
+   orb5 stop at bar end, hold to close                  TRAIN   386 trades avg  -0.48bp t=-0.31 | TEST   373 trades avg  +1.30bp t=+0.53
+   orb5 stop at bar end, target 10R                     TRAIN   386 trades avg  -0.64bp t=-0.45 | TEST   373 trades avg  +0.86bp t=+0.40
+
+EUR/USD, London open (spread 0.65bp): 5 ideas/settings
+   orb5 stop at bar end, target 5R                      TRAIN   382 trades avg  +1.19bp t=+1.67 | TEST   373 trades avg  -0.25bp t=-0.56
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   382 trades avg  +0.66bp t=+0.99 | TEST   373 trades avg  +0.63bp t=+0.93
+   orb5 stop at bar end, target 10R                     TRAIN   382 trades avg  +0.55bp t=+0.76 | TEST   373 trades avg  -0.06bp t=-0.11
+   orb5 stop at bar end, target 2R                      TRAIN   382 trades avg  +0.06bp t=+0.13 | TEST   373 trades avg  -0.45bp t=-1.58
+   orb5 stop at bar end, hold to close                  TRAIN   382 trades avg  +0.01bp t=+0.02 | TEST   373 trades avg  -0.02bp t=-0.04
+
+GBP/USD, London open (spread 0.90bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   387 trades avg  +0.76bp t=+0.98 | TEST   377 trades avg  +0.46bp t=+0.60
+   orb5 stop at bar end, target 2R                      TRAIN   387 trades avg  -0.02bp t=-0.06 | TEST   377 trades avg  -0.70bp t=-2.10
+   orb5 stop at bar end, target 5R                      TRAIN   387 trades avg  -0.05bp t=-0.09 | TEST   377 trades avg  -0.80bp t=-1.62
+   orb5 stop at bar end, hold to close                  TRAIN   387 trades avg  -0.14bp t=-0.18 | TEST   377 trades avg  -0.44bp t=-0.58
+   orb5 stop at bar end, target 10R                     TRAIN   387 trades avg  -0.19bp t=-0.28 | TEST   377 trades avg  -0.62bp t=-0.99
+
+USD/JPY, Tokyo open (spread 0.70bp): 5 ideas/settings
+   orb5 stop at bar end, hold to close (no cost)        TRAIN   387 trades avg  +1.44bp t=+1.62 | TEST   375 trades avg  -0.19bp t=-0.33
+   orb5 stop at bar end, target 5R                      TRAIN   387 trades avg  +0.76bp t=+1.02 | TEST   375 trades avg  -1.10bp t=-2.10
+   orb5 stop at bar end, hold to close                  TRAIN   387 trades avg  +0.74bp t=+0.83 | TEST   375 trades avg  -0.89bp t=-1.52
+   orb5 stop at bar end, target 10R                     TRAIN   387 trades avg  +0.59bp t=+0.73 | TEST   375 trades avg  -0.91bp t=-1.58
+   orb5 stop at bar end, target 2R                      TRAIN   387 trades avg  +0.21bp t=+0.40 | TEST   375 trades avg  -0.77bp t=-1.83
+
+VERDICT - held up (after IG's spread):
+   none
