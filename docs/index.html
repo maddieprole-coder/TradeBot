@@ -241,8 +241,8 @@ function render(d){
   $("lS").textContent=(d.log||[]).filter(isS).reverse().join("\n")||"Nothing yet.";
   /* ---------- day trading ---------- */
   const dm=Object.entries((d.day||{}).markets||{});
-  const MK=d.marks||{},mk=x=>{const m=MK[x.dealId];return m?`${m.now} · <span class="${cls(m.gbp)}">${gbp(m.gbp)}</span> (${m.t})`:"–"};
-  const dOpen=[...d.open_main.map(x=>[x.strategy,x.market,x.direction,x.size,x.level,x.opened,{h:mk(x)},x.stopLevel+(x.guaranteed?" (guaranteed)":""),x.strategy==="overnight"?"14:00 today":"end of day"])
+  const MK=d.marks||{},markTxt=x=>{const m=MK[x.dealId];return m?`${m.now} · <span class="${cls(m.gbp)}">${gbp(m.gbp)}</span> (${m.t})`:"–"};
+  const dOpen=[...d.open_main.map(x=>[x.strategy,x.market,x.direction,x.size,x.level,x.opened,{h:markTxt(x)},x.stopLevel+(x.guaranteed?" (guaranteed)":""),x.strategy==="overnight"?"14:00 today":"end of day"])
               ,...dm.filter(([n,m])=>m.dealId&&!m.closed).map(([n,m])=>["Day breakout",n,m.dir,m.size,m.entry,m.entry_time,"–",m.stopLevel,"16:00"])];
   const used=marg(d.open_main)+dm.filter(([n,m])=>m.dealId&&!m.closed).reduce((a,[n,m])=>a+(+m.size||0)*(+m.entry||0)*0.05,0);
   kp("kD",[[gbp(d.bankroll),"Day-trading pot (started "+gbp(d.start_bankroll)+")"],
