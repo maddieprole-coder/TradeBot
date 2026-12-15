@@ -781,3 +781,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Fast momentum,EU Stocks 50,SELL,0.04,15:04:06,6018.22,1.5,15:06:26,6016.72,1.5,0.06,2-min time limit
 2026-12-15,Fast momentum,Oil - US Crude,SELL,0.04,15:04:06,7606.0,6.0,15:06:26,7607.5,-1.5,-0.06,2-min time limit
 2026-12-15,Fast momentum,Gold,SELL,1.0,15:06:05,3688.75,0.5,15:07:46,3692.37,-3.62,-3.62,stop hit
+2026-12-15,Fast momentum,Gold,BUY,1.0,15:08:05,3695.73,0.5,15:08:33,3715.9,20.17,20.17,target hit
