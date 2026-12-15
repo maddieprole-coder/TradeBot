@@ -1,18 +1,3 @@
 {
- "open": {
-  "Australia 200|1m": {
-   "dealId": "DIAAAAY3425NVBK",
-   "dir": "SELL",
-   "entry": 8826.7,
-   "hold_s": 180.0,
-   "limit": 8818.7,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.0,
-   "stop": 8834.7,
-   "strategy": "1-min momentum (Asia)",
-   "time": "01:12",
-   "ts": 1797297125.5034363
-  }
- }
+ "open": {}
 }
