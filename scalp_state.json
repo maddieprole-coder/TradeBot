@@ -1,19 +1,5 @@
 {
  "open": {
-  "EUR/USD|1m": {
-   "dealId": "DIAAAAY38DT9HBS",
-   "dir": "BUY",
-   "entry": 10744.0,
-   "hold_s": 180.0,
-   "limit": 10746.7,
-   "mf": 0.0333,
-   "size": 0.04,
-   "spread": 0.8999999999996362,
-   "stop": 10741.3,
-   "strategy": "1-min momentum",
-   "time": "08:26",
-   "ts": 1797323180.1429038
-  },
   "FTSE 100": {
    "dealId": "DIAAAAY38EBALBF",
    "dir": "BUY",
@@ -27,20 +13,6 @@
    "strategy": "Stochastic 20/80",
    "time": "08:27",
    "ts": 1797323264.023489
-  },
-  "GBP/USD|1m": {
-   "dealId": "DIAAAAY38DBXKA6",
-   "dir": "BUY",
-   "entry": 12846.1,
-   "hold_s": 180.0,
-   "limit": 12850.6,
-   "mf": 0.0333,
-   "size": 0.03,
-   "spread": 1.5,
-   "stop": 12841.6,
-   "strategy": "1-min momentum",
-   "time": "08:25",
-   "ts": 1797323121.9022834
   }
  }
 }
