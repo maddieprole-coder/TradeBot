@@ -72,3 +72,8 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-14,Fast momentum,Australia 200,BUY,0.04,23:45:14,8823.7,1.0,23:46:55,8828.2,4.5,0.18,target hit
 2026-12-14,Fade the spike,Australia 200,SELL,0.04,23:47:15,8827.2,1.0,23:47:35,8829.2,-2.0,-0.08,stop hit
 2026-12-14,Fast momentum,Australia 200,BUY,0.04,23:48:15,8830.7,1.0,23:49:15,8827.7,-3.0,-0.12,stop hit
+2026-12-14,Fast momentum,Australia 200,SELL,0.04,23:51:15,8825.7,1.0,23:51:55,8828.7,-3.0,-0.12,stop hit
+2026-12-14,Fast momentum,Australia 200,BUY,0.04,23:52:15,8828.7,1.0,23:52:55,8831.7,3.0,0.12,target hit
+2026-12-14,Fast momentum,Australia 200,BUY,0.04,23:53:15,8832.7,1.0,23:55:16,8834.6,1.9,0.08,2-min time limit
+2026-12-14,Fade the spike,Australia 200,SELL,0.04,23:55:16,8834.6,1.0,23:55:36,8836.6,-2.0,-0.08,stop hit
+2026-12-14,Fade the spike,Australia 200,BUY,0.04,23:58:16,8830.2,1.0,23:59:16,8832.7,2.5,0.1,target hit
