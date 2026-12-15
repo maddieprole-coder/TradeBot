@@ -83,3 +83,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-14,RSI 30/70,US 500,BUY,0.04,21:10,7001.03,0.7,21:30,7005.33,4.3,0.17,20-minute time limit
 2026-12-15,1-min momentum (Asia),Australia 200,SELL,0.04,00:02,8824.6,1.0,00:03,8832.6,-8.0,-0.32,stop hit
 2026-12-15,1-min momentum (Asia),Australia 200,BUY,0.04,00:07,8837.0,1.0,00:10,8836.1,-0.9,-0.04,3-minute time limit
+2026-12-15,1-min momentum (Asia),Australia 200,SELL,0.04,00:17,8833.2,1.0,00:20,8832.7,0.5,0.02,3-minute time limit
