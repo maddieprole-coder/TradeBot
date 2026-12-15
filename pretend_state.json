@@ -78,31 +78,18 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Fast momentum": {
-   "dir": "BUY",
-   "entry": 25159.6,
-   "hold_s": 120,
-   "market": "Germany 40",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 25150.74,
-   "strategy": "Fast momentum",
-   "target": 25168.46,
-   "time": "13:49:09",
-   "ts": 1797342549.614009
-  },
   "Oil - US Crude|Fast momentum": {
-   "dir": "BUY",
-   "entry": 7637.0,
+   "dir": "SELL",
+   "entry": 7619.5,
    "hold_s": 120,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 7625.0,
+   "stop": 7631.5,
    "strategy": "Fast momentum",
-   "target": 7649.0,
-   "time": "13:48:09",
-   "ts": 1797342489.5705206
+   "target": 7607.5,
+   "time": "13:58:13",
+   "ts": 1797343093.025288
   }
  }
 }
