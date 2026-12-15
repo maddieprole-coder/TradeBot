@@ -32,6 +32,38 @@ BASKET = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500"), ("US Tech 100", "IX.D.NAS
           ("Russell 2000", "IX.D.RUSSELL.DAILY.IP", "US Russell 2000"), ("Gold", "MT.D.GC.Month1.IP", "Gold"),
           ("EUR/GBP", "CS.D.EURGBP.TODAY.IP", "EUR/GBP"),
           ("USD/CAD", "CS.D.USDCAD.TODAY.IP", "USD/CAD"), ("EUR/JPY", "CS.D.EURJPY.TODAY.IP", "EUR/JPY")]
+# The tested rule (night_test.py): buy only if the price is lower than 24 hours earlier, measured on Yahoo's hourly prices,
+# and the round-trip cost the test assumed (bp). At 11pm IG's spreads are often far wider than that (e.g. EUR/JPY 10bp
+# instead of 1.5bp), which would wipe out the edge: so the bot waits for the spread to come back to normal.
+BASKET_YAHOO = {"US 500": "ES=F", "US Tech 100": "NQ=F", "Russell 2000": "RTY=F", "Gold": "GC=F",
+                "EUR/GBP": "EURGBP=X", "USD/CAD": "CAD=X", "EUR/JPY": "EURJPY=X"}
+BASKET_COST_BP = {"US 500": 2.5, "US Tech 100": 2.5, "Russell 2000": 4.0, "Gold": 2.0, "EUR/GBP": 1.5, "USD/CAD": 1.5, "EUR/JPY": 1.5}
+SPREAD_SLACK = 1.5  # enter only while the spread is at most 1.5x the cost the test assumed
+GIVE_UP_AT = (23, 50)  # still too wide by 23:50 UK -> no trade in that market tonight
+
+
+def move_24h(name):
+    """% change over the last 24 hours on Yahoo's hourly prices (exactly how the test decided 'down'). None if unavailable."""
+    sym = BASKET_YAHOO.get(name)
+    if not sym:
+        return None
+    try:
+        import yfinance as yf
+        df = yf.download(sym, period="5d", interval="1h", progress=False, auto_adjust=True)
+        if df is None or df.empty:
+            return None
+        if df.columns.nlevels > 1:
+            df.columns = df.columns.get_level_values(0)
+        df = df.dropna()
+        last_t, last = df.index[-1], float(df["Close"].iloc[-1])
+        before = df[df.index <= last_t - dt.timedelta(hours=24)]
+        if before.empty:
+            return None
+        return (last / float(before["Close"].iloc[-1]) - 1) * 100
+    except Exception:  # noqa: BLE001
+        return None
+
+
 EXPIRY_EU = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40"), ("France 40", "IX.D.CAC.DAILY.IP", "France 40")]
 EXPIRY_US = BASKET[:3]
 
@@ -370,28 +402,66 @@ def run(dry=False, now_utc=None, ig=None):
             continue
         print("\n%s:" % job)
         if job == "overnight-open":
-            n = 0
+            hd = st.setdefault("handled", {}).setdefault(key, [])
+            mv = st.setdefault("moves", {}).setdefault(key, {})
+            late = (now_utc.astimezone(LDN).hour, now_utc.astimezone(LDN).minute) >= GIVE_UP_AT
+            waiting = []
             for name, guess, term in BASKET:
-                if n >= c["BASKET_MAX_TRADES"]:
-                    break
+                if name in hd:
+                    continue
+                if sum(1 for x in st["open"] if x["strategy"] == "overnight") >= c["BASKET_MAX_TRADES"]:
+                    hd.append(name)
+                    continue
                 epic = resolve(ig, st, name, guess, term)
                 if not epic:
                     print("  %-13s not found on IG, skipped" % name)
+                    hd.append(name)
                     continue
                 if any(x["epic"] == epic and x["strategy"] == "overnight" for x in st["open"]):
                     print("  %-13s already holding one" % name)
+                    hd.append(name)
+                    continue
+                if name not in mv:
+                    mv[name] = move_24h(name)
+                m24 = mv[name]
+                if m24 is None:
+                    print("  %-13s couldn't get the last 24 hours' prices - no trade" % name)
+                    hd.append(name)
+                    continue
+                if m24 >= 0:
+                    print("  %-13s up %.2f%% over 24 hours - no trade" % (name, m24))
+                    hd.append(name)
+                    continue
+                if m24 <= -c["CRASH_SKIP_PCT"]:
+                    print("  %-13s fell %.2f%% in 24 hours - a panic day, skipped for safety" % (name, m24))
+                    hd.append(name)
                     continue
                 sn = snapshot(ig, epic)
-                if sn["pct"] is None or sn["pct"] >= 0:
-                    print("  %-13s up today (%s%%), no trade" % (name, sn["pct"]))
+                if sn["status"] != "TRADEABLE" or not sn["bid"]:
+                    if late:
+                        print("  %-13s still not tradeable at %02d:%02d - no trade tonight" % ((name,) + GIVE_UP_AT))
+                        hd.append(name)
+                    else:
+                        waiting.append("%s (not open yet)" % name)
                     continue
-                if sn["pct"] <= -c["CRASH_SKIP_PCT"]:
-                    print("  %-13s fell %.2f%% today - a panic day, skipped for safety" % (name, sn["pct"]))
+                mid = (sn["bid"] + sn["offer"]) / 2
+                sp_bp = (sn["offer"] - sn["bid"]) / mid * 1e4
+                cap = BASKET_COST_BP.get(name, 3) * SPREAD_SLACK
+                if sp_bp > cap:
+                    if late:
+                        print("  %-13s spread still %.1fbp (limit %.1fbp) at %02d:%02d - no trade tonight" % ((name, sp_bp, cap) + GIVE_UP_AT))
+                        hd.append(name)
+                    else:
+                        waiting.append("%s (spread %.1fbp, waiting for %.1fbp)" % (name, sp_bp, cap))
                     continue
-                print("  %-13s fell today (%.2f%%)" % (name, sn["pct"]))
-                fx = epic.startswith("CS.D.") and "/" in name  # currencies move ~3x less than indices: tighter stop
-                open_trade(ig, st, "overnight", name, epic, "BUY", c["FX_STOP_PCT"] if fx else c["BASKET_STOP_PCT"], dry)
-                n += 1
+                print("  %-13s down %.2f%% over 24 hours, spread %.1fbp (limit %.1fbp)" % (name, m24, sp_bp, cap))
+                open_trade(ig, st, "overnight", name, epic, "BUY", c["FX_STOP_PCT"] if (epic.startswith("CS.D.") and "/" in name) else c["BASKET_STOP_PCT"], dry)
+                hd.append(name)
+            if waiting:
+                print("  waiting: " + "; ".join(waiting))
+                if not dry:
+                    save_state(st)
+                continue  # not done yet: try again in 20 seconds
         elif job == "overnight-close":
             close_trades(ig, st, "overnight", dry)
         elif job in ("expiry-eu-open", "expiry-us-open"):
@@ -449,16 +519,20 @@ def scan(ig=None):
     print("BANKROLL: £%.2f (started £%.0f, %d closed trades) -> bets are %.2f x IG's minimum%s"
           % (bankroll(), c["START_BANKROLL_GBP"], len(_profits()), scale(), "  ** PAUSED: below the safety level **" if paused() else ""))
     print("MONEY IN USE NOW: £%.2f held as margin on open trades (all bots), free £%.2f\n" % (used, bankroll() - used))
-    print("OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):")
+    print("OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):")
     for name, guess, term in BASKET:
         epic = resolve(ig, st, name, guess, term)
         sn = snapshot(ig, epic)
         mid = (sn["bid"] + sn["offer"]) / 2 if sn["bid"] else None
         stake = size_for(sn, mid) if mid else None
-        verdict = "would BUY tonight" if sn["pct"] is not None and sn["pct"] < 0 else "up today - no trade"
+        m24 = move_24h(name)
+        verdict = "no price history" if m24 is None else "would BUY tonight" if m24 < 0 else "up - no trade"
         if stake is None and mid:
             verdict += " (but skipped: IG's minimum bet needs £%.0f margin - too big for the bankroll)" % (sn["min"] * mid * sn["margin"])
-        print("  %-13s %+6.2f%% today  %s%s" % (name, sn["pct"] or 0, verdict, "  [£%.2f/pt]" % stake if stake and "BUY" in verdict else ""))
+        sp_bp = (sn["offer"] - sn["bid"]) / mid * 1e4 if mid else 0
+        cap = BASKET_COST_BP.get(name, 3) * SPREAD_SLACK
+        print("  %-13s %+6.2f%% in 24h  %s%s  spread %.1fbp (needs <= %.1fbp at 11pm)" % (name, m24 or 0, verdict,
+              "  [£%.2f/pt]" % stake if stake and "BUY" in verdict else "", sp_bp, cap))
     print("\nDAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):")
     try:
         day_bot.scan(ig)
