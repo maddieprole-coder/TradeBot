@@ -29,6 +29,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt yfinance
       - name: Watch every 20 seconds on IG demo
+        # stop this step before the job's 6-hour limit, so the next step (start the next shift) still runs
+        timeout-minutes: 350
         env:
           IG_API_KEY: ${{ secrets.IG_API_KEY }}
           IG_USERNAME: ${{ secrets.IG_USERNAME }}

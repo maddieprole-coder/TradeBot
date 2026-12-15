@@ -187,7 +187,13 @@ class IG:
                 "api-key": "IG_API_KEY isn't valid. Check it was created for your DEMO account and copied in full.",
             }
             hint = next((v for k, v in hints.items() if k in r.text.lower()), "Check the username, password and API key.")
-            raise IGError("IG refused the login. %s Fix it in %s. (IG said: %s)" % (hint, where, r.text[:200]))
+            said = r.text[:200]
+            if "<html" in r.text[:300].lower():  # a web page, not IG's API: IG's server is down or busy, not a bad login
+                import re
+                t = re.search(r"<title>(.*?)</title>", r.text, re.S | re.I)
+                said = "HTTP %s, a web page%s" % (r.status_code, (": " + t.group(1).strip()[:100]) if t else "")
+                hint = "IG's demo server sent a web page instead of an answer - usually IG is down or busy, not a bad login."
+            raise IGError("IG refused the login. %s Fix it in %s. (IG said: %s)" % (hint, where, said))
         self.h["CST"], self.h["X-SECURITY-TOKEN"] = r.headers["CST"], r.headers["X-SECURITY-TOKEN"]
         info = r.json()
         want = self.login_d.get("IG_ACCOUNT_ID")
