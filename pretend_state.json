@@ -91,18 +91,18 @@
    "time": "16:10:15",
    "ts": 1797351015.6988828
   },
-  "US 500|Fast momentum": {
+  "Oil - US Crude|Fast momentum": {
    "dir": "BUY",
-   "entry": 6952.4,
+   "entry": 7545.5,
    "hold_s": 120,
-   "market": "US 500",
+   "market": "Oil - US Crude",
    "size": 0.04,
-   "spread": 0.5,
-   "stop": 6949.12,
+   "spread": 6.0,
+   "stop": 7533.5,
    "strategy": "Fast momentum",
-   "target": 6955.68,
-   "time": "16:49:19",
-   "ts": 1797353359.0613034
+   "target": 7557.5,
+   "time": "16:59:19",
+   "ts": 1797353959.9953337
   }
  }
 }
