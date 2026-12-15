@@ -78,6 +78,8 @@ def orb_mode():
 def counted(r):
     """Does this closed scalp count towards the pot? Only trades opened after SCALP_START (a restart at £100),
     and on the restart day only the new 5-min ORB trades (the old scalps closed at the restart don't count)."""
+    if r.get("market") == "Gold":  # gold scalps removed on 15 Dec at the user's request: kept in the log, never counted
+        return False
     start = setting("SCALP_START", "")
     if not start:
         return True

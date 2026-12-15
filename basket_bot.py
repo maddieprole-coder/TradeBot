@@ -793,7 +793,7 @@ def publish_live(tee, end, ig=None):
         "open_main": load_state().get("open", []), "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
         "due_now": [j[0] for j in jobs(now)],
         "scalp_live": sc_live, "day": day,
-        "trades_main": _rows(LOG), "trades_scalp": _rows(os.path.join(bot.HERE, "scalp_trades.csv")),
+        "trades_main": _rows(LOG), "trades_scalp": [r for r in _rows(os.path.join(bot.HERE, "scalp_trades.csv"), 60) if r.get("market") != "Gold"][-40:],
         "trades_day": _rows(os.path.join(bot.HERE, "day_trades.csv")),
         "pretend": _pretend(60),
         "log": tee.lines[-60:], "scan": scan_txt,
