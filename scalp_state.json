@@ -1,18 +1,3 @@
 {
- "open": {
-  "EUR/USD|1m": {
-   "dealId": "DIAAAAY38E7L4BQ",
-   "dir": "SELL",
-   "entry": 10741.9,
-   "hold_s": 180.0,
-   "limit": 10739.2,
-   "mf": 0.0333,
-   "size": 0.04,
-   "spread": 0.8999999999996362,
-   "stop": 10744.6,
-   "strategy": "1-min momentum",
-   "time": "08:46",
-   "ts": 1797324372.7110202
-  }
- }
+ "open": {}
 }
