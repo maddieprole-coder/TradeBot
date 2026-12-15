@@ -465,3 +465,19 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Fade the spike,Germany 40,SELL,0.04,12:01:00,25184.1,1.5,12:01:20,25190.6,-6.5,-0.26,stop hit
 2026-12-15,Fade the spike,EU Stocks 50,SELL,0.04,12:01:00,6027.16,1.5,12:01:40,6030.66,-3.5,-0.14,stop hit
 2026-12-15,Fade the spike,France 40,SELL,0.04,12:01:00,8166.7,1.2,12:01:40,8169.7,-3.0,-0.12,stop hit
+2026-12-15,Fade the spike,Germany 40,SELL,0.04,12:02:00,25196.6,1.5,12:03:41,25203.6,-7.0,-0.28,stop hit
+2026-12-15,Fast momentum,EU Stocks 50,BUY,0.04,12:02:00,6030.66,1.5,12:04:00,6031.16,0.5,0.02,2-min time limit
+2026-12-15,Fast momentum,France 40,BUY,0.04,12:02:00,8169.4,1.2,12:04:00,8170.7,1.3,0.05,2-min time limit
+2026-12-15,Fast momentum,France 40,BUY,0.04,12:04:00,8171.9,1.2,12:04:20,8169.2,-2.7,-0.11,stop hit
+2026-12-15,Fast momentum,Germany 40,BUY,0.04,12:04:00,25202.6,1.5,12:04:20,25194.1,-8.5,-0.34,stop hit
+2026-12-15,Fast momentum,EU Stocks 50,SELL,0.04,12:05:00,6031.16,1.5,12:07:01,6031.66,-0.5,-0.02,2-min time limit
+2026-12-15,Fast momentum,France 40,SELL,0.04,12:05:00,8171.1,1.2,12:07:01,8170.5,0.6,0.02,2-min time limit
+2026-12-15,Fast momentum,Germany 40,SELL,0.04,12:05:00,25203.1,1.5,12:07:01,25202.1,1.0,0.04,2-min time limit
+2026-12-15,Fast momentum,EU Stocks 50,BUY,0.04,12:08:01,6032.66,1.5,12:10:01,6032.16,-0.5,-0.02,2-min time limit
+2026-12-15,Fast momentum,France 40,BUY,0.04,12:08:01,8170.4,1.2,12:10:01,8171.3,0.9,0.04,2-min time limit
+2026-12-15,Fast momentum,Germany 40,BUY,0.04,12:08:01,25202.1,1.5,12:10:01,25205.6,3.5,0.14,2-min time limit
+2026-12-15,Fast momentum,Germany 40,BUY,0.04,12:10:01,25207.1,1.5,12:11:41,25218.6,11.5,0.46,target hit
+2026-12-15,Fast momentum,France 40,BUY,0.04,12:10:01,8172.5,1.2,12:12:01,8173.6,1.1,0.04,2-min time limit
+2026-12-15,Fast momentum,France 40,BUY,0.04,12:12:01,8174.8,1.2,12:12:41,8171.6,-3.2,-0.13,stop hit
+2026-12-15,Fast momentum,Germany 40,BUY,0.04,12:12:01,25220.6,1.5,12:12:41,25210.6,-10.0,-0.4,stop hit
+2026-12-15,Fast momentum,EU Stocks 50,BUY,0.04,12:11:01,6034.66,1.5,12:13:01,6032.16,-2.5,-0.1,2-min time limit
