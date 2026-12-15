@@ -337,7 +337,7 @@ def tick(ig, dry=False):
     live = None
     active = [m for m in MARKETS if (in_session(m[0], m[4], m[5], lt) and not orb_mode())
               or any(k.split("|")[0] == m[0] for k in st["open"]) or (orb_mode() and orb_window(m[0])) or gotobi_window(m[0])
-              or (orb_mode() and (trial_window(m[0]) or (m[0] == "Gold" and gold_hours(lt))))]
+              or (orb_mode() and trial_window(m[0]))]
     if orb_mode():
         for key, pos in st["open"].items():  # switching to the 5-min ORB: close the old scalps now
             if is_classic(pos["strategy"]) and pos.get("hold_s") != 0:
@@ -396,10 +396,7 @@ def tick(ig, dry=False):
                 for tk, cfg in TRIAL.items():
                     if cfg[0] == name:
                         trial_step(ig, st, tk, cfg, _epics.get(name), sn, mid, dry)
-                if name == "Gold" and closed5 and gold_hours(lt):
-                    gold_squeeze(ig, st, _epics.get(name), sn, mid, dry)
-                if name == "Gold" and closed1 and gold_hours(lt):
-                    gold_walk(ig, st, _epics.get(name), sn, mid, dry)
+                # Gold squeeze / walk-the-band removed 15 Dec 14:45 at the user's request (gold_squeeze / gold_walk kept below)
             except (bot.IGError, OSError, KeyError, ValueError) as e:
                 print("  (trial hiccup on %s: %s)" % (name, str(e)[:100]))
         if name in GOTOBI:
