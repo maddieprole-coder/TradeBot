@@ -1,19 +1,5 @@
 {
  "open": {
-  "EUR/USD|1m": {
-   "dealId": "DIAAAAY38FHNRAY",
-   "dir": "SELL",
-   "entry": 10738.5,
-   "hold_s": 180.0,
-   "limit": 10735.8,
-   "mf": 0.0333,
-   "size": 0.04,
-   "spread": 0.8999999999996362,
-   "stop": 10741.2,
-   "strategy": "1-min momentum",
-   "time": "08:59",
-   "ts": 1797325154.686354
-  },
   "FTSE 100": {
    "dealId": "DIAAAAY38GNXHB5",
    "dir": "BUY",

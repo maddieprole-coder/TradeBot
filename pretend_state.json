@@ -39,31 +39,31 @@
    "time": "09:01:13",
    "ts": 1797325273.8743603
   },
-  "EUR/USD|Fast momentum": {
-   "dir": "BUY",
-   "entry": 10739.2,
+  "GBP/USD|Fast momentum": {
+   "dir": "SELL",
+   "entry": 12834.3,
    "hold_s": 120,
-   "market": "EUR/USD",
-   "size": 0.04,
-   "spread": 0.9000000000014552,
-   "stop": 10737.4,
+   "market": "GBP/USD",
+   "size": 0.03,
+   "spread": 1.5,
+   "stop": 12837.3,
    "strategy": "Fast momentum",
-   "target": 10741.0,
-   "time": "09:00:15",
-   "ts": 1797325215.0038905
+   "target": 12831.3,
+   "time": "09:02:14",
+   "ts": 1797325334.036667
   },
   "Germany 40|Fast momentum": {
    "dir": "BUY",
-   "entry": 25292.3,
+   "entry": 25304.3,
    "hold_s": 120,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25283.19,
+   "stop": 25294.53,
    "strategy": "Fast momentum",
-   "target": 25301.41,
-   "time": "09:01:13",
-   "ts": 1797325273.8743231
+   "target": 25314.07,
+   "time": "09:02:14",
+   "ts": 1797325334.0366378
   }
  }
 }
