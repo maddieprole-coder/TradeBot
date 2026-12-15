@@ -104,7 +104,7 @@ def in_session(name, h0, h1, lt):
     if t >= h0:
         return lt.weekday() in (6, 0, 1, 2, 3)  # Sun-Thu evening = Mon-Fri session
     return t < h1 and lt.weekday() < 5
-DAILY_LOSS_LIMIT = 5    # £: the scalp pot's closed losses today reach this -> no more scalps until tomorrow
+DAILY_LOSS_LIMIT = 10   # (raised from £5 on 15 Dec: "pile as much in as possible") £: the scalp pot's closed losses today reach this -> no more scalps until tomorrow
 SPIKE_SKIP = 6          # a 1-minute move over 6x normal = news shock: don't jump on it (prices slip, spreads blow out)
 MAX_MARGIN_PCT = 55   # skip a market if IG's smallest bet would tie up more than this % of the scalp pot
 MAX_HOLD = dt.timedelta(minutes=20)
@@ -142,8 +142,14 @@ except Exception:  # noqa: BLE001 - weekends and the year-end break are still sk
 #  mode "break": wait for price to leave the first N-minute range, go that way, stop at the range middle.
 TRIAL = {"US Tech 100 3-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 3, "orb", None),       # +6.2bp, then +2.4bp
          "Russell 15-min breakout": ("US Russell 2000", NY, T(9, 30), T(15, 59), 15, "break", None),  # +2.1bp, then +2.5bp
-         "Spain 35 5-min ORB": ("Spain 35", LDN, T(8, 0), T(16, 25), 5, "orb", 5)}                 # +2.0bp, then +1.5bp
+         "Spain 35 5-min ORB": ("Spain 35", LDN, T(8, 0), T(16, 25), 5, "orb", 5),                 # +2.0bp, then +1.5bp
+         # added 15 Dec 14:15 ("pile as much in as possible"): also positive in both periods, weaker / overlapping
+         "US Tech 100 1-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 1, "orb", None),         # +4.4bp, then +1.9bp
+         "US Tech 100 5-min breakout": ("US Tech 100", NY, T(9, 30), T(15, 59), 5, "break", 2),     # +0.2bp, then +2.1bp
+         "Russell 30-min ORB": ("US Russell 2000", NY, T(9, 30), T(15, 59), 30, "orb", None),       # +1.1bp, then +2.6bp
+         "US 500 15-min breakout": ("US 500", NY, T(9, 30), T(15, 59), 15, "break", 2)}             # +1.5bp, then +0.4bp                 # +2.0bp, then +1.5bp
 TRIAL_GOLD = "Trial: Gold squeeze"  # 5-min Bollinger squeeze breakout, UK 08:00-12:00 and 13:30-17:00 (+1.5bp, then +2.8bp)
+MARGIN_USE = 3.0  # demo only (user's choice, 15 Dec): open scalps may tie up margin up to 3x the pot (£300)
 MARGIN_OVER_POT = {"Gold"}  # demo only: the user chose to allow spot gold's ~£183 smallest-bet margin (more than the pot)
 BAR = 300
 MOM_HOLD = dt.timedelta(minutes=3)
@@ -392,6 +398,8 @@ def tick(ig, dry=False):
                         trial_step(ig, st, tk, cfg, _epics.get(name), sn, mid, dry)
                 if name == "Gold" and closed5 and gold_hours(lt):
                     gold_squeeze(ig, st, _epics.get(name), sn, mid, dry)
+                if name == "Gold" and closed1 and gold_hours(lt):
+                    gold_walk(ig, st, _epics.get(name), sn, mid, dry)
             except (bot.IGError, OSError, KeyError, ValueError) as e:
                 print("  (trial hiccup on %s: %s)" % (name, str(e)[:100]))
         if name in GOTOBI:
@@ -636,6 +644,34 @@ def gold_squeeze(ig, st, epic, sn, mid, dry):
         st["open"][k]["close_reason"] = "60-minute time limit"
 
 
+def gold_walk(ig, st, epic, sn, mid, dry):
+    """Bollinger(20, 2) on 1-minute bars: 3 closes in a row outside the same band -> go with the trend.
+    Stop at the middle band, out after 12 minutes. (Test: +1.1bp, then +2.1bp a trade, ~1 a week.)"""
+    k = "Gold|trial|walk"
+    if k in st["open"]:
+        return
+    c = [x["c"] for x in _bars.get("Gold|1m", [])[:-1]]
+    if len(c) < 23:
+        return
+    outs = []
+    for j in (-3, -2, -1):
+        w = c[len(c) + j - 19:len(c) + j + 1]
+        m = sum(w) / 20
+        sd = (sum((v - m) ** 2 for v in w) / 20) ** 0.5
+        outs.append(1 if c[j] > m + 2 * sd else -1 if c[j] < m - 2 * sd else 0)
+    if not outs[-1] or len(set(outs)) != 1:
+        return
+    side = outs[-1]
+    stop_d = (mid - m) * side
+    if stop_d <= sn["offer"] - sn["bid"] or today_pl() <= -DAILY_LOSS_LIMIT or pot() < POT_GBP / 2:
+        return
+    print("  Trial Gold walk the band: 3 closes %s the band - %s" % ("above" if side > 0 else "below", "BUY" if side > 0 else "SELL"))
+    enter(ig, st, "Gold", k, epic, ("Trial: Gold walk the band", "BUY" if side > 0 else "SELL"), sn, mid, None,
+          dt.timedelta(minutes=12), dry, stop_d=max(stop_d, sn.get("min_stop", 0)), limit_d=20 * stop_d)
+    if k in st["open"]:
+        st["open"][k]["close_reason"] = "12-minute time limit"
+
+
 def gotobi_day(d):
     """A gotobi day: the 5th/10th/15th/20th/25th/30th or the month's last day, if it is a Tokyo business day."""
     if d.weekday() >= 5 or (d.month, d.day) in ((12, 31), (1, 1), (1, 2), (1, 3)) or d in _JP:
@@ -724,7 +760,7 @@ def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry, stop_d=None, limi
     asia = name in ASIA
     size = stake_for(sn, asia, name)
     used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values())
-    if used + size * mid * sn["margin"] > pot(asia) * 0.9 and name not in MARGIN_OVER_POT:
+    if used + size * mid * sn["margin"] > pot(asia) * MARGIN_USE and name not in MARGIN_OVER_POT:
         print("  scalp: %s signal skipped - not enough free money in the scalp pot" % name)
         return
     print("%s SCALP %s %s %s £%s/pt at ~%.1f, stop %.1f pts, target %.1f pts (spread %.2f)"
