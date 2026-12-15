@@ -39,19 +39,6 @@
    "time": "09:30:09",
    "ts": 1797327009.6517355
   },
-  "EUR/USD|Fade the spike": {
-   "dir": "BUY",
-   "entry": 10731.5,
-   "hold_s": 180,
-   "market": "EUR/USD",
-   "size": 0.04,
-   "spread": 0.8999999999996362,
-   "stop": 10729.7,
-   "strategy": "Fade the spike",
-   "target": 10733.3,
-   "time": "09:30:09",
-   "ts": 1797327009.6514077
-  },
   "FTSE 100|Fast momentum": {
    "dir": "BUY",
    "entry": 10746.9,
