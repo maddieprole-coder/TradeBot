@@ -77,7 +77,7 @@ def stock_days(days):
                 res["bar stop, hold"] = run_path(bars, 5, side, stop_bar, None)
                 res["bar stop, 10R"] = run_path(bars, 5, side, stop_bar, e + side * 10 * risk)
             res["ATR stop, hold"] = run_path(bars, 5, side, e - side * 0.1 * atr, None)
-            rec = {"d": d, "rvol": v5 / avgv5, "gap": abs(o / prev_close - 1), "atrp": atr / o, "barp": (h - l) / o,
+            rec = {"d": d, "side": side, "rvol": v5 / avgv5, "gap": abs(o / prev_close - 1), "atrp": atr / o, "barp": (h - l) / o,
                    "res": res}
         out.append(rec) if rec else None
         v5hist.append(v5)
