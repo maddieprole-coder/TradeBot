@@ -1,17 +1,17 @@
 {
  "open": {
-  "Australia 200|Fast momentum": {
-   "dir": "SELL",
-   "entry": 8836.7,
-   "hold_s": 120,
+  "Australia 200|Fade the spike": {
+   "dir": "BUY",
+   "entry": 8827.7,
+   "hold_s": 180,
    "market": "Australia 200",
    "size": 0.04,
    "spread": 1.0,
-   "stop": 8838.99,
-   "strategy": "Fast momentum",
-   "target": 8834.41,
-   "time": "01:02:03",
-   "ts": 1797296523.8396497
+   "stop": 8825.7,
+   "strategy": "Fade the spike",
+   "target": 8829.7,
+   "time": "01:12:05",
+   "ts": 1797297125.5037029
   }
  }
 }
