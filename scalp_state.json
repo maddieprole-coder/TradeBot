@@ -1,5 +1,20 @@
 {
  "open": {
+  "US 500|trial|US 500 15-min breakout": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY4LQWBKAY",
+   "dir": "SELL",
+   "entry": 7005.37,
+   "hold_s": 22376.209132,
+   "limit": 6983.27,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 0.5,
+   "stop": 7016.37,
+   "strategy": "Trial: US 500 15-min breakout",
+   "time": "14:46",
+   "ts": 1797345964.347898
+  },
   "US Tech 100|orb": {
    "close_reason": "15:59 session close",
    "dealId": "DIAAAAY4LN5X6BJ",
@@ -51,19 +66,19 @@
  },
  "trial": {
   "Russell 15-min breakout": {
-   "c": 2633.85,
+   "c": 2628.85,
    "day": "2026-12-15",
    "done": false,
    "h": 2637.05,
-   "l": 2631.55,
+   "l": 2626.75,
    "o": 2633.05
   },
   "Russell 30-min ORB": {
-   "c": 2633.85,
+   "c": 2631.15,
    "day": "2026-12-15",
    "done": false,
    "h": 2637.05,
-   "l": 2631.55,
+   "l": 2626.75,
    "o": 2633.05
   },
   "Spain 35 5-min ORB": {
@@ -71,11 +86,11 @@
    "done": true
   },
   "US 500 15-min breakout": {
-   "c": 7020.14,
+   "c": 7014.12,
    "day": "2026-12-15",
-   "done": false,
+   "done": true,
    "h": 7026.81,
-   "l": 7010.43,
+   "l": 7006.49,
    "o": 7026.81
   },
   "US Tech 100 1-min ORB": {
