@@ -958,7 +958,15 @@ def watch(until_utc):
                 last_live = t
         except (bot.IGError, OSError) as e:
             print("  (hiccup: %s - carrying on)" % str(e)[:150])
-        time.sleep(max(1, 20 - (time.time() - t)))
+        nap = max(1, 20 - (time.time() - t))
+        try:
+            import scalp
+            w = scalp.gotobi_wait()  # wake exactly at the 9:55 Tokyo fix on gotobi days
+            if w is not None and w < nap:
+                nap = w + 0.5
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(nap)
     git_save("Watcher end %s" % dt.datetime.now(LDN).strftime("%H:%M"))
     print("Watcher part finished.")
 

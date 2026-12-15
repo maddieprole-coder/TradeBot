@@ -15,6 +15,7 @@ Runs inside the 20-second watcher (basket_bot.py watch). Builds 5-minute bars fr
                                    3 minutes. Max 30 a day. 2:35pm-8:45pm UK.
   One open trade per market per style (5-minute and 1-minute) at a time.
 """
+import calendar
 import csv
 import datetime as dt
 import json
@@ -40,6 +41,9 @@ MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(21,
            ("GBP/USD", "CS.D.GBPUSD.TODAY.IP", "GBP/USD", "GBPUSD=X", T(8, 0), T(17, 0)),
            # ASIA NIGHT SESSION (tracked separately; switch off with ASIA_SCALP=0 in settings.txt). Hours wrap past midnight.
            ("Australia 200", "IX.D.ASX.MONTH1.IP", "Australia 200", "^AXJO", T(23, 5), T(5, 0))]
+# GOTOBI (USD/JPY, EUR/JPY): only inside its own few minutes on gotobi days (see GOTOBI below). Never a classic scalp.
+MARKETS += [("USD/JPY", "CS.D.USDJPY.TODAY.IP", "USD/JPY", "JPY=X", T(0, 0), T(0, 0)),
+            ("EUR/JPY", "CS.D.EURJPY.TODAY.IP", "EUR/JPY", "EURJPY=X", T(0, 0), T(0, 0))]
 ASIA = {"Australia 200"}  # Japan 225 left out: IG's smallest bet needs ~£117 margin, more than the scalp pot
 # Dropped after the 60-day history test: Gold (-1.95bp a trade) and EU Stocks 50 (-2.46bp a trade).
 # Stops at 21:55: IG charges overnight funding on trades open at 22:00, and US futures pause 22:00-23:00.
@@ -84,6 +88,8 @@ def in_session(name, h0, h1, lt):
     if name in ASIA and not asia_on():
         return False
     t = lt.time()
+    if h0 == h1:  # no classic scalping hours (e.g. the gotobi markets)
+        return False
     if h0 < h1:
         return h0 <= t < h1 and lt.weekday() < 5
     if t >= h0:
@@ -101,6 +107,22 @@ ORB = {"Germany 40": (LDN, T(8, 0), T(16, 25)), "France 40": (LDN, T(8, 0), T(16
        "US 500": (NY, T(9, 30), T(15, 59)), "US Tech 100": (NY, T(9, 30), T(15, 59))}
 ORB_TARGET_R = 10
 ORB_LATE_MIN = 10  # if the bot wasn't watching within 10 minutes of the first bar closing, skip that market today
+# GOTOBI (9-year test, 2018-2026, after IG's spread: USD/JPY +1.8bp a trade t=6.0, won 8 of 9 years; normal days ~0).
+# On the 5th/10th/15th/20th/25th/30th and the month's last day (Tokyo business days only), Japanese firms buy dollars
+# up to the 9:55 Tokyo price fix. Once the fix is done the buying stops and the yen usually gains for a few minutes.
+# SELL at 9:55:00 Tokyo, out at 10:15 Tokyo. Most of the edge is in the first minute, so it must enter within seconds.
+TOKYO = ZoneInfo("Asia/Tokyo")
+GOTOBI_NAME = "Gotobi"
+GOTOBI = {"USD/JPY", "EUR/JPY"}
+GOTOBI_IN, GOTOBI_OUT = T(9, 55), T(10, 15)
+GOTOBI_STOP_BP = 15     # stop 15bp away (the test: a 15bp stop kept the edge)
+GOTOBI_LATE_S = 45      # later than 45 s after 9:55:00 Tokyo = skip (the edge halves by 9:56)
+GOTOBI_MAX_SPREAD = {"USD/JPY": 2.0, "EUR/JPY": 3.0}  # points (pips); wider = skip
+try:
+    import holidays as _hol
+    _JP = _hol.Japan(years=range(2025, 2031))
+except Exception:  # noqa: BLE001 - weekends and the year-end break are still skipped
+    _JP = {}
 BAR = 300
 MOM_HOLD = dt.timedelta(minutes=3)
 MOM_MAX_PER_DAY = 60
@@ -286,7 +308,7 @@ def tick(ig, dry=False):
     st = load()
     live = None
     active = [m for m in MARKETS if (in_session(m[0], m[4], m[5], lt) and not orb_mode())
-              or any(k.split("|")[0] == m[0] for k in st["open"]) or (orb_mode() and orb_window(m[0]))]
+              or any(k.split("|")[0] == m[0] for k in st["open"]) or (orb_mode() and orb_window(m[0])) or gotobi_window(m[0])]
     if orb_mode():
         for key, pos in st["open"].items():  # switching to the 5-min ORB: close the old scalps now
             if not pos["strategy"].startswith(ORB_NAME) and pos.get("hold_s") != 0:
@@ -340,6 +362,11 @@ def tick(ig, dry=False):
                 orb_step(ig, st, name, _epics.get(name), sn, mid, dry)
             except (bot.IGError, OSError, KeyError, ValueError) as e:
                 print("  (5-min ORB hiccup on %s: %s)" % (name, str(e)[:100]))
+        if name in GOTOBI:
+            try:
+                gotobi_step(ig, st, name, _epics.get(name), sn, mid, dry)
+            except (bot.IGError, OSError, KeyError, ValueError) as e:
+                print("  (gotobi hiccup on %s: %s)" % (name, str(e)[:100]))
         need = sn["min"] * mid * sn["margin"]
         if need > pot(name in ASIA) * MAX_MARGIN_PCT / 100:
             if name not in _skip:
@@ -469,6 +496,62 @@ def orb_step(ig, st, name, epic, sn, mid, dry):
           stop_d=stop_d, limit_d=ORB_TARGET_R * stop_d)
     if name + "|orb" in st["open"]:
         st["open"][name + "|orb"]["close_reason"] = "%s session close" % t_close.strftime("%H:%M")
+
+
+def gotobi_day(d):
+    """A gotobi day: the 5th/10th/15th/20th/25th/30th or the month's last day, if it is a Tokyo business day."""
+    if d.weekday() >= 5 or (d.month, d.day) in ((12, 31), (1, 1), (1, 2), (1, 3)) or d in _JP:
+        return False
+    return d.day % 5 == 0 or d.day == calendar.monthrange(d.year, d.month)[1]
+
+
+def gotobi_window(name):
+    if name not in GOTOBI:
+        return False
+    loc = dt.datetime.now(TOKYO)
+    return gotobi_day(loc.date()) and T(9, 52) <= loc.time() < T(10, 20)
+
+
+def gotobi_wait():
+    """Seconds until the next 9:55:00 Tokyo fix if it is less than 25 s away on a gotobi day, else None.
+    The watcher sleeps exactly that long, so the SELL goes in at the fix and not up to 20 s late."""
+    loc = dt.datetime.now(TOKYO)
+    if not gotobi_day(loc.date()):
+        return None
+    s = (dt.datetime.combine(loc.date(), GOTOBI_IN, TOKYO) - loc).total_seconds()
+    return s if 0 < s <= 25 else None
+
+
+def gotobi_step(ig, st, name, epic, sn, mid, dry):
+    loc = dt.datetime.now(TOKYO)
+    rec = st.setdefault("gotobi", {}).get(name)
+    if not rec or rec.get("day") != loc.date().isoformat():
+        rec = st["gotobi"][name] = {"day": loc.date().isoformat(), "done": False}
+    if rec["done"] or not gotobi_day(loc.date()):
+        return
+    fix = dt.datetime.combine(loc.date(), GOTOBI_IN, TOKYO)
+    if loc < fix:
+        LIVE.setdefault(name, {})["gotobi"] = "waiting for the 9:55 Tokyo fix (%d s)" % (fix - loc).total_seconds()
+        return
+    rec["done"] = True
+    late = (loc - fix).total_seconds()
+    if late > GOTOBI_LATE_S:
+        print("  Gotobi %s: %d s after the fix - too late, no trade today" % (name, late))
+        return
+    sp = sn["offer"] - sn["bid"]
+    if sp > GOTOBI_MAX_SPREAD.get(name, 9e9):
+        print("  Gotobi %s: spread %.1f is too wide (max %.1f) - no trade today" % (name, sp, GOTOBI_MAX_SPREAD[name]))
+        return
+    if today_pl() <= -DAILY_LOSS_LIMIT or pot() < POT_GBP / 2:
+        print("  Gotobi %s: skipped - scalp pot's daily loss limit / safety level" % name)
+        return
+    stop_d = max(mid * GOTOBI_STOP_BP / 1e4, sn.get("min_stop", 0), sp * 3)
+    hold = dt.datetime.combine(loc.date(), GOTOBI_OUT, TOKYO) - loc
+    print("  Gotobi %s: the 9:55 Tokyo fix is done (%d s ago) - SELL, stop %.1f pts, out at 10:15 Tokyo" % (name, late, stop_d))
+    enter(ig, st, name, name + "|gotobi", epic, (GOTOBI_NAME, "SELL"), sn, mid, None, hold, dry,
+          stop_d=stop_d, limit_d=4 * stop_d)
+    if name + "|gotobi" in st["open"]:
+        st["open"][name + "|gotobi"]["close_reason"] = "10:15 Tokyo exit"
 
 
 def look(name, sn, mid, lt, st, h0, h1):
