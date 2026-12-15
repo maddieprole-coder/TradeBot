@@ -42,7 +42,8 @@ MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(21,
            # ASIA NIGHT SESSION (tracked separately; switch off with ASIA_SCALP=0 in settings.txt). Hours wrap past midnight.
            ("Australia 200", "IX.D.ASX.MONTH1.IP", "Australia 200", "^AXJO", T(23, 5), T(5, 0))]
 # GOTOBI (USD/JPY, EUR/JPY): only inside its own few minutes on gotobi days (see GOTOBI below). Never a classic scalp.
-MARKETS += [("USD/JPY", "CS.D.USDJPY.TODAY.IP", "USD/JPY", "JPY=X", T(0, 0), T(0, 0)),
+MARKETS += [("Italy 40", "IX.D.MIB.DAILY.IP", "Italy 40", "FTSEMIB.MI", T(0, 0), T(0, 0)),  # 5-min ORB only
+            ("USD/JPY", "CS.D.USDJPY.TODAY.IP", "USD/JPY", "JPY=X", T(0, 0), T(0, 0)),
             ("EUR/JPY", "CS.D.EURJPY.TODAY.IP", "EUR/JPY", "EURJPY=X", T(0, 0), T(0, 0))]
 ASIA = {"Australia 200"}  # Japan 225 left out: IG's smallest bet needs ~£117 margin, more than the scalp pot
 # Dropped after the 60-day history test: Gold (-1.95bp a trade) and EU Stocks 50 (-2.46bp a trade).
@@ -103,8 +104,11 @@ MAX_HOLD = dt.timedelta(minutes=20)
 # Germany 40, France 40). Direction of the first 5-minute bar; stop at its other end; target 10x the risk; else out at the close.
 NY = ZoneInfo("America/New_York")
 ORB_NAME = "5-min ORB"
+# 15 Dec 2026, ORB on 19 markets (3 years): US 500 lost before Jul 2025 (-1.75bp a trade) -> dropped.
+# Italy 40 was positive in both periods (+1.1bp, +2.2bp), like Germany 40 / France 40 / US Tech 100 -> added.
+# None of these reach t over 2 on its own: they stay on trial, judged by their real IG results.
 ORB = {"Germany 40": (LDN, T(8, 0), T(16, 25)), "France 40": (LDN, T(8, 0), T(16, 25)),
-       "US 500": (NY, T(9, 30), T(15, 59)), "US Tech 100": (NY, T(9, 30), T(15, 59))}
+       "Italy 40": (LDN, T(8, 0), T(16, 25)), "US Tech 100": (NY, T(9, 30), T(15, 59))}
 ORB_TARGET_R = 10
 ORB_LATE_MIN = 10  # if the bot wasn't watching within 10 minutes of the first bar closing, skip that market today
 # GOTOBI (9-year test, 2018-2026, after IG's spread: USD/JPY +1.8bp a trade t=6.0, won 8 of 9 years; normal days ~0).
