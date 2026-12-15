@@ -1,3 +1,18 @@
 {
- "open": {}
+ "open": {
+  "Australia 200": {
+   "dealId": "DIAAAAY342SGVBS",
+   "dir": "SELL",
+   "entry": 8842.7,
+   "hold_s": 1200.0,
+   "limit": 8834.7,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.0,
+   "stop": 8850.7,
+   "strategy": "Stochastic 20/80 (Asia)",
+   "time": "00:40",
+   "ts": 1797295201.7846985
+  }
+ }
 }

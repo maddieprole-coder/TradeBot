@@ -2,29 +2,29 @@
  "open": {
   "Australia 200|Fast momentum": {
    "dir": "SELL",
-   "entry": 8844.7,
+   "entry": 8843.7,
    "hold_s": 120,
    "market": "Australia 200",
    "size": 0.04,
    "spread": 1.0,
-   "stop": 8847.96,
+   "stop": 8846.51,
    "strategy": "Fast momentum",
-   "target": 8841.44,
-   "time": "00:33:00",
-   "ts": 1797294780.6309395
+   "target": 8840.89,
+   "time": "00:43:01",
+   "ts": 1797295381.9822485
   },
-  "Japan 225|Fast momentum": {
-   "dir": "BUY",
-   "entry": 58464.0,
-   "hold_s": 120,
+  "Japan 225|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 58357.5,
+   "hold_s": 900,
    "market": "Japan 225",
    "size": 0.04,
    "spread": 9.0,
-   "stop": 58414.87,
-   "strategy": "Fast momentum",
-   "target": 58513.13,
-   "time": "00:34:00",
-   "ts": 1797294840.5589392
+   "stop": 58414.69,
+   "strategy": "Quick RSI 40/60",
+   "target": 58300.31,
+   "time": "00:40:01",
+   "ts": 1797295201.785378
   }
  }
 }
