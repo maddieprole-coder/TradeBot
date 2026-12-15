@@ -26,6 +26,45 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
+  "EU Stocks 50|Quick RSI 40/60": {
+   "dir": "BUY",
+   "entry": 6055.46,
+   "hold_s": 900,
+   "market": "EU Stocks 50",
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 6051.84,
+   "strategy": "Quick RSI 40/60",
+   "target": 6059.08,
+   "time": "09:30:09",
+   "ts": 1797327009.6517355
+  },
+  "EUR/USD|Fade the spike": {
+   "dir": "BUY",
+   "entry": 10731.5,
+   "hold_s": 180,
+   "market": "EUR/USD",
+   "size": 0.04,
+   "spread": 0.8999999999996362,
+   "stop": 10729.7,
+   "strategy": "Fade the spike",
+   "target": 10733.3,
+   "time": "09:30:09",
+   "ts": 1797327009.6514077
+  },
+  "FTSE 100|Fast momentum": {
+   "dir": "BUY",
+   "entry": 10746.9,
+   "hold_s": 120,
+   "market": "FTSE 100",
+   "size": 0.04,
+   "spread": 1.0,
+   "stop": 10743.45,
+   "strategy": "Fast momentum",
+   "target": 10750.35,
+   "time": "09:30:09",
+   "ts": 1797327009.6512911
+  },
   "FTSE 100|Quick RSI 40/60": {
    "dir": "BUY",
    "entry": 10743.8,
@@ -39,31 +78,31 @@
    "time": "09:25:04",
    "ts": 1797326704.7761683
   },
-  "France 40|Quick RSI 40/60": {
+  "GBP/USD|Fade the spike": {
    "dir": "BUY",
-   "entry": 8189.6,
-   "hold_s": 900,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8184.72,
-   "strategy": "Quick RSI 40/60",
-   "target": 8194.48,
-   "time": "09:25:04",
-   "ts": 1797326704.7760415
+   "entry": 12823.4,
+   "hold_s": 180,
+   "market": "GBP/USD",
+   "size": 0.03,
+   "spread": 1.5,
+   "stop": 12820.4,
+   "strategy": "Fade the spike",
+   "target": 12826.4,
+   "time": "09:30:09",
+   "ts": 1797327009.6515121
   },
-  "Germany 40|Fast momentum": {
+  "Germany 40|Quick RSI 40/60": {
    "dir": "BUY",
-   "entry": 25292.5,
-   "hold_s": 120,
+   "entry": 25307.4,
+   "hold_s": 900,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25282.04,
-   "strategy": "Fast momentum",
-   "target": 25302.96,
-   "time": "09:29:08",
-   "ts": 1797326948.2240589
+   "stop": 25290.21,
+   "strategy": "Quick RSI 40/60",
+   "target": 25324.59,
+   "time": "09:30:09",
+   "ts": 1797327009.6511512
   }
  }
 }
