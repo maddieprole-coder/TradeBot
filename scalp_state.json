@@ -1,20 +1,5 @@
 {
  "open": {
-  "Gold|trial|walk": {
-   "close_reason": "12-minute time limit",
-   "dealId": "DIAAAAY4LR5APA4",
-   "dir": "BUY",
-   "entry": 3700.38,
-   "hold_s": 720.0,
-   "limit": 3954.58,
-   "mf": 0.05,
-   "size": 1.0,
-   "spread": 0.5,
-   "stop": 3687.68,
-   "strategy": "Trial: Gold walk the band",
-   "time": "14:52",
-   "ts": 1797346325.069017
-  },
   "US Russell 2000|trial|Russell 30-min ORB": {
    "close_reason": "15:59 session close",
    "dealId": "DIAAAAY4LSAD8BS",

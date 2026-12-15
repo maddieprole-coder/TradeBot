@@ -129,3 +129,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Trial: US Tech 100 5-min breakout,US Tech 100,SELL,0.01,14:35,26135.5,1.2,14:37,26191.5,-56.0,-0.56,stop hit
 2026-12-15,Trial: Russell 15-min breakout,US Russell 2000,SELL,0.04,14:48,2625.6,0.3,14:52,2631.8,-6.2,-0.25,stop hit
 2026-12-15,Trial: US 500 15-min breakout,US 500,SELL,0.04,14:46,7005.37,0.5,15:00,6983.27,22.1,0.88,target hit
+2026-12-15,Trial: Gold walk the band,Gold,BUY,1.0,14:52,3700.38,0.5,15:04,3694.66,-5.72,-5.72,12-minute time limit
