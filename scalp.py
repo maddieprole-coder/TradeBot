@@ -42,7 +42,10 @@ MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(21,
            # ASIA NIGHT SESSION (tracked separately; switch off with ASIA_SCALP=0 in settings.txt). Hours wrap past midnight.
            ("Australia 200", "IX.D.ASX.MONTH1.IP", "Australia 200", "^AXJO", T(23, 5), T(5, 0))]
 # GOTOBI (USD/JPY, EUR/JPY): only inside its own few minutes on gotobi days (see GOTOBI below). Never a classic scalp.
-MARKETS += [("Italy 40", "IX.D.MIB.DAILY.IP", "Italy 40", "FTSEMIB.MI", T(0, 0), T(0, 0)),  # 5-min ORB only
+MARKETS += [("US Russell 2000", "IX.D.RUSSELL.DAILY.IP", "US Russell 2000", "^RUT", T(0, 0), T(0, 0)),  # trial only
+            ("Spain 35", "IX.D.IBEX.DAILY.IP", "Spain 35", "^IBEX", T(0, 0), T(0, 0)),  # trial only
+            ("Gold", "CS.D.USCGC.TODAY.IP", "Spot Gold", "GC=F", T(0, 0), T(0, 0)),  # trial only (spot gold)
+            ("Italy 40", "IX.D.MIB.DAILY.IP", "Italy 40", "FTSEMIB.MI", T(0, 0), T(0, 0)),  # 5-min ORB only
             ("USD/JPY", "CS.D.USDJPY.TODAY.IP", "USD/JPY", "JPY=X", T(0, 0), T(0, 0)),
             ("EUR/JPY", "CS.D.EURJPY.TODAY.IP", "EUR/JPY", "EURJPY=X", T(0, 0), T(0, 0))]
 ASIA = {"Australia 200"}  # Japan 225 left out: IG's smallest bet needs ~£117 margin, more than the scalp pot
@@ -81,7 +84,12 @@ def counted(r):
     opened = "%s %s" % (r.get("date_uk", "")[:10], r.get("entry_time", "00:00"))
     if opened < start:
         return False
-    return not (r.get("date_uk", "")[:10] == start[:10] and not r.get("strategy", "").startswith(ORB_NAME))
+    return not (r.get("date_uk", "")[:10] == start[:10] and is_classic(r.get("strategy", "")))
+
+
+def is_classic(strategy):
+    """The old fast scalps (switched off by the ORB restart). Everything else (ORB, Gotobi, Trial) is new."""
+    return strategy.replace(" (Asia)", "") in ("RSI 30/70", "Stochastic 20/80", "1-min momentum")
 
 
 def in_session(name, h0, h1, lt):
@@ -127,6 +135,16 @@ try:
     _JP = _hol.Japan(years=range(2025, 2031))
 except Exception:  # noqa: BLE001 - weekends and the year-end break are still skipped
     _JP = {}
+# TRIAL GROUP (15 Dec 2026): won in BOTH test periods after IG's spread, but not strongly enough to pass the strict
+# test on its own. Smallest stake, labelled "Trial:", judged on real IG demo results after about 4 weeks.
+#  key: (market, time zone, open, close, range minutes, mode, target R or None = hold to the close)
+#  mode "orb": go the way of the first N minutes, stop at the other end of the range.
+#  mode "break": wait for price to leave the first N-minute range, go that way, stop at the range middle.
+TRIAL = {"US Tech 100 3-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 3, "orb", None),       # +6.2bp, then +2.4bp
+         "Russell 15-min breakout": ("US Russell 2000", NY, T(9, 30), T(15, 59), 15, "break", None),  # +2.1bp, then +2.5bp
+         "Spain 35 5-min ORB": ("Spain 35", LDN, T(8, 0), T(16, 25), 5, "orb", 5)}                 # +2.0bp, then +1.5bp
+TRIAL_GOLD = "Trial: Gold squeeze"  # 5-min Bollinger squeeze breakout, UK 08:00-12:00 and 13:30-17:00 (+1.5bp, then +2.8bp)
+MARGIN_OVER_POT = {"Gold"}  # demo only: the user chose to allow spot gold's ~£183 smallest-bet margin (more than the pot)
 BAR = 300
 MOM_HOLD = dt.timedelta(minutes=3)
 MOM_MAX_PER_DAY = 60
@@ -312,10 +330,11 @@ def tick(ig, dry=False):
     st = load()
     live = None
     active = [m for m in MARKETS if (in_session(m[0], m[4], m[5], lt) and not orb_mode())
-              or any(k.split("|")[0] == m[0] for k in st["open"]) or (orb_mode() and orb_window(m[0])) or gotobi_window(m[0])]
+              or any(k.split("|")[0] == m[0] for k in st["open"]) or (orb_mode() and orb_window(m[0])) or gotobi_window(m[0])
+              or (orb_mode() and (trial_window(m[0]) or (m[0] == "Gold" and gold_hours(lt))))]
     if orb_mode():
         for key, pos in st["open"].items():  # switching to the 5-min ORB: close the old scalps now
-            if not pos["strategy"].startswith(ORB_NAME) and pos.get("hold_s") != 0:
+            if is_classic(pos["strategy"]) and pos.get("hold_s") != 0:
                 pos["hold_s"], pos["close_reason"] = 0, "closed at the 5-min ORB restart"
                 print("  scalp: closing the old %s scalp on %s (switching to the 5-min ORB)" % (pos["strategy"], key.split("|")[0]))
     for name in [n for n in LIVE if n not in {m[0] for m in active}]:
@@ -366,6 +385,15 @@ def tick(ig, dry=False):
                 orb_step(ig, st, name, _epics.get(name), sn, mid, dry)
             except (bot.IGError, OSError, KeyError, ValueError) as e:
                 print("  (5-min ORB hiccup on %s: %s)" % (name, str(e)[:100]))
+        if orb_mode():
+            try:
+                for tk, cfg in TRIAL.items():
+                    if cfg[0] == name:
+                        trial_step(ig, st, tk, cfg, _epics.get(name), sn, mid, dry)
+                if name == "Gold" and closed5 and gold_hours(lt):
+                    gold_squeeze(ig, st, _epics.get(name), sn, mid, dry)
+            except (bot.IGError, OSError, KeyError, ValueError) as e:
+                print("  (trial hiccup on %s: %s)" % (name, str(e)[:100]))
         if name in GOTOBI:
             try:
                 gotobi_step(ig, st, name, _epics.get(name), sn, mid, dry)
@@ -502,6 +530,112 @@ def orb_step(ig, st, name, epic, sn, mid, dry):
         st["open"][name + "|orb"]["close_reason"] = "%s session close" % t_close.strftime("%H:%M")
 
 
+def trial_window(name):
+    for cfg in TRIAL.values():
+        if cfg[0] == name:
+            loc = dt.datetime.now(cfg[1])
+            start = (dt.datetime.combine(loc.date(), cfg[2]) - dt.timedelta(minutes=1)).time()
+            if loc.weekday() < 5 and start <= loc.time() < cfg[3]:
+                return True
+    return False
+
+
+def gold_hours(lt):
+    m = lt.hour * 60 + lt.minute
+    return lt.weekday() < 5 and (8 * 60 <= m < 12 * 60 or 13 * 60 + 30 <= m < 17 * 60)
+
+
+def trial_step(ig, st, key, cfg, epic, sn, mid, dry):
+    name, tz, t_open, t_close, n_min, mode, tgt_r = cfg
+    loc = dt.datetime.now(tz)
+    rec = st.setdefault("trial", {}).get(key)
+    if not rec or rec.get("day") != loc.date().isoformat():
+        rec = st["trial"][key] = {"day": loc.date().isoformat(), "done": False}
+    if rec["done"] or loc.weekday() >= 5:
+        return
+    open_dt = dt.datetime.combine(loc.date(), t_open, tz)
+    rng_end = open_dt + dt.timedelta(minutes=n_min)
+    close_dt = dt.datetime.combine(loc.date(), t_close, tz)
+    if loc < open_dt:
+        return
+    if loc < rng_end:  # build the opening range from our 20-second prices
+        rec.setdefault("o", mid)
+        rec["h"], rec["l"], rec["c"] = max(rec.get("h", mid), mid), min(rec.get("l", mid), mid), mid
+        return
+    if rec.get("o") is None:
+        rec["done"] = True
+        print("  Trial %s: the bot wasn't watching at the open - no trade today" % key)
+        return
+    if loc >= close_dt - dt.timedelta(minutes=30):
+        rec["done"] = True
+        return
+    sp = sn["offer"] - sn["bid"]
+    if mode == "orb":
+        rec["done"] = True
+        if loc > rng_end + dt.timedelta(minutes=3) or rec["c"] == rec["o"]:
+            print("  Trial %s: too late or a flat range - no trade today" % key)
+            return
+        side = 1 if rec["c"] > rec["o"] else -1
+        stop_lvl = rec["l"] if side > 0 else rec["h"]
+    else:  # break: wait for price to leave the range
+        side = 1 if mid > rec["h"] else -1 if mid < rec["l"] else 0
+        if not side:
+            return
+        rec["done"] = True
+        stop_lvl = (rec["h"] + rec["l"]) / 2
+    stop_d = (mid - stop_lvl) * side
+    if stop_d <= sp:
+        print("  Trial %s: price already back through the range - no trade" % key)
+        return
+    stop_d = max(stop_d, sn.get("min_stop", 0))
+    if today_pl() <= -DAILY_LOSS_LIMIT or pot() < POT_GBP / 2:
+        print("  Trial %s: skipped - scalp pot's daily loss limit / safety level" % key)
+        return
+    print("  Trial %s: %s, stop %.1f pts, %s" % (key, "BUY" if side > 0 else "SELL", stop_d,
+                                              "target %dx the risk" % tgt_r if tgt_r else "hold to the close"))
+    k = name + "|trial|" + key
+    enter(ig, st, name, k, epic, ("Trial: " + key, "BUY" if side > 0 else "SELL"), sn, mid, None, close_dt - loc, dry,
+          stop_d=stop_d, limit_d=(tgt_r or 20) * stop_d)
+    if k in st["open"]:
+        st["open"][k]["close_reason"] = "%s session close" % t_close.strftime("%H:%M")
+
+
+def gold_squeeze(ig, st, epic, sn, mid, dry):
+    """Bollinger(20, 2) on 5-minute bars: bands the narrowest of the last 100 bars, then a close outside -> go with it.
+    Stop at the middle band, target 2x the risk, out after 60 minutes."""
+    k = "Gold|trial|squeeze"
+    if k in st["open"]:
+        return
+    b = _bars.get("Gold", [])[:-1]  # finished bars
+    if len(b) < 121:
+        return
+    c = [x["c"] for x in b]
+    widths = []
+    for i in range(len(c) - 101, len(c)):
+        w = c[i - 19:i + 1]
+        m = sum(w) / 20
+        widths.append(4 * (sum((v - m) ** 2 for v in w) / 20) ** 0.5)
+    w = c[-20:]
+    m = sum(w) / 20
+    sd = (sum((v - m) ** 2 for v in w) / 20) ** 0.5
+    up, dn = m + 2 * sd, m - 2 * sd
+    out = 1 if c[-1] > up else -1 if c[-1] < dn else 0
+    LIVE.setdefault("Gold", {})["squeeze"] = "band width %.2f (narrowest of last 100: %.2f)" % (widths[-2], min(widths[:-1]))
+    if not out or widths[-2] > min(widths[:-1]) * 1.001:
+        return
+    stop_d = (mid - m) * out
+    if stop_d <= sn["offer"] - sn["bid"]:
+        return
+    if today_pl() <= -DAILY_LOSS_LIMIT or pot() < POT_GBP / 2:
+        return
+    print("  Trial Gold squeeze: bands at their narrowest, close %s the band - %s" % ("above" if out > 0 else "below",
+                                                                                    "BUY" if out > 0 else "SELL"))
+    enter(ig, st, "Gold", k, epic, (TRIAL_GOLD.replace("Trial: ", "Trial: "), "BUY" if out > 0 else "SELL"), sn, mid, None,
+          dt.timedelta(minutes=60), dry, stop_d=max(stop_d, sn.get("min_stop", 0)), limit_d=2 * stop_d)
+    if k in st["open"]:
+        st["open"][k]["close_reason"] = "60-minute time limit"
+
+
 def gotobi_day(d):
     """A gotobi day: the 5th/10th/15th/20th/25th/30th or the month's last day, if it is a Tokyo business day."""
     if d.weekday() >= 5 or (d.month, d.day) in ((12, 31), (1, 1), (1, 2), (1, 3)) or d in _JP:
@@ -590,7 +724,7 @@ def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry, stop_d=None, limi
     asia = name in ASIA
     size = stake_for(sn, asia, name)
     used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values())
-    if used + size * mid * sn["margin"] > pot(asia) * 0.9:
+    if used + size * mid * sn["margin"] > pot(asia) * 0.9 and name not in MARGIN_OVER_POT:
         print("  scalp: %s signal skipped - not enough free money in the scalp pot" % name)
         return
     print("%s SCALP %s %s %s £%s/pt at ~%.1f, stop %.1f pts, target %.1f pts (spread %.2f)"
