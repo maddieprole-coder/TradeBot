@@ -1,0 +1,23 @@
+IG SHARE CHECK (demo, read only). Made 2026-12-15 10:18 UTC
+search       IG name                            epic                            min bet      price  margin% min margin   spread status
+Lloyds       Lloyds Banking Group PLC           KA.D.LLOY.DAILY.IP                  1.0      90.16     20.0       £18   26.6bp TRADEABLE
+Barclays     Barclays PLC                       KA.D.BARC.DAILY.IP                  1.0      393.2     20.0       £79   22.9bp TRADEABLE
+Vodafone     Vodafone Group PLC                 KA.D.VOD.DAILY.IP                   1.0      120.9     20.0       £24   29.8bp TRADEABLE
+BP           BP PLC                             KA.D.BP.DAILY.IP                    1.0     541.45     20.0      £108   27.7bp TRADEABLE
+Rolls-Royce  Rolls-Royce Holdings PLC           KA.D.RR.DAILY.IP                    1.0    1409.35     20.0      £282   26.3bp TRADEABLE
+HSBC         HSBC Holdings PLC (LSE)            KA.D.HSBA.DAILY.IP                  1.0     1192.6     20.0      £239   23.5bp TRADEABLE
+Tesco        Tesco PLC                          KA.D.TSCO.DAILY.IP                  1.0      549.2     20.0      £110   29.1bp TRADEABLE
+Glencore     Glencore PLC (LSE)                 KA.D.GLEN.DAILY.IP                  1.0    457.725     20.0       £92   23.4bp TRADEABLE
+Ocado        Ocado Group PLC                    KA.D.OCDO.DAILY.IP                  1.0     293.15     20.0       £59   88.0bp TRADEABLE
+easyJet      easyJet PLC                        KA.D.EZJ.DAILY.IP                   1.0      697.4     20.0      £139   25.8bp TRADEABLE
+Apple        Apple Inc (24 Hours)               UA.D.AAPL.DAILY.IP                 0.24    33165.5     20.0     £1592   14.8bp TRADEABLE
+Tesla        Tesla Inc (DE)                     ED.D.TL0GY.DAILY.IP                 0.5    33942.5     20.0     £3394   63.3bp TRADEABLE
+Nvidia       Weekend NVIDIA Corp                IX.D.SUNNVDA.DAILY.IP               2.0    12393.5     20.0     £4957   32.3bp EDITS_ONLY
+AMD          Advanced Micro Devices Inc (24 Hou SA.D.AMD.DAILY.IP                  0.24    41201.0     20.0     £1978   22.3bp TRADEABLE
+Ford         Ford Motor Co (24 Hours)           SC.D.F.DAILY.IP                    0.24     1165.5     20.0       £56   46.3bp TRADEABLE
+Intel        Intel Corp (24 Hours)              UB.D.INTC.DAILY.IP                 0.24     5224.5     20.0      £251   37.5bp TRADEABLE
+Palantir     Palantir Technologies Inc (24 Hour SE.D.PLTRUS.DAILY.IP               0.24    17681.5     20.0      £849   32.2bp TRADEABLE
+Snap         Snap Inc (24 Hours)                SG.D.SNAPUS.DAILY.IP               0.24      550.5     20.0       £26   54.5bp CLOSED
+Carnival     Carnival PLC (LSE)                 KA.D.CCLLN.DAILY.IP                 1.0     1903.5     20.0      £381    5.3bp OFFLINE
+Nio          NIO Inc ADR (24 Hours)             SE.D.NIOUS.DAILY.IP                0.24      272.5     20.0       £13  110.1bp TRADEABLE
+min margin = smallest bet x price (in points) x margin%. The scalp pot is £100.
