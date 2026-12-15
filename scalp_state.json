@@ -13,6 +13,20 @@
    "strategy": "Stochastic 20/80",
    "time": "09:15",
    "ts": 1797326101.7088752
+  },
+  "France 40|1m": {
+   "dealId": "DIAAAAY38HNZFA9",
+   "dir": "SELL",
+   "entry": 8186.3,
+   "hold_s": 180.0,
+   "limit": 8182.3,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.199999999999818,
+   "stop": 8190.3,
+   "strategy": "1-min momentum",
+   "time": "09:28",
+   "ts": 1797326890.553814
   }
  }
 }
