@@ -98,3 +98,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Stochastic 20/80,EUR/USD,SELL,0.04,08:20,10736.7,0.9,08:20,10739.4,-2.7,-0.11,stop hit
 2026-12-15,1-min momentum,GBP/USD,BUY,0.03,08:22,12842.2,1.5,08:25,12843.9,1.7,0.05,3-minute time limit
 2026-12-15,Stochastic 20/80,Germany 40,BUY,0.04,08:25,25298.6,1.5,08:26,25319.9,21.3,0.85,target hit
+2026-12-15,Stochastic 20/80,France 40,BUY,0.04,08:25,8192.6,1.2,08:26,8199.1,6.5,0.26,target hit

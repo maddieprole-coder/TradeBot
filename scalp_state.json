@@ -14,20 +14,6 @@
    "time": "08:26",
    "ts": 1797323180.1429038
   },
-  "France 40": {
-   "dealId": "DIAAAAY38DGP6BV",
-   "dir": "BUY",
-   "entry": 8192.6,
-   "hold_s": 1200.0,
-   "limit": 8199.1,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8186.1,
-   "strategy": "Stochastic 20/80",
-   "time": "08:25",
-   "ts": 1797323120.6450946
-  },
   "GBP/USD|1m": {
    "dealId": "DIAAAAY38DBXKA6",
    "dir": "BUY",
