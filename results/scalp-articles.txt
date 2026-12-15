@@ -1,0 +1,141 @@
+SCALP RESEARCH ROUND 3 - the published scalping setups (TradeZella, TradingSim) with their own stop/target rules,
+3 years of 1-minute prices, each market in its real session, AFTER IG's spread. Made 2026-12-15 09:33 UTC
+TRAIN = before 2025-07-01, TEST = after (unseen). A setup passes only if positive on TRAIN and positive with t over 2 on TEST.
+
+FAKE RANDOM PRICES (no pattern exists; cost 1bp)
+   ORB scalp 15m (stop mid, target 1x range)     TRAIN   390 trades win  43% avg  -0.76bp t=-1.72 | TEST   251 trades win  49% avg  +0.46bp t=+0.80
+   ORB scalp 5m                                  TRAIN   385 trades win  47% avg  -0.75bp t=-3.18 | TEST   251 trades win  50% avg  -0.75bp t=-2.36
+   ORB scalp 30m                                 TRAIN   377 trades win  38% avg  -1.26bp t=-2.00 | TEST   246 trades win  40% avg  -0.28bp t=-0.32
+   VWAP pullback (touch within 0.5 range)        TRAIN   536 trades win  36% avg  -0.71bp t=-2.78 | TEST   382 trades win  33% avg  -0.93bp t=-2.82
+   VWAP pullback (within 1 range)                TRAIN   632 trades win  39% avg  -0.90bp t=-3.73 | TEST   474 trades win  38% avg  -0.91bp t=-3.13
+   micro pullback (strong day 10x range)         TRAIN    93 trades win  58% avg  +1.12bp t=+1.53 | TEST    64 trades win  39% avg  -1.49bp t=-2.33
+   micro pullback (strong day 20x range)         TRAIN     5 trades win   0% avg  -5.67bp t=-3.63 | TEST     3 trades win  33% avg  -2.84bp t=-1.14
+   MA pullback, max 15 min                       TRAIN  6139 trades win  41% avg  -0.86bp t=-19.63 | TEST  3940 trades win  41% avg  -0.91bp t=-15.59
+   MA pullback, max 30 min                       TRAIN  4157 trades win  42% avg  -0.85bp t=-15.42 | TEST  2693 trades win  43% avg  -0.90bp t=-12.19
+   stochastic + Bollinger (middle-line confirm)  TRAIN  1592 trades win  55% avg  -1.09bp t=-8.09 | TEST   958 trades win  54% avg  -1.13bp t=-5.99
+   stochastic + Bollinger (no confirm)           TRAIN  4847 trades win  15% avg  -0.59bp t=-10.08 | TEST  3158 trades win  15% avg  -0.65bp t=-8.50
+   range fade, 30-bar range                      TRAIN  2549 trades win  35% avg  -0.90bp t=-9.69 | TEST  1639 trades win  35% avg  -0.84bp t=-6.71
+   range fade, 60-bar range                      TRAIN  2101 trades win  31% avg  -0.94bp t=-6.95 | TEST  1354 trades win  31% avg  -0.78bp t=-4.26
+
+US 500
+   ORB scalp 15m (stop mid, target 1x range)     TRAIN   375 trades win  44% avg  +1.11bp t=+0.88 | TEST   363 trades win  42% avg  -0.67bp t=-0.53
+   ORB scalp 5m                                  TRAIN   381 trades win  43% avg  +0.02bp t=+0.02 | TEST   367 trades win  44% avg  -0.18bp t=-0.22
+   ORB scalp 30m                                 TRAIN   355 trades win  42% avg  +0.40bp t=+0.23 | TEST   342 trades win  42% avg  +0.10bp t=+0.06
+   VWAP pullback (touch within 0.5 range)        TRAIN   615 trades win  38% avg  -1.29bp t=-2.09 | TEST   580 trades win  43% avg  +0.09bp t=+0.18
+   VWAP pullback (within 1 range)                TRAIN   766 trades win  44% avg  -1.04bp t=-1.98 | TEST   696 trades win  47% avg  -0.27bp t=-0.62
+   micro pullback (strong day 10x range)         TRAIN    47 trades win  45% avg  +2.39bp t=+0.96 | TEST    34 trades win  59% avg  +1.74bp t=+0.90
+   micro pullback (strong day 20x range)         TRAIN     0 trades                               | TEST     1 trades
+   MA pullback, max 15 min                       TRAIN  4946 trades win  41% avg  -0.52bp t=-5.07 | TEST  4848 trades win  37% avg  -0.91bp t=-11.31
+   MA pullback, max 30 min                       TRAIN  3270 trades win  41% avg  -0.54bp t=-4.35 | TEST  3239 trades win  38% avg  -0.71bp t=-6.63
+   stochastic + Bollinger (middle-line confirm)  TRAIN   913 trades win  55% avg  -0.59bp t=-1.69 | TEST   881 trades win  53% avg  -1.44bp t=-4.66
+   stochastic + Bollinger (no confirm)           TRAIN  3277 trades win  15% avg  -0.41bp t=-2.64 | TEST  3240 trades win  15% avg  -0.60bp t=-5.16
+   range fade, 30-bar range                      TRAIN  2008 trades win  35% avg  -0.93bp t=-4.03 | TEST  1927 trades win  35% avg  -0.69bp t=-3.79
+   range fade, 60-bar range                      TRAIN  1620 trades win  30% avg  -0.75bp t=-2.45 | TEST  1531 trades win  34% avg  -0.24bp t=-0.93
+
+US Tech 100
+   ORB scalp 15m (stop mid, target 1x range)     TRAIN   374 trades win  45% avg  +2.58bp t=+1.34 | TEST   357 trades win  39% avg  -1.40bp t=-0.66
+   ORB scalp 5m                                  TRAIN   380 trades win  44% avg  +0.32bp t=+0.26 | TEST   368 trades win  47% avg  +1.03bp t=+0.73
+   ORB scalp 30m                                 TRAIN   352 trades win  44% avg  +2.61bp t=+1.05 | TEST   324 trades win  38% avg  -3.28bp t=-1.25
+   VWAP pullback (touch within 0.5 range)        TRAIN   629 trades win  37% avg  -1.55bp t=-2.05 | TEST   616 trades win  43% avg  +0.40bp t=+0.57
+   VWAP pullback (within 1 range)                TRAIN   782 trades win  42% avg  -1.21bp t=-1.74 | TEST   759 trades win  48% avg  +0.27bp t=+0.43
+   micro pullback (strong day 10x range)         TRAIN    42 trades win  43% avg  +1.97bp t=+0.60 | TEST    29 trades win  21% avg -11.40bp t=-3.67
+   micro pullback (strong day 20x range)         TRAIN     0 trades                               | TEST     0 trades
+   MA pullback, max 15 min                       TRAIN  5050 trades win  39% avg  -0.45bp t=-3.58 | TEST  4888 trades win  38% avg  -0.64bp t=-5.81
+   MA pullback, max 30 min                       TRAIN  3292 trades win  39% avg  -0.47bp t=-2.92 | TEST  3218 trades win  39% avg  -0.50bp t=-3.43
+   stochastic + Bollinger (middle-line confirm)  TRAIN   837 trades win  59% avg  +0.06bp t=+0.13 | TEST   870 trades win  59% avg  -0.61bp t=-1.34
+   stochastic + Bollinger (no confirm)           TRAIN  3259 trades win  15% avg  -0.42bp t=-2.30 | TEST  3223 trades win  14% avg  -0.53bp t=-3.31
+   range fade, 30-bar range                      TRAIN  2001 trades win  35% avg  -0.40bp t=-1.18 | TEST  1933 trades win  35% avg  -0.27bp t=-1.00
+   range fade, 60-bar range                      TRAIN  1607 trades win  32% avg  -0.38bp t=-0.97 | TEST  1550 trades win  32% avg  -0.19bp t=-0.50
+
+Germany 40
+   ORB scalp 15m (stop mid, target 1x range)     TRAIN   366 trades win  43% avg  +1.33bp t=+0.92 | TEST   353 trades win  37% avg  -0.99bp t=-0.74
+   ORB scalp 5m                                  TRAIN   376 trades win  45% avg  +0.23bp t=+0.24 | TEST   368 trades win  41% avg  -1.17bp t=-1.25
+   ORB scalp 30m                                 TRAIN   335 trades win  39% avg  +0.81bp t=+0.44 | TEST   328 trades win  39% avg  +0.33bp t=+0.20
+   VWAP pullback (touch within 0.5 range)        TRAIN   586 trades win  41% avg  +0.02bp t=+0.05 | TEST   591 trades win  40% avg  -0.59bp t=-1.38
+   VWAP pullback (within 1 range)                TRAIN   740 trades win  44% avg  -0.50bp t=-1.21 | TEST   733 trades win  46% avg  -0.50bp t=-1.26
+   micro pullback (strong day 10x range)         TRAIN    43 trades win  60% avg  +0.61bp t=+0.32 | TEST    35 trades win  49% avg  +0.24bp t=+0.13
+   micro pullback (strong day 20x range)         TRAIN     0 trades                               | TEST     0 trades
+   MA pullback, max 15 min                       TRAIN  6530 trades win  39% avg  -0.50bp t=-7.16 | TEST  6477 trades win  39% avg  -0.52bp t=-7.28
+   MA pullback, max 30 min                       TRAIN  4357 trades win  39% avg  -0.48bp t=-5.16 | TEST  4303 trades win  39% avg  -0.57bp t=-6.30
+   stochastic + Bollinger (middle-line confirm)  TRAIN  1252 trades win  58% avg  -0.48bp t=-1.95 | TEST  1190 trades win  56% avg  -0.92bp t=-3.53
+   stochastic + Bollinger (no confirm)           TRAIN  4579 trades win  14% avg  -0.35bp t=-3.17 | TEST  4415 trades win  14% avg  -0.40bp t=-3.83
+   range fade, 30-bar range                      TRAIN  2643 trades win  35% avg  -0.47bp t=-3.15 | TEST  2558 trades win  36% avg  -0.57bp t=-3.66
+   range fade, 60-bar range                      TRAIN  2148 trades win  31% avg  -0.48bp t=-2.17 | TEST  2128 trades win  31% avg  -0.72bp t=-3.43
+
+France 40
+   ORB scalp 15m (stop mid, target 1x range)     TRAIN   356 trades win  41% avg  -0.48bp t=-0.32 | TEST   341 trades win  39% avg  -1.32bp t=-0.95
+   ORB scalp 5m                                  TRAIN   372 trades win  45% avg  -0.30bp t=-0.29 | TEST   365 trades win  41% avg  -1.19bp t=-1.12
+   ORB scalp 30m                                 TRAIN   320 trades win  39% avg  -1.76bp t=-0.92 | TEST   317 trades win  39% avg  -1.01bp t=-0.61
+   VWAP pullback (touch within 0.5 range)        TRAIN   561 trades win  39% avg  -1.30bp t=-2.74 | TEST   597 trades win  41% avg  -0.84bp t=-1.96
+   VWAP pullback (within 1 range)                TRAIN   718 trades win  44% avg  -1.32bp t=-3.15 | TEST   746 trades win  47% avg  -0.82bp t=-2.08
+   micro pullback (strong day 10x range)         TRAIN    51 trades win  41% avg  -0.80bp t=-0.51 | TEST    39 trades win  54% avg  -0.17bp t=-0.08
+   micro pullback (strong day 20x range)         TRAIN     0 trades                               | TEST     0 trades
+   MA pullback, max 15 min                       TRAIN  6428 trades win  36% avg  -1.60bp t=-22.56 | TEST  6314 trades win  37% avg  -1.48bp t=-23.18
+   MA pullback, max 30 min                       TRAIN  4271 trades win  37% avg  -1.51bp t=-16.10 | TEST  4191 trades win  38% avg  -1.48bp t=-17.68
+   stochastic + Bollinger (middle-line confirm)  TRAIN  1334 trades win  54% avg  -1.60bp t=-6.69 | TEST  1212 trades win  55% avg  -1.55bp t=-6.62
+   stochastic + Bollinger (no confirm)           TRAIN  4537 trades win  15% avg  -1.21bp t=-12.33 | TEST  4383 trades win  14% avg  -1.30bp t=-14.06
+   range fade, 30-bar range                      TRAIN  2592 trades win  33% avg  -1.48bp t=-9.62 | TEST  2542 trades win  32% avg  -1.65bp t=-11.71
+   range fade, 60-bar range                      TRAIN  2130 trades win  31% avg  -1.45bp t=-6.72 | TEST  2141 trades win  30% avg  -1.46bp t=-7.30
+
+FTSE 100
+   ORB scalp 15m (stop mid, target 1x range)     TRAIN   349 trades win  37% avg  -1.36bp t=-1.24 | TEST   336 trades win  37% avg  -0.48bp t=-0.39
+   ORB scalp 5m                                  TRAIN   370 trades win  40% avg  -1.82bp t=-2.11 | TEST   365 trades win  43% avg  -0.13bp t=-0.15
+   ORB scalp 30m                                 TRAIN   312 trades win  38% avg  -0.49bp t=-0.36 | TEST   307 trades win  37% avg  -0.77bp t=-0.53
+   VWAP pullback (touch within 0.5 range)        TRAIN   661 trades win  43% avg  -0.32bp t=-0.87 | TEST   604 trades win  39% avg  -0.92bp t=-2.75
+   VWAP pullback (within 1 range)                TRAIN   806 trades win  48% avg  -0.13bp t=-0.38 | TEST   746 trades win  42% avg  -1.05bp t=-3.43
+   micro pullback (strong day 10x range)         TRAIN    29 trades win  45% avg  -1.14bp t=-0.93 | TEST    47 trades win  55% avg  +1.00bp t=+0.86
+   micro pullback (strong day 20x range)         TRAIN     0 trades                               | TEST     0 trades
+   MA pullback, max 15 min                       TRAIN  6630 trades win  38% avg  -0.88bp t=-15.90 | TEST  6447 trades win  38% avg  -0.91bp t=-16.59
+   MA pullback, max 30 min                       TRAIN  4356 trades win  39% avg  -0.89bp t=-12.20 | TEST  4257 trades win  39% avg  -0.91bp t=-12.65
+   stochastic + Bollinger (middle-line confirm)  TRAIN  1230 trades win  56% avg  -1.00bp t=-4.85 | TEST  1182 trades win  54% avg  -1.32bp t=-6.32
+   stochastic + Bollinger (no confirm)           TRAIN  4510 trades win  15% avg  -0.84bp t=-10.97 | TEST  4409 trades win  13% avg  -0.90bp t=-11.78
+   range fade, 30-bar range                      TRAIN  2633 trades win  36% avg  -0.86bp t=-6.97 | TEST  2583 trades win  34% avg  -0.98bp t=-8.19
+   range fade, 60-bar range                      TRAIN  2198 trades win  31% avg  -1.08bp t=-6.53 | TEST  2156 trades win  31% avg  -0.99bp t=-5.89
+
+EUR/USD
+   ORB scalp 15m (stop mid, target 1x range)     TRAIN   376 trades win  46% avg  +0.60bp t=+1.38 | TEST   370 trades win  42% avg  -0.70bp t=-2.36
+   ORB scalp 5m                                  TRAIN   384 trades win  48% avg  -0.27bp t=-1.05 | TEST   369 trades win  48% avg  -0.48bp t=-2.52
+   ORB scalp 30m                                 TRAIN   356 trades win  44% avg  +0.49bp t=+0.87 | TEST   341 trades win  42% avg  -0.49bp t=-1.16
+   VWAP pullback (touch within 0.5 range)        TRAIN   610 trades win  36% avg  -0.73bp t=-3.94 | TEST   597 trades win  39% avg  -0.61bp t=-4.35
+   VWAP pullback (within 1 range)                TRAIN   749 trades win  39% avg  -0.86bp t=-5.04 | TEST   731 trades win  42% avg  -0.66bp t=-4.98
+   micro pullback (strong day 10x range)         TRAIN    42 trades win  40% avg  -1.10bp t=-1.52 | TEST    39 trades win  51% avg  +0.74bp t=+0.96
+   micro pullback (strong day 20x range)         TRAIN     0 trades                               | TEST     0 trades
+   MA pullback, max 15 min                       TRAIN  6987 trades win  36% avg  -0.68bp t=-21.17 | TEST  6888 trades win  35% avg  -0.66bp t=-25.80
+   MA pullback, max 30 min                       TRAIN  4648 trades win  37% avg  -0.65bp t=-15.42 | TEST  4556 trades win  36% avg  -0.66bp t=-19.42
+   stochastic + Bollinger (middle-line confirm)  TRAIN  1417 trades win  56% avg  -0.41bp t=-3.97 | TEST  1233 trades win  53% avg  -0.68bp t=-7.38
+   stochastic + Bollinger (no confirm)           TRAIN  4901 trades win  14% avg  -0.50bp t=-10.81 | TEST  4639 trades win  14% avg  -0.63bp t=-17.36
+   range fade, 30-bar range                      TRAIN  2727 trades win  35% avg  -0.68bp t=-9.30 | TEST  2635 trades win  37% avg  -0.54bp t=-9.11
+   range fade, 60-bar range                      TRAIN  2224 trades win  34% avg  -0.48bp t=-4.59 | TEST  2173 trades win  34% avg  -0.53bp t=-6.36
+
+GBP/USD
+   ORB scalp 15m (stop mid, target 1x range)     TRAIN   373 trades win  41% avg  -0.46bp t=-1.14 | TEST   364 trades win  43% avg  -0.56bp t=-1.57
+   ORB scalp 5m                                  TRAIN   386 trades win  49% avg  -0.57bp t=-2.31 | TEST   372 trades win  44% avg  -0.87bp t=-4.13
+   ORB scalp 30m                                 TRAIN   356 trades win  40% avg  -0.46bp t=-0.88 | TEST   342 trades win  41% avg  -0.51bp t=-1.06
+   VWAP pullback (touch within 0.5 range)        TRAIN   605 trades win  40% avg  -0.59bp t=-3.15 | TEST   595 trades win  37% avg  -0.90bp t=-5.64
+   VWAP pullback (within 1 range)                TRAIN   750 trades win  44% avg  -0.62bp t=-3.69 | TEST   728 trades win  40% avg  -0.91bp t=-5.95
+   micro pullback (strong day 10x range)         TRAIN    44 trades win  41% avg  -0.33bp t=-0.43 | TEST    40 trades win  50% avg  +1.48bp t=+1.33
+   micro pullback (strong day 20x range)         TRAIN     0 trades                               | TEST     0 trades
+   MA pullback, max 15 min                       TRAIN  7004 trades win  35% avg  -0.91bp t=-28.70 | TEST  6894 trades win  33% avg  -0.94bp t=-33.12
+   MA pullback, max 30 min                       TRAIN  4591 trades win  36% avg  -0.90bp t=-21.71 | TEST  4569 trades win  34% avg  -0.93bp t=-25.20
+   stochastic + Bollinger (middle-line confirm)  TRAIN  1349 trades win  52% avg  -0.97bp t=-8.89 | TEST  1284 trades win  51% avg  -0.93bp t=-9.64
+   stochastic + Bollinger (no confirm)           TRAIN  4834 trades win  15% avg  -0.76bp t=-17.05 | TEST  4628 trades win  14% avg  -0.81bp t=-19.83
+   range fade, 30-bar range                      TRAIN  2751 trades win  36% avg  -0.84bp t=-12.30 | TEST  2659 trades win  37% avg  -0.76bp t=-11.10
+   range fade, 60-bar range                      TRAIN  2259 trades win  31% avg  -0.86bp t=-8.45 | TEST  2197 trades win  32% avg  -0.90bp t=-10.15
+
+Australia 200
+   ORB scalp 15m (stop mid, target 1x range)     TRAIN   343 trades win  37% avg  -1.49bp t=-1.52 | TEST   353 trades win  41% avg  -0.64bp t=-0.58
+   ORB scalp 5m                                  TRAIN   369 trades win  42% avg  -1.48bp t=-2.28 | TEST   364 trades win  41% avg  -1.50bp t=-1.92
+   ORB scalp 30m                                 TRAIN   327 trades win  43% avg  +1.24bp t=+1.04 | TEST   339 trades win  40% avg  -1.28bp t=-1.01
+   VWAP pullback (touch within 0.5 range)        TRAIN   568 trades win  39% avg  -0.82bp t=-2.72 | TEST   545 trades win  35% avg  -1.05bp t=-2.93
+   VWAP pullback (within 1 range)                TRAIN   677 trades win  42% avg  -0.78bp t=-2.65 | TEST   673 trades win  37% avg  -1.35bp t=-4.14
+   micro pullback (strong day 10x range)         TRAIN    50 trades win  62% avg  +1.23bp t=+0.87 | TEST    63 trades win  52% avg  +2.70bp t=+1.72
+   micro pullback (strong day 20x range)         TRAIN     2 trades win 100% avg  +1.13bp t=+5.45 | TEST     0 trades
+   MA pullback, max 15 min                       TRAIN  4038 trades win  39% avg  -1.12bp t=-18.10 | TEST  3943 trades win  37% avg  -1.14bp t=-16.59
+   MA pullback, max 30 min                       TRAIN  2767 trades win  40% avg  -1.10bp t=-13.61 | TEST  2696 trades win  38% avg  -1.12bp t=-12.90
+   stochastic + Bollinger (middle-line confirm)  TRAIN   886 trades win  50% avg  -1.62bp t=-7.99 | TEST   874 trades win  51% avg  -1.41bp t=-6.30
+   stochastic + Bollinger (no confirm)           TRAIN  2908 trades win  15% avg  -1.32bp t=-16.00 | TEST  2969 trades win  16% avg  -1.18bp t=-12.85
+   range fade, 30-bar range                      TRAIN  1735 trades win  35% avg  -1.07bp t=-7.95 | TEST  1699 trades win  34% avg  -1.05bp t=-6.76
+   range fade, 60-bar range                      TRAIN  1370 trades win  33% avg  -1.13bp t=-5.85 | TEST  1349 trades win  34% avg  -0.79bp t=-3.69
+
+VERDICT - published setups that made money after IG's spread on TRAIN and again on the unseen TEST period (t over 2):
+   none
