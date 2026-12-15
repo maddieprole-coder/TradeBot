@@ -221,7 +221,7 @@ function render(d){
   /* ---------- scalping ---------- */
   const sc=d.trades_scalp||[], today=d.updated_utc.slice(0,10);
   const st=sc.filter(r=>r.date_uk===today), wins=st.filter(r=>+r.profit_gbp>0).length;
-  kp("kS",[[gbp(d.scalp_pot),"Scalping pot (started £100)"],
+  kp("kS",[[gbp(d.scalp_pot),"Scalping pot (started £100)"+(d.scalp_start?" · today's bets sized from "+gbp(d.scalp_start):"")],
     [`<span class="${cls(T.scalp.gbp)}">${gbp(T.scalp.gbp)}</span>`,"Profit today, day session ("+T.scalp.n+" trades)"+(T.asia.n?" · Asia "+gbp(T.asia.gbp)+" ("+T.asia.n+")":"")],
     [gbp(marg(d.open_scalp)),"Held as margin now"],
     [d.open_scalp.length+"","Open scalp trades"]]);

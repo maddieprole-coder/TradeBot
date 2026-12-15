@@ -711,6 +711,14 @@ def _pretend(n):
         return {}
 
 
+def _sc_start():
+    try:
+        import scalp
+        return round(scalp.start_pot(), 2)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def publish_live(tee, end, ig=None):
     """Write results/live.json and force-push it alone to the 'live' branch (no history, no clutter on main)."""
     import subprocess
@@ -739,7 +747,7 @@ def publish_live(tee, end, ig=None):
         "safety": {"open_risk": round(open_risk(), 2), "risk_cap": round(bankroll() * cfg()["MAX_RISK_PCT_TOTAL"] / 100, 2),
                    "loss_limit": round(bankroll() * cfg()["DAILY_LOSS_LIMIT_PCT"] / 100, 2), "guaranteed": bool(cfg()["GUARANTEED_STOPS"])},
         "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
-        "scalp_pot": None if sc_pot is None else round(sc_pot, 2),
+        "scalp_pot": None if sc_pot is None else round(sc_pot, 2), "scalp_start": _sc_start(),
         "open_main": load_state().get("open", []), "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
         "due_now": [j[0] for j in jobs(now)],
         "scalp_live": sc_live, "day": day,
@@ -786,7 +794,7 @@ def publish_quick(tee, end):
     d = {"quick": 1, "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "updated_uk": now.astimezone(LDN).strftime("%a %d %b %H:%M:%S"),
          "watcher_until_uk": end.astimezone(LDN).strftime("%H:%M"), "bankroll": round(bankroll(), 2), "scale": round(scale(), 2),
          "paused": paused(), "today": profit_today(),
-         "scalp_pot": None if sc_pot is None else round(sc_pot, 2), "open_main": load_state().get("open", []),
+         "scalp_pot": None if sc_pot is None else round(sc_pot, 2), "scalp_start": _sc_start(), "open_main": load_state().get("open", []),
          "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
          "scalp_live": {k: _squeeze(v, 30) for k, v in sc_live.items()}, "log": tee.lines[-12:]}
     pr = _pretend(8)

@@ -103,12 +103,25 @@ def log(row):
         w.writerow(row)
 
 
-def pot():
+def pot(asia=False, before=None):
+    """Scalp pot: £100 plus closed scalp results. The day session and Asia nights are separate pots.
+    before='YYYY-MM-DD' counts only trades closed before that day (the pot at the start of the day)."""
     total = POT_GBP
     if os.path.exists(LOG):
         with open(LOG) as f:
-            total += sum(float(r["profit_gbp"]) for r in csv.DictReader(f) if r["profit_gbp"])
+            total += sum(float(r["profit_gbp"]) for r in csv.DictReader(f)
+                         if r["profit_gbp"] and r["strategy"].endswith("(Asia)") == asia and (before is None or r["date_uk"][:10] < before))
     return total
+
+
+def start_pot(asia=False):
+    """The pot at the start of today: bets for the whole day are sized from this."""
+    return pot(asia, dt.datetime.now(LDN).strftime("%Y-%m-%d"))
+
+
+def stake_for(sn, asia=False):
+    """Compounding: IG's smallest bet x (start-of-day pot / £100), rounded down to the penny, never below the minimum."""
+    return max(sn["min"], int(sn["min"] * start_pot(asia) / POT_GBP * 100 + 1e-9) / 100)
 
 
 # ---------------------------------------------------------------- indicators
@@ -191,12 +204,13 @@ def update(name, mid, now, size=300):
 
 # ---------------------------------------------------------------- trading
 
-def today_pl():
+def today_pl(asia=False):
     if not os.path.exists(LOG):
         return 0.0
     today = dt.datetime.now(LDN).strftime("%Y-%m-%d")
     with open(LOG) as f:
-        return sum(float(r["profit_gbp"]) for r in csv.DictReader(f) if r["date_uk"] == today and r["profit_gbp"])
+        return sum(float(r["profit_gbp"]) for r in csv.DictReader(f)
+                   if r["date_uk"] == today and r["profit_gbp"] and r["strategy"].endswith("(Asia)") == asia)
 
 
 def trades_today(strategy):
@@ -280,13 +294,13 @@ def tick(ig, dry=False):
                 live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
             manage(ig, st, key, st["open"][key], sn, mid, dry, live)
         need = sn["min"] * mid * sn["margin"]
-        if need > pot() * MAX_MARGIN_PCT / 100:
+        if need > pot(name in ASIA) * MAX_MARGIN_PCT / 100:
             if name not in _skip:
                 _skip[name] = "smallest bet £%s/pt needs £%.0f margin - too big for the scalp pot" % (sn["min"], need)
                 print("  scalp: skipping %s today (%s)" % (name, _skip[name]))
             continue
         busy = in_session(name, h0, h1, lt) and sn["offer"] - sn["bid"] <= MAX_SPREAD.get(name, 9e9)
-        ok_day = busy and pot() >= POT_GBP / 2 and today_pl() > -DAILY_LOSS_LIMIT
+        ok_day = busy and pot(name in ASIA) >= POT_GBP / 2 and today_pl(name in ASIA) > -DAILY_LOSS_LIMIT
         # 5-minute reversal scalps
         if name not in st["open"] and closed5 and ok_day:
             b = _bars[name][:-1]
@@ -370,24 +384,26 @@ def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):
     if name in ASIA:
         strat += " (Asia)"  # its own rows in the tracker and its own calendar
     d = round(max(a, (sn["offer"] - sn["bid"]) * 3, sn.get("min_stop", 0)), 1)
+    asia = name in ASIA
+    size = stake_for(sn, asia)
     used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values())
-    if used + sn["min"] * mid * sn["margin"] > pot() * 0.9:
+    if used + size * mid * sn["margin"] > pot(asia) * 0.9:
         print("  scalp: %s signal skipped - not enough free money in the scalp pot" % name)
         return
     print("%s SCALP %s %s %s £%s/pt at ~%.1f, target/stop %.1f pts (spread %.2f)"
-          % (dt.datetime.now(LDN).strftime("%H:%M:%S"), strat, name, side, sn["min"], mid, d, sn["offer"] - sn["bid"]))
+          % (dt.datetime.now(LDN).strftime("%H:%M:%S"), strat, name, side, size, mid, d, sn["offer"] - sn["bid"]))
     if dry:
         return
-    res = ig.open(bb.Order(), side, stop_d=d, limit_d=d, epic=epic, stake=sn["min"])
+    res = ig.open(bb.Order(), side, stop_d=d, limit_d=d, epic=epic, stake=size)
     if res.get("dealStatus") != "ACCEPTED":
         print("  IG rejected it: %s" % res.get("reason", res))
         return
     sp = sn["offer"] - sn["bid"]
     bot.notify("%s %s (scalp: %s)" % (side, name, strat),
-               bb.money_msg(sn["min"], res.get("level"), res.get("stopLevel"), sn["min"] * mid * sn["margin"], sn["min"] * d,
-                            sp * sn["min"], pot(), used + sn["min"] * mid * sn["margin"], "target %s" % res.get("limitLevel"))
+               bb.money_msg(size, res.get("level"), res.get("stopLevel"), size * mid * sn["margin"], size * d,
+                            sp * size, pot(asia), used + size * mid * sn["margin"], "target %s" % res.get("limitLevel"))
                .replace("Balance ", "Scalp pot "), "arrow_up" if side == "BUY" else "arrow_down")
-    st["open"][key] = {"hold_s": hold.total_seconds(), "strategy": strat, "dealId": res["dealId"], "dir": side, "size": sn["min"], "entry": res.get("level") or mid,
+    st["open"][key] = {"hold_s": hold.total_seconds(), "strategy": strat, "dealId": res["dealId"], "dir": side, "size": size, "entry": res.get("level") or mid,
                         "stop": res.get("stopLevel"), "limit": res.get("limitLevel"), "spread": sn["offer"] - sn["bid"], "mf": sn["margin"],
                         "ts": time.time(), "time": dt.datetime.now(LDN).strftime("%H:%M")}
 
@@ -412,15 +428,15 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
     log([dt.datetime.now(LDN).strftime("%Y-%m-%d"), pos["strategy"], name, pos["dir"], pos["size"], pos["time"], pos["entry"],
          round(pos["spread"], 2), dt.datetime.now(LDN).strftime("%H:%M"), lvl, round(pts, 2), round(pts * pos["size"], 2), how])
     print("%s SCALP closed %s %s: %+.1f pts = %s (%s). Scalp pot now £%.2f"
-          % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], pts, bot.money(pts * pos["size"]), how, pot()))
+          % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], pts, bot.money(pts * pos["size"]), how, pot(name in ASIA)))
     bot.notify("CLOSED %s %s" % (name, bot.money(pts * pos["size"])),
                "%+.1f pts (scalp: %s, %s)\nMargin of £%.2f returned to the scalp pot.\nResult after costs: %s (spread cost was £%.2f)\nScalp pot now £%.2f"
-               % (pts, pos["strategy"], how, pos["size"] * pos["entry"] * pos.get("mf", 0.05), bot.money(pts * pos["size"]), pos["spread"] * pos["size"], pot()), "white_check_mark" if pts > 0 else "x")
+               % (pts, pos["strategy"], how, pos["size"] * pos["entry"] * pos.get("mf", 0.05), bot.money(pts * pos["size"]), pos["spread"] * pos["size"], pot(name in ASIA)), "white_check_mark" if pts > 0 else "x")
     del st["open"][key]
 
 
 def summary():
-    lines = ["SCALPING EXPERIMENT (separate £%d pot, IG's smallest bet): pot now £%.2f" % (POT_GBP, pot())]
+    lines = ["SCALPING (separate £%d pots, bets compound from the start-of-day pot): day pot now £%.2f (bets sized from £%.2f), Asia pot £%.2f" % (POT_GBP, pot(), start_pot(), pot(True))]
     if os.path.exists(LOG):
         with open(LOG) as f:
             rows = [r for r in csv.DictReader(f) if r["profit_gbp"]]
