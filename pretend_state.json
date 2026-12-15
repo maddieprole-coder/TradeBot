@@ -116,19 +116,6 @@
    "target": 25219.34,
    "time": "12:27:03",
    "ts": 1797337623.678409
-  },
-  "Germany 40|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 25199.5,
-   "hold_s": 900,
-   "market": "Germany 40",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 25186.23,
-   "strategy": "Quick RSI 40/60",
-   "target": 25212.77,
-   "time": "12:25:03",
-   "ts": 1797337503.4885042
   }
  }
 }
