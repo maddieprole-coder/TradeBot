@@ -1,0 +1,38 @@
+GOLD SQUEEZE, LOOSER RULES - 5-minute bars, 3 years, AFTER a 1.4bp spread. Made 2026-12-15 14:08 UTC
+TRAIN before 2025-07-01, TEST after (unseen). Trades a week = all trades / 156 weeks.
+
+FAKE RANDOM PRICES (cost 1bp, must be about -1):
+   narrowest of 100 bars, within   0%      84 trades avg  -1.66bp t=-1.37
+   narrowest of 100 bars, within  10%     209 trades avg  -1.23bp t=-1.52
+   narrowest of 100 bars, within  25%     349 trades avg  -1.31bp t=-2.01
+   narrowest of 100 bars, within  50%     580 trades avg  -0.97bp t=-1.89
+   narrowest of  50 bars, within   0%     155 trades avg  -0.90bp t=-0.92
+   narrowest of  50 bars, within  10%     341 trades avg  -0.41bp t=-0.61
+   narrowest of  50 bars, within  25%     517 trades avg  -0.38bp t=-0.68
+   narrowest of  50 bars, within  50%     722 trades avg  -0.64bp t=-1.33
+   narrowest of  30 bars, within   0%     230 trades avg  -0.61bp t=-0.73
+   narrowest of  30 bars, within  10%     480 trades avg  -0.25bp t=-0.42
+   narrowest of  30 bars, within  25%     660 trades avg  -0.16bp t=-0.31
+   narrowest of  30 bars, within  50%     823 trades avg  -0.64bp t=-1.40
+   narrowest of  20 bars, within   0%     296 trades avg  +0.17bp t=+0.23
+   narrowest of  20 bars, within  10%     603 trades avg  -0.15bp t=-0.28
+   narrowest of  20 bars, within  25%     790 trades avg  -0.22bp t=-0.48
+   narrowest of  20 bars, within  50%     911 trades avg  -0.68bp t=-1.55
+
+GOLD:
+   narrowest of 100 bars, within   0%    0.8 a week | TRAIN    43 trades avg  +0.78bp t=+0.35 | TEST    82 trades avg  +1.73bp t=+0.60  <- positive in both
+   narrowest of 100 bars, within  10%    1.9 a week | TRAIN   104 trades avg  -0.12bp t=-0.09 | TEST   197 trades avg  +0.09bp t=+0.05
+   narrowest of 100 bars, within  25%    3.1 a week | TRAIN   179 trades avg  -0.33bp t=-0.31 | TEST   310 trades avg  -1.13bp t=-0.85
+   narrowest of 100 bars, within  50%    5.2 a week | TRAIN   326 trades avg  -0.38bp t=-0.42 | TEST   488 trades avg  -0.89bp t=-0.81
+   narrowest of  50 bars, within   0%    1.9 a week | TRAIN   119 trades avg  -1.97bp t=-1.61 | TEST   171 trades avg  -0.83bp t=-0.44
+   narrowest of  50 bars, within  10%    3.8 a week | TRAIN   279 trades avg  -1.47bp t=-1.65 | TEST   320 trades avg  -0.72bp t=-0.56
+   narrowest of  50 bars, within  25%    5.8 a week | TRAIN   424 trades avg  -1.15bp t=-1.55 | TEST   473 trades avg  -1.40bp t=-1.24
+   narrowest of  50 bars, within  50%    8.2 a week | TRAIN   612 trades avg  -1.75bp t=-2.66 | TEST   675 trades avg  -1.75bp t=-1.80
+   narrowest of  30 bars, within   0%    3.4 a week | TRAIN   231 trades avg  -0.95bp t=-0.96 | TEST   297 trades avg  -1.47bp t=-1.00
+   narrowest of  30 bars, within  10%    6.5 a week | TRAIN   489 trades avg  -0.95bp t=-1.32 | TEST   528 trades avg  -2.17bp t=-2.01
+   narrowest of  30 bars, within  25%    9.2 a week | TRAIN   696 trades avg  -0.90bp t=-1.43 | TEST   732 trades avg  -1.31bp t=-1.35
+   narrowest of  30 bars, within  50%   11.4 a week | TRAIN   875 trades avg  -1.24bp t=-2.09 | TEST   902 trades avg  -1.72bp t=-1.96
+   narrowest of  20 bars, within   0%    4.8 a week | TRAIN   349 trades avg  -0.71bp t=-0.77 | TEST   403 trades avg  -1.01bp t=-0.76
+   narrowest of  20 bars, within  10%    8.9 a week | TRAIN   683 trades avg  -0.57bp t=-0.82 | TEST   704 trades avg  -1.46bp t=-1.47
+   narrowest of  20 bars, within  25%   11.8 a week | TRAIN   899 trades avg  -0.39bp t=-0.65 | TEST   938 trades avg  -1.79bp t=-2.00
+   narrowest of  20 bars, within  50%   13.7 a week | TRAIN  1060 trades avg  -0.47bp t=-0.82 | TEST  1081 trades avg  -1.59bp t=-1.85
