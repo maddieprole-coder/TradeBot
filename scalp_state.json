@@ -1,51 +1,5 @@
 {
- "open": {
-  "US Russell 2000|trial|Russell 30-min ORB": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY4LSAD8BS",
-   "dir": "SELL",
-   "entry": 2625.0,
-   "hold_s": 21534.751969,
-   "limit": 2387.0,
-   "mf": 0.1,
-   "size": 0.04,
-   "spread": 0.3000000000001819,
-   "stop": 2636.9,
-   "strategy": "Trial: Russell 30-min ORB",
-   "time": "15:00",
-   "ts": 1797346805.6439953
-  },
-  "US Tech 100|orb": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY4LN5X6BJ",
-   "dir": "SELL",
-   "entry": 26179.5,
-   "hold_s": 23036.959743,
-   "limit": 25734.5,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26224.0,
-   "strategy": "5-min ORB",
-   "time": "14:35",
-   "ts": 1797345303.7908394
-  },
-  "US Tech 100|trial|US Tech 100 3-min ORB": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY4LPZNGA6",
-   "dir": "SELL",
-   "entry": 26151.9,
-   "hold_s": 23157.136904,
-   "limit": 24685.9,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26225.2,
-   "strategy": "Trial: US Tech 100 3-min ORB",
-   "time": "14:33",
-   "ts": 1797345183.2776585
-  }
- },
+ "open": {},
  "orb": {
   "France 40": {
    "day": "2026-12-15",

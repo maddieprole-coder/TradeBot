@@ -2,7 +2,8 @@
  "done": {
   "2026-12-14 overnight-close": true,
   "2026-12-14 overnight-open": true,
-  "2026-12-15 overnight-close": true
+  "2026-12-15 overnight-close": true,
+  "2026-12-15 overnight-open": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
@@ -13,5 +14,80 @@
   "US Tech 100": "IX.D.NASDAQ.CASH.IP",
   "USD/CAD": "CS.D.USDCAD.TODAY.IP"
  },
- "open": []
+ "handled": {
+  "2026-12-15 overnight-open": [
+   "US 500",
+   "US Tech 100",
+   "Russell 2000",
+   "Gold",
+   "EUR/GBP",
+   "USD/CAD",
+   "EUR/JPY"
+  ]
+ },
+ "moves": {
+  "2026-12-15 overnight-open": {
+   "EUR/GBP": 0.21528018075009925,
+   "EUR/JPY": 0.142120266158563,
+   "Gold": 0.9795967148205964,
+   "Russell 2000": -1.7766246434033017,
+   "US 500": -1.7444734797655181,
+   "US Tech 100": -1.4676899753647943,
+   "USD/CAD": -0.06515139747061971
+  }
+ },
+ "open": [
+  {
+   "dealId": "DIAAAAY4NBL8ZBF",
+   "direction": "BUY",
+   "epic": "IX.D.SPTRD.DAILY.IP",
+   "guaranteed": true,
+   "level": 6882.99,
+   "market": "US 500",
+   "opened": "2026-12-15 23:49",
+   "size": 0.04,
+   "spread": 0.6999999999998181,
+   "stopLevel": 6676.49,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY4NB4C9AW",
+   "direction": "BUY",
+   "epic": "IX.D.NASDAQ.CASH.IP",
+   "guaranteed": true,
+   "level": 25681.7,
+   "market": "US Tech 100",
+   "opened": "2026-12-15 23:49",
+   "size": 0.01,
+   "spread": 2.2000000000007276,
+   "stopLevel": 24911.3,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY4NB8N6BC",
+   "direction": "BUY",
+   "epic": "IX.D.RUSSELL.DAILY.IP",
+   "guaranteed": true,
+   "level": 2580.7,
+   "market": "Russell 2000",
+   "opened": "2026-12-15 23:49",
+   "size": 0.04,
+   "spread": 0.3000000000001819,
+   "stopLevel": 2503.3,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY4NBBQQAY",
+   "direction": "BUY",
+   "epic": "CS.D.USDCAD.TODAY.IP",
+   "guaranteed": true,
+   "level": 14424.5,
+   "market": "USD/CAD",
+   "opened": "2026-12-15 23:50",
+   "size": 0.04,
+   "spread": 1.2999999999992724,
+   "stopLevel": 14280.3,
+   "strategy": "overnight"
+  }
+ ]
 }
