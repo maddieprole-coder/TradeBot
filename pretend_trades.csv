@@ -126,3 +126,11 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Fast momentum,Australia 200,SELL,0.04,01:11:04,8831.7,1.0,01:12:05,8827.7,4.0,0.16,target hit
 2026-12-15,Fade the spike,Australia 200,BUY,0.04,01:12:05,8827.7,1.0,01:12:45,8825.2,-2.5,-0.1,stop hit
 2026-12-15,Fast momentum,Australia 200,SELL,0.04,01:13:05,8826.2,1.0,01:13:25,8829.7,-3.5,-0.14,stop hit
+2026-12-15,Fast momentum,Japan 225,SELL,0.04,01:15:06,58266.0,9.0,01:16:05,58217.5,48.5,1.94,target hit
+2026-12-15,Fast momentum,Japan 225,SELL,0.04,01:16:05,58208.5,9.0,01:17:05,58275.0,-66.5,-2.66,stop hit
+2026-12-15,Fast momentum,Australia 200,BUY,0.04,01:16:05,8827.2,1.0,01:17:25,8830.2,3.0,0.12,target hit
+2026-12-15,Fast momentum,Japan 225,SELL,0.04,01:18:05,58216.0,9.0,01:19:05,58167.5,48.5,1.94,target hit
+2026-12-15,Fast momentum,Australia 200,SELL,0.04,01:19:05,8834.9,1.0,01:20:05,8839.4,-4.5,-0.18,stop hit
+2026-12-15,Fast momentum,Japan 225,SELL,0.04,01:19:05,58158.5,9.0,01:21:05,58165.0,-6.5,-0.26,2-min time limit
+2026-12-15,Fast momentum,Australia 200,SELL,0.04,01:23:06,8835.1,1.0,01:24:26,8832.6,2.5,0.1,target hit
+2026-12-15,Fade the spike,Japan 225,SELL,0.04,01:23:06,58203.5,9.0,01:24:26,58177.5,26.0,1.04,target hit
