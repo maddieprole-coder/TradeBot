@@ -25,6 +25,32 @@
    "target": 8840.46,
    "time": "02:00:10",
    "ts": 1797300010.3273551
+  },
+  "EUR/USD|Fade the spike": {
+   "dir": "SELL",
+   "entry": 10739.3,
+   "hold_s": 180,
+   "market": "EUR/USD",
+   "size": 0.04,
+   "spread": 0.9000000000014552,
+   "stop": 10741.1,
+   "strategy": "Fade the spike",
+   "target": 10737.5,
+   "time": "08:04:12",
+   "ts": 1797321852.7676456
+  },
+  "GBP/USD|Fade the spike": {
+   "dir": "BUY",
+   "entry": 12832.1,
+   "hold_s": 180,
+   "market": "GBP/USD",
+   "size": 0.03,
+   "spread": 1.5,
+   "stop": 12829.1,
+   "strategy": "Fade the spike",
+   "target": 12835.1,
+   "time": "08:05:12",
+   "ts": 1797321912.1120129
   }
  }
 }
