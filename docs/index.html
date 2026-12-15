@@ -241,8 +241,9 @@ function render(d){
   $("lS").textContent=(d.log||[]).filter(isS).reverse().join("\n")||"Nothing yet.";
   /* ---------- day trading ---------- */
   const dm=Object.entries((d.day||{}).markets||{});
-  const dOpen=[...d.open_main.map(x=>[x.strategy,x.market,x.direction,x.size,x.level,x.opened])
-              ,...dm.filter(([n,m])=>m.dealId&&!m.closed).map(([n,m])=>["Day breakout",n,m.dir,m.size,m.entry,m.entry_time])];
+  const MK=d.marks||{},mk=x=>{const m=MK[x.dealId];return m?`${m.now} · <span class="${cls(m.gbp)}">${gbp(m.gbp)}</span> (${m.t})`:"–"};
+  const dOpen=[...d.open_main.map(x=>[x.strategy,x.market,x.direction,x.size,x.level,x.opened,{h:mk(x)},x.stopLevel+(x.guaranteed?" (guaranteed)":""),x.strategy==="overnight"?"14:00 today":"end of day"])
+              ,...dm.filter(([n,m])=>m.dealId&&!m.closed).map(([n,m])=>["Day breakout",n,m.dir,m.size,m.entry,m.entry_time,"–",m.stopLevel,"16:00"])];
   const used=marg(d.open_main)+dm.filter(([n,m])=>m.dealId&&!m.closed).reduce((a,[n,m])=>a+(+m.size||0)*(+m.entry||0)*0.05,0);
   kp("kD",[[gbp(d.bankroll),"Day-trading pot (started "+gbp(d.start_bankroll)+")"],
     [`<span class="${cls(T.day.gbp)}">${gbp(T.day.gbp)}</span>`,"Profit today ("+T.day.n+" trades)"],
@@ -257,7 +258,7 @@ function render(d){
   table($("bD"),["Market","8am","Buy above","Sell below","Now"],
     dm.map(([n,m])=>`<tr><td>${esc(n)}</td><td>${esc(m.open)}</td><td>${esc(m.up)}</td><td>${esc(m.dn)}</td><td>${esc(m.dealId&&!m.closed?m.dir+" from "+m.entry:m.closed?"Closed":m.traded?"Done":"Waiting")}</td></tr>`),
     (d.day&&d.day.date)?"No levels set today.":"Levels are set just after 8am UK on weekdays.");
-  table($("oD"),["Strategy","Market","Side","£/pt","Entry","Opened"],dOpen.map(r=>"<tr>"+r.map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No open day trades.");
+  table($("oD"),["Strategy","Market","Side","£/pt","Entry","Opened","Now · profit","Safety stop","Closes"],dOpen.map(r=>"<tr>"+r.map(v=>"<td>"+(v&&v.h?v.h:esc(v))+"</td>").join("")+"</tr>"),"No open day trades.");
   const all=[...(d.trades_main||[]).filter(r=>r.strategy!=="test").map(r=>({...r,bot:r.strategy,day:(r.closed_uk||r.opened_uk||"").slice(0,10),t:(r.closed_uk||"").slice(11)})),
              ...(d.trades_day||[]).map(r=>({...r,bot:"Day breakout",day:r.date,t:r.exit_time_uk}))]
              .sort((a,b)=>String(b.day+b.t).localeCompare(a.day+a.t)).slice(0,30);

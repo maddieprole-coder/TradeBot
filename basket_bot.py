@@ -633,6 +633,23 @@ def _rows(path, n=40):
 
 
 _ig_acct = {}
+_marks = {}  # dealId -> live profit/loss of open overnight/expiry trades (refreshed every 5 minutes)
+
+
+def mark_open(ig):
+    """Current price and profit/loss of each open overnight/expiry trade (1 request per market)."""
+    _marks.clear()
+    for x in load_state().get("open", []):
+        try:
+            sn = snapshot(ig, x["epic"])
+        except bot.IGError:
+            continue
+        if not sn["bid"]:
+            continue
+        now_px = sn["bid"] if x["direction"] == "BUY" else sn["offer"]
+        pts = (now_px - float(x["level"])) * (1 if x["direction"] == "BUY" else -1)
+        _marks[x["dealId"]] = {"now": now_px, "pts": round(pts, 2), "gbp": round(pts * float(x["size"]), 2),
+                               "t": dt.datetime.now(LDN).strftime("%H:%M")}
 
 
 def ig_account(ig):
@@ -718,7 +735,7 @@ def publish_live(tee, end, ig=None):
     data = {
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "updated_uk": now.astimezone(LDN).strftime("%a %d %b %H:%M:%S"),
         "watcher_until_uk": end.astimezone(LDN).strftime("%H:%M"),
-        "today": profit_today(), "daily": daily_totals(),
+        "today": profit_today(), "daily": daily_totals(), "marks": _marks,
         "safety": {"open_risk": round(open_risk(), 2), "risk_cap": round(bankroll() * cfg()["MAX_RISK_PCT_TOTAL"] / 100, 2),
                    "loss_limit": round(bankroll() * cfg()["DAILY_LOSS_LIMIT_PCT"] / 100, 2), "guaranteed": bool(cfg()["GUARANTEED_STOPS"])},
         "bankroll": round(bankroll(), 2), "start_bankroll": cfg()["START_BANKROLL_GBP"], "scale": round(scale(), 2), "paused": paused(),
@@ -863,6 +880,10 @@ def watch(until_utc):
                     f.write(buf.getvalue())
                 import tracker
                 tracker.write()
+                try:
+                    mark_open(ig)
+                except Exception:  # noqa: BLE001
+                    pass
                 last_scan = t
             if traded or t - last_save > 600:
                 git_save("Watcher %s" % dt.datetime.now(LDN).strftime("%H:%M"))
