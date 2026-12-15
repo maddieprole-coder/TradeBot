@@ -1,0 +1,57 @@
+GOLD BOLLINGER-BAND SCALPS - 3 years, AFTER IG's spread. Made 2026-12-15 13:28 UTC
+TRAIN before 2025-07-01, TEST after (unseen). Held up = positive on TRAIN (t 1.5+) and positive with t 2+ on TEST.
+
+FAKE RANDOM PRICES, 1-min (cost 1bp: must show about -1): 0 ideas/settings
+
+GOLD, 1-minute bars, spread 0.75bp: 5 ideas/settings
+   walk the band                                        TRAIN    72 trades avg  +1.09bp t=+0.56 | TEST    81 trades avg  +2.09bp t=+0.61
+   fade+RSI                                             TRAIN  2601 trades avg  -0.47bp t=-2.31 | TEST  2437 trades avg  -0.95bp t=-3.03
+   squeeze breakout                                     TRAIN   695 trades avg  -0.75bp t=-2.81 | TEST   764 trades avg  -1.15bp t=-3.13
+   fade                                                 TRAIN  6748 trades avg  -0.57bp t=-6.00 | TEST  6564 trades avg  -0.45bp t=-3.05
+   breakout                                             TRAIN  6748 trades avg  -0.88bp t=-7.57 | TEST  6564 trades avg  -1.11bp t=-6.12
+
+      breakout             all 13312 trades avg  -0.99bp t=-9.26, before costs -0.24bp
+      fade                 all 13312 trades avg  -0.51bp t=-5.87, before costs +0.24bp
+      fade+RSI             all  5038 trades avg  -0.70bp t=-3.80, before costs +0.05bp
+      squeeze breakout     all  1459 trades avg  -0.96bp t=-4.16, before costs -0.21bp
+      walk the band        all   153 trades avg  +1.62bp t=+0.80, before costs +2.37bp
+
+GOLD, 5-minute bars, spread 0.75bp: 4 ideas/settings
+   squeeze breakout                                     TRAIN    45 trades avg  +1.48bp t=+0.70 | TEST    84 trades avg  +2.78bp t=+0.98
+   breakout                                             TRAIN  1443 trades avg  +0.23bp t=+0.41 | TEST  1393 trades avg  -1.01bp t=-1.24
+   fade+RSI                                             TRAIN   635 trades avg  -1.98bp t=-2.34 | TEST   564 trades avg  -0.01bp t=-0.01
+   fade                                                 TRAIN  1443 trades avg  -1.43bp t=-3.21 | TEST  1393 trades avg  +0.00bp t=+0.00
+
+      breakout             all  2836 trades avg  -0.38bp t=-0.78, before costs +0.37bp
+      fade                 all  2836 trades avg  -0.73bp t=-1.83, before costs +0.02bp
+      fade+RSI             all  1199 trades avg  -1.05bp t=-1.34, before costs -0.30bp
+      squeeze breakout     all   129 trades avg  +2.33bp t=+1.17, before costs +3.08bp
+      walk the band        all    58 trades avg  -3.00bp t=-0.62, before costs -2.25bp
+
+GOLD, 1-minute bars, spread 2.00bp: 5 ideas/settings
+   walk the band                                        TRAIN    72 trades avg  -0.16bp t=-0.08 | TEST    81 trades avg  +0.84bp t=+0.25
+   squeeze breakout                                     TRAIN   695 trades avg  -2.00bp t=-7.51 | TEST   764 trades avg  -2.40bp t=-6.52
+   fade+RSI                                             TRAIN  2601 trades avg  -1.72bp t=-8.47 | TEST  2437 trades avg  -2.20bp t=-7.00
+   breakout                                             TRAIN  6748 trades avg  -2.13bp t=-18.39 | TEST  6564 trades avg  -2.36bp t=-12.99
+   fade                                                 TRAIN  6748 trades avg  -1.82bp t=-19.11 | TEST  6564 trades avg  -1.70bp t=-11.55
+
+      breakout             all 13312 trades avg  -2.24bp t=-20.93, before costs -0.24bp
+      fade                 all 13312 trades avg  -1.76bp t=-20.21, before costs +0.24bp
+      fade+RSI             all  5038 trades avg  -1.95bp t=-10.57, before costs +0.05bp
+      squeeze breakout     all  1459 trades avg  -2.21bp t=-9.57, before costs -0.21bp
+      walk the band        all   153 trades avg  +0.37bp t=+0.18, before costs +2.37bp
+
+GOLD, 5-minute bars, spread 2.00bp: 4 ideas/settings
+   squeeze breakout                                     TRAIN    45 trades avg  +0.23bp t=+0.11 | TEST    84 trades avg  +1.53bp t=+0.54
+   breakout                                             TRAIN  1443 trades avg  -1.02bp t=-1.86 | TEST  1393 trades avg  -2.26bp t=-2.78
+   fade+RSI                                             TRAIN   635 trades avg  -3.23bp t=-3.82 | TEST   564 trades avg  -1.26bp t=-0.92
+   fade                                                 TRAIN  1443 trades avg  -2.68bp t=-6.01 | TEST  1393 trades avg  -1.25bp t=-1.88
+
+      breakout             all  2836 trades avg  -1.63bp t=-3.34, before costs +0.37bp
+      fade                 all  2836 trades avg  -1.98bp t=-4.97, before costs +0.02bp
+      fade+RSI             all  1199 trades avg  -2.30bp t=-2.92, before costs -0.30bp
+      squeeze breakout     all   129 trades avg  +1.08bp t=+0.54, before costs +3.08bp
+      walk the band        all    58 trades avg  -4.25bp t=-0.88, before costs -2.25bp
+
+VERDICT - held up (after IG's spread):
+   none
