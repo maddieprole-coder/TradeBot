@@ -126,3 +126,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,1-min momentum,FTSE 100,BUY,0.04,09:34,10750.2,1.0,09:36,10747.4,-2.8,-0.11,closed at the 5-min ORB restart
 2026-12-15,Stochastic 20/80,EUR/USD,BUY,0.04,09:35,10734.0,0.9,09:36,10733.8,-0.2,-0.01,closed at the 5-min ORB restart
 2026-12-15,Trial: US Tech 100 1-min ORB,US Tech 100,SELL,0.01,14:31,26218.2,1.2,14:31,26224.4,-6.2,-0.06,stop hit
+2026-12-15,Trial: US Tech 100 5-min breakout,US Tech 100,SELL,0.01,14:35,26135.5,1.2,14:37,26191.5,-56.0,-0.56,stop hit
