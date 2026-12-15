@@ -870,7 +870,14 @@ def watch(until_utc):
                 scalp.tick(ig)
             except (bot.IGError, OSError, KeyError, ValueError) as e:
                 print("  (scalp hiccup: %s)" % str(e)[:120])
-            traded = (mt(LOG), mt(STATE), mt(os.path.join(bot.HERE, "scalp_trades.csv"))) != before
+            try:
+                import day_bot
+                before = before + (mt(day_bot.LOG),)
+                day_bot.tick(ig)
+            except (bot.IGError, OSError, KeyError, ValueError) as e:
+                print("  (day bot hiccup: %s)" % str(e)[:120])
+            traded = (mt(LOG), mt(STATE), mt(os.path.join(bot.HERE, "scalp_trades.csv")),
+                      mt(os.path.join(bot.HERE, "day_trades.csv"))) != before
             if t - last_scan > 300:  # every 5 minutes (IG limits requests per minute)
                 buf = io.StringIO()
                 with contextlib.redirect_stdout(buf):

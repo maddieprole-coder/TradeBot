@@ -13,6 +13,7 @@ on:
     paths: [start_watcher.txt]
 permissions:
   contents: write
+  actions: write   # lets a shift start the next one (GitHub's timers are often skipped)
 concurrency:
   group: watcher-live
   cancel-in-progress: true   # a newer watcher replaces an older one (it saves state after every trade)
@@ -47,3 +48,18 @@ jobs:
             [ "$code" -eq 3 ] || { echo "Watcher stopped with code $code - restarting in 60 s"; sleep 60; }
             git pull -q --rebase origin main || git pull -q origin main
           done
+      - name: Start the next shift now (don't rely on GitHub's timer)
+        # not when this run was cancelled by a newer one, so shifts never pile up
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dow=$(date -u +%u); hr=$(date -u +%H)
+          # keep watching from Sunday 5:30pm to Friday 11pm (UTC); stop for the weekend
+          if [ "$dow" -le 4 ] || { [ "$dow" -eq 5 ] && [ "$hr" -lt 23 ]; } || { [ "$dow" -eq 7 ] && [ "$hr" -ge 17 ]; }; then
+            curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/watcher.yml/dispatches" \
+              -d '{"ref":"main"}' && echo "Next shift started."
+          else
+            echo "Weekend - no next shift."
+          fi

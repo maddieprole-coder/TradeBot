@@ -275,6 +275,34 @@ def run(dry=False):
     print("Done for this part.")
 
 
+# The watcher now runs the day strategy itself (GitHub often skips this job's own timers).
+# Today's separate job runs until 13:30; the watcher takes over after that.
+HANDOVER = dt.datetime(2026, 12, 15, 13, 31, tzinfo=LDN)
+_pulled = []
+
+
+def tick(ig):
+    """One 20-second step of the day strategy, called by the watcher."""
+    now = dt.datetime.now(LDN)
+    if now.weekday() >= 5 or now.time() < dt.time(8, 1) or now < HANDOVER or os.path.exists(bot.STOP_FILE):
+        return
+    if not _pulled and os.environ.get("GITHUB_ACTIONS"):  # pick up anything the separate day job saved
+        import subprocess
+        subprocess.run(["git", "pull", "--rebase", "--autostash", "-q"], cwd=bot.HERE, capture_output=True)
+        _pulled.append(1)
+    st, today = load(), now.date()
+    if st.get("date") != today.isoformat():
+        if now.time() < CLOSE_AT:
+            setup(ig, st, today, False)
+        return
+    if now.time() >= CLOSE_AT:
+        if any(m.get("dealId") and not m.get("closed") for m in st["markets"].values()):
+            close_all(ig, st, False)
+        return
+    if not all(m["traded"] for m in st["markets"].values()):
+        check(ig, st, False)
+
+
 def status():
     st = load()
     print("Today (%s):" % st.get("date"))

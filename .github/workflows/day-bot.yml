@@ -2,9 +2,7 @@ name: "Demo bot - day strategy (Crabel Europe)"
 # IG DEMO only. Only trades if repository variable BOT_ENABLED is set to: yes
 # Part 1 runs ~7:40am-1:30pm UK, part 2 ~1:20pm-4pm UK (a GitHub job can last at most 6 hours).
 on:
-  schedule:
-    - cron: "40 6,7 * * 1-5"
-    - cron: "20 12,13 * * 1-5"
+  # No timers any more: the 20-second watcher runs the day strategy itself (from 16 Dec 2026).
   workflow_dispatch:
   push:
     paths: [start_day_bot.txt]   # change this file to start the day bot now
