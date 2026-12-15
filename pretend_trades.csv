@@ -617,3 +617,19 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Fast momentum,Germany 40,SELL,0.04,13:56:12,25138.4,1.5,13:58:13,25142.9,-4.5,-0.18,2-min time limit
 2026-12-15,Fast momentum,Gold,SELL,1.0,13:58:13,3678.9,0.3,13:59:32,3674.63,4.27,4.27,target hit
 2026-12-15,Fast momentum,Oil - US Crude,SELL,0.04,13:58:13,7619.5,6.0,14:00:14,7613.0,6.5,0.26,2-min time limit
+2026-12-15,Fast momentum,France 40,SELL,0.04,14:00:14,8150.3,1.2,14:00:33,8147.9,2.4,0.1,target hit
+2026-12-15,Fast momentum,Germany 40,SELL,0.04,14:00:14,25143.8,1.5,14:00:33,25130.3,13.5,0.54,target hit
+2026-12-15,Fast momentum,Gold,SELL,1.0,14:00:14,3674.79,0.5,14:01:53,3679.13,-4.34,-4.34,stop hit
+2026-12-15,Fast momentum,EU Stocks 50,SELL,0.04,14:00:14,6016.44,1.5,14:02:13,6012.94,3.5,0.14,target hit
+2026-12-15,Fast momentum,Oil - US Crude,SELL,0.04,14:00:14,7607.0,6.0,14:02:33,7605.0,2.0,0.08,2-min time limit
+2026-12-15,Fast momentum,France 40,SELL,0.04,14:01:13,8146.7,1.2,14:03:13,8148.5,-1.8,-0.07,2-min time limit
+2026-12-15,Fade the spike,Germany 40,BUY,0.04,14:01:13,25126.3,1.5,14:04:13,25115.7,-10.6,-0.42,stop hit
+2026-12-15,Fast momentum,Gold,BUY,1.0,14:02:13,3677.62,0.5,14:04:13,3673.86,-3.76,-3.76,stop hit
+2026-12-15,Fast momentum,Oil - US Crude,BUY,0.04,14:03:13,7607.5,6.0,14:05:13,7603.5,-4.0,-0.16,2-min time limit
+2026-12-15,Fast momentum,France 40,BUY,0.04,14:05:13,8148.7,1.2,14:06:13,8145.2,-3.5,-0.14,stop hit
+2026-12-15,Fade the spike,France 40,SELL,0.04,14:07:13,8149.5,1.2,14:07:53,8151.9,-2.4,-0.1,stop hit
+2026-12-15,Fast momentum,Oil - US Crude,BUY,0.04,14:06:13,7620.0,6.0,14:08:13,7628.0,8.0,0.32,2-min time limit
+2026-12-15,Fade the spike,EU Stocks 50,SELL,0.04,14:07:13,6013.44,1.5,14:08:33,6016.94,-3.5,-0.14,stop hit
+2026-12-15,Fast momentum,Germany 40,BUY,0.04,14:07:13,25133.3,1.5,14:08:53,25144.3,11.0,0.44,target hit
+2026-12-15,Fast momentum,Gold,BUY,1.0,14:07:13,3679.37,0.5,14:09:14,3681.26,1.89,1.89,2-min time limit
+2026-12-15,Fast momentum,France 40,BUY,0.04,14:09:14,8152.9,1.2,14:09:33,8150.4,-2.5,-0.1,stop hit

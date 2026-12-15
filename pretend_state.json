@@ -27,17 +27,17 @@
    "ts": 1797300010.3273551
   },
   "EU Stocks 50|Fast momentum": {
-   "dir": "SELL",
-   "entry": 6016.44,
+   "dir": "BUY",
+   "entry": 6014.94,
    "hold_s": 120,
    "market": "EU Stocks 50",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 6019.44,
+   "stop": 6011.94,
    "strategy": "Fast momentum",
-   "target": 6013.44,
-   "time": "14:00:14",
-   "ts": 1797343214.252045
+   "target": 6017.94,
+   "time": "14:08:13",
+   "ts": 1797343693.903418
   },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
@@ -78,19 +78,6 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
-  "France 40|Fast momentum": {
-   "dir": "SELL",
-   "entry": 8150.3,
-   "hold_s": 120,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.199999999999818,
-   "stop": 8152.7,
-   "strategy": "Fast momentum",
-   "target": 8147.9,
-   "time": "14:00:14",
-   "ts": 1797343214.2517657
-  },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 12824.8,
@@ -104,44 +91,44 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Fast momentum": {
+  "Germany 40|Fade the spike": {
    "dir": "SELL",
-   "entry": 25143.8,
-   "hold_s": 120,
+   "entry": 25145.3,
+   "hold_s": 180,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25154.0,
-   "strategy": "Fast momentum",
-   "target": 25133.6,
-   "time": "14:00:14",
-   "ts": 1797343214.2516134
+   "stop": 25150.54,
+   "strategy": "Fade the spike",
+   "target": 25140.06,
+   "time": "14:09:14",
+   "ts": 1797343754.0067134
   },
   "Gold|Fast momentum": {
-   "dir": "SELL",
-   "entry": 3674.79,
+   "dir": "BUY",
+   "entry": 3681.76,
    "hold_s": 120,
    "market": "Gold",
    "size": 1.0,
    "spread": 0.5,
-   "stop": 3677.96,
+   "stop": 3679.59,
    "strategy": "Fast momentum",
-   "target": 3671.62,
-   "time": "14:00:14",
-   "ts": 1797343214.2519064
+   "target": 3683.93,
+   "time": "14:09:14",
+   "ts": 1797343754.0067556
   },
   "Oil - US Crude|Fast momentum": {
-   "dir": "SELL",
-   "entry": 7607.0,
+   "dir": "BUY",
+   "entry": 7634.0,
    "hold_s": 120,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 7619.0,
+   "stop": 7622.0,
    "strategy": "Fast momentum",
-   "target": 7595.0,
-   "time": "14:00:14",
-   "ts": 1797343214.2522142
+   "target": 7646.0,
+   "time": "14:08:13",
+   "ts": 1797343693.9034414
   }
  }
 }
