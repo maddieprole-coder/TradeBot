@@ -14,6 +14,20 @@
    "time": "08:26",
    "ts": 1797323180.1429038
   },
+  "FTSE 100": {
+   "dealId": "DIAAAAY38EBALBF",
+   "dir": "BUY",
+   "entry": 10754.1,
+   "hold_s": 1200.0,
+   "limit": 10763.4,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.0,
+   "stop": 10744.8,
+   "strategy": "Stochastic 20/80",
+   "time": "08:27",
+   "ts": 1797323264.023489
+  },
   "GBP/USD|1m": {
    "dealId": "DIAAAAY38DBXKA6",
    "dir": "BUY",

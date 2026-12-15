@@ -51,19 +51,6 @@
    "target": 12844.0,
    "time": "08:26:20",
    "ts": 1797323180.144304
-  },
-  "GBP/USD|Fast momentum": {
-   "dir": "BUY",
-   "entry": 12845.4,
-   "hold_s": 120,
-   "market": "GBP/USD",
-   "size": 0.03,
-   "spread": 1.5,
-   "stop": 12842.4,
-   "strategy": "Fast momentum",
-   "target": 12848.4,
-   "time": "08:25:21",
-   "ts": 1797323121.9030592
   }
  }
 }
