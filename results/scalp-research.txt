@@ -1,0 +1,76 @@
+SCALP RESEARCH ROUND 2 - news minutes, 5-minute opening breakouts, the 4pm fix, US last 30 minutes, runners,
+busy-only momentum. 3 years of 1-minute prices, AFTER IG's spread (news trades pay DOUBLE the spread). Made 2026-12-15 09:29 UTC
+Fair test: best settings by TRAIN (before 2025-07-01); a winner must then be positive with t over 2 on TEST.
+
+FAKE RANDOM PRICES (no pattern exists; cost 1bp): 34 ideas/settings
+   orb5 stop at bar end, target 2R                      TRAIN   391 trades avg  -0.34bp t=-0.79 | TEST   253 trades avg  -0.66bp t=-1.10
+   orb5 stop at bar end, hold to close                  TRAIN   391 trades avg  -1.44bp t=-1.73 | TEST   253 trades avg  -0.57bp t=-0.45
+   US last 30: overnight + first 30 min                 TRAIN   390 trades avg  -1.16bp t=-1.90 | TEST   253 trades avg  -0.61bp t=-0.68
+   orb5 stop at bar end, target 5R                      TRAIN   391 trades avg  -1.17bp t=-1.91 | TEST   253 trades avg  -1.24bp t=-1.42
+   orb5 stop at bar end, target 10R                     TRAIN   391 trades avg  -1.48bp t=-1.99 | TEST   253 trades avg  -0.87bp t=-0.79
+   news 10:00 first 1m follow, hold 30m                 TRAIN   391 trades avg  -1.40bp t=-2.42 | TEST   253 trades avg  -2.36bp t=-2.80
+
+US 500 (spread 0.71bp): 36 ideas/settings
+   orb5 stop at bar end, target 2R                      TRAIN   382 trades avg  +0.44bp t=+0.38 | TEST   370 trades avg  -0.33bp t=-0.26
+   news 10:00 first 2m fade, hold 15m                   TRAIN   385 trades avg  +0.18bp t=+0.11 | TEST   376 trades avg  -2.88bp t=-3.41
+   orb5 stop at bar end, target 10R                     TRAIN   382 trades avg  -0.24bp t=-0.13 | TEST   370 trades avg  +0.93bp t=+0.48
+   news 10:00 first 1m follow, hold 15m                 TRAIN   383 trades avg  -0.62bp t=-0.44 | TEST   376 trades avg  -1.42bp t=-1.62
+   US last 30: overnight + first 30 min                 TRAIN   386 trades avg  -0.85bp t=-0.66 | TEST   372 trades avg  -1.36bp t=-1.54
+   news 08:30 first 1m follow, hold 30m                 TRAIN   380 trades avg  -0.63bp t=-0.68 | TEST   374 trades avg  -1.73bp t=-2.38
+
+US Tech 100 (spread 0.46bp): 37 ideas/settings
+   orb5 stop at bar end, hold to close                  TRAIN   383 trades avg  +4.28bp t=+1.06 | TEST   370 trades avg  +0.96bp t=+0.34
+   news 10:00 first 1m fade, hold 5m                    TRAIN   384 trades avg  +0.55bp t=+0.72 | TEST   376 trades avg  -0.60bp t=-0.84
+   orb5 stop at bar end, target 5R                      TRAIN   383 trades avg  +1.75bp t=+0.70 | TEST   370 trades avg  +2.86bp t=+0.97
+   orb5 stop at bar end, target 10R                     TRAIN   383 trades avg  +1.76bp t=+0.62 | TEST   370 trades avg  +0.83bp t=+0.29
+   orb5 stop at bar end, target 2R                      TRAIN   383 trades avg  +0.90bp t=+0.48 | TEST   370 trades avg  -0.23bp t=-0.11
+   news 10:00 first 2m fade, hold 15m                   TRAIN   385 trades avg  +0.92bp t=+0.48 | TEST   376 trades avg  -2.74bp t=-2.13
+
+Germany 40 (spread 0.59bp): 10 ideas/settings
+   orb5 stop at bar end, target 5R                      TRAIN   385 trades avg  +0.94bp t=+0.49 | TEST   376 trades avg  +1.44bp t=+0.71
+   orb5 stop at bar end, hold to close                  TRAIN   385 trades avg  +0.72bp t=+0.34 | TEST   376 trades avg  +2.76bp t=+1.17
+   orb5 stop at bar end, target 10R                     TRAIN   385 trades avg  +0.56bp t=+0.27 | TEST   376 trades avg  +2.87bp t=+1.21
+   orb5 stop at bar end, target 2R                      TRAIN   385 trades avg  +0.19bp t=+0.15 | TEST   376 trades avg  +0.21bp t=+0.14
+   runner: stop 1.0x range, target 10x, max 60m         TRAIN  2933 trades avg  -0.18bp t=-0.78 | TEST  2879 trades avg  -0.70bp t=-3.19
+   busy-only: range over 15x spread (live exits)        TRAIN   556 trades avg  -0.78bp t=-1.15 | TEST   400 trades avg  -2.06bp t=-3.67
+
+France 40 (spread 1.46bp): 9 ideas/settings
+   orb5 stop at bar end, hold to close                  TRAIN   379 trades avg  +1.68bp t=+0.74 | TEST   370 trades avg  +3.68bp t=+1.51
+   orb5 stop at bar end, target 10R                     TRAIN   379 trades avg  +1.05bp t=+0.49 | TEST   370 trades avg  +3.63bp t=+1.52
+   orb5 stop at bar end, target 5R                      TRAIN   379 trades avg  +0.78bp t=+0.39 | TEST   370 trades avg  +3.42bp t=+1.59
+   busy-only: range over 8x spread (live exits)         TRAIN   225 trades avg  +0.42bp t=+0.30 | TEST    32 trades avg  -6.78bp t=-2.78
+   orb5 stop at bar end, target 2R                      TRAIN   379 trades avg  +0.30bp t=+0.20 | TEST   370 trades avg  +1.23bp t=+0.78
+   runner: stop 1.0x range, target 10x, max 60m         TRAIN  2906 trades avg  -0.88bp t=-3.59 | TEST  2832 trades avg  -1.16bp t=-5.50
+
+FTSE 100 (spread 0.93bp): 9 ideas/settings
+   orb5 stop at bar end, target 2R                      TRAIN   385 trades avg  -0.97bp t=-0.75 | TEST   375 trades avg  -0.08bp t=-0.06
+   busy-only: range over 8x spread (live exits)         TRAIN   369 trades avg  -0.74bp t=-1.03 | TEST   218 trades avg  -1.79bp t=-2.77
+   orb5 stop at bar end, target 5R                      TRAIN   385 trades avg  -1.98bp t=-1.35 | TEST   375 trades avg  +0.71bp t=+0.39
+   orb5 stop at bar end, hold to close                  TRAIN   385 trades avg  -2.56bp t=-1.50 | TEST   375 trades avg  +1.44bp t=+0.71
+   orb5 stop at bar end, target 10R                     TRAIN   385 trades avg  -3.25bp t=-2.28 | TEST   375 trades avg  +1.43bp t=+0.70
+   runner: stop 1.0x range, target 10x, max 60m         TRAIN  2908 trades avg  -0.87bp t=-4.71 | TEST  2844 trades avg  -0.75bp t=-4.10
+
+EUR/USD (spread 0.65bp): 32 ideas/settings
+   fix: fade 15:30-16:00 move, 16:00-16:15              TRAIN   387 trades avg  -0.17bp t=-0.57 | TEST   372 trades avg  -0.38bp t=-1.31
+   fix: fade 15:30-16:00 move, 16:00-16:30              TRAIN   387 trades avg  -0.25bp t=-0.60 | TEST   372 trades avg  -0.41bp t=-0.93
+   news 08:30 first 1m follow, hold 30m                 TRAIN   379 trades avg  -0.61bp t=-1.04 | TEST   371 trades avg  -1.01bp t=-2.11
+   news 10:00 first 2m follow, hold 15m                 TRAIN   383 trades avg  -0.60bp t=-1.60 | TEST   372 trades avg  -1.47bp t=-4.50
+   news 10:00 first 1m follow, hold 15m                 TRAIN   383 trades avg  -0.71bp t=-1.84 | TEST   370 trades avg  -1.08bp t=-3.26
+   news 08:30 first 2m follow, hold 30m                 TRAIN   384 trades avg  -1.12bp t=-2.05 | TEST   373 trades avg  -0.40bp t=-0.95
+
+GBP/USD (spread 0.90bp): 31 ideas/settings
+   news 10:00 first 1m fade, hold 30m                   TRAIN   383 trades avg  -1.34bp t=-2.55 | TEST   371 trades avg  -1.34bp t=-2.72
+   news 08:30 first 1m follow, hold 30m                 TRAIN   382 trades avg  -1.55bp t=-2.99 | TEST   366 trades avg  -1.42bp t=-2.92
+   news 10:00 first 2m follow, hold 15m                 TRAIN   383 trades avg  -1.14bp t=-3.08 | TEST   369 trades avg  -2.01bp t=-5.67
+   news 10:00 first 2m fade, hold 30m                   TRAIN   383 trades avg  -1.77bp t=-3.38 | TEST   369 trades avg  -1.57bp t=-3.37
+   news 10:00 first 2m follow, hold 30m                 TRAIN   383 trades avg  -1.83bp t=-3.51 | TEST   369 trades avg  -2.03bp t=-4.34
+   fix: fade 15:30-16:00 move, 16:00-16:15              TRAIN   386 trades avg  -1.04bp t=-3.52 | TEST   376 trades avg  -0.68bp t=-2.19
+
+Australia 200 (spread 1.20bp): 4 ideas/settings
+   runner: stop 1.0x range, target 10x, max 60m         TRAIN  1766 trades avg  -1.08bp t=-5.67 | TEST  1726 trades avg  -0.91bp t=-4.09
+   runner: stop 1.0x range, target 6x, max 30m          TRAIN  2960 trades avg  -1.10bp t=-9.17 | TEST  2949 trades avg  -0.88bp t=-6.56
+   runner: stop 1.0x range, target 4x, max 15m          TRAIN  4637 trades avg  -1.02bp t=-12.55 | TEST  4643 trades avg  -1.03bp t=-11.82
+   runner: stop 0.5x range, target 4x, max 15m          TRAIN  4637 trades avg  -0.94bp t=-14.92 | TEST  4643 trades avg  -0.91bp t=-13.50
+
+VERDICT - won on TRAIN and again on the unseen TEST period (t over 2), after IG's spread:
+   none
