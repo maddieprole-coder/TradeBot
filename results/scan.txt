@@ -1,16 +1,16 @@
-SCAN - UK time Tue 15 Dec 00:54:23 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Tue 15 Dec 00:59:23 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £100.00 (started £100, 0 closed trades) -> bets are 1.00 x IG's minimum
-MONEY IN USE NOW: £59.84 held as margin on open trades (all bots), free £40.16
+MONEY IN USE NOW: £77.52 held as margin on open trades (all bots), free £22.48
 
 OVERNIGHT BASKET (buys at 11pm UK the markets that are DOWN today):
-  US 500         +0.41% today  up today - no trade
-  US Tech 100    +0.48% today  up today - no trade
+  US 500         +0.42% today  up today - no trade
+  US Tech 100    +0.45% today  up today - no trade
   Russell 2000   +0.31% today  up today - no trade
-  Gold           +0.40% today  up today - no trade
+  Gold           +0.28% today  up today - no trade
   EUR/GBP        +0.03% today  up today - no trade
-  USD/CAD        +0.02% today  up today - no trade
-  EUR/JPY        +0.05% today  up today - no trade
+  USD/CAD        +0.01% today  up today - no trade
+  EUR/JPY        +0.03% today  up today - no trade
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
@@ -22,5 +22,6 @@ SCALPING EXPERIMENT (separate £100 pot, IG's smallest bet): pot now £100.24
   1-min momentum (Asia)   4 trades,  25% wins, total -£0.53
   Stochastic 20/80 (Asia)   1 trades,   0% wins, total -£0.32
   open: Stochastic 20/80 (Asia) Australia 200 SELL at 8842.7 since 00:40
+  open: 1-min momentum (Asia) Australia 200 SELL at 8843.7 since 00:59
 
 EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
