@@ -65,6 +65,19 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
+  "France 40|Fast momentum": {
+   "dir": "SELL",
+   "entry": 8149.5,
+   "hold_s": 120,
+   "market": "France 40",
+   "size": 0.04,
+   "spread": 1.199999999999818,
+   "stop": 8151.9,
+   "strategy": "Fast momentum",
+   "target": 8147.1,
+   "time": "13:37:08",
+   "ts": 1797341828.4149005
+  },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 12824.8,
