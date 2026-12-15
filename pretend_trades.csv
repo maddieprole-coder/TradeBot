@@ -600,3 +600,5 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-15,Fast momentum,Oil - US Crude,SELL,0.04,13:45:09,7631.5,6.0,13:47:09,7633.0,-1.5,-0.06,2-min time limit
 2026-12-15,Fade the spike,EU Stocks 50,BUY,0.04,13:45:09,6017.34,1.5,13:48:09,6017.84,0.5,0.02,3-min time limit
 2026-12-15,Quick RSI 40/60,France 40,BUY,0.04,13:45:09,8155.6,1.2,13:49:09,8159.7,4.1,0.16,target hit
+2026-12-15,Fast momentum,EU Stocks 50,BUY,0.04,13:49:09,6023.34,1.5,13:49:55,6019.84,-3.5,-0.14,stop hit
+2026-12-15,Fast momentum,France 40,BUY,0.04,13:49:09,8160.9,1.2,13:49:55,8158.0,-2.9,-0.12,stop hit
