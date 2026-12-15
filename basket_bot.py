@@ -695,6 +695,14 @@ def ig_account(ig):
                              "available": b.get("available"), "margin": b.get("deposit")})
 
 
+def _scalp_counts(r):
+    try:
+        import scalp
+        return scalp.counted(r)
+    except Exception:  # noqa: BLE001
+        return True
+
+
 def profit_today():
     """Trades closed today (UK date) from the FULL logs, split into scalping and day trading. Matches IG's own totals."""
     day = dt.datetime.now(LDN).strftime("%Y-%m-%d")
@@ -705,7 +713,8 @@ def profit_today():
         if os.path.exists(path):
             with open(path) as f:
                 for r in csv.DictReader(f):
-                    if str(r.get(dcol, "")).startswith(day) and r.get("profit_gbp", "") != "" and r.get("strategy") != "test":
+                    if str(r.get(dcol, "")).startswith(day) and r.get("profit_gbp", "") != "" and r.get("strategy") != "test" \
+                            and (grp != "scalp" or _scalp_counts(r)):
                         g = "asia" if grp == "scalp" and r.get("strategy", "").endswith("(Asia)") else grp
                         out[g][0] += float(r["profit_gbp"])
                         out[g][1] += 1
@@ -721,7 +730,7 @@ def daily_totals():
         if os.path.exists(path):
             with open(path) as f:
                 for r in csv.DictReader(f):
-                    if r.get("profit_gbp", "") == "" or r.get("strategy") == "test":
+                    if r.get("profit_gbp", "") == "" or r.get("strategy") == "test" or (grp == "scalp" and not _scalp_counts(r)):
                         continue
                     d = str(r.get(dcol, ""))[:10]
                     g = "asia" if grp == "scalp" and r.get("strategy", "").endswith("(Asia)") else grp

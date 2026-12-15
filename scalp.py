@@ -55,6 +55,30 @@ def asia_on():
         return True
 
 
+def setting(key, default=""):
+    try:
+        return bot.read_kv(bot.SETTINGS_FILE).get(key, default).strip()
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def orb_mode():
+    """SCALP_MODE=orb5 in settings.txt: the 5-minute opening-range breakout replaces the old scalp rules."""
+    return setting("SCALP_MODE", "classic").lower() == "orb5"
+
+
+def counted(r):
+    """Does this closed scalp count towards the pot? Only trades opened after SCALP_START (a restart at £100),
+    and on the restart day only the new 5-min ORB trades (the old scalps closed at the restart don't count)."""
+    start = setting("SCALP_START", "")
+    if not start:
+        return True
+    opened = "%s %s" % (r.get("date_uk", "")[:10], r.get("entry_time", "00:00"))
+    if opened < start:
+        return False
+    return not (r.get("date_uk", "")[:10] == start[:10] and not r.get("strategy", "").startswith(ORB_NAME))
+
+
 def in_session(name, h0, h1, lt):
     """Inside the market's scalping hours on a trading day. Sessions that wrap past midnight belong to the next day."""
     if name in ASIA and not asia_on():
@@ -69,6 +93,14 @@ DAILY_LOSS_LIMIT = 5    # £: the scalp pot's closed losses today reach this -> 
 SPIKE_SKIP = 6          # a 1-minute move over 6x normal = news shock: don't jump on it (prices slip, spreads blow out)
 MAX_MARGIN_PCT = 55   # skip a market if IG's smallest bet would tie up more than this % of the scalp pot
 MAX_HOLD = dt.timedelta(minutes=20)
+# 5-minute opening-range breakout (Zarattini & Aziz 2023; our 3-year test: positive in both halves on US Tech 100,
+# Germany 40, France 40). Direction of the first 5-minute bar; stop at its other end; target 10x the risk; else out at the close.
+NY = ZoneInfo("America/New_York")
+ORB_NAME = "5-min ORB"
+ORB = {"Germany 40": (LDN, T(8, 0), T(16, 25)), "France 40": (LDN, T(8, 0), T(16, 25)),
+       "US 500": (NY, T(9, 30), T(15, 59)), "US Tech 100": (NY, T(9, 30), T(15, 59))}
+ORB_TARGET_R = 10
+ORB_LATE_MIN = 10  # if the bot wasn't watching within 10 minutes of the first bar closing, skip that market today
 BAR = 300
 MOM_HOLD = dt.timedelta(minutes=3)
 MOM_MAX_PER_DAY = 60
@@ -110,7 +142,7 @@ def pot(asia=False, before=None):
     if os.path.exists(LOG):
         with open(LOG) as f:
             total += sum(float(r["profit_gbp"]) for r in csv.DictReader(f)
-                         if r["profit_gbp"] and r["strategy"].endswith("(Asia)") == asia and (before is None or r["date_uk"][:10] < before))
+                         if r["profit_gbp"] and counted(r) and r["strategy"].endswith("(Asia)") == asia and (before is None or r["date_uk"][:10] < before))
     return total
 
 
@@ -215,7 +247,7 @@ def today_pl(asia=False):
     today = dt.datetime.now(LDN).strftime("%Y-%m-%d")
     with open(LOG) as f:
         return sum(float(r["profit_gbp"]) for r in csv.DictReader(f)
-                   if r["date_uk"] == today and r["profit_gbp"] and r["strategy"].endswith("(Asia)") == asia)
+                   if r["date_uk"] == today and r["profit_gbp"] and counted(r) and r["strategy"].endswith("(Asia)") == asia)
 
 
 def trades_today(strategy):
@@ -253,8 +285,13 @@ def tick(ig, dry=False):
     lt = dt.datetime.now(LDN)
     st = load()
     live = None
-    active = [m for m in MARKETS if in_session(m[0], m[4], m[5], lt)
-              or any(k.split("|")[0] == m[0] for k in st["open"])]
+    active = [m for m in MARKETS if (in_session(m[0], m[4], m[5], lt) and not orb_mode())
+              or any(k.split("|")[0] == m[0] for k in st["open"]) or (orb_mode() and orb_window(m[0]))]
+    if orb_mode():
+        for key, pos in st["open"].items():  # switching to the 5-min ORB: close the old scalps now
+            if not pos["strategy"].startswith(ORB_NAME) and pos.get("hold_s") != 0:
+                pos["hold_s"], pos["close_reason"] = 0, "closed at the 5-min ORB restart"
+                print("  scalp: closing the old %s scalp on %s (switching to the 5-min ORB)" % (pos["strategy"], key.split("|")[0]))
     for name in [n for n in LIVE if n not in {m[0] for m in active}]:
         del LIVE[name]
     if lt.strftime("%Y-%m-%d") != _skip.get("_day"):
@@ -298,6 +335,11 @@ def tick(ig, dry=False):
             if live is None:
                 live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
             manage(ig, st, key, st["open"][key], sn, mid, dry, live)
+        if orb_mode() and name in ORB:
+            try:
+                orb_step(ig, st, name, _epics.get(name), sn, mid, dry)
+            except (bot.IGError, OSError, KeyError, ValueError) as e:
+                print("  (5-min ORB hiccup on %s: %s)" % (name, str(e)[:100]))
         need = sn["min"] * mid * sn["margin"]
         if need > pot(name in ASIA) * MAX_MARGIN_PCT / 100:
             if name not in _skip:
@@ -305,7 +347,7 @@ def tick(ig, dry=False):
                 print("  scalp: skipping %s today (%s)" % (name, _skip[name]))
             continue
         busy = in_session(name, h0, h1, lt) and sn["offer"] - sn["bid"] <= MAX_SPREAD.get(name, 9e9)
-        ok_day = busy and pot(name in ASIA) >= POT_GBP / 2 and today_pl(name in ASIA) > -DAILY_LOSS_LIMIT
+        ok_day = not orb_mode() and busy and pot(name in ASIA) >= POT_GBP / 2 and today_pl(name in ASIA) > -DAILY_LOSS_LIMIT
         # 5-minute reversal scalps
         if name not in st["open"] and closed5 and ok_day:
             b = _bars[name][:-1]
@@ -361,6 +403,74 @@ def tick(ig, dry=False):
         save(st)
 
 
+def orb_window(name):
+    """From a minute before the open until the close, on weekdays (in that market's own time zone)."""
+    if name not in ORB:
+        return False
+    tz, a, z = ORB[name]
+    loc = dt.datetime.now(tz)
+    start = (dt.datetime.combine(loc.date(), a) - dt.timedelta(minutes=1)).time()
+    return loc.weekday() < 5 and start <= loc.time() < z
+
+
+def orb_step(ig, st, name, epic, sn, mid, dry):
+    tz, t_open, t_close = ORB[name]
+    loc = dt.datetime.now(tz)
+    rec = st.setdefault("orb", {}).get(name)
+    if not rec or rec.get("day") != loc.date().isoformat():
+        rec = st["orb"][name] = {"day": loc.date().isoformat(), "done": False}
+    if rec["done"] or loc.weekday() >= 5:
+        return
+    open_dt = dt.datetime.combine(loc.date(), t_open, tz)
+    bar_end = open_dt + dt.timedelta(minutes=5)
+    if open_dt <= loc < bar_end:  # our own record of the first bar, in case IG's price history isn't available
+        rec.setdefault("o", mid)
+        rec["h"], rec["l"], rec["c"] = max(rec.get("h", mid), mid), min(rec.get("l", mid), mid), mid
+        LIVE.setdefault(name, {})["orb"] = "building the first 5-minute bar"
+        return
+    if loc < bar_end:
+        return
+    rec["done"] = True
+    if loc > bar_end + dt.timedelta(minutes=ORB_LATE_MIN):
+        print("  5-min ORB %s: missed today's open (the bot wasn't watching) - no trade" % name)
+        return
+    bar = None
+    try:
+        for b in ig.prices(epic, max_points=3, resolution="MINUTE_5", quiet=True):
+            if b["t"] == open_dt.astimezone(dt.timezone.utc):
+                bar = b
+    except bot.IGError:
+        pass
+    src = "IG's 5-minute bar"
+    if bar is None and rec.get("o") is not None:
+        bar, src = {"o": rec["o"], "h": rec["h"], "l": rec["l"], "c": rec["c"]}, "our 20-second prices"
+    if bar is None:
+        print("  5-min ORB %s: no first-bar prices - no trade today" % name)
+        return
+    if bar["c"] == bar["o"]:
+        print("  5-min ORB %s: first bar closed flat - no trade today" % name)
+        return
+    side = 1 if bar["c"] > bar["o"] else -1
+    stop_lvl = bar["l"] if side > 0 else bar["h"]
+    stop_d = (mid - stop_lvl) * side
+    sp = sn["offer"] - sn["bid"]
+    if stop_d <= sp:
+        print("  5-min ORB %s: price is already back through the first bar (%s) - no trade" % (name, src))
+        return
+    stop_d = max(stop_d, sn.get("min_stop", 0))
+    if today_pl() <= -DAILY_LOSS_LIMIT or pot() < POT_GBP / 2:
+        print("  5-min ORB %s: skipped - scalp pot's daily loss limit / safety level" % name)
+        return
+    hold = dt.datetime.combine(loc.date(), t_close, tz) - loc
+    print("  5-min ORB %s: first bar %s %.1f -> %.1f (%s): %s, stop at %.1f, target %dx the risk, out at %s"
+          % (name, "UP" if side > 0 else "DOWN", bar["o"], bar["c"], src, "BUY" if side > 0 else "SELL", stop_lvl, ORB_TARGET_R,
+             t_close.strftime("%H:%M")))
+    enter(ig, st, name, name + "|orb", epic, (ORB_NAME, "BUY" if side > 0 else "SELL"), sn, mid, None, hold, dry,
+          stop_d=stop_d, limit_d=ORB_TARGET_R * stop_d)
+    if name + "|orb" in st["open"]:
+        st["open"][name + "|orb"]["close_reason"] = "%s session close" % t_close.strftime("%H:%M")
+
+
 def look(name, sn, mid, lt, st, h0, h1):
     """Record what the scalp strategies see (prices, RSI, stochastic, momentum) for the dashboard."""
     b5, b1 = _bars.get(name, []), _bars.get(name + "|1m", [])
@@ -384,22 +494,23 @@ def look(name, sn, mid, lt, st, h0, h1):
     }
 
 
-def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry):
+def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry, stop_d=None, limit_d=None):
     strat, side = sig
     if name in ASIA:
         strat += " (Asia)"  # its own rows in the tracker and its own calendar
-    d = round(max(a, (sn["offer"] - sn["bid"]) * 3, sn.get("min_stop", 0)), 1)
+    d = round(max(a, (sn["offer"] - sn["bid"]) * 3, sn.get("min_stop", 0)), 1) if stop_d is None else round(stop_d, 1)
+    tgt_d = d if limit_d is None else round(limit_d, 1)
     asia = name in ASIA
     size = stake_for(sn, asia, name)
     used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values())
     if used + size * mid * sn["margin"] > pot(asia) * 0.9:
         print("  scalp: %s signal skipped - not enough free money in the scalp pot" % name)
         return
-    print("%s SCALP %s %s %s £%s/pt at ~%.1f, target/stop %.1f pts (spread %.2f)"
-          % (dt.datetime.now(LDN).strftime("%H:%M:%S"), strat, name, side, size, mid, d, sn["offer"] - sn["bid"]))
+    print("%s SCALP %s %s %s £%s/pt at ~%.1f, stop %.1f pts, target %.1f pts (spread %.2f)"
+          % (dt.datetime.now(LDN).strftime("%H:%M:%S"), strat, name, side, size, mid, d, tgt_d, sn["offer"] - sn["bid"]))
     if dry:
         return
-    res = ig.open(bb.Order(), side, stop_d=d, limit_d=d, epic=epic, stake=size)
+    res = ig.open(bb.Order(), side, stop_d=d, limit_d=tgt_d, epic=epic, stake=size)
     if res.get("dealStatus") != "ACCEPTED":
         print("  IG rejected it: %s" % res.get("reason", res))
         return
@@ -427,7 +538,7 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
         res = ig.close(pos["dealId"], pos["dir"], pos["size"])
         if res.get("dealStatus") != "ACCEPTED":
             return
-        lvl, how = res.get("level"), "%d-minute time limit" % (pos.get("hold_s", 1200) // 60)
+        lvl, how = res.get("level"), pos.get("close_reason") or "%d-minute time limit" % (pos.get("hold_s", 1200) // 60)
     if lvl is None:
         return
     pts = (float(lvl) - pos["entry"]) * d

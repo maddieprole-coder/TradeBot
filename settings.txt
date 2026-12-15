@@ -52,3 +52,8 @@ STOP_ATR_MULT=2.5            # Stop distance in ATR(14) multiples in swing.py ba
 
 # Asia night scalping (Australia 200, 23:05-05:00 UK). 1 = on, 0 = off
 ASIA_SCALP=0
+
+# Scalping mode: classic = the old 1-min/5-min scalps; orb5 = 5-minute opening-range breakout
+SCALP_MODE=orb5
+# The scalp pot restarted at £100 from this UK time (earlier scalps are kept in the log but not counted)
+SCALP_START=2026-12-15 09:35
