@@ -90,32 +90,6 @@
    "target": 25164.4,
    "time": "16:10:15",
    "ts": 1797351015.6988828
-  },
-  "Japan 225|Fade the spike": {
-   "dir": "SELL",
-   "entry": 57186.0,
-   "hold_s": 180,
-   "market": "Japan 225",
-   "size": 0.04,
-   "spread": 9.0,
-   "stop": 57226.62,
-   "strategy": "Fade the spike",
-   "target": 57145.38,
-   "time": "01:16:02",
-   "ts": 1797383762.368542
-  },
-  "Japan 225|Quick RSI 40/60": {
-   "dir": "SELL",
-   "entry": 57146.0,
-   "hold_s": 900,
-   "market": "Japan 225",
-   "size": 0.04,
-   "spread": 9.0,
-   "stop": 57247.26,
-   "strategy": "Quick RSI 40/60",
-   "target": 57044.74,
-   "time": "01:05:01",
-   "ts": 1797383101.542823
   }
  }
 }
