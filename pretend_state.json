@@ -104,70 +104,44 @@
    "time": "16:14:02",
    "ts": 1797437642.7598097
   },
-  "Gold|Fade the spike": {
-   "dir": "BUY",
-   "entry": 3644.85,
+  "Oil - US Crude|Fade the spike": {
+   "dir": "SELL",
+   "entry": 7741.5,
    "hold_s": 180,
-   "market": "Gold",
+   "market": "Oil - US Crude",
    "size": 0.04,
-   "spread": 0.7999999999997272,
-   "stop": 3643.16,
+   "spread": 6.0,
+   "stop": 7753.5,
    "strategy": "Fade the spike",
-   "target": 3646.54,
-   "time": "16:16:03",
-   "ts": 1797437763.276619
+   "target": 7729.5,
+   "time": "16:25:05",
+   "ts": 1797438305.005444
   },
   "US 500|Fast momentum": {
-   "dir": "SELL",
-   "entry": 6896.61,
+   "dir": "BUY",
+   "entry": 6902.03,
    "hold_s": 120,
    "market": "US 500",
    "size": 0.04,
    "spread": 0.5,
-   "stop": 6902.67,
+   "stop": 6897.6,
    "strategy": "Fast momentum",
-   "target": 6890.55,
-   "time": "16:16:03",
-   "ts": 1797437763.2765656
-  },
-  "US 500|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 6900.5,
-   "hold_s": 900,
-   "market": "US 500",
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 6891.61,
-   "strategy": "Quick RSI 40/60",
-   "target": 6909.39,
-   "time": "16:15:02",
-   "ts": 1797437702.7334492
+   "target": 6906.46,
+   "time": "16:25:05",
+   "ts": 1797438305.004849
   },
   "US Tech 100|Fast momentum": {
-   "dir": "SELL",
-   "entry": 25835.1,
+   "dir": "BUY",
+   "entry": 25874.6,
    "hold_s": 120,
    "market": "US Tech 100",
    "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 25865.59,
+   "spread": 1.1999999999970896,
+   "stop": 25852.95,
    "strategy": "Fast momentum",
-   "target": 25804.61,
-   "time": "16:16:03",
-   "ts": 1797437763.276594
-  },
-  "US Tech 100|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 25856.3,
-   "hold_s": 900,
-   "market": "US Tech 100",
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 25807.96,
-   "strategy": "Quick RSI 40/60",
-   "target": 25904.64,
-   "time": "16:15:02",
-   "ts": 1797437702.7336519
+   "target": 25896.25,
+   "time": "16:25:05",
+   "ts": 1797438305.0050604
   }
  }
 }
