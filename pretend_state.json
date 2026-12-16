@@ -78,19 +78,6 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
-  "France 40|Fast momentum": {
-   "dir": "BUY",
-   "entry": 8022.6,
-   "hold_s": 120,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8020.01,
-   "strategy": "Fast momentum",
-   "target": 8025.19,
-   "time": "15:31:10",
-   "ts": 1797435070.6548874
-  },
   "France 40|Quick RSI 40/60": {
    "dir": "BUY",
    "entry": 8018.7,
@@ -116,19 +103,6 @@
    "target": 12821.8,
    "time": "09:34:09",
    "ts": 1797327249.7278926
-  },
-  "Oil - US Crude|Fade the spike": {
-   "dir": "BUY",
-   "entry": 7738.5,
-   "hold_s": 180,
-   "market": "Oil - US Crude",
-   "size": 0.04,
-   "spread": 6.0,
-   "stop": 7726.5,
-   "strategy": "Fade the spike",
-   "target": 7750.5,
-   "time": "15:31:10",
-   "ts": 1797435070.6549475
   }
  }
 }
