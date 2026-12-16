@@ -151,7 +151,7 @@ TRIAL = {"US Tech 100 3-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 3, "o
          "Russell 30-min ORB": ("US Russell 2000", NY, T(9, 30), T(15, 59), 30, "orb", None),       # +1.1bp, then +2.6bp
          "US 500 15-min breakout": ("US 500", NY, T(9, 30), T(15, 59), 15, "break", 2)}             # +1.5bp, then +0.4bp                 # +2.0bp, then +1.5bp
 TRIAL_GOLD = "Trial: Gold squeeze"  # 5-min Bollinger squeeze breakout, UK 08:00-12:00 and 13:30-17:00 (+1.5bp, then +2.8bp)
-MARGIN_USE = 3.0  # demo only (user's choice, 15 Dec): open scalps may tie up margin up to 3x the pot (£300)
+MARGIN_USE = 4.0  # demo only (user's choice, 15 Dec; 4x on 16 Dec so all 4 European ORBs fit at 08:05): margin up to 4x the pot
 MARGIN_OVER_POT = {"Gold"}  # demo only: the user chose to allow spot gold's ~£183 smallest-bet margin (more than the pot)
 BAR = 300
 MOM_HOLD = dt.timedelta(minutes=3)
