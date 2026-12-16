@@ -26,19 +26,6 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Fade the spike": {
-   "dir": "BUY",
-   "entry": 5979.83,
-   "hold_s": 180,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 5976.83,
-   "strategy": "Fade the spike",
-   "target": 5982.83,
-   "time": "13:07:19",
-   "ts": 1797426439.3722627
-  },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 10733.5,
@@ -79,30 +66,17 @@
    "ts": 1797327310.8232434
   },
   "France 40|Fast momentum": {
-   "dir": "SELL",
-   "entry": 8054.1,
+   "dir": "BUY",
+   "entry": 8045.9,
    "hold_s": 120,
    "market": "France 40",
    "size": 0.04,
    "spread": 1.199999999999818,
-   "stop": 8056.5,
+   "stop": 8043.5,
    "strategy": "Fast momentum",
-   "target": 8051.7,
-   "time": "13:07:19",
-   "ts": 1797426439.37224
-  },
-  "France 40|Quick RSI 40/60": {
-   "dir": "SELL",
-   "entry": 8057.4,
-   "hold_s": 900,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8061.39,
-   "strategy": "Quick RSI 40/60",
-   "target": 8053.4,
-   "time": "13:05:19",
-   "ts": 1797426319.1931124
+   "target": 8048.3,
+   "time": "13:17:21",
+   "ts": 1797427041.480511
   },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
@@ -118,30 +92,17 @@
    "ts": 1797327249.7278926
   },
   "Germany 40|Fast momentum": {
-   "dir": "SELL",
-   "entry": 25010.0,
+   "dir": "BUY",
+   "entry": 24971.1,
    "hold_s": 120,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25019.35,
+   "stop": 24963.22,
    "strategy": "Fast momentum",
-   "target": 25000.65,
-   "time": "13:07:19",
-   "ts": 1797426439.372195
-  },
-  "Germany 40|Quick RSI 40/60": {
-   "dir": "SELL",
-   "entry": 25021.0,
-   "hold_s": 900,
-   "market": "Germany 40",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 25036.76,
-   "strategy": "Quick RSI 40/60",
-   "target": 25005.24,
-   "time": "13:05:19",
-   "ts": 1797426319.1929262
+   "target": 24978.98,
+   "time": "13:17:21",
+   "ts": 1797427041.4804657
   }
  }
 }
