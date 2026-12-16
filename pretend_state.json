@@ -106,68 +106,55 @@
   },
   "Gold|Fast momentum": {
    "dir": "BUY",
-   "entry": 3638.75,
+   "entry": 3640.4,
    "hold_s": 120,
    "market": "Gold",
    "size": 0.04,
    "spread": 0.8000000000001819,
-   "stop": 3637.15,
+   "stop": 3638.8,
    "strategy": "Fast momentum",
-   "target": 3640.35,
-   "time": "16:44:07",
-   "ts": 1797439447.1343086
+   "target": 3642.0,
+   "time": "16:47:07",
+   "ts": 1797439627.4476254
   },
-  "Oil - US Crude|Fast momentum": {
-   "dir": "BUY",
-   "entry": 7755.5,
-   "hold_s": 120,
-   "market": "Oil - US Crude",
-   "size": 0.04,
-   "spread": 6.0,
-   "stop": 7743.5,
-   "strategy": "Fast momentum",
-   "target": 7767.5,
-   "time": "16:45:06",
-   "ts": 1797439506.9488056
-  },
-  "Oil - US Crude|Quick RSI 40/60": {
+  "Oil - US Crude|Fade the spike": {
    "dir": "SELL",
-   "entry": 7750.5,
-   "hold_s": 900,
+   "entry": 7755.0,
+   "hold_s": 180,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 7762.5,
-   "strategy": "Quick RSI 40/60",
-   "target": 7738.5,
-   "time": "16:40:06",
-   "ts": 1797439206.5630937
+   "stop": 7767.0,
+   "strategy": "Fade the spike",
+   "target": 7743.0,
+   "time": "16:47:07",
+   "ts": 1797439627.4477265
   },
   "US 500|Fade the spike": {
    "dir": "SELL",
-   "entry": 6927.61,
+   "entry": 6934.74,
    "hold_s": 180,
    "market": "US 500",
    "size": 0.04,
    "spread": 0.5,
-   "stop": 6929.78,
+   "stop": 6937.2,
    "strategy": "Fade the spike",
-   "target": 6925.44,
-   "time": "16:44:07",
-   "ts": 1797439447.1342525
+   "target": 6932.28,
+   "time": "16:47:07",
+   "ts": 1797439627.447565
   },
   "US Tech 100|Fade the spike": {
    "dir": "SELL",
-   "entry": 25991.7,
+   "entry": 26024.2,
    "hold_s": 180,
    "market": "US Tech 100",
    "size": 0.01,
    "spread": 1.2000000000007276,
-   "stop": 26003.26,
+   "stop": 26037.44,
    "strategy": "Fade the spike",
-   "target": 25980.14,
-   "time": "16:44:07",
-   "ts": 1797439447.1342828
+   "target": 26010.96,
+   "time": "16:47:07",
+   "ts": 1797439627.4475973
   }
  }
 }

@@ -1,20 +1,5 @@
 {
  "open": {
-  "US Russell 2000|trial|Russell 15-min breakout": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY45BQ7VA6",
-   "dir": "SELL",
-   "entry": 2586.5,
-   "hold_s": 22313.006333,
-   "limit": 2497.5,
-   "mf": 0.1,
-   "size": 0.04,
-   "spread": 0.3000000000001819,
-   "stop": 2591.0,
-   "strategy": "Trial: Russell 15-min breakout",
-   "time": "14:47",
-   "ts": 1797432427.6231408
-  },
   "US Russell 2000|trial|Russell 30-min ORB": {
    "close_reason": "15:59 session close",
    "dealId": "DIAAAAY45C4M5BU",
