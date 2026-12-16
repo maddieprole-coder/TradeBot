@@ -15,7 +15,7 @@ def main():
     names += [n for n in os.environ.get("EXTRA", "EU Stocks 50,Spain 35").split(",") if n and n not in names]
     out = ["IG EPIC CHECK %s UTC" % dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M")]
     for name in names:
-        m = next((m for m in scalp.MARKETS if m[0] == name), None)
+        m = next((m for m in scalp.MARKETS if m[0] == name), None) or {"EU Stocks 50": (name, "IX.D.STXE.DAILY.IP", "EU Stocks 50")}.get(name)
         if not m:
             out.append("%-16s NOT IN MARKETS" % name)
             continue
