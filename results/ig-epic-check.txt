@@ -1,0 +1,10 @@
+IG EPIC CHECK 2026-12-16 06:48 UTC
+EUR/JPY          CS.D.EURJPY.TODAY.IP     min £0.04/pt  margin 3%  smallest-bet margin £23  spread 2.10  TRADEABLE
+France 40        IX.D.CAC.DAILY.IP        min £0.04/pt  margin 5%  smallest-bet margin £16  spread 3.00  TRADEABLE
+Germany 40       IX.D.DAX.DAILY.IP        min £0.04/pt  margin 5%  smallest-bet margin £50  spread 5.50  TRADEABLE
+Italy 40         IX.D.MIB.CASH.IP         min £0.04/pt  margin 10%  smallest-bet margin £194  spread 38.00  OFFLINE
+Spain 35         IX.D.IBEX.CASH.IP        min £0.04/pt  margin 10%  smallest-bet margin £75  spread 12.00  TRADEABLE
+US 500           IX.D.SPTRD.DAILY.IP      min £0.04/pt  margin 5%  smallest-bet margin £14  spread 0.70  TRADEABLE
+US Russell 2000  IX.D.RUSSELL.DAILY.IP    min £0.04/pt  margin 10%  smallest-bet margin £10  spread 0.30  TRADEABLE
+US Tech 100      IX.D.NASDAQ.CASH.IP      min £0.01/pt  margin 5%  smallest-bet margin £13  spread 2.20  TRADEABLE
+USD/JPY          CS.D.USDJPY.TODAY.IP     min £0.04/pt  margin 3%  smallest-bet margin £22  spread 1.00  TRADEABLE
