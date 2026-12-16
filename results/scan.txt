@@ -1,21 +1,21 @@
-SCAN - UK time Wed 16 Dec 21:09:34 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Wed 16 Dec 21:19:35 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £104.66 (started £100, 9 closed trades) -> bets are 1.05 x IG's minimum
 MONEY IN USE NOW: £0.00 held as margin on open trades (all bots), free £104.66
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         +1.11% in 24h  up - no trade  spread 1.0bp (needs <= 3.8bp at 11pm)
-  US Tech 100    +2.06% in 24h  up - no trade  spread 0.8bp (needs <= 3.8bp at 11pm)
-  Russell 2000   +0.72% in 24h  up - no trade  spread 1.2bp (needs <= 6.0bp at 11pm)
-  Gold           -1.26% in 24h  would BUY tonight  [£0.04/pt]  spread 2.2bp (needs <= 3.0bp at 11pm)
-  EUR/GBP        -0.20% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        +0.42% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
-  EUR/JPY        -0.72% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 2.2bp at 11pm)
+  US 500         +1.04% in 24h  up - no trade  spread 1.0bp (needs <= 3.8bp at 11pm)
+  US Tech 100    +1.84% in 24h  up - no trade  spread 0.8bp (needs <= 3.8bp at 11pm)
+  Russell 2000   +0.75% in 24h  up - no trade  spread 1.2bp (needs <= 6.0bp at 11pm)
+  Gold           -1.37% in 24h  would BUY tonight  [£0.04/pt]  spread 2.2bp (needs <= 3.0bp at 11pm)
+  EUR/GBP        -0.19% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
+  USD/CAD        +0.40% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
+  EUR/JPY        -0.72% in 24h  would BUY tonight  [£0.04/pt]  spread 0.9bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
-  EU Stocks 50  BUY above 5995.5 / SELL below 5975.5, now 5997.3 (ABOVE the buy level) - closed for today
-  France 40     BUY above 8066.9 / SELL below 8038.5, now 8056.6 (between the levels) - closed for today
-  Germany 40    BUY above 25058.9 / SELL below 24949.6, now 25046.1 (between the levels) - waiting for a break
+  EU Stocks 50  BUY above 5995.5 / SELL below 5975.5, now 5996.4 (ABOVE the buy level) - closed for today
+  France 40     BUY above 8066.9 / SELL below 8038.5, now 8055.6 (between the levels) - closed for today
+  Germany 40    BUY above 25058.9 / SELL below 24949.6, now 25042.8 (between the levels) - waiting for a break
 
 SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £106.83 (bets sized from £110.86), Asia pot £100.00
   Stochastic 20/80    27 trades,  48% wins, total -£0.06
