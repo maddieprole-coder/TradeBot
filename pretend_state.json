@@ -26,19 +26,6 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 5957.18,
-   "hold_s": 900,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 5952.88,
-   "strategy": "Quick RSI 40/60",
-   "target": 5961.48,
-   "time": "15:10:08",
-   "ts": 1797433808.8175251
-  },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 10733.5,
@@ -78,6 +65,19 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
+  "France 40|Quick RSI 40/60": {
+   "dir": "BUY",
+   "entry": 8018.0,
+   "hold_s": 900,
+   "market": "France 40",
+   "size": 0.04,
+   "spread": 1.199999999999818,
+   "stop": 8012.32,
+   "strategy": "Quick RSI 40/60",
+   "target": 8023.68,
+   "time": "15:20:09",
+   "ts": 1797434409.810806
+  },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 12824.8,
@@ -91,70 +91,31 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Fast momentum": {
+  "US 500|Quick RSI 40/60": {
    "dir": "BUY",
-   "entry": 24843.3,
-   "hold_s": 120,
-   "market": "Germany 40",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 24830.86,
-   "strategy": "Fast momentum",
-   "target": 24855.74,
-   "time": "15:12:09",
-   "ts": 1797433929.011903
-  },
-  "Oil - US Crude|Fast momentum": {
-   "dir": "BUY",
-   "entry": 7734.5,
-   "hold_s": 120,
-   "market": "Oil - US Crude",
-   "size": 0.04,
-   "spread": 6.0,
-   "stop": 7722.5,
-   "strategy": "Fast momentum",
-   "target": 7746.5,
-   "time": "15:12:09",
-   "ts": 1797433929.0119493
-  },
-  "US 500|Fast momentum": {
-   "dir": "BUY",
-   "entry": 6928.29,
-   "hold_s": 120,
+   "entry": 6925.76,
+   "hold_s": 900,
    "market": "US 500",
    "size": 0.04,
    "spread": 0.5,
-   "stop": 6923.83,
-   "strategy": "Fast momentum",
-   "target": 6932.75,
-   "time": "15:12:09",
-   "ts": 1797433929.0118594
-  },
-  "US Tech 100|Fast momentum": {
-   "dir": "BUY",
-   "entry": 26124.3,
-   "hold_s": 120,
-   "market": "US Tech 100",
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26100.57,
-   "strategy": "Fast momentum",
-   "target": 26148.03,
-   "time": "15:12:09",
-   "ts": 1797433929.0118823
-  },
-  "US Tech 100|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 26119.7,
-   "hold_s": 900,
-   "market": "US Tech 100",
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26075.11,
+   "stop": 6916.49,
    "strategy": "Quick RSI 40/60",
-   "target": 26164.29,
-   "time": "15:10:08",
-   "ts": 1797433808.8168285
+   "target": 6935.03,
+   "time": "15:20:09",
+   "ts": 1797434409.8102918
+  },
+  "US Tech 100|Fade the spike": {
+   "dir": "SELL",
+   "entry": 26098.5,
+   "hold_s": 180,
+   "market": "US Tech 100",
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 26115.83,
+   "strategy": "Fade the spike",
+   "target": 26081.17,
+   "time": "15:21:09",
+   "ts": 1797434469.821695
   }
  }
 }
