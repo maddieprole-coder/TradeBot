@@ -14,6 +14,51 @@
    "strategy": "Trial: EU Stocks 50 30-min ORB",
    "time": "08:30",
    "ts": 1797409808.6700213
+  },
+  "US 500|trial|US 500 15-min breakout": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY45A32UBH",
+   "dir": "SELL",
+   "entry": 6914.27,
+   "hold_s": 22353.29551,
+   "limit": 6896.37,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 0.5,
+   "stop": 6923.27,
+   "strategy": "Trial: US 500 15-min breakout",
+   "time": "14:46",
+   "ts": 1797432387.2266147
+  },
+  "US Russell 2000|trial|Russell 15-min breakout": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY45BQ7VA6",
+   "dir": "SELL",
+   "entry": 2586.5,
+   "hold_s": 22313.006333,
+   "limit": 2497.5,
+   "mf": 0.1,
+   "size": 0.04,
+   "spread": 0.3000000000001819,
+   "stop": 2591.0,
+   "strategy": "Trial: Russell 15-min breakout",
+   "time": "14:47",
+   "ts": 1797432427.6231408
+  },
+  "US Tech 100|trial|US Tech 100 5-min breakout": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY45BS3BAV",
+   "dir": "SELL",
+   "entry": 26036.8,
+   "hold_s": 22473.426702,
+   "limit": 25932.3,
+   "mf": 0.05,
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 26089.0,
+   "strategy": "Trial: US Tech 100 5-min breakout",
+   "time": "14:44",
+   "ts": 1797432266.988244
   }
  },
  "orb": {
@@ -76,19 +121,19 @@
    "o": 25032.75
   },
   "Russell 15-min breakout": {
-   "c": 2588.85,
+   "c": 2587.55,
    "day": "2026-12-16",
-   "done": false,
+   "done": true,
    "h": 2595.05,
    "l": 2587.15,
    "o": 2594.25
   },
   "Russell 30-min ORB": {
-   "c": 2588.85,
+   "c": 2585.55,
    "day": "2026-12-16",
    "done": false,
    "h": 2595.05,
-   "l": 2587.15,
+   "l": 2585.25,
    "o": 2594.25
   },
   "Spain 35 5-min ORB": {
@@ -96,10 +141,10 @@
    "done": true
   },
   "US 500 15-min breakout": {
-   "c": 6918.13,
+   "c": 6919.23,
    "day": "2026-12-16",
-   "done": false,
-   "h": 6929.0,
+   "done": true,
+   "h": 6930.23,
    "l": 6916.24,
    "o": 6928.46
   },
@@ -122,7 +167,7 @@
   "US Tech 100 5-min breakout": {
    "c": 26105.5,
    "day": "2026-12-16",
-   "done": false,
+   "done": true,
    "h": 26130.800000000003,
    "l": 26046.5,
    "o": 26105.4
