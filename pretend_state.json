@@ -105,17 +105,30 @@
    "ts": 1797437642.7598097
   },
   "Gold|Fast momentum": {
-   "dir": "SELL",
-   "entry": 3677.6,
+   "dir": "BUY",
+   "entry": 3677.65,
    "hold_s": 120,
    "market": "Gold",
    "size": 0.04,
    "spread": 0.8000000000001819,
-   "stop": 3679.2,
+   "stop": 3676.05,
    "strategy": "Fast momentum",
-   "target": 3676.0,
-   "time": "21:52:17",
-   "ts": 1797457937.9851167
+   "target": 3679.25,
+   "time": "21:59:18",
+   "ts": 1797458358.9464548
+  },
+  "Gold|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 3677.05,
+   "hold_s": 900,
+   "market": "Gold",
+   "size": 0.04,
+   "spread": 0.7999999999997272,
+   "stop": 3679.14,
+   "strategy": "Quick RSI 40/60",
+   "target": 3674.96,
+   "time": "21:55:18",
+   "ts": 1797458118.4775743
   },
   "US 500|Fast momentum": {
    "dir": "SELL",
