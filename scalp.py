@@ -118,7 +118,7 @@ ORB_NAME = "5-min ORB"
 # Italy 40 was positive in both periods (+1.1bp, +2.2bp), like Germany 40 / France 40 / US Tech 100 -> added.
 # None of these reach t over 2 on its own: they stay on trial, judged by their real IG results.
 ORB = {"Germany 40": (LDN, T(8, 0), T(16, 25)), "France 40": (LDN, T(8, 0), T(16, 25)),
-       "Italy 40": (LDN, T(8, 0), T(16, 25)), "US Tech 100": (NY, T(9, 30), T(15, 59))}
+       "US Tech 100": (NY, T(9, 30), T(15, 59))}  # Italy 40 removed 16 Dec (user: Europe = Germany and France only)
 ORB_TARGET_R = 10
 ORB_LATE_MIN = 10  # if the bot wasn't watching within 10 minutes of the first bar closing, skip that market today
 # GOTOBI (9-year test, 2018-2026, after IG's spread: USD/JPY +1.8bp a trade t=6.0, won 8 of 9 years; normal days ~0).
@@ -144,14 +144,14 @@ except Exception:  # noqa: BLE001 - weekends and the year-end break are still sk
 #  mode "break": wait for price to leave the first N-minute range, go that way, stop at the range middle.
 TRIAL = {"US Tech 100 3-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 3, "orb", None),       # +6.2bp, then +2.4bp
          "Russell 15-min breakout": ("US Russell 2000", NY, T(9, 30), T(15, 59), 15, "break", None),  # +2.1bp, then +2.5bp
-         "Spain 35 5-min ORB": ("Spain 35", LDN, T(8, 0), T(16, 25), 5, "orb", 5),                 # +2.0bp, then +1.5bp
+         # "Spain 35 5-min ORB" removed 16 Dec (user: Europe = Germany and France only)
          # added 15 Dec 14:15 ("pile as much in as possible"): also positive in both periods, weaker / overlapping
          "US Tech 100 1-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 1, "orb", None),         # +4.4bp, then +1.9bp
          "US Tech 100 5-min breakout": ("US Tech 100", NY, T(9, 30), T(15, 59), 5, "break", 2),     # +0.2bp, then +2.1bp
          "Russell 30-min ORB": ("US Russell 2000", NY, T(9, 30), T(15, 59), 30, "orb", None),       # +1.1bp, then +2.6bp
          "US 500 15-min breakout": ("US 500", NY, T(9, 30), T(15, 59), 15, "break", 2)}             # +1.5bp, then +0.4bp                 # +2.0bp, then +1.5bp
 TRIAL_GOLD = "Trial: Gold squeeze"  # 5-min Bollinger squeeze breakout, UK 08:00-12:00 and 13:30-17:00 (+1.5bp, then +2.8bp)
-MARGIN_USE = 4.0  # demo only (user's choice, 15 Dec; 4x on 16 Dec so all 4 European ORBs fit at 08:05): margin up to 4x the pot
+MARGIN_USE = 0.9  # 16 Dec: back inside the pot (user: 'stick to the £100'): open scalps use at most 90% of it
 MARGIN_OVER_POT = {"Gold"}  # demo only: the user chose to allow spot gold's ~£183 smallest-bet margin (more than the pot)
 BAR = 300
 MOM_HOLD = dt.timedelta(minutes=3)
