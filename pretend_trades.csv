@@ -1455,3 +1455,18 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-16,Fast momentum,Germany 40,SELL,0.04,13:33:01,24954.7,1.5,13:34:21,24941.2,13.5,0.54,target hit
 2026-12-16,Quick RSI 40/60,Germany 40,BUY,0.04,13:30:01,24962.7,1.5,13:34:21,24939.7,-23.0,-0.92,stop hit
 2026-12-16,Fast momentum,EU Stocks 50,SELL,0.04,13:34:01,5968.92,1.5,13:36:01,5969.42,-0.5,-0.02,2-min time limit
+2026-12-16,Fast momentum,France 40,SELL,0.04,13:38:01,8033.1,1.2,13:39:01,8036.0,-2.9,-0.12,stop hit
+2026-12-16,Fast momentum,Oil - US Crude,BUY,0.04,13:38:01,7750.0,6.0,13:39:41,7737.0,-13.0,-0.52,stop hit
+2026-12-16,Fast momentum,EU Stocks 50,SELL,0.04,13:38:01,5964.92,1.5,13:40:01,5966.54,-1.62,-0.06,2-min time limit
+2026-12-16,Fast momentum,Germany 40,SELL,0.04,13:38:01,24935.2,1.5,13:40:01,24934.8,0.4,0.02,2-min time limit
+2026-12-16,Fast momentum,Germany 40,SELL,0.04,13:40:01,24933.3,1.5,13:42:01,24929.8,3.5,0.14,2-min time limit
+2026-12-16,Fast momentum,EU Stocks 50,SELL,0.04,13:42:01,5963.04,1.5,13:44:02,5963.54,-0.5,-0.02,2-min time limit
+2026-12-16,Fast momentum,Germany 40,SELL,0.04,13:42:01,24928.3,1.5,13:44:02,24926.3,2.0,0.08,2-min time limit
+2026-12-16,Fast momentum,Oil - US Crude,BUY,0.04,13:42:01,7753.0,6.0,13:44:02,7755.0,2.0,0.08,2-min time limit
+2026-12-16,Fast momentum,EU Stocks 50,SELL,0.04,13:44:02,5962.04,1.5,13:45:02,5965.54,-3.5,-0.14,stop hit
+2026-12-16,Fast momentum,France 40,SELL,0.04,13:44:02,8029.7,1.2,13:45:02,8033.6,-3.9,-0.16,stop hit
+2026-12-16,Fast momentum,Germany 40,SELL,0.04,13:44:02,24924.8,1.5,13:45:02,24935.3,-10.5,-0.42,stop hit
+2026-12-16,Fast momentum,Oil - US Crude,BUY,0.04,13:44:02,7761.0,6.0,13:46:02,7752.5,-8.5,-0.34,2-min time limit
+2026-12-16,Fast momentum,EU Stocks 50,BUY,0.04,13:46:02,5968.54,1.5,13:48:02,5966.04,-2.5,-0.1,2-min time limit
+2026-12-16,Fast momentum,France 40,BUY,0.04,13:46:02,8035.6,1.2,13:48:02,8033.6,-2.0,-0.08,2-min time limit
+2026-12-16,Fast momentum,Oil - US Crude,BUY,0.04,13:46:02,7758.5,6.0,13:48:02,7749.0,-9.5,-0.38,2-min time limit
