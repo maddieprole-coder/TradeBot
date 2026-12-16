@@ -1766,3 +1766,22 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-16,Fast momentum,Oil - US Crude,SELL,0.04,15:58:12,7746.0,6.0,16:00:12,7753.0,-7.0,-0.28,2-min time limit
 2026-12-16,Fast momentum,US 500,SELL,0.04,15:59:12,6905.97,0.5,16:00:12,6912.0,-6.03,-0.24,stop hit
 2026-12-16,Fast momentum,US Tech 100,SELL,0.01,15:59:12,25924.4,1.2,16:00:12,25958.3,-33.9,-0.34,stop hit
+2026-12-16,Quick RSI 40/60,EU Stocks 50,BUY,0.04,15:55:12,5955.09,1.5,16:00:32,5949.54,-5.55,-0.22,stop hit
+2026-12-16,Fast momentum,US Tech 100,BUY,0.01,16:00:12,25958.3,1.2,16:00:32,25931.3,-27.0,-0.27,stop hit
+2026-12-16,Fade the spike,Gold,BUY,0.04,15:59:12,3638.35,0.8,16:00:52,3636.75,-1.6,-0.06,stop hit
+2026-12-16,Quick RSI 40/60,US Tech 100,BUY,0.01,15:55:12,25969.5,1.2,16:00:52,25917.5,-52.0,-0.52,stop hit
+2026-12-16,Fast momentum,EU Stocks 50,SELL,0.04,15:59:12,5950.59,1.5,16:01:33,5951.04,-0.45,-0.02,2-min time limit
+2026-12-16,Fast momentum,Germany 40,SELL,0.04,15:59:12,24823.9,1.5,16:01:33,24822.3,1.6,0.06,2-min time limit
+2026-12-16,Fade the spike,US 500,BUY,0.04,16:01:12,6907.04,0.5,16:01:53,6903.95,-3.09,-0.12,stop hit
+2026-12-16,Fade the spike,US Tech 100,BUY,0.01,16:01:12,25924.9,1.2,16:01:53,25906.1,-18.8,-0.19,stop hit
+2026-12-16,Fade the spike,Oil - US Crude,BUY,0.04,15:59:12,7746.0,6.0,16:02:13,7736.5,-9.5,-0.38,3-min time limit
+2026-12-16,Quick RSI 40/60,Oil - US Crude,SELL,0.04,15:50:12,7754.5,6.0,16:02:13,7742.5,12.0,0.48,target hit
+2026-12-16,Fast momentum,France 40,SELL,0.04,16:01:12,8014.4,1.2,16:03:13,8018.4,-4.0,-0.16,stop hit
+2026-12-16,Fast momentum,France 40,BUY,0.04,16:03:13,8018.4,1.2,16:03:53,8015.0,-3.4,-0.14,stop hit
+2026-12-16,Fast momentum,US Tech 100,SELL,0.01,16:02:13,25899.0,1.2,16:04:13,25862.5,36.5,0.36,target hit
+2026-12-16,Fast momentum,Oil - US Crude,SELL,0.04,16:03:13,7732.5,6.0,16:05:13,7738.0,-5.5,-0.22,2-min time limit
+2026-12-16,Fast momentum,EU Stocks 50,SELL,0.04,16:04:13,5946.54,1.5,16:06:13,5945.04,1.5,0.06,2-min time limit
+2026-12-16,Fast momentum,France 40,SELL,0.04,16:04:13,8013.1,1.2,16:06:13,8008.8,4.3,0.17,target hit
+2026-12-16,Fast momentum,Germany 40,SELL,0.04,16:04:13,24810.6,1.5,16:06:13,24792.9,17.7,0.71,target hit
+2026-12-16,Fast momentum,US 500,SELL,0.04,16:04:13,6897.7,0.5,16:06:13,6892.95,4.75,0.19,2-min time limit
+2026-12-16,Fast momentum,US Tech 100,SELL,0.01,16:04:13,25861.3,1.2,16:06:13,25838.7,22.6,0.23,2-min time limit
