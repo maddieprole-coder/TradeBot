@@ -26,6 +26,19 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
+  "EU Stocks 50|Quick RSI 40/60": {
+   "dir": "BUY",
+   "entry": 5956.06,
+   "hold_s": 900,
+   "market": "EU Stocks 50",
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 5951.06,
+   "strategy": "Quick RSI 40/60",
+   "target": 5961.06,
+   "time": "15:30:10",
+   "ts": 1797435010.4370549
+  },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 10733.5,
@@ -65,18 +78,31 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
+  "France 40|Fast momentum": {
+   "dir": "BUY",
+   "entry": 8022.6,
+   "hold_s": 120,
+   "market": "France 40",
+   "size": 0.04,
+   "spread": 1.2000000000007276,
+   "stop": 8020.01,
+   "strategy": "Fast momentum",
+   "target": 8025.19,
+   "time": "15:31:10",
+   "ts": 1797435070.6548874
+  },
   "France 40|Quick RSI 40/60": {
    "dir": "BUY",
-   "entry": 8018.0,
+   "entry": 8018.7,
    "hold_s": 900,
    "market": "France 40",
    "size": 0.04,
    "spread": 1.199999999999818,
-   "stop": 8012.32,
+   "stop": 8012.49,
    "strategy": "Quick RSI 40/60",
-   "target": 8023.68,
-   "time": "15:20:09",
-   "ts": 1797434409.810806
+   "target": 8024.91,
+   "time": "15:30:10",
+   "ts": 1797435010.4367216
   },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
@@ -91,31 +117,18 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "US 500|Quick RSI 40/60": {
+  "Oil - US Crude|Fade the spike": {
    "dir": "BUY",
-   "entry": 6925.76,
-   "hold_s": 900,
-   "market": "US 500",
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 6916.49,
-   "strategy": "Quick RSI 40/60",
-   "target": 6935.03,
-   "time": "15:20:09",
-   "ts": 1797434409.8102918
-  },
-  "US Tech 100|Fade the spike": {
-   "dir": "SELL",
-   "entry": 26098.5,
+   "entry": 7738.5,
    "hold_s": 180,
-   "market": "US Tech 100",
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26115.83,
+   "market": "Oil - US Crude",
+   "size": 0.04,
+   "spread": 6.0,
+   "stop": 7726.5,
    "strategy": "Fade the spike",
-   "target": 26081.17,
-   "time": "15:21:09",
-   "ts": 1797434469.821695
+   "target": 7750.5,
+   "time": "15:31:10",
+   "ts": 1797435070.6549475
   }
  }
 }
