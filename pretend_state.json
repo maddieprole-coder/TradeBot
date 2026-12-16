@@ -26,19 +26,6 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Fast momentum": {
-   "dir": "SELL",
-   "entry": 5977.42,
-   "hold_s": 120,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 5980.42,
-   "strategy": "Fast momentum",
-   "target": 5974.42,
-   "time": "11:38:12",
-   "ts": 1797421092.824173
-  },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 10733.5,
@@ -78,18 +65,18 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
-  "France 40|Fade the spike": {
-   "dir": "BUY",
-   "entry": 8049.6,
-   "hold_s": 180,
+  "France 40|Fast momentum": {
+   "dir": "SELL",
+   "entry": 8042.8,
+   "hold_s": 120,
    "market": "France 40",
    "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8047.2,
-   "strategy": "Fade the spike",
-   "target": 8052.0,
-   "time": "11:38:12",
-   "ts": 1797421092.8241472
+   "spread": 1.199999999999818,
+   "stop": 8045.28,
+   "strategy": "Fast momentum",
+   "target": 8040.32,
+   "time": "11:48:13",
+   "ts": 1797421693.3010535
   },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
@@ -103,6 +90,19 @@
    "target": 12821.8,
    "time": "09:34:09",
    "ts": 1797327249.7278926
+  },
+  "Germany 40|Fast momentum": {
+   "dir": "SELL",
+   "entry": 25011.8,
+   "hold_s": 120,
+   "market": "Germany 40",
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 25019.73,
+   "strategy": "Fast momentum",
+   "target": 25003.87,
+   "time": "11:48:13",
+   "ts": 1797421693.3010254
   }
  }
 }
