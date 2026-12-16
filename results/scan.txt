@@ -1,16 +1,16 @@
-SCAN - UK time Wed 16 Dec 06:26:48 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Wed 16 Dec 06:36:50 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £99.52 (started £100, 3 closed trades) -> bets are 1.00 x IG's minimum
 MONEY IN USE NOW: £60.62 held as margin on open trades (all bots), free £38.90
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         -1.55% in 24h  would BUY tonight  [£0.04/pt]  spread 1.0bp (needs <= 3.8bp at 11pm)
-  US Tech 100    -0.61% in 24h  would BUY tonight  [£0.01/pt]  spread 0.8bp (needs <= 3.8bp at 11pm)
-  Russell 2000   -1.54% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 6.0bp at 11pm)
-  Gold           -0.48% in 24h  would BUY tonight  [£0.04/pt]  spread 2.2bp (needs <= 3.0bp at 11pm)
-  EUR/GBP        +0.25% in 24h  up - no trade  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        +0.08% in 24h  up - no trade  spread 1.5bp (needs <= 2.2bp at 11pm)
-  EUR/JPY        +0.17% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
+  US 500         -1.50% in 24h  would BUY tonight  [£0.04/pt]  spread 1.0bp (needs <= 3.8bp at 11pm)
+  US Tech 100    -0.55% in 24h  would BUY tonight  [£0.01/pt]  spread 0.8bp (needs <= 3.8bp at 11pm)
+  Russell 2000   -1.48% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 6.0bp at 11pm)
+  Gold           -0.41% in 24h  would BUY tonight  [£0.04/pt]  spread 2.2bp (needs <= 3.0bp at 11pm)
+  EUR/GBP        +0.24% in 24h  up - no trade  spread 1.1bp (needs <= 2.2bp at 11pm)
+  USD/CAD        +0.09% in 24h  up - no trade  spread 1.5bp (needs <= 2.2bp at 11pm)
+  EUR/JPY        +0.15% in 24h  up - no trade  spread 1.2bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
