@@ -104,18 +104,31 @@
    "time": "16:14:02",
    "ts": 1797437642.7598097
   },
-  "US Tech 100|Quick RSI 40/60": {
+  "US 500|Fast momentum": {
    "dir": "SELL",
-   "entry": 26308.3,
-   "hold_s": 900,
+   "entry": 6982.72,
+   "hold_s": 120,
+   "market": "US 500",
+   "size": 0.04,
+   "spread": 0.5,
+   "stop": 6985.55,
+   "strategy": "Fast momentum",
+   "target": 6979.89,
+   "time": "20:58:13",
+   "ts": 1797454693.0277836
+  },
+  "US Tech 100|Fade the spike": {
+   "dir": "BUY",
+   "entry": 26313.1,
+   "hold_s": 180,
    "market": "US Tech 100",
    "size": 0.01,
    "spread": 1.7999999999992724,
-   "stop": 26333.9,
-   "strategy": "Quick RSI 40/60",
-   "target": 26282.7,
-   "time": "20:45:11",
-   "ts": 1797453911.1036472
+   "stop": 26304.88,
+   "strategy": "Fade the spike",
+   "target": 26321.31,
+   "time": "20:58:13",
+   "ts": 1797454693.0278044
   }
  }
 }
