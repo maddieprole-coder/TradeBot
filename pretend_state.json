@@ -90,19 +90,6 @@
    "target": 25164.4,
    "time": "16:10:15",
    "ts": 1797351015.6988828
-  },
-  "Japan 225|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 57032.5,
-   "hold_s": 900,
-   "market": "Japan 225",
-   "size": 0.04,
-   "spread": 9.0,
-   "stop": 56965.1,
-   "strategy": "Quick RSI 40/60",
-   "target": 57099.9,
-   "time": "00:25:18",
-   "ts": 1797380718.1557512
   }
  }
 }
