@@ -26,18 +26,18 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Fade the spike": {
+  "EU Stocks 50|Fast momentum": {
    "dir": "SELL",
-   "entry": 5975.15,
-   "hold_s": 180,
+   "entry": 5972.7,
+   "hold_s": 120,
    "market": "EU Stocks 50",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 5978.15,
-   "strategy": "Fade the spike",
-   "target": 5972.15,
-   "time": "14:00:05",
-   "ts": 1797429605.1210532
+   "stop": 5975.7,
+   "strategy": "Fast momentum",
+   "target": 5969.7,
+   "time": "14:10:04",
+   "ts": 1797430204.2533412
   },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
@@ -78,32 +78,6 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
-  "France 40|Fade the spike": {
-   "dir": "SELL",
-   "entry": 8042.1,
-   "hold_s": 180,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.199999999999818,
-   "stop": 8044.5,
-   "strategy": "Fade the spike",
-   "target": 8039.7,
-   "time": "14:00:05",
-   "ts": 1797429605.120738
-  },
-  "France 40|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 8038.6,
-   "hold_s": 900,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8034.42,
-   "strategy": "Quick RSI 40/60",
-   "target": 8042.78,
-   "time": "13:55:02",
-   "ts": 1797429302.8308916
-  },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 12824.8,
@@ -117,44 +91,31 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Fade the spike": {
+  "Germany 40|Fast momentum": {
    "dir": "SELL",
-   "entry": 24973.3,
-   "hold_s": 180,
+   "entry": 24962.9,
+   "hold_s": 120,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 24977.47,
-   "strategy": "Fade the spike",
-   "target": 24969.12,
-   "time": "14:00:05",
-   "ts": 1797429605.1205316
+   "stop": 24969.46,
+   "strategy": "Fast momentum",
+   "target": 24956.34,
+   "time": "14:10:04",
+   "ts": 1797430204.2528558
   },
-  "Gold|Quick RSI 40/60": {
+  "Oil - US Crude|Fast momentum": {
    "dir": "BUY",
-   "entry": 3663.85,
-   "hold_s": 900,
-   "market": "Gold",
-   "size": 0.04,
-   "spread": 0.7999999999997272,
-   "stop": 3658.83,
-   "strategy": "Quick RSI 40/60",
-   "target": 3668.87,
-   "time": "13:50:02",
-   "ts": 1797429002.5191386
-  },
-  "Oil - US Crude|Fade the spike": {
-   "dir": "BUY",
-   "entry": 7750.5,
-   "hold_s": 180,
+   "entry": 7773.5,
+   "hold_s": 120,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 7738.5,
-   "strategy": "Fade the spike",
-   "target": 7762.5,
-   "time": "14:00:05",
-   "ts": 1797429605.1212168
+   "stop": 7761.5,
+   "strategy": "Fast momentum",
+   "target": 7785.5,
+   "time": "14:10:04",
+   "ts": 1797430204.253506
   }
  }
 }
