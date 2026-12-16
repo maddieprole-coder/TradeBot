@@ -43,6 +43,7 @@ MARKETS = [("US 500", "IX.D.SPTRD.DAILY.IP", "US 500", "^GSPC", T(14, 40), T(21,
            ("Australia 200", "IX.D.ASX.MONTH1.IP", "Australia 200", "^AXJO", T(23, 5), T(5, 0))]
 # GOTOBI (USD/JPY, EUR/JPY): only inside its own few minutes on gotobi days (see GOTOBI below). Never a classic scalp.
 MARKETS += [("US Russell 2000", "IX.D.RUSSELL.DAILY.IP", "US Russell 2000", "^RUT", T(0, 0), T(0, 0)),  # trial only
+            ("EU Stocks 50", "IX.D.STXE.DAILY.IP", "EU Stocks 50", "^STOXX50E", T(0, 0), T(0, 0)),  # trial only (16 Dec)
             ("Spain 35", "IX.D.IBEX.DAILY.IP", "Spain 35", "^IBEX", T(0, 0), T(0, 0)),  # trial only
             ("Gold", "CS.D.USCGC.TODAY.IP", "Spot Gold", "GC=F", T(0, 0), T(0, 0)),  # trial only (spot gold)
             ("Italy 40", "IX.D.MIB.DAILY.IP", "Italy 40", "FTSEMIB.MI", T(0, 0), T(0, 0)),  # 5-min ORB only
@@ -145,11 +146,12 @@ except Exception:  # noqa: BLE001 - weekends and the year-end break are still sk
 TRIAL = {"US Tech 100 3-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 3, "orb", None),       # +6.2bp, then +2.4bp
          "Russell 15-min breakout": ("US Russell 2000", NY, T(9, 30), T(15, 59), 15, "break", None),  # +2.1bp, then +2.5bp
          # "Spain 35 5-min ORB" removed 16 Dec (user: Europe = Germany and France only)
+         "EU Stocks 50 5-min ORB": ("EU Stocks 50", LDN, T(8, 0), T(16, 25), 5, "orb", 5),         # -0.1bp, then +2.8bp: user's small trial, 16 Dec
          # added 15 Dec 14:15 ("pile as much in as possible"): also positive in both periods, weaker / overlapping
          "US Tech 100 1-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 1, "orb", None),         # +4.4bp, then +1.9bp
          "US Tech 100 5-min breakout": ("US Tech 100", NY, T(9, 30), T(15, 59), 5, "break", 2),     # +0.2bp, then +2.1bp
          "Russell 30-min ORB": ("US Russell 2000", NY, T(9, 30), T(15, 59), 30, "orb", None),       # +1.1bp, then +2.6bp
-         "US 500 15-min breakout": ("US 500", NY, T(9, 30), T(15, 59), 15, "break", 2)}             # +1.5bp, then +0.4bp                 # +2.0bp, then +1.5bp
+         "US 500 15-min breakout": ("US 500", NY, T(9, 30), T(15, 59), 15, "break", 2)}             # +1.5bp, then +0.4bp
 TRIAL_GOLD = "Trial: Gold squeeze"  # 5-min Bollinger squeeze breakout, UK 08:00-12:00 and 13:30-17:00 (+1.5bp, then +2.8bp)
 MARGIN_USE = 0.9  # 16 Dec: back inside the pot (user: 'stick to the £100'): open scalps use at most 90% of it
 MARGIN_OVER_POT = {"Gold"}  # demo only: the user chose to allow spot gold's ~£183 smallest-bet margin (more than the pot)
