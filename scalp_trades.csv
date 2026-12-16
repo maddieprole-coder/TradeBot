@@ -145,3 +145,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-16,Trial: US 500 15-min breakout,US 500,SELL,0.04,14:46,6914.27,0.5,14:52,6896.37,17.9,0.72,target hit
 2026-12-16,Trial: EU Stocks 50 30-min ORB,EU Stocks 50,SELL,0.04,08:30,5980.36,1.5,16:25,5950.41,29.95,1.2,16:25 session close
 2026-12-16,Trial: Russell 15-min breakout,US Russell 2000,SELL,0.04,14:47,2586.5,0.3,16:47,2591.0,-4.5,-0.18,stop hit
+2026-12-16,Trial: Russell 30-min ORB,US Russell 2000,SELL,0.04,15:00,2580.9,0.3,17:04,2595.2,-14.3,-0.57,stop hit

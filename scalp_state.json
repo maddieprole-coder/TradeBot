@@ -1,21 +1,5 @@
 {
- "open": {
-  "US Russell 2000|trial|Russell 30-min ORB": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY45C4M5BU",
-   "dir": "SELL",
-   "entry": 2580.9,
-   "hold_s": 21531.689901,
-   "limit": 2294.9,
-   "mf": 0.1,
-   "size": 0.04,
-   "spread": 0.3000000000001819,
-   "stop": 2595.2,
-   "strategy": "Trial: Russell 30-min ORB",
-   "time": "15:00",
-   "ts": 1797433208.696797
-  }
- },
+ "open": {},
  "orb": {
   "France 40": {
    "c": 8051.700000000001,
