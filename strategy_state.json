@@ -24,6 +24,13 @@
    "EUR/GBP",
    "USD/CAD",
    "EUR/JPY"
+  ],
+  "2026-12-16 overnight-open": [
+   "US 500",
+   "US Tech 100",
+   "Russell 2000",
+   "Gold",
+   "USD/CAD"
   ]
  },
  "moves": {
@@ -35,7 +42,30 @@
    "US 500": -1.7444734797655181,
    "US Tech 100": -1.4676899753647943,
    "USD/CAD": -0.06515139747061971
+  },
+  "2026-12-16 overnight-open": {
+   "EUR/GBP": -0.2076594851094682,
+   "EUR/JPY": -0.6197502559140644,
+   "Gold": -1.299361153659362,
+   "Russell 2000": 0.7324499756065306,
+   "US 500": 1.1093161012385666,
+   "US Tech 100": 1.9555163215567273,
+   "USD/CAD": 0.41744329189237206
   }
  },
- "open": []
+ "open": [
+  {
+   "dealId": "DIAAAAY46QH9WAT",
+   "direction": "BUY",
+   "epic": "MT.D.GC.Month1.IP",
+   "guaranteed": true,
+   "level": 3677.5,
+   "market": "Gold",
+   "opened": "2026-12-16 23:00",
+   "size": 0.04,
+   "spread": 0.7999999999997272,
+   "stopLevel": 3567.2,
+   "strategy": "overnight"
+  }
+ ]
 }
