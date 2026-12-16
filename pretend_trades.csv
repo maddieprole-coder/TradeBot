@@ -1116,3 +1116,8 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-16,Fast momentum,Japan 225,SELL,0.04,05:29:15,58267.0,9.0,05:31:15,58246.0,21.0,0.84,2-min time limit
 2026-12-16,Fast momentum,Japan 225,SELL,0.04,05:31:15,58237.0,9.0,05:33:16,58238.5,-1.5,-0.06,2-min time limit
 2026-12-16,Quick RSI 40/60,Japan 225,SELL,0.04,05:30:15,58269.5,9.0,05:35:16,58188.5,81.0,3.24,target hit
+2026-12-16,Quick RSI 40/60,Germany 40,BUY,0.04,16:10:15,25142.5,1.5,08:10:02,25049.5,-93.0,-3.72,stop hit
+2026-12-16,Fast momentum,France 40,BUY,0.04,08:11:02,8066.5,1.2,08:13:02,8067.2,0.7,0.03,2-min time limit
+2026-12-16,Fast momentum,Germany 40,SELL,0.04,08:11:02,25033.0,1.5,08:13:02,25027.0,6.0,0.24,2-min time limit
+2026-12-16,Fast momentum,EU Stocks 50,BUY,0.04,08:13:02,5992.25,1.5,08:15:03,5992.75,0.5,0.02,2-min time limit
+2026-12-16,Fast momentum,EU Stocks 50,SELL,0.04,08:16:03,5991.75,1.5,08:16:43,5996.25,-4.5,-0.18,stop hit
