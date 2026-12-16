@@ -564,7 +564,7 @@ def trial_step(ig, st, key, cfg, epic, sn, mid, dry):
     rec = st.setdefault("trial", {}).get(key)
     if not rec or rec.get("day") != loc.date().isoformat():
         rec = st["trial"][key] = {"day": loc.date().isoformat(), "done": False}
-        o5 = st.get("orb", {}).get(name, {})  # added mid-range (16 Dec 30-min trial): start from the 5-min ORB's own record
+        o5 = st.get("orb", {}).get(name) or st.get("trial", {}).get(name + " 5-min ORB") or {}  # added mid-range (16 Dec): start from the 5-min record
         if o5.get("day") == rec["day"] and o5.get("o") is not None:
             rec.update(o=o5["o"], h=o5["h"], l=o5["l"], c=o5["c"])
     if rec["done"] or loc.weekday() >= 5:
