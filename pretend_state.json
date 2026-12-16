@@ -117,6 +117,19 @@
    "time": "23:02:06",
    "ts": 1797462126.8650804
   },
+  "Gold|Fast momentum": {
+   "dir": "BUY",
+   "entry": 3679.6,
+   "hold_s": 120,
+   "market": "Gold",
+   "size": 0.04,
+   "spread": 0.7999999999997272,
+   "stop": 3678.0,
+   "strategy": "Fast momentum",
+   "target": 3681.2,
+   "time": "23:04:07",
+   "ts": 1797462247.188087
+  },
   "US 500|Fast momentum": {
    "dir": "SELL",
    "entry": 6982.72,
