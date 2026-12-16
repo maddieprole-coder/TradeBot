@@ -146,6 +146,10 @@ except Exception:  # noqa: BLE001 - weekends and the year-end break are still sk
 TRIAL = {"US Tech 100 3-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 3, "orb", None),       # +6.2bp, then +2.4bp
          "Russell 15-min breakout": ("US Russell 2000", NY, T(9, 30), T(15, 59), 15, "break", None),  # +2.1bp, then +2.5bp
          # "Spain 35 5-min ORB" removed 16 Dec (user: Europe = Germany and France only)
+         # 16 Dec 08:20, user: "I just want some scalp trades open". NOT tested on Europe (30-min ORB tested only on Russell)
+         "Germany 40 30-min ORB": ("Germany 40", LDN, T(8, 0), T(16, 25), 30, "orb", None),
+         "France 40 30-min ORB": ("France 40", LDN, T(8, 0), T(16, 25), 30, "orb", None),
+         "EU Stocks 50 30-min ORB": ("EU Stocks 50", LDN, T(8, 0), T(16, 25), 30, "orb", None),
          "EU Stocks 50 5-min ORB": ("EU Stocks 50", LDN, T(8, 0), T(16, 25), 5, "orb", 5),         # -0.1bp, then +2.8bp: user's small trial, 16 Dec
          # added 15 Dec 14:15 ("pile as much in as possible"): also positive in both periods, weaker / overlapping
          "US Tech 100 1-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 1, "orb", None),         # +4.4bp, then +1.9bp
@@ -560,6 +564,9 @@ def trial_step(ig, st, key, cfg, epic, sn, mid, dry):
     rec = st.setdefault("trial", {}).get(key)
     if not rec or rec.get("day") != loc.date().isoformat():
         rec = st["trial"][key] = {"day": loc.date().isoformat(), "done": False}
+        o5 = st.get("orb", {}).get(name, {})  # added mid-range (16 Dec 30-min trial): start from the 5-min ORB's own record
+        if o5.get("day") == rec["day"] and o5.get("o") is not None:
+            rec.update(o=o5["o"], h=o5["h"], l=o5["l"], c=o5["c"])
     if rec["done"] or loc.weekday() >= 5:
         return
     open_dt = dt.datetime.combine(loc.date(), t_open, tz)
