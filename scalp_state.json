@@ -15,21 +15,6 @@
    "time": "08:30",
    "ts": 1797409808.6700213
   },
-  "US 500|trial|US 500 15-min breakout": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY45A32UBH",
-   "dir": "SELL",
-   "entry": 6914.27,
-   "hold_s": 22353.29551,
-   "limit": 6896.37,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 6923.27,
-   "strategy": "Trial: US 500 15-min breakout",
-   "time": "14:46",
-   "ts": 1797432387.2266147
-  },
   "US Russell 2000|trial|Russell 15-min breakout": {
    "close_reason": "15:59 session close",
    "dealId": "DIAAAAY45BQ7VA6",
@@ -114,11 +99,11 @@
    "o": 2594.25
   },
   "Russell 30-min ORB": {
-   "c": 2582.85,
+   "c": 2581.75,
    "day": "2026-12-16",
    "done": false,
    "h": 2595.05,
-   "l": 2582.85,
+   "l": 2581.75,
    "o": 2594.25
   },
   "Spain 35 5-min ORB": {
