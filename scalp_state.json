@@ -44,21 +44,6 @@
    "strategy": "Trial: Russell 15-min breakout",
    "time": "14:47",
    "ts": 1797432427.6231408
-  },
-  "US Tech 100|trial|US Tech 100 5-min breakout": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY45BS3BAV",
-   "dir": "SELL",
-   "entry": 26036.8,
-   "hold_s": 22473.426702,
-   "limit": 25932.3,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26089.0,
-   "strategy": "Trial: US Tech 100 5-min breakout",
-   "time": "14:44",
-   "ts": 1797432266.988244
   }
  },
  "orb": {
@@ -129,11 +114,11 @@
    "o": 2594.25
   },
   "Russell 30-min ORB": {
-   "c": 2585.55,
+   "c": 2582.85,
    "day": "2026-12-16",
    "done": false,
    "h": 2595.05,
-   "l": 2585.25,
+   "l": 2582.85,
    "o": 2594.25
   },
   "Spain 35 5-min ORB": {
