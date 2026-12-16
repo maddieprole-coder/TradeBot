@@ -14,21 +14,6 @@
    "strategy": "Trial: EU Stocks 50 30-min ORB",
    "time": "08:30",
    "ts": 1797409808.6700213
-  },
-  "Germany 40|trial|Germany 40 30-min ORB": {
-   "close_reason": "16:25 session close",
-   "dealId": "DIAAAAY4R5DCRBH",
-   "dir": "SELL",
-   "entry": 25011.8,
-   "hold_s": 28493.124347,
-   "limit": 24227.8,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 25051.0,
-   "strategy": "Trial: Germany 40 30-min ORB",
-   "time": "08:30",
-   "ts": 1797409807.5213177
   }
  },
  "orb": {
