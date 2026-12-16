@@ -854,13 +854,19 @@ def publish_quick(tee, end):
     urllib.request.urlopen(req, timeout=5).read()
 
 
+_START_HEAD = None
+
+
 def new_code():
     """True if GitHub has newer .py or settings files than the ones this watcher is running."""
     import subprocess
     sh = lambda *a: subprocess.run(a, cwd=bot.HERE, capture_output=True, text=True)  # noqa: E731
+    global _START_HEAD
+    if _START_HEAD is None:  # the commit this watcher started on (its own saves pull new code in without loading it)
+        _START_HEAD = sh("git", "rev-parse", "HEAD").stdout.strip()
     if sh("git", "fetch", "-q", "origin", "main").returncode != 0:
         return False
-    diff = sh("git", "diff", "--name-only", "HEAD", "origin/main").stdout.split()
+    diff = sh("git", "diff", "--name-only", _START_HEAD, "origin/main").stdout.split()
     return any(f.endswith(".py") or f == "settings.txt" for f in diff)
 
 
@@ -899,6 +905,7 @@ def watch(until_utc):
                    "Main balance £%.2f. You'll get an alert each time a trade opens or closes." % (end.astimezone(LDN).strftime("%H:%M"), bankroll()), "bell")
     last_scan = last_save = last_login = 0.0
     last_code = time.time()
+    new_code()  # note the starting commit now, before any save pulls in newer code
     while dt.datetime.now(dt.timezone.utc) < end:
         if os.environ.get("GITHUB_ACTIONS") and time.time() - last_code > 120 and new_code():
             git_save("Watcher reload %s" % dt.datetime.now(LDN).strftime("%H:%M"))
