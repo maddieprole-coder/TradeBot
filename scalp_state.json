@@ -1,20 +1,51 @@
 {
- "open": {},
+ "open": {
+  "France 40|orb": {
+   "close_reason": "16:25 session close",
+   "dealId": "DIAAAAY4R2Q3EBY",
+   "dir": "SELL",
+   "entry": 8048.7,
+   "hold_s": 29997.047038,
+   "limit": 7887.7,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.199999999999818,
+   "stop": 8064.8,
+   "strategy": "5-min ORB",
+   "time": "08:05",
+   "ts": 1797408304.1084163
+  },
+  "Germany 40|orb": {
+   "close_reason": "16:25 session close",
+   "dealId": "DIAAAAY4RZVUSB5",
+   "dir": "SELL",
+   "entry": 24986.0,
+   "hold_s": 29998.141364,
+   "limit": 24530.0,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 25031.6,
+   "strategy": "5-min ORB",
+   "time": "08:05",
+   "ts": 1797408302.9489467
+  }
+ },
  "orb": {
   "France 40": {
-   "c": 8053.200000000001,
+   "c": 8051.700000000001,
    "day": "2026-12-16",
-   "done": false,
+   "done": true,
    "h": 8065.4,
-   "l": 8053.200000000001,
+   "l": 8044.9,
    "o": 8065.4
   },
   "Germany 40": {
-   "c": 25004.75,
+   "c": 25002.45,
    "day": "2026-12-16",
-   "done": false,
+   "done": true,
    "h": 25032.75,
-   "l": 25004.75,
+   "l": 24999.75,
    "o": 25032.75
   },
   "US Tech 100": {
@@ -28,11 +59,11 @@
  },
  "trial": {
   "EU Stocks 50 5-min ORB": {
-   "c": 5985.5,
+   "c": 5987.0,
    "day": "2026-12-16",
-   "done": false,
+   "done": true,
    "h": 5991.5,
-   "l": 5985.5,
+   "l": 5984.5,
    "o": 5991.5
   },
   "Russell 15-min breakout": {
