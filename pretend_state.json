@@ -103,6 +103,32 @@
    "target": 24810.84,
    "time": "16:14:02",
    "ts": 1797437642.7598097
+  },
+  "Oil - US Crude|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 7812.0,
+   "hold_s": 900,
+   "market": "Oil - US Crude",
+   "size": 0.04,
+   "spread": 6.0,
+   "stop": 7824.0,
+   "strategy": "Quick RSI 40/60",
+   "target": 7800.0,
+   "time": "19:05:18",
+   "ts": 1797447918.317822
+  },
+  "US Tech 100|Fast momentum": {
+   "dir": "BUY",
+   "entry": 26269.2,
+   "hold_s": 120,
+   "market": "US Tech 100",
+   "size": 0.01,
+   "spread": 1.9000000000014552,
+   "stop": 26247.74,
+   "strategy": "Fast momentum",
+   "target": 26290.67,
+   "time": "19:09:18",
+   "ts": 1797448158.8523777
   }
  }
 }
