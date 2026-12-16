@@ -65,6 +65,19 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
+  "France 40|Fade the spike": {
+   "dir": "SELL",
+   "entry": 8008.9,
+   "hold_s": 180,
+   "market": "France 40",
+   "size": 0.04,
+   "spread": 1.2000000000007276,
+   "stop": 8011.3,
+   "strategy": "Fade the spike",
+   "target": 8006.5,
+   "time": "16:14:02",
+   "ts": 1797437642.759832
+  },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 12824.8,
@@ -77,6 +90,84 @@
    "target": 12821.8,
    "time": "09:34:09",
    "ts": 1797327249.7278926
+  },
+  "Germany 40|Fast momentum": {
+   "dir": "BUY",
+   "entry": 24799.9,
+   "hold_s": 120,
+   "market": "Germany 40",
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 24788.96,
+   "strategy": "Fast momentum",
+   "target": 24810.84,
+   "time": "16:14:02",
+   "ts": 1797437642.7598097
+  },
+  "Gold|Fade the spike": {
+   "dir": "BUY",
+   "entry": 3644.85,
+   "hold_s": 180,
+   "market": "Gold",
+   "size": 0.04,
+   "spread": 0.7999999999997272,
+   "stop": 3643.16,
+   "strategy": "Fade the spike",
+   "target": 3646.54,
+   "time": "16:16:03",
+   "ts": 1797437763.276619
+  },
+  "US 500|Fast momentum": {
+   "dir": "SELL",
+   "entry": 6896.61,
+   "hold_s": 120,
+   "market": "US 500",
+   "size": 0.04,
+   "spread": 0.5,
+   "stop": 6902.67,
+   "strategy": "Fast momentum",
+   "target": 6890.55,
+   "time": "16:16:03",
+   "ts": 1797437763.2765656
+  },
+  "US 500|Quick RSI 40/60": {
+   "dir": "BUY",
+   "entry": 6900.5,
+   "hold_s": 900,
+   "market": "US 500",
+   "size": 0.04,
+   "spread": 0.5,
+   "stop": 6891.61,
+   "strategy": "Quick RSI 40/60",
+   "target": 6909.39,
+   "time": "16:15:02",
+   "ts": 1797437702.7334492
+  },
+  "US Tech 100|Fast momentum": {
+   "dir": "SELL",
+   "entry": 25835.1,
+   "hold_s": 120,
+   "market": "US Tech 100",
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 25865.59,
+   "strategy": "Fast momentum",
+   "target": 25804.61,
+   "time": "16:16:03",
+   "ts": 1797437763.276594
+  },
+  "US Tech 100|Quick RSI 40/60": {
+   "dir": "BUY",
+   "entry": 25856.3,
+   "hold_s": 900,
+   "market": "US Tech 100",
+   "size": 0.01,
+   "spread": 1.2000000000007276,
+   "stop": 25807.96,
+   "strategy": "Quick RSI 40/60",
+   "target": 25904.64,
+   "time": "16:15:02",
+   "ts": 1797437702.7336519
   }
  }
 }
