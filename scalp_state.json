@@ -14,21 +14,6 @@
    "strategy": "5-min ORB",
    "time": "08:05",
    "ts": 1797408304.1084163
-  },
-  "Germany 40|orb": {
-   "close_reason": "16:25 session close",
-   "dealId": "DIAAAAY4RZVUSB5",
-   "dir": "SELL",
-   "entry": 24986.0,
-   "hold_s": 29998.141364,
-   "limit": 24530.0,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 25031.6,
-   "strategy": "5-min ORB",
-   "time": "08:05",
-   "ts": 1797408302.9489467
   }
  },
  "orb": {
