@@ -1998,3 +1998,26 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-16,Fade the spike,US 500,SELL,0.04,18:38:14,6950.22,0.5,18:38:34,6948.09,2.13,0.09,target hit
 2026-12-16,Fast momentum,US Tech 100,BUY,0.01,18:38:14,26095.5,1.8,18:38:34,26079.9,-15.6,-0.16,stop hit
 2026-12-16,Fast momentum,Oil - US Crude,BUY,0.04,18:37:14,7811.5,6.0,18:39:14,7802.5,-9.0,-0.36,2-min time limit
+2026-12-16,Fade the spike,US 500,SELL,0.04,18:40:14,6954.85,0.5,18:40:54,6952.85,2.0,0.08,target hit
+2026-12-16,Fade the spike,US Tech 100,SELL,0.01,18:40:14,26117.8,1.8,18:40:54,26109.6,8.2,0.08,target hit
+2026-12-16,Fast momentum,Gold,BUY,0.04,18:40:14,3641.65,0.8,18:41:15,3643.75,2.1,0.08,target hit
+2026-12-16,Fast momentum,Oil - US Crude,SELL,0.04,18:39:14,7802.5,6.0,18:41:15,7809.5,-7.0,-0.28,2-min time limit
+2026-12-16,Fast momentum,US Tech 100,SELL,0.01,18:41:15,26110.8,1.8,18:42:15,26123.5,-12.7,-0.13,stop hit
+2026-12-16,Fade the spike,Gold,SELL,0.04,18:41:15,3643.75,0.8,18:42:55,3646.25,-2.5,-0.1,stop hit
+2026-12-16,Fast momentum,US 500,SELL,0.04,18:41:15,6953.1,0.5,18:43:15,6953.6,-0.5,-0.02,2-min time limit
+2026-12-16,Fade the spike,Gold,SELL,0.04,18:43:15,3645.65,0.8,18:43:35,3647.6,-1.95,-0.08,stop hit
+2026-12-16,Fast momentum,Oil - US Crude,SELL,0.04,18:42:15,7799.5,6.0,18:44:35,7802.5,-3.0,-0.12,2-min time limit
+2026-12-16,Fast momentum,US Tech 100,BUY,0.01,18:44:15,26130.6,1.8,18:44:35,26115.7,-14.9,-0.15,stop hit
+2026-12-16,Fast momentum,US 500,SELL,0.04,18:45:15,6953.35,0.5,18:45:55,6957.85,-4.5,-0.18,stop hit
+2026-12-16,Fast momentum,US Tech 100,SELL,0.01,18:45:15,26124.8,1.8,18:45:55,26151.4,-26.6,-0.27,stop hit
+2026-12-16,Fade the spike,US 500,SELL,0.04,18:46:15,6958.1,0.5,18:46:35,6961.6,-3.5,-0.14,stop hit
+2026-12-16,Fade the spike,US Tech 100,SELL,0.01,18:46:15,26149.2,4.0,18:46:35,26171.2,-22.0,-0.22,stop hit
+2026-12-16,Fade the spike,Gold,SELL,0.04,18:46:15,3650.05,0.8,18:47:15,3647.85,2.2,0.09,target hit
+2026-12-16,Fast momentum,Gold,BUY,0.04,18:45:15,3649.0,0.8,18:47:15,3647.05,-1.95,-0.08,stop hit
+2026-12-16,Fast momentum,Gold,SELL,0.04,18:47:15,3647.05,0.8,18:47:35,3649.45,-2.4,-0.1,stop hit
+2026-12-16,Fade the spike,US 500,SELL,0.04,18:47:15,6960.35,0.5,18:47:35,6966.1,-5.75,-0.23,stop hit
+2026-12-16,Fade the spike,US Tech 100,SELL,0.01,18:47:15,26165.6,4.0,18:47:35,26195.7,-30.1,-0.3,stop hit
+2026-12-16,Fast momentum,Oil - US Crude,BUY,0.04,18:46:15,7803.5,6.0,18:48:15,7802.0,-1.5,-0.06,2-min time limit
+2026-12-16,Fade the spike,Gold,SELL,0.04,18:48:15,3650.15,0.8,18:48:35,3651.8,-1.65,-0.07,stop hit
+2026-12-16,Fade the spike,US 500,SELL,0.04,18:48:15,6967.09,0.5,18:48:55,6971.42,-4.33,-0.17,stop hit
+2026-12-16,Fade the spike,US Tech 100,SELL,0.01,18:48:15,26199.4,4.0,18:48:55,26219.6,-20.2,-0.2,stop hit
