@@ -1,0 +1,32 @@
+name: "IG epic check (demo, read only: can the scalp bot find its markets)"
+on:
+  workflow_dispatch:
+  push:
+    paths: [ig_epic_check_now.txt]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt yfinance
+      - name: Read IG's share rules (no trades)
+        env:
+          IG_API_KEY: ${{ secrets.IG_API_KEY }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          IG_ACCOUNT_ID: ${{ secrets.IG_ACCOUNT_ID }}
+        run: python -u ig_epic_check.py
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/ig-epic-check.txt 2>/dev/null || true
+          git commit -q -m "IG epic check $(date -u +'%F %H:%M') [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
