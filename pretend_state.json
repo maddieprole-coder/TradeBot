@@ -104,57 +104,57 @@
    "time": "16:14:02",
    "ts": 1797437642.7598097
   },
-  "Gold|Fast momentum": {
+  "Gold|Quick RSI 40/60": {
    "dir": "BUY",
-   "entry": 3640.4,
-   "hold_s": 120,
+   "entry": 3644.25,
+   "hold_s": 900,
    "market": "Gold",
    "size": 0.04,
    "spread": 0.8000000000001819,
-   "stop": 3638.8,
-   "strategy": "Fast momentum",
-   "target": 3642.0,
-   "time": "16:47:07",
-   "ts": 1797439627.4476254
+   "stop": 3640.93,
+   "strategy": "Quick RSI 40/60",
+   "target": 3647.57,
+   "time": "16:50:07",
+   "ts": 1797439807.721939
   },
-  "Oil - US Crude|Fade the spike": {
+  "Oil - US Crude|Fast momentum": {
    "dir": "SELL",
-   "entry": 7755.0,
-   "hold_s": 180,
+   "entry": 7751.5,
+   "hold_s": 120,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 7767.0,
-   "strategy": "Fade the spike",
-   "target": 7743.0,
-   "time": "16:47:07",
-   "ts": 1797439627.4477265
+   "stop": 7763.5,
+   "strategy": "Fast momentum",
+   "target": 7739.5,
+   "time": "16:56:08",
+   "ts": 1797440168.5244422
   },
-  "US 500|Fade the spike": {
+  "Oil - US Crude|Quick RSI 40/60": {
    "dir": "SELL",
-   "entry": 6934.74,
-   "hold_s": 180,
+   "entry": 7753.5,
+   "hold_s": 900,
+   "market": "Oil - US Crude",
+   "size": 0.04,
+   "spread": 6.0,
+   "stop": 7765.5,
+   "strategy": "Quick RSI 40/60",
+   "target": 7741.5,
+   "time": "16:55:08",
+   "ts": 1797440108.2239783
+  },
+  "US 500|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 6929.29,
+   "hold_s": 900,
    "market": "US 500",
    "size": 0.04,
    "spread": 0.5,
-   "stop": 6937.2,
-   "strategy": "Fade the spike",
-   "target": 6932.28,
-   "time": "16:47:07",
-   "ts": 1797439627.447565
-  },
-  "US Tech 100|Fade the spike": {
-   "dir": "SELL",
-   "entry": 26024.2,
-   "hold_s": 180,
-   "market": "US Tech 100",
-   "size": 0.01,
-   "spread": 1.2000000000007276,
-   "stop": 26037.44,
-   "strategy": "Fade the spike",
-   "target": 26010.96,
-   "time": "16:47:07",
-   "ts": 1797439627.4475973
+   "stop": 6937.87,
+   "strategy": "Quick RSI 40/60",
+   "target": 6920.71,
+   "time": "16:55:08",
+   "ts": 1797440108.2234175
   }
  }
 }
