@@ -12,6 +12,7 @@ def main():
     ig = bot.IG(bot.load_login())
     ig.login()
     names = sorted(set(scalp.ORB) | {c[0] for c in scalp.TRIAL.values()} | scalp.GOTOBI)
+    names += [n for n in os.environ.get("EXTRA", "EU Stocks 50,Spain 35").split(",") if n and n not in names]
     out = ["IG EPIC CHECK %s UTC" % dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M")]
     for name in names:
         m = next((m for m in scalp.MARKETS if m[0] == name), None)
