@@ -1,21 +1,5 @@
 {
- "open": {
-  "France 40|orb": {
-   "close_reason": "16:25 session close",
-   "dealId": "DIAAAAY4R2Q3EBY",
-   "dir": "SELL",
-   "entry": 8048.7,
-   "hold_s": 29997.047038,
-   "limit": 7887.7,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 1.199999999999818,
-   "stop": 8064.8,
-   "strategy": "5-min ORB",
-   "time": "08:05",
-   "ts": 1797408304.1084163
-  }
- },
+ "open": {},
  "orb": {
   "France 40": {
    "c": 8051.700000000001,
