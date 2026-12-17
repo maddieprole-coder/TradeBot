@@ -1,19 +1,65 @@
 {
- "open": {},
+ "open": {
+  "EU Stocks 50|trial|EU Stocks 50 5-min ORB": {
+   "close_reason": "16:25 session close",
+   "dealId": "DIAAAAY5AFJW2BY",
+   "dir": "BUY",
+   "entry": 6009.75,
+   "hold_s": 29984.084214,
+   "limit": 6049.75,
+   "mf": 0.05,
+   "size": 0.05,
+   "spread": 1.5,
+   "stop": 6001.75,
+   "strategy": "Trial: EU Stocks 50 5-min ORB",
+   "time": "08:05",
+   "ts": 1797494718.045159
+  },
+  "France 40|orb": {
+   "close_reason": "16:25 session close",
+   "dealId": "DIAAAAY5AFPSTBJ",
+   "dir": "SELL",
+   "entry": 8041.8,
+   "hold_s": 29985.435439,
+   "limit": 7921.8,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.199999999999818,
+   "stop": 8053.8,
+   "strategy": "5-min ORB",
+   "time": "08:05",
+   "ts": 1797494715.9116323
+  },
+  "Germany 40|orb": {
+   "close_reason": "16:25 session close",
+   "dealId": "DIAAAAY5AF33HA6",
+   "dir": "BUY",
+   "entry": 25091.4,
+   "hold_s": 29986.695901,
+   "limit": 25571.4,
+   "mf": 0.05,
+   "size": 0.05,
+   "spread": 1.5,
+   "stop": 25043.4,
+   "strategy": "5-min ORB",
+   "time": "08:05",
+   "ts": 1797494714.5604763
+  }
+ },
  "orb": {
   "France 40": {
-   "c": 8039.1,
+   "c": 8041.6,
    "day": "2026-12-17",
-   "done": false,
+   "done": true,
    "h": 8050.0,
-   "l": 8039.1,
+   "l": 8038.1,
    "o": 8050.0
   },
   "Germany 40": {
-   "c": 25065.15,
+   "c": 25084.65,
    "day": "2026-12-17",
-   "done": false,
-   "h": 25075.65,
+   "done": true,
+   "h": 25084.65,
    "l": 25041.65,
    "o": 25075.65
   },
@@ -28,34 +74,34 @@
  },
  "trial": {
   "EU Stocks 50 30-min ORB": {
-   "c": 6003.0,
+   "c": 6016.0,
    "day": "2026-12-17",
    "done": false,
-   "h": 6008.0,
+   "h": 6016.0,
    "l": 6001.0,
    "o": 6008.0
   },
   "EU Stocks 50 5-min ORB": {
-   "c": 6003.0,
+   "c": 6009.0,
    "day": "2026-12-17",
-   "done": false,
-   "h": 6008.0,
+   "done": true,
+   "h": 6009.0,
    "l": 6001.0,
    "o": 6008.0
   },
   "France 40 30-min ORB": {
-   "c": 8039.1,
+   "c": 8045.4,
    "day": "2026-12-17",
    "done": false,
    "h": 8050.0,
-   "l": 8039.1,
+   "l": 8038.1,
    "o": 8050.0
   },
   "Germany 40 30-min ORB": {
-   "c": 25065.15,
+   "c": 25120.65,
    "day": "2026-12-17",
    "done": false,
-   "h": 25075.65,
+   "h": 25120.65,
    "l": 25041.65,
    "o": 25075.65
   },
