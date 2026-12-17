@@ -3405,3 +3405,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-17,Fast momentum,Gold,SELL,0.04,21:15:07,3718.45,0.8,21:15:27,3720.05,-1.6,-0.06,stop hit
 2026-12-17,Fast momentum,Gold,BUY,0.04,21:16:07,3719.85,0.8,21:18:07,3718.95,-0.9,-0.04,2-min time limit
 2026-12-17,Fast momentum,Gold,SELL,0.04,21:18:07,3718.95,0.8,21:18:47,3720.55,-1.6,-0.06,stop hit
+2026-12-17,Fast momentum,Gold,BUY,0.04,21:24:08,3720.75,0.8,21:26:08,3719.95,-0.8,-0.03,2-min time limit
