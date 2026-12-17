@@ -2,6 +2,7 @@
  "date": "2026-12-17",
  "markets": {
   "EU Stocks 50": {
+   "closed": true,
    "dealId": "DIAAAAY5AY58CBC",
    "dir": "BUY",
    "dn": 5996.3,
@@ -17,6 +18,7 @@
    "up": 6013.7
   },
   "France 40": {
+   "closed": true,
    "dealId": "DIAAAAY5F6AYNAT",
    "dir": "SELL",
    "dn": 8034.2,
