@@ -111,11 +111,11 @@
    "market": "Japan 225",
    "size": 0.04,
    "spread": 9.0,
-   "stop": 59301.36,
+   "stop": 59300.96,
    "strategy": "Fast momentum",
-   "target": 59225.64,
-   "time": "01:46:07",
-   "ts": 1797471967.121118
+   "target": 59226.04,
+   "time": "01:56:08",
+   "ts": 1797472568.2306728
   },
   "US 500|Fast momentum": {
    "dir": "SELL",
