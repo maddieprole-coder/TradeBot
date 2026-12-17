@@ -104,18 +104,18 @@
    "time": "16:14:02",
    "ts": 1797437642.7598097
   },
-  "Japan 225|Fast momentum": {
-   "dir": "BUY",
-   "entry": 59606.5,
-   "hold_s": 120,
+  "Japan 225|Fade the spike": {
+   "dir": "SELL",
+   "entry": 59645.0,
+   "hold_s": 180,
    "market": "Japan 225",
    "size": 0.04,
    "spread": 9.0,
-   "stop": 59588.5,
-   "strategy": "Fast momentum",
-   "target": 59624.5,
-   "time": "04:32:08",
-   "ts": 1797481928.644595
+   "stop": 59663.0,
+   "strategy": "Fade the spike",
+   "target": 59627.0,
+   "time": "04:43:09",
+   "ts": 1797482589.8162868
   },
   "US 500|Fast momentum": {
    "dir": "SELL",
