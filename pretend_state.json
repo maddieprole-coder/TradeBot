@@ -92,56 +92,56 @@
    "ts": 1797327249.7278926
   },
   "Gold|Fast momentum": {
-   "dir": "SELL",
-   "entry": 3726.15,
+   "dir": "BUY",
+   "entry": 3728.15,
    "hold_s": 120,
    "market": "Gold",
    "size": 0.04,
-   "spread": 0.7999999999997272,
-   "stop": 3727.75,
+   "spread": 0.8000000000001819,
+   "stop": 3726.55,
    "strategy": "Fast momentum",
-   "target": 3724.55,
-   "time": "19:01:11",
-   "ts": 1797534071.550427
+   "target": 3729.75,
+   "time": "19:11:12",
+   "ts": 1797534672.7120624
   },
-  "Oil - US Crude|Fade the spike": {
-   "dir": "BUY",
-   "entry": 8058.5,
-   "hold_s": 180,
-   "market": "Oil - US Crude",
+  "US 500|Fast momentum": {
+   "dir": "SELL",
+   "entry": 7172.57,
+   "hold_s": 120,
+   "market": "US 500",
    "size": 0.04,
-   "spread": 6.0,
-   "stop": 8046.5,
-   "strategy": "Fade the spike",
-   "target": 8070.5,
-   "time": "19:01:11",
-   "ts": 1797534071.5504491
+   "spread": 0.5,
+   "stop": 7174.72,
+   "strategy": "Fast momentum",
+   "target": 7170.42,
+   "time": "19:12:12",
+   "ts": 1797534732.5379984
   },
-  "Oil - US Crude|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 8060.0,
+  "US 500|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 7172.23,
    "hold_s": 900,
-   "market": "Oil - US Crude",
+   "market": "US 500",
    "size": 0.04,
-   "spread": 6.0,
-   "stop": 8048.0,
+   "spread": 0.5,
+   "stop": 7175.29,
    "strategy": "Quick RSI 40/60",
-   "target": 8072.0,
-   "time": "18:50:09",
-   "ts": 1797533409.818031
+   "target": 7169.17,
+   "time": "19:05:12",
+   "ts": 1797534312.1436334
   },
-  "US Tech 100|Fade the spike": {
-   "dir": "BUY",
-   "entry": 27282.1,
-   "hold_s": 180,
+  "US Tech 100|Fast momentum": {
+   "dir": "SELL",
+   "entry": 27265.6,
+   "hold_s": 120,
    "market": "US Tech 100",
    "size": 0.01,
-   "spread": 4.0,
-   "stop": 27274.1,
-   "strategy": "Fade the spike",
-   "target": 27290.1,
-   "time": "19:01:11",
-   "ts": 1797534071.5504007
+   "spread": 1.7000000000007276,
+   "stop": 27274.53,
+   "strategy": "Fast momentum",
+   "target": 27256.67,
+   "time": "19:12:12",
+   "ts": 1797534732.5380275
   }
  }
 }
