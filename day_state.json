@@ -2,11 +2,18 @@
  "date": "2026-12-17",
  "markets": {
   "EU Stocks 50": {
+   "dealId": "DIAAAAY5AY58CBC",
+   "dir": "BUY",
    "dn": 5996.3,
+   "entry": 6013.84,
+   "entry_time": "11:39",
    "epic": "IX.D.STXE.CASH.IP",
    "open": 6005.0,
+   "size": 0.04,
+   "spread": 1.5,
+   "stopLevel": 5997.04,
    "stretch": 8.66,
-   "traded": false,
+   "traded": true,
    "up": 6013.7
   },
   "France 40": {
