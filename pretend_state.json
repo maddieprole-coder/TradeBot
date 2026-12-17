@@ -93,29 +93,42 @@
   },
   "Gold|Fast momentum": {
    "dir": "BUY",
-   "entry": 3697.8,
+   "entry": 3697.6,
    "hold_s": 120,
    "market": "Gold",
    "size": 0.04,
-   "spread": 0.8000000000001819,
-   "stop": 3696.2,
+   "spread": 0.7999999999997272,
+   "stop": 3695.88,
    "strategy": "Fast momentum",
-   "target": 3699.4,
-   "time": "16:39:04",
-   "ts": 1797525544.5210843
+   "target": 3699.32,
+   "time": "16:49:05",
+   "ts": 1797526145.7723439
   },
   "Oil - US Crude|Fast momentum": {
-   "dir": "BUY",
-   "entry": 8134.0,
+   "dir": "SELL",
+   "entry": 8116.5,
    "hold_s": 120,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 8122.0,
+   "stop": 8128.5,
    "strategy": "Fast momentum",
-   "target": 8146.0,
-   "time": "16:39:04",
-   "ts": 1797525544.521128
+   "target": 8104.5,
+   "time": "16:49:05",
+   "ts": 1797526145.7723668
+  },
+  "US Tech 100|Fast momentum": {
+   "dir": "BUY",
+   "entry": 27257.2,
+   "hold_s": 120,
+   "market": "US Tech 100",
+   "size": 0.01,
+   "spread": 1.7000000000007276,
+   "stop": 27243.8,
+   "strategy": "Fast momentum",
+   "target": 27270.6,
+   "time": "16:48:05",
+   "ts": 1797526085.7491386
   }
  }
 }
