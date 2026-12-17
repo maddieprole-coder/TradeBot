@@ -26,6 +26,19 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
+  "EU Stocks 50|Fast momentum": {
+   "dir": "BUY",
+   "entry": 6033.01,
+   "hold_s": 120,
+   "market": "EU Stocks 50",
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 6030.01,
+   "strategy": "Fast momentum",
+   "target": 6036.01,
+   "time": "12:29:12",
+   "ts": 1797510552.0760298
+  },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 10733.5,
