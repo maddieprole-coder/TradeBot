@@ -107,6 +107,7 @@ def in_session(name, h0, h1, lt):
     if t >= h0:
         return lt.weekday() in (6, 0, 1, 2, 3)  # Sun-Thu evening = Mon-Fri session
     return t < h1 and lt.weekday() < 5
+TAKE_PROFIT_GBP = 2  # 17 Dec, user: "any scalp in over £2 profit close" (any scalp, open profit at the closing price)
 DAILY_LOSS_LIMIT = 10   # (raised from £5 on 15 Dec: "pile as much in as possible") £: the scalp pot's closed losses today reach this -> no more scalps until tomorrow
 SPIKE_SKIP = 6          # a 1-minute move over 6x normal = news shock: don't jump on it (prices slip, spreads blow out)
 MAX_MARGIN_PCT = 55   # skip a market if IG's smallest bet would tie up more than this % of the scalp pot
@@ -804,6 +805,11 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
         if res.get("dealStatus") != "ACCEPTED":
             return
         lvl, how = res.get("level"), pos.get("close_reason") or "%d-minute time limit" % (pos.get("hold_s", 1200) // 60)
+    elif not dry and sn.get("bid") and ((sn["bid"] if d > 0 else sn["offer"]) - pos["entry"]) * d * pos["size"] > TAKE_PROFIT_GBP:
+        res = ig.close(pos["dealId"], pos["dir"], pos["size"])
+        if res.get("dealStatus") != "ACCEPTED":
+            return
+        lvl, how = res.get("level"), "over £%g profit: taken" % TAKE_PROFIT_GBP
     if lvl is None:
         return
     pts = (float(lvl) - pos["entry"]) * d
