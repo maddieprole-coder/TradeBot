@@ -78,6 +78,32 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
+  "Germany 40|Quick RSI 40/60": {
+   "dir": "BUY",
+   "entry": 25046.1,
+   "hold_s": 900,
+   "market": "Germany 40",
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 25032.6,
+   "strategy": "Quick RSI 40/60",
+   "target": 25059.6,
+   "time": "13:55:19",
+   "ts": 1797515719.470455
+  },
+  "Oil - US Crude|Fade the spike": {
+   "dir": "BUY",
+   "entry": 8041.5,
+   "hold_s": 180,
+   "market": "Oil - US Crude",
+   "size": 0.04,
+   "spread": 6.0,
+   "stop": 8029.5,
+   "strategy": "Fade the spike",
+   "target": 8053.5,
+   "time": "14:00:21",
+   "ts": 1797516021.5131912
+  },
   "US 500|Fast momentum": {
    "dir": "SELL",
    "entry": 6982.72,
