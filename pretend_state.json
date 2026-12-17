@@ -90,19 +90,6 @@
    "target": 12821.8,
    "time": "09:34:09",
    "ts": 1797327249.7278926
-  },
-  "Gold|Fade the spike": {
-   "dir": "SELL",
-   "entry": 3729.4,
-   "hold_s": 180,
-   "market": "Gold",
-   "size": 0.04,
-   "spread": 0.7999999999997272,
-   "stop": 3731.0,
-   "strategy": "Fade the spike",
-   "target": 3727.8,
-   "time": "20:12:19",
-   "ts": 1797538339.9528217
   }
  }
 }
