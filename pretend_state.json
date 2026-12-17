@@ -26,31 +26,18 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Fade the spike": {
-   "dir": "SELL",
-   "entry": 6024.34,
-   "hold_s": 180,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 6027.34,
-   "strategy": "Fade the spike",
-   "target": 6021.34,
-   "time": "11:01:20",
-   "ts": 1797505280.0230887
-  },
   "EU Stocks 50|Fast momentum": {
-   "dir": "BUY",
-   "entry": 6024.84,
+   "dir": "SELL",
+   "entry": 6023.84,
    "hold_s": 120,
    "market": "EU Stocks 50",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 6021.84,
+   "stop": 6026.84,
    "strategy": "Fast momentum",
-   "target": 6027.84,
-   "time": "11:00:20",
-   "ts": 1797505220.0377212
+   "target": 6020.84,
+   "time": "11:11:01",
+   "ts": 1797505861.3314254
   },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
@@ -91,18 +78,18 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
-  "France 40|Fade the spike": {
+  "France 40|Fast momentum": {
    "dir": "SELL",
-   "entry": 8039.0,
-   "hold_s": 180,
+   "entry": 8039.8,
+   "hold_s": 120,
    "market": "France 40",
    "size": 0.04,
    "spread": 1.199999999999818,
-   "stop": 8041.4,
-   "strategy": "Fade the spike",
-   "target": 8036.6,
-   "time": "11:01:20",
-   "ts": 1797505280.0230753
+   "stop": 8042.2,
+   "strategy": "Fast momentum",
+   "target": 8037.4,
+   "time": "11:12:01",
+   "ts": 1797505921.5958364
   },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
@@ -117,18 +104,18 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Fade the spike": {
+  "Germany 40|Fast momentum": {
    "dir": "SELL",
-   "entry": 25116.1,
-   "hold_s": 180,
+   "entry": 25089.3,
+   "hold_s": 120,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25120.25,
-   "strategy": "Fade the spike",
-   "target": 25111.95,
-   "time": "11:01:20",
-   "ts": 1797505280.0230544
+   "stop": 25095.11,
+   "strategy": "Fast momentum",
+   "target": 25083.49,
+   "time": "11:12:01",
+   "ts": 1797505921.595822
   },
   "US 500|Fast momentum": {
    "dir": "SELL",
