@@ -150,3 +150,6 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-17,Trial: France 40 30-min ORB,France 40,BUY,0.04,08:30,8049.4,1.2,08:32,8037.4,-12.0,-0.48,stop hit
 2026-12-17,5-min ORB,Germany 40,BUY,0.05,08:05,25091.4,1.5,11:39,25043.4,-48.0,-2.4,stop hit
 2026-12-17,Trial: US Tech 100 5-min breakout,US Tech 100,BUY,0.01,14:35,26825.8,4.0,14:46,26927.7,101.9,1.02,target hit
+2026-12-17,5-min ORB,US Tech 100,BUY,0.01,14:35,26828.2,4.0,15:07,27084.8,256.6,2.57,over £2 profit: taken
+2026-12-17,Trial: US Tech 100 1-min ORB,US Tech 100,BUY,0.01,14:31,26794.3,4.0,15:07,27087.8,293.5,2.94,over £2 profit: taken
+2026-12-17,Trial: US Tech 100 3-min ORB,US Tech 100,BUY,0.01,14:33,26798.5,4.0,15:07,27087.8,289.3,2.89,over £2 profit: taken

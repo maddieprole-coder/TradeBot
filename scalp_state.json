@@ -59,51 +59,6 @@
    "strategy": "Trial: Russell 30-min ORB",
    "time": "15:00",
    "ts": 1797519607.6855943
-  },
-  "US Tech 100|orb": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY5JVV2XA4",
-   "dir": "BUY",
-   "entry": 26828.2,
-   "hold_s": 23035.979434,
-   "limit": 27827.2,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 4.0,
-   "stop": 26728.3,
-   "strategy": "5-min ORB",
-   "time": "14:35",
-   "ts": 1797518104.8156605
-  },
-  "US Tech 100|trial|US Tech 100 1-min ORB": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY5JHJAMB4",
-   "dir": "BUY",
-   "entry": 26794.3,
-   "hold_s": 23276.760026,
-   "limit": 28056.3,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 4.0,
-   "stop": 26731.2,
-   "strategy": "Trial: US Tech 100 1-min ORB",
-   "time": "14:31",
-   "ts": 1797517864.098817
-  },
-  "US Tech 100|trial|US Tech 100 3-min ORB": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY5JPB66BJ",
-   "dir": "BUY",
-   "entry": 26798.5,
-   "hold_s": 23156.297182,
-   "limit": 28190.5,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 4.0,
-   "stop": 26728.9,
-   "strategy": "Trial: US Tech 100 3-min ORB",
-   "time": "14:33",
-   "ts": 1797517984.2021084
   }
  },
  "orb": {

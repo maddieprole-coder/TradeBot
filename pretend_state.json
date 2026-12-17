@@ -26,19 +26,6 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Quick RSI 40/60": {
-   "dir": "SELL",
-   "entry": 6033.95,
-   "hold_s": 900,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 6038.8,
-   "strategy": "Quick RSI 40/60",
-   "target": 6029.1,
-   "time": "15:05:07",
-   "ts": 1797519907.6158218
-  },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 10733.5,
