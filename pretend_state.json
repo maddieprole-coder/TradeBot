@@ -27,17 +27,17 @@
    "ts": 1797300010.3273551
   },
   "EU Stocks 50|Fast momentum": {
-   "dir": "BUY",
-   "entry": 6019.78,
+   "dir": "SELL",
+   "entry": 6012.91,
    "hold_s": 120,
    "market": "EU Stocks 50",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 6016.78,
+   "stop": 6015.91,
    "strategy": "Fast momentum",
-   "target": 6022.78,
-   "time": "14:19:01",
-   "ts": 1797517141.9464078
+   "target": 6009.91,
+   "time": "14:30:03",
+   "ts": 1797517803.4491382
   },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
@@ -93,42 +93,42 @@
   },
   "Germany 40|Fast momentum": {
    "dir": "SELL",
-   "entry": 25057.7,
+   "entry": 25030.9,
    "hold_s": 120,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25065.0,
+   "stop": 25039.22,
    "strategy": "Fast momentum",
-   "target": 25050.4,
-   "time": "14:20:02",
-   "ts": 1797517202.3782089
+   "target": 25022.58,
+   "time": "14:30:03",
+   "ts": 1797517803.448722
   },
-  "Gold|Quick RSI 40/60": {
-   "dir": "BUY",
-   "entry": 3688.85,
-   "hold_s": 900,
+  "Gold|Fast momentum": {
+   "dir": "SELL",
+   "entry": 3685.25,
+   "hold_s": 120,
    "market": "Gold",
    "size": 0.04,
-   "spread": 0.7999999999997272,
-   "stop": 3684.15,
-   "strategy": "Quick RSI 40/60",
-   "target": 3693.55,
-   "time": "14:15:01",
-   "ts": 1797516901.5069542
+   "spread": 0.8000000000001819,
+   "stop": 3686.94,
+   "strategy": "Fast momentum",
+   "target": 3683.56,
+   "time": "14:29:05",
+   "ts": 1797517745.0803046
   },
-  "Oil - US Crude|Quick RSI 40/60": {
+  "Oil - US Crude|Fast momentum": {
    "dir": "SELL",
-   "entry": 8050.5,
-   "hold_s": 900,
+   "entry": 8048.0,
+   "hold_s": 120,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 8063.11,
-   "strategy": "Quick RSI 40/60",
-   "target": 8037.89,
-   "time": "14:15:01",
-   "ts": 1797516901.50717
+   "stop": 8060.0,
+   "strategy": "Fast momentum",
+   "target": 8036.0,
+   "time": "14:30:03",
+   "ts": 1797517803.4492655
   },
   "US 500|Fast momentum": {
    "dir": "SELL",
