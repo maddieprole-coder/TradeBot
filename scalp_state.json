@@ -1,36 +1,5 @@
 {
- "open": {
-  "US Russell 2000|trial|Russell 15-min breakout": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY5J2BSEBQ",
-   "dir": "BUY",
-   "entry": 2639.4,
-   "hold_s": 22353.736405,
-   "limit": 2799.4,
-   "mf": 0.1,
-   "size": 0.05,
-   "spread": 0.29999999999972715,
-   "stop": 2631.4,
-   "strategy": "Trial: Russell 15-min breakout",
-   "time": "14:46",
-   "ts": 1797518786.9831598
-  },
-  "US Russell 2000|trial|Russell 30-min ORB": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY5J4T8MAV",
-   "dir": "BUY",
-   "entry": 2645.5,
-   "hold_s": 21532.961493,
-   "limit": 3063.5,
-   "mf": 0.1,
-   "size": 0.04,
-   "spread": 0.3000000000001819,
-   "stop": 2624.6,
-   "strategy": "Trial: Russell 30-min ORB",
-   "time": "15:00",
-   "ts": 1797519607.6855943
-  }
- },
+ "open": {},
  "orb": {
   "France 40": {
    "c": 8041.6,

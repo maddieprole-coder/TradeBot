@@ -155,3 +155,5 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-17,Trial: US Tech 100 3-min ORB,US Tech 100,BUY,0.01,14:33,26798.5,4.0,15:07,27087.8,289.3,2.89,over £2 profit: taken
 2026-12-17,Trial: US 500 15-min breakout,US 500,BUY,0.04,14:46,7096.93,0.5,15:12,7135.53,38.6,1.54,target hit
 2026-12-17,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,BUY,0.05,08:05,6009.75,1.5,16:19,6049.75,40.0,2.0,target hit
+2026-12-17,Trial: Russell 15-min breakout,US Russell 2000,BUY,0.05,14:46,2639.4,0.3,20:59,2668.4,29.0,1.45,15:59 session close
+2026-12-17,Trial: Russell 30-min ORB,US Russell 2000,BUY,0.04,15:00,2645.5,0.3,20:59,2668.3,22.8,0.91,15:59 session close
