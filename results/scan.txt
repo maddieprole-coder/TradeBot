@@ -1,23 +1,23 @@
-SCAN - UK time Thu 17 Dec 08:13:55 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Thu 17 Dec 08:23:57 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £104.66 (started £100, 9 closed trades) -> bets are 1.05 x IG's minimum
-MONEY IN USE NOW: £152.53 held as margin on open trades (all bots), free £-47.87
+MONEY IN USE NOW: £136.45 held as margin on open trades (all bots), free £-31.79
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         +1.05% in 24h  up - no trade  spread 1.0bp (needs <= 3.8bp at 11pm)
-  US Tech 100    +2.00% in 24h  up - no trade  spread 1.1bp (needs <= 3.8bp at 11pm)
-  Russell 2000   +0.59% in 24h  up - no trade  spread 1.1bp (needs <= 6.0bp at 11pm)
-  Gold           +0.13% in 24h  up - no trade  spread 2.2bp (needs <= 3.0bp at 11pm)
-  EUR/GBP        -0.27% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        -0.00% in 24h  would BUY tonight  [£0.04/pt]  spread 0.9bp (needs <= 2.2bp at 11pm)
-  EUR/JPY        -0.30% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 2.2bp at 11pm)
+  US 500         +1.19% in 24h  up - no trade  spread 1.0bp (needs <= 3.8bp at 11pm)
+  US Tech 100    +2.16% in 24h  up - no trade  spread 1.1bp (needs <= 3.8bp at 11pm)
+  Russell 2000   +0.73% in 24h  up - no trade  spread 1.1bp (needs <= 6.0bp at 11pm)
+  Gold           +0.16% in 24h  up - no trade  spread 2.2bp (needs <= 3.0bp at 11pm)
+  EUR/GBP        -0.25% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
+  USD/CAD        +0.02% in 24h  up - no trade  spread 1.5bp (needs <= 2.2bp at 11pm)
+  EUR/JPY        -0.30% in 24h  would BUY tonight  [£0.04/pt]  spread 0.9bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
-  EU Stocks 50  BUY above 6013.7 / SELL below 5996.3, now 6016.0 (ABOVE the buy level) - waiting for a break
-  France 40     BUY above 8059.8 / SELL below 8034.2, now 8045.4 (between the levels) - waiting for a break
-  Germany 40    BUY above 25123.7 / SELL below 25016.6, now 25118.7 (between the levels) - waiting for a break
+  EU Stocks 50  BUY above 6013.7 / SELL below 5996.3, now 6029.1 (ABOVE the buy level) - waiting for a break
+  France 40     BUY above 8059.8 / SELL below 8034.2, now 8061.6 (ABOVE the buy level) - waiting for a break
+  Germany 40    BUY above 25123.7 / SELL below 25016.6, now 25167.7 (ABOVE the buy level) - waiting for a break
 
-SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £106.83 (bets sized from £106.83), Asia pot £100.00
+SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £106.35 (bets sized from £106.83), Asia pot £100.00
   Stochastic 20/80    27 trades,  48% wins, total -£0.06
   RSI 30/70            6 trades,  33% wins, total -£0.81
   1-min momentum      82 trades,  46% wins, total £0.32
@@ -28,7 +28,7 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Trial: Russell 15-min breakout   2 trades,   0% wins, total -£0.43
   Trial: US 500 15-min breakout   2 trades, 100% wins, total £1.60
   Trial: Gold walk the band   1 trades,   0% wins, total -£5.72
-  5-min ORB            4 trades,  25% wins, total £1.53
+  5-min ORB            5 trades,  20% wins, total £1.05
   Trial: US Tech 100 3-min ORB   2 trades,  50% wins, total £4.47
   Trial: Russell 30-min ORB   2 trades,  50% wins, total £1.19
   Trial: EU Stocks 50 5-min ORB   1 trades,   0% wins, total -£0.28
@@ -36,7 +36,6 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Trial: Germany 40 30-min ORB   1 trades,   0% wins, total -£1.57
   Trial: EU Stocks 50 30-min ORB   1 trades, 100% wins, total £1.20
   open: Trial: EU Stocks 50 5-min ORB EU Stocks 50 BUY at 6009.75 since 08:05
-  open: 5-min ORB France 40 SELL at 8041.8 since 08:05
   open: 5-min ORB Germany 40 BUY at 25091.4 since 08:05
 
 EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
