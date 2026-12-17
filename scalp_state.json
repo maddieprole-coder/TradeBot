@@ -14,6 +14,66 @@
    "strategy": "Trial: EU Stocks 50 5-min ORB",
    "time": "08:05",
    "ts": 1797494718.045159
+  },
+  "US Tech 100|orb": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY5JVV2XA4",
+   "dir": "BUY",
+   "entry": 26828.2,
+   "hold_s": 23035.979434,
+   "limit": 27827.2,
+   "mf": 0.05,
+   "size": 0.01,
+   "spread": 4.0,
+   "stop": 26728.3,
+   "strategy": "5-min ORB",
+   "time": "14:35",
+   "ts": 1797518104.8156605
+  },
+  "US Tech 100|trial|US Tech 100 1-min ORB": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY5JHJAMB4",
+   "dir": "BUY",
+   "entry": 26794.3,
+   "hold_s": 23276.760026,
+   "limit": 28056.3,
+   "mf": 0.05,
+   "size": 0.01,
+   "spread": 4.0,
+   "stop": 26731.2,
+   "strategy": "Trial: US Tech 100 1-min ORB",
+   "time": "14:31",
+   "ts": 1797517864.098817
+  },
+  "US Tech 100|trial|US Tech 100 3-min ORB": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY5JPB66BJ",
+   "dir": "BUY",
+   "entry": 26798.5,
+   "hold_s": 23156.297182,
+   "limit": 28190.5,
+   "mf": 0.05,
+   "size": 0.01,
+   "spread": 4.0,
+   "stop": 26728.9,
+   "strategy": "Trial: US Tech 100 3-min ORB",
+   "time": "14:33",
+   "ts": 1797517984.2021084
+  },
+  "US Tech 100|trial|US Tech 100 5-min breakout": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY5JVAYHBB",
+   "dir": "BUY",
+   "entry": 26825.8,
+   "hold_s": 23035.184153,
+   "limit": 26927.7,
+   "mf": 0.05,
+   "size": 0.01,
+   "spread": 4.0,
+   "stop": 26774.8,
+   "strategy": "Trial: US Tech 100 5-min breakout",
+   "time": "14:35",
+   "ts": 1797518105.3272467
   }
  },
  "orb": {
@@ -34,10 +94,10 @@
    "o": 25075.65
   },
   "US Tech 100": {
-   "c": 26738.1,
+   "c": 26815.25,
    "day": "2026-12-17",
-   "done": false,
-   "h": 26738.1,
+   "done": true,
+   "h": 26824.3,
    "l": 26726.4,
    "o": 26726.4
   }
@@ -76,19 +136,19 @@
    "o": 25075.65
   },
   "Russell 15-min breakout": {
-   "c": 2624.45,
+   "c": 2633.45,
    "day": "2026-12-17",
    "done": false,
-   "h": 2625.75,
-   "l": 2624.45,
+   "h": 2633.55,
+   "l": 2624.25,
    "o": 2625.75
   },
   "Russell 30-min ORB": {
-   "c": 2624.45,
+   "c": 2633.45,
    "day": "2026-12-17",
    "done": false,
-   "h": 2625.75,
-   "l": 2624.45,
+   "h": 2633.55,
+   "l": 2624.25,
    "o": 2625.75
   },
   "Spain 35 5-min ORB": {
@@ -96,34 +156,34 @@
    "done": true
   },
   "US 500 15-min breakout": {
-   "c": 7062.99,
+   "c": 7087.23,
    "day": "2026-12-17",
    "done": false,
-   "h": 7062.99,
+   "h": 7087.23,
    "l": 7059.49,
    "o": 7059.49
   },
   "US Tech 100 1-min ORB": {
-   "c": 26738.1,
+   "c": 26766.1,
    "day": "2026-12-17",
-   "done": false,
-   "h": 26738.1,
+   "done": true,
+   "h": 26766.1,
    "l": 26726.4,
    "o": 26726.4
   },
   "US Tech 100 3-min ORB": {
-   "c": 26738.1,
+   "c": 26779.8,
    "day": "2026-12-17",
-   "done": false,
-   "h": 26738.1,
+   "done": true,
+   "h": 26799.3,
    "l": 26726.4,
    "o": 26726.4
   },
   "US Tech 100 5-min breakout": {
-   "c": 26738.1,
+   "c": 26815.25,
    "day": "2026-12-17",
-   "done": false,
-   "h": 26738.1,
+   "done": true,
+   "h": 26824.3,
    "l": 26726.4,
    "o": 26726.4
   }
