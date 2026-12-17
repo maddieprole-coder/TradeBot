@@ -2550,3 +2550,20 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-17,Fade the spike,France 40,SELL,0.04,11:55:07,8044.9,1.2,11:58:07,8045.4,-0.5,-0.02,3-min time limit
 2026-12-17,Fast momentum,France 40,SELL,0.04,11:57:07,8043.7,1.2,11:58:47,8046.2,-2.5,-0.1,stop hit
 2026-12-17,Fast momentum,EU Stocks 50,SELL,0.04,11:57:07,6018.06,1.5,11:59:07,6019.56,-1.5,-0.06,2-min time limit
+2026-12-17,Fast momentum,Germany 40,SELL,0.04,11:58:07,25065.0,1.5,12:00:08,25075.5,-10.5,-0.42,stop hit
+2026-12-17,Fast momentum,EU Stocks 50,BUY,0.04,11:59:07,6019.56,1.5,12:01:08,6016.79,-2.77,-0.11,2-min time limit
+2026-12-17,Fade the spike,Germany 40,BUY,0.04,12:01:08,25057.0,1.5,12:01:48,25063.0,6.0,0.24,target hit
+2026-12-17,Fast momentum,France 40,BUY,0.04,12:02:08,8046.8,1.2,12:02:28,8043.6,-3.2,-0.13,stop hit
+2026-12-17,Fast momentum,Germany 40,BUY,0.04,12:02:08,25060.0,1.5,12:02:28,25049.5,-10.5,-0.42,stop hit
+2026-12-17,Fade the spike,France 40,BUY,0.04,12:01:08,8045.8,1.2,12:02:48,8042.3,-3.5,-0.14,stop hit
+2026-12-17,Fade the spike,Germany 40,BUY,0.04,12:03:08,25052.5,1.5,12:03:28,25058.0,5.5,0.22,target hit
+2026-12-17,Fade the spike,EU Stocks 50,BUY,0.04,12:01:08,6018.29,1.5,12:04:08,6018.79,0.5,0.02,3-min time limit
+2026-12-17,Fade the spike,France 40,BUY,0.04,12:03:08,8044.5,1.2,12:04:08,8047.2,2.7,0.11,target hit
+2026-12-17,Fade the spike,France 40,SELL,0.04,12:04:08,8047.2,1.2,12:05:08,8049.7,-2.5,-0.1,stop hit
+2026-12-17,Fade the spike,EU Stocks 50,SELL,0.04,12:04:08,6018.79,1.5,12:05:28,6023.29,-4.5,-0.18,stop hit
+2026-12-17,Fast momentum,Germany 40,BUY,0.04,12:04:08,25060.5,1.5,12:05:28,25070.0,9.5,0.38,target hit
+2026-12-17,Fade the spike,Germany 40,SELL,0.04,12:06:08,25075.0,1.5,12:06:48,25082.0,-7.0,-0.28,stop hit
+2026-12-17,Fade the spike,EU Stocks 50,SELL,0.04,12:06:08,6022.79,1.5,12:07:08,6026.29,-3.5,-0.14,stop hit
+2026-12-17,Fast momentum,EU Stocks 50,BUY,0.04,12:05:08,6021.29,1.5,12:07:08,6024.79,3.5,0.14,target hit
+2026-12-17,Fast momentum,France 40,BUY,0.04,12:06:08,8052.7,1.2,12:08:09,8054.5,1.8,0.07,2-min time limit
+2026-12-17,Fast momentum,Germany 40,BUY,0.04,12:07:08,25085.0,1.5,12:09:09,25080.4,-4.6,-0.18,2-min time limit
