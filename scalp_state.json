@@ -15,6 +15,36 @@
    "time": "08:05",
    "ts": 1797494718.045159
   },
+  "US 500|trial|US 500 15-min breakout": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY5JZJ68BF",
+   "dir": "BUY",
+   "entry": 7096.93,
+   "hold_s": 22354.914519,
+   "limit": 7135.53,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 0.5,
+   "stop": 7077.63,
+   "strategy": "Trial: US 500 15-min breakout",
+   "time": "14:46",
+   "ts": 1797518785.9576466
+  },
+  "US Russell 2000|trial|Russell 15-min breakout": {
+   "close_reason": "15:59 session close",
+   "dealId": "DIAAAAY5J2BSEBQ",
+   "dir": "BUY",
+   "entry": 2639.4,
+   "hold_s": 22353.736405,
+   "limit": 2799.4,
+   "mf": 0.1,
+   "size": 0.05,
+   "spread": 0.29999999999972715,
+   "stop": 2631.4,
+   "strategy": "Trial: Russell 15-min breakout",
+   "time": "14:46",
+   "ts": 1797518786.9831598
+  },
   "US Tech 100|orb": {
    "close_reason": "15:59 session close",
    "dealId": "DIAAAAY5JVV2XA4",
@@ -59,21 +89,6 @@
    "strategy": "Trial: US Tech 100 3-min ORB",
    "time": "14:33",
    "ts": 1797517984.2021084
-  },
-  "US Tech 100|trial|US Tech 100 5-min breakout": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY5JVAYHBB",
-   "dir": "BUY",
-   "entry": 26825.8,
-   "hold_s": 23035.184153,
-   "limit": 26927.7,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 4.0,
-   "stop": 26774.8,
-   "strategy": "Trial: US Tech 100 5-min breakout",
-   "time": "14:35",
-   "ts": 1797518105.3272467
   }
  },
  "orb": {
@@ -136,18 +151,18 @@
    "o": 25075.65
   },
   "Russell 15-min breakout": {
-   "c": 2633.45,
+   "c": 2636.25,
    "day": "2026-12-17",
-   "done": false,
-   "h": 2633.55,
+   "done": true,
+   "h": 2637.65,
    "l": 2624.25,
    "o": 2625.75
   },
   "Russell 30-min ORB": {
-   "c": 2633.45,
+   "c": 2638.95,
    "day": "2026-12-17",
    "done": false,
-   "h": 2633.55,
+   "h": 2638.95,
    "l": 2624.25,
    "o": 2625.75
   },
@@ -156,10 +171,10 @@
    "done": true
   },
   "US 500 15-min breakout": {
-   "c": 7087.23,
+   "c": 7092.49,
    "day": "2026-12-17",
-   "done": false,
-   "h": 7087.23,
+   "done": true,
+   "h": 7096.49,
    "l": 7059.49,
    "o": 7059.49
   },
