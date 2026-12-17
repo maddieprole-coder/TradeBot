@@ -205,7 +205,7 @@ def check(ig, st, dry):
         bb.git_save("Day bot trade", ["day_state.json", "day_trades.csv"])
 
 
-TAKE_PROFIT_GBP = 2  # 17 Dec, user: day trades too: close any day trade over £2 in open profit
+TAKE_PROFIT_GBP = 2.5  # (raised from £2, 17 Dec) 17 Dec, user: day trades too: close any day trade over £2 in open profit
 
 
 def take_profit(ig, st):
