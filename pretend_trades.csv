@@ -2720,3 +2720,19 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-17,Fast momentum,Oil - US Crude,BUY,0.04,13:56:19,8033.5,6.0,13:58:19,8034.5,1.0,0.04,2-min time limit
 2026-12-17,Fast momentum,EU Stocks 50,BUY,0.04,13:58:19,6014.23,1.5,14:00:21,6013.62,-0.61,-0.02,2-min time limit
 2026-12-17,Fast momentum,Oil - US Crude,SELL,0.04,13:58:19,8034.5,6.0,14:00:21,8041.5,-7.0,-0.28,2-min time limit
+2026-12-17,Quick RSI 40/60,Germany 40,BUY,0.04,13:55:19,25046.1,1.5,14:01:40,25064.0,17.9,0.72,target hit
+2026-12-17,Fade the spike,Oil - US Crude,BUY,0.04,14:00:21,8041.5,6.0,14:02:20,8053.5,12.0,0.48,target hit
+2026-12-17,Fast momentum,Gold,BUY,0.04,14:02:20,3694.0,0.8,14:02:40,3691.0,-3.0,-0.12,stop hit
+2026-12-17,Fast momentum,Gold,SELL,0.04,14:03:20,3691.6,0.8,14:05:00,3687.85,3.75,0.15,target hit
+2026-12-17,Fast momentum,EU Stocks 50,SELL,0.04,14:03:20,6012.62,1.5,14:05:20,6012.62,-0.0,-0.0,2-min time limit
+2026-12-17,Fast momentum,France 40,SELL,0.04,14:05:20,8035.0,1.2,14:06:20,8037.8,-2.8,-0.11,stop hit
+2026-12-17,Fast momentum,Oil - US Crude,BUY,0.04,14:06:00,8075.5,6.0,14:06:40,8062.0,-13.5,-0.54,stop hit
+2026-12-17,Fast momentum,Germany 40,SELL,0.04,14:05:20,25034.4,1.5,14:07:20,25047.4,-13.0,-0.52,stop hit
+2026-12-17,Fade the spike,Gold,BUY,0.04,14:05:20,3688.7,0.8,14:07:20,3685.05,-3.65,-0.15,stop hit
+2026-12-17,Fade the spike,Oil - US Crude,SELL,0.04,14:04:20,8070.5,6.0,14:07:20,8067.5,3.0,0.12,3-min time limit
+2026-12-17,Fast momentum,Gold,SELL,0.04,14:07:00,3688.15,0.8,14:08:00,3685.65,2.5,0.1,target hit
+2026-12-17,Fast momentum,France 40,BUY,0.04,14:07:00,8038.2,1.2,14:08:20,8041.2,3.0,0.12,target hit
+2026-12-17,Fast momentum,EU Stocks 50,BUY,0.04,14:07:00,6015.12,1.5,14:09:00,6017.62,2.5,0.1,2-min time limit
+2026-12-17,Fast momentum,Oil - US Crude,SELL,0.04,14:07:00,8061.0,6.0,14:09:00,8063.0,-2.0,-0.08,2-min time limit
+2026-12-17,Fast momentum,Germany 40,BUY,0.04,14:08:00,25056.0,1.5,14:10:01,25051.8,-4.2,-0.17,2-min time limit
+2026-12-17,Fast momentum,Gold,SELL,0.04,14:08:00,3684.85,0.8,14:10:01,3684.55,0.3,0.01,2-min time limit
