@@ -2499,3 +2499,17 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-17,Fade the spike,EU Stocks 50,BUY,0.04,11:10:01,6026.34,1.5,11:11:21,6022.84,-3.5,-0.14,stop hit
 2026-12-17,Fast momentum,Germany 40,SELL,0.04,11:10:01,25096.8,1.5,11:11:41,25089.3,7.5,0.3,target hit
 2026-12-17,Fast momentum,France 40,SELL,0.04,11:10:01,8041.6,1.2,11:12:01,8041.0,0.6,0.02,2-min time limit
+2026-12-17,Fast momentum,EU Stocks 50,SELL,0.04,11:11:01,6023.84,1.5,11:13:01,6022.34,1.5,0.06,2-min time limit
+2026-12-17,Fast momentum,Germany 40,SELL,0.04,11:12:01,25089.3,1.5,11:13:21,25083.2,6.1,0.24,target hit
+2026-12-17,Fast momentum,France 40,SELL,0.04,11:12:01,8039.8,1.2,11:14:01,8039.0,0.8,0.03,2-min time limit
+2026-12-17,Fast momentum,EU Stocks 50,SELL,0.04,11:13:01,6020.84,1.5,11:15:01,6021.34,-0.5,-0.02,2-min time limit
+2026-12-17,Fast momentum,Germany 40,BUY,0.04,11:14:01,25082.8,1.5,11:15:01,25074.5,-8.3,-0.33,stop hit
+2026-12-17,Fast momentum,EU Stocks 50,SELL,0.04,11:15:01,6019.84,1.5,11:17:02,6020.34,-0.5,-0.02,2-min time limit
+2026-12-17,Fast momentum,France 40,SELL,0.04,11:16:02,8035.8,1.2,11:17:22,8038.9,-3.1,-0.12,stop hit
+2026-12-17,Fast momentum,Germany 40,SELL,0.04,11:16:02,25066.8,1.5,11:17:22,25075.8,-9.0,-0.36,stop hit
+2026-12-17,Fade the spike,EU Stocks 50,BUY,0.04,11:16:02,6019.34,1.5,11:19:02,6020.84,1.5,0.06,3-min time limit
+2026-12-17,Fast momentum,EU Stocks 50,BUY,0.04,11:17:02,6020.34,1.5,11:19:02,6020.84,0.5,0.02,2-min time limit
+2026-12-17,Fast momentum,Germany 40,BUY,0.04,11:18:02,25074.8,1.5,11:19:22,25082.3,7.5,0.3,target hit
+2026-12-17,Fast momentum,France 40,BUY,0.04,11:18:02,8039.2,1.2,11:20:02,8041.6,2.4,0.1,target hit
+2026-12-17,Fast momentum,EU Stocks 50,BUY,0.04,11:19:02,6022.34,1.5,11:21:02,6022.92,0.58,0.02,2-min time limit
+2026-12-17,Fast momentum,France 40,BUY,0.04,11:20:02,8042.8,1.2,11:22:03,8044.2,1.4,0.06,2-min time limit
