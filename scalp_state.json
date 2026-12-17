@@ -1,20 +1,5 @@
 {
  "open": {
-  "EU Stocks 50|trial|EU Stocks 50 5-min ORB": {
-   "close_reason": "16:25 session close",
-   "dealId": "DIAAAAY5AFJW2BY",
-   "dir": "BUY",
-   "entry": 6009.75,
-   "hold_s": 29984.084214,
-   "limit": 6049.75,
-   "mf": 0.05,
-   "size": 0.05,
-   "spread": 1.5,
-   "stop": 6001.75,
-   "strategy": "Trial: EU Stocks 50 5-min ORB",
-   "time": "08:05",
-   "ts": 1797494718.045159
-  },
   "US Russell 2000|trial|Russell 15-min breakout": {
    "close_reason": "15:59 session close",
    "dealId": "DIAAAAY5J2BSEBQ",
