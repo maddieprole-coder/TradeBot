@@ -15,21 +15,6 @@
    "time": "08:05",
    "ts": 1797494718.045159
   },
-  "US 500|trial|US 500 15-min breakout": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY5JZJ68BF",
-   "dir": "BUY",
-   "entry": 7096.93,
-   "hold_s": 22354.914519,
-   "limit": 7135.53,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7077.63,
-   "strategy": "Trial: US 500 15-min breakout",
-   "time": "14:46",
-   "ts": 1797518785.9576466
-  },
   "US Russell 2000|trial|Russell 15-min breakout": {
    "close_reason": "15:59 session close",
    "dealId": "DIAAAAY5J2BSEBQ",

@@ -65,32 +65,6 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
-  "France 40|Fast momentum": {
-   "dir": "BUY",
-   "entry": 8057.1,
-   "hold_s": 120,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8053.46,
-   "strategy": "Fast momentum",
-   "target": 8060.74,
-   "time": "15:06:07",
-   "ts": 1797519967.6849093
-  },
-  "France 40|Quick RSI 40/60": {
-   "dir": "SELL",
-   "entry": 8053.9,
-   "hold_s": 900,
-   "market": "France 40",
-   "size": 0.04,
-   "spread": 1.2000000000007276,
-   "stop": 8060.21,
-   "strategy": "Quick RSI 40/60",
-   "target": 8047.59,
-   "time": "15:05:07",
-   "ts": 1797519907.615559
-  },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 12824.8,
@@ -104,57 +78,18 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Quick RSI 40/60": {
-   "dir": "SELL",
-   "entry": 25099.2,
-   "hold_s": 900,
-   "market": "Germany 40",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 25118.88,
-   "strategy": "Quick RSI 40/60",
-   "target": 25079.53,
-   "time": "15:05:07",
-   "ts": 1797519907.6154249
-  },
-  "Gold|Fast momentum": {
-   "dir": "BUY",
-   "entry": 3682.45,
-   "hold_s": 120,
-   "market": "Gold",
-   "size": 0.04,
-   "spread": 0.7999999999997272,
-   "stop": 3680.65,
-   "strategy": "Fast momentum",
-   "target": 3684.25,
-   "time": "15:07:07",
-   "ts": 1797520027.788514
-  },
   "Oil - US Crude|Fast momentum": {
-   "dir": "BUY",
-   "entry": 8045.0,
+   "dir": "SELL",
+   "entry": 8039.0,
    "hold_s": 120,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 8033.0,
+   "stop": 8051.0,
    "strategy": "Fast momentum",
-   "target": 8057.0,
-   "time": "15:06:07",
-   "ts": 1797519967.6849492
-  },
-  "US Tech 100|Fast momentum": {
-   "dir": "BUY",
-   "entry": 27068.4,
-   "hold_s": 120,
-   "market": "US Tech 100",
-   "size": 0.01,
-   "spread": 4.0,
-   "stop": 27045.5,
-   "strategy": "Fast momentum",
-   "target": 27091.3,
-   "time": "15:07:07",
-   "ts": 1797520027.788466
+   "target": 8027.0,
+   "time": "15:12:11",
+   "ts": 1797520331.7905743
   }
  }
 }
