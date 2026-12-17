@@ -205,10 +205,29 @@ def check(ig, st, dry):
         bb.git_save("Day bot trade", ["day_state.json", "day_trades.csv"])
 
 
-def close_all(ig, st, dry):
-    live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
+TAKE_PROFIT_GBP = 2  # 17 Dec, user: day trades too: close any day trade over £2 in open profit
+
+
+def take_profit(ig, st):
+    """Close any open day trade whose profit at the closing price is over TAKE_PROFIT_GBP."""
+    hit = set()
     for name, m in st.get("markets", {}).items():
         if not m.get("dealId") or m.get("closed"):
+            continue
+        sn = bb.snapshot(ig, m["epic"])
+        if sn["status"] != "TRADEABLE" or not sn["bid"]:
+            continue
+        d = 1 if m["dir"] == "BUY" else -1
+        if ((sn["bid"] if d > 0 else sn["offer"]) - m["entry"]) * d * m["size"] > TAKE_PROFIT_GBP:
+            hit.add(name)
+    if hit:
+        close_all(ig, st, False, only=hit, label="over £%g profit: taken" % TAKE_PROFIT_GBP)
+
+
+def close_all(ig, st, dry, only=None, label="4pm close"):
+    live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
+    for name, m in st.get("markets", {}).items():
+        if not m.get("dealId") or m.get("closed") or (only is not None and name not in only):
             continue
         d = 1 if m["dir"] == "BUY" else -1
         if m["dealId"] not in live:
@@ -221,7 +240,7 @@ def close_all(ig, st, dry):
             if res.get("dealStatus") != "ACCEPTED":
                 print("  %s: IG would not close it: %s" % (name, res.get("reason", res)))
                 continue
-            lvl, how = res.get("level"), "4pm close"
+            lvl, how = res.get("level"), label
         pts = (float(lvl) - m["entry"]) * d if lvl else None
         log([st["date"], name, m["dir"], m["size"], m["open"], m["stretch"], m["entry_time"], m["entry"], round(m["spread"], 2),
              round(m["spread"] / m["entry"] * 1e4, 2), dt.datetime.now(LDN).strftime("%H:%M"), lvl,
@@ -302,6 +321,8 @@ def tick(ig):
         return
     if not all(m["traded"] for m in st["markets"].values()):
         check(ig, st, False)
+    if any(m.get("dealId") and not m.get("closed") for m in st["markets"].values()):
+        take_profit(ig, st)
 
 
 def status():
