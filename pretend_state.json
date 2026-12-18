@@ -90,6 +90,32 @@
    "target": 12821.8,
    "time": "09:34:09",
    "ts": 1797327249.7278926
+  },
+  "US 500|Fast momentum": {
+   "dir": "BUY",
+   "entry": 7304.86,
+   "hold_s": 120,
+   "market": "US 500",
+   "size": 0.04,
+   "spread": 0.5,
+   "stop": 7303.04,
+   "strategy": "Fast momentum",
+   "target": 7306.68,
+   "time": "20:03:01",
+   "ts": 1797624181.5187297
+  },
+  "US Tech 100|Fast momentum": {
+   "dir": "BUY",
+   "entry": 27804.2,
+   "hold_s": 120,
+   "market": "US Tech 100",
+   "size": 0.01,
+   "spread": 1.6000000000021828,
+   "stop": 27796.17,
+   "strategy": "Fast momentum",
+   "target": 27812.23,
+   "time": "20:03:01",
+   "ts": 1797624181.5187728
   }
  }
 }
