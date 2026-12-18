@@ -4344,3 +4344,8 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-18,Fade the spike,Gold,SELL,0.04,21:01:09,3669.1,0.8,21:04:09,3670.25,-1.15,-0.05,3-min time limit
 2026-12-18,Fast momentum,Gold,BUY,0.04,21:03:09,3670.25,0.8,21:05:09,3669.25,-1.0,-0.04,2-min time limit
 2026-12-18,Fast momentum,Gold,BUY,0.04,21:16:10,3670.55,0.8,21:18:11,3669.5,-1.05,-0.04,2-min time limit
+2026-12-18,Quick RSI 40/60,Gold,BUY,0.04,21:05:09,3670.05,0.8,21:19:51,3668.25,-1.8,-0.07,stop hit
+2026-12-18,Fast momentum,Gold,SELL,0.04,21:19:11,3669.15,0.8,21:21:11,3668.85,0.3,0.01,2-min time limit
+2026-12-18,Fast momentum,Gold,SELL,0.04,21:22:11,3668.25,0.8,21:24:11,3668.45,-0.2,-0.01,2-min time limit
+2026-12-18,Fast momentum,Gold,SELL,0.04,21:25:12,3667.7,0.8,21:26:12,3669.55,-1.85,-0.07,stop hit
+2026-12-18,Fast momentum,Gold,BUY,0.04,21:26:12,3669.55,0.8,21:28:12,3668.95,-0.6,-0.02,2-min time limit
