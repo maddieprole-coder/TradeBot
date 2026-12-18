@@ -3552,3 +3552,19 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-18,Fast momentum,EU Stocks 50,BUY,0.04,09:01:04,6065.26,1.5,09:01:44,6061.76,-3.5,-0.14,stop hit
 2026-12-18,Fast momentum,France 40,BUY,0.04,09:01:04,8091.3,1.2,09:01:44,8087.3,-4.0,-0.16,stop hit
 2026-12-18,Fast momentum,Germany 40,BUY,0.04,09:01:04,25265.9,1.5,09:01:44,25258.1,-7.8,-0.31,stop hit
+2026-12-18,Fast momentum,Germany 40,SELL,0.04,09:02:04,25252.2,1.5,09:03:04,25242.9,9.3,0.37,target hit
+2026-12-18,Fast momentum,EU Stocks 50,SELL,0.04,09:02:04,6061.76,1.5,09:04:04,6061.26,0.5,0.02,2-min time limit
+2026-12-18,Fast momentum,France 40,SELL,0.04,09:02:04,8087.1,1.2,09:04:04,8086.2,0.9,0.04,2-min time limit
+2026-12-18,Quick RSI 40/60,France 40,SELL,0.04,09:00:04,8089.2,1.2,09:05:44,8082.5,6.7,0.27,target hit
+2026-12-18,Fast momentum,EU Stocks 50,SELL,0.04,09:06:04,6056.76,1.5,09:07:04,6060.26,-3.5,-0.14,stop hit
+2026-12-18,Fast momentum,Germany 40,SELL,0.04,09:05:04,25233.8,1.5,09:07:04,25232.1,1.7,0.07,2-min time limit
+2026-12-18,Fade the spike,France 40,BUY,0.04,09:06:04,8081.6,1.2,09:08:05,8084.1,2.5,0.1,target hit
+2026-12-18,Fast momentum,France 40,BUY,0.04,09:07:04,8084.0,1.2,09:09:04,8084.0,0.0,0.0,2-min time limit
+2026-12-18,Fast momentum,EU Stocks 50,SELL,0.04,09:09:04,6056.76,1.5,09:09:25,6060.26,-3.5,-0.14,stop hit
+2026-12-18,Fast momentum,Germany 40,BUY,0.04,09:10:05,25232.2,1.5,09:11:25,25240.6,8.4,0.34,target hit
+2026-12-18,Fast momentum,France 40,BUY,0.04,09:10:05,8087.7,1.2,09:11:45,8090.3,2.6,0.1,target hit
+2026-12-18,Fast momentum,EU Stocks 50,BUY,0.04,09:10:05,6061.28,1.5,09:12:05,6063.78,2.5,0.1,2-min time limit
+2026-12-18,Fade the spike,EU Stocks 50,SELL,0.04,09:12:05,6063.78,1.5,09:12:45,6067.28,-3.5,-0.14,stop hit
+2026-12-18,Fade the spike,France 40,SELL,0.04,09:12:05,8091.1,1.2,09:12:45,8095.3,-4.2,-0.17,stop hit
+2026-12-18,Fade the spike,Germany 40,SELL,0.04,09:12:05,25245.8,1.5,09:12:45,25255.6,-9.8,-0.39,stop hit
+2026-12-18,Quick RSI 40/60,Germany 40,SELL,0.04,09:05:04,25233.8,1.5,09:12:45,25255.6,-21.8,-0.87,stop hit
