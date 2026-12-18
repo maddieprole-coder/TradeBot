@@ -7,11 +7,14 @@
   "2026-12-16 overnight-close": true,
   "2026-12-16 overnight-open": true,
   "2026-12-17 overnight-close": true,
-  "2026-12-17 overnight-open": true
+  "2026-12-17 overnight-open": true,
+  "2026-12-18 expiry-eu-open": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
   "EUR/JPY": "CS.D.EURJPY.TODAY.IP",
+  "France 40": "IX.D.CAC.DAILY.IP",
+  "Germany 40": "IX.D.DAX.DAILY.IP",
   "Gold": "MT.D.GC.Month1.IP",
   "Russell 2000": "IX.D.RUSSELL.DAILY.IP",
   "US 500": "IX.D.SPTRD.DAILY.IP",
@@ -89,6 +92,19 @@
    "spread": 3.0,
    "stopLevel": 14294.3,
    "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY5PV89UA3",
+   "direction": "SELL",
+   "epic": "IX.D.CAC.DAILY.IP",
+   "guaranteed": true,
+   "level": 8077.3,
+   "market": "France 40",
+   "opened": "2026-12-18 08:00",
+   "size": 0.04,
+   "spread": 1.199999999999818,
+   "stopLevel": 8198.5,
+   "strategy": "expiry-friday"
   }
  ]
 }
