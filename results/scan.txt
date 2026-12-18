@@ -1,23 +1,23 @@
-SCAN - UK time Fri 18 Dec 20:58:08 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Fri 18 Dec 21:08:09 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £87.09 (started £100, 21 closed trades) -> bets are 1.00 x IG's minimum
-MONEY IN USE NOW: £12.06 held as margin on open trades (all bots), free £75.03
+MONEY IN USE NOW: £0.00 held as margin on open trades (all bots), free £87.09
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         +1.35% in 24h  up - no trade  spread 0.7bp (needs <= 3.8bp at 11pm)
-  US Tech 100    +1.33% in 24h  up - no trade  spread 0.6bp (needs <= 3.8bp at 11pm)
-  Russell 2000   +0.65% in 24h  up - no trade  spread 1.1bp (needs <= 6.0bp at 11pm)
-  Gold           -1.45% in 24h  would BUY tonight  [£0.04/pt]  spread 2.2bp (needs <= 3.0bp at 11pm)
+  US 500         +1.37% in 24h  up - no trade  spread 1.0bp (needs <= 3.8bp at 11pm)
+  US Tech 100    +1.44% in 24h  up - no trade  spread 0.8bp (needs <= 3.8bp at 11pm)
+  Russell 2000   +0.61% in 24h  up - no trade  spread 1.1bp (needs <= 6.0bp at 11pm)
+  Gold           -1.58% in 24h  would BUY tonight  [£0.04/pt]  spread 2.2bp (needs <= 3.0bp at 11pm)
   EUR/GBP        -0.37% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        -0.07% in 24h  would BUY tonight  [£0.04/pt]  spread 0.9bp (needs <= 2.2bp at 11pm)
-  EUR/JPY        -0.38% in 24h  would BUY tonight  [£0.04/pt]  spread 0.9bp (needs <= 2.2bp at 11pm)
+  USD/CAD        -0.13% in 24h  would BUY tonight  [£0.04/pt]  spread 1.5bp (needs <= 2.2bp at 11pm)
+  EUR/JPY        -0.32% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
-  EU Stocks 50  BUY above 6054.8 / SELL below 6035.0, now 6119.4 (ABOVE the buy level) - closed for today
-  France 40     BUY above 8093.1 / SELL below 8065.1, now 8132.2 (ABOVE the buy level) - closed for today
-  Germany 40    BUY above 25249.7 / SELL below 25134.6, now 25466.0 (ABOVE the buy level) - done for today
+  EU Stocks 50  BUY above 6054.8 / SELL below 6035.0, now 6121.4 (ABOVE the buy level) - closed for today
+  France 40     BUY above 8093.1 / SELL below 8065.1, now 8133.6 (ABOVE the buy level) - closed for today
+  Germany 40    BUY above 25249.7 / SELL below 25134.6, now 25465.3 (ABOVE the buy level) - done for today
 
-SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £119.69 (bets sized from £118.79), Asia pot £100.00
+SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £120.21 (bets sized from £118.79), Asia pot £100.00
   Stochastic 20/80    27 trades,  48% wins, total -£0.06
   RSI 30/70            6 trades,  33% wins, total -£0.81
   1-min momentum      82 trades,  46% wins, total £0.32
@@ -25,17 +25,15 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Stochastic 20/80 (Asia)   2 trades,   0% wins, total -£0.34
   Trial: US Tech 100 1-min ORB   3 trades,  33% wins, total £2.18
   Trial: US Tech 100 5-min breakout   4 trades,  50% wins, total £0.86
-  Trial: Russell 15-min breakout   3 trades,  33% wins, total £1.02
+  Trial: Russell 15-min breakout   4 trades,  50% wins, total £1.31
   Trial: US 500 15-min breakout   4 trades, 100% wins, total £4.97
   Trial: Gold walk the band   1 trades,   0% wins, total -£5.72
   5-min ORB           10 trades,  20% wins, total -£0.92
   Trial: US Tech 100 3-min ORB   4 trades,  50% wins, total £6.79
-  Trial: Russell 30-min ORB   3 trades,  67% wins, total £2.10
+  Trial: Russell 30-min ORB   4 trades,  75% wins, total £2.33
   Trial: EU Stocks 50 5-min ORB   2 trades,  50% wins, total £1.72
   Trial: France 40 30-min ORB   3 trades,   0% wins, total -£1.28
   Trial: Germany 40 30-min ORB   2 trades,  50% wins, total £1.05
   Trial: EU Stocks 50 30-min ORB   1 trades, 100% wins, total £1.20
-  open: Trial: Russell 15-min breakout US Russell 2000 BUY at 2680.8 since 14:46
-  open: Trial: Russell 30-min ORB US Russell 2000 BUY at 2680.9 since 15:00
 
 EXPIRY FRIDAY: next one is Fri 18 Dec (QUARTERLY - historically the strongest)
