@@ -93,42 +93,29 @@
   },
   "Germany 40|Fast momentum": {
    "dir": "SELL",
-   "entry": 25389.2,
+   "entry": 25401.8,
    "hold_s": 120,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25400.3,
+   "stop": 25412.49,
    "strategy": "Fast momentum",
-   "target": 25378.1,
-   "time": "15:05:15",
-   "ts": 1797606315.6802537
+   "target": 25391.11,
+   "time": "15:16:17",
+   "ts": 1797606977.03692
   },
-  "US 500|Fast momentum": {
-   "dir": "SELL",
-   "entry": 7209.59,
+  "Oil - US Crude|Fast momentum": {
+   "dir": "BUY",
+   "entry": 8132.5,
    "hold_s": 120,
-   "market": "US 500",
+   "market": "Oil - US Crude",
    "size": 0.04,
-   "spread": 0.5,
-   "stop": 7214.94,
+   "spread": 6.0,
+   "stop": 8120.5,
    "strategy": "Fast momentum",
-   "target": 7204.24,
-   "time": "15:06:15",
-   "ts": 1797606375.7239363
-  },
-  "US Tech 100|Fast momentum": {
-   "dir": "SELL",
-   "entry": 27314.0,
-   "hold_s": 120,
-   "market": "US Tech 100",
-   "size": 0.01,
-   "spread": 4.0,
-   "stop": 27343.87,
-   "strategy": "Fast momentum",
-   "target": 27284.13,
-   "time": "15:06:15",
-   "ts": 1797606375.723971
+   "target": 8144.5,
+   "time": "15:16:17",
+   "ts": 1797606977.0369747
   }
  }
 }
