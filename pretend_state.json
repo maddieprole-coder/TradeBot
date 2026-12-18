@@ -91,57 +91,70 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Oil - US Crude|Fade the spike": {
-   "dir": "SELL",
-   "entry": 8126.5,
-   "hold_s": 180,
-   "market": "Oil - US Crude",
-   "size": 0.04,
-   "spread": 6.0,
-   "stop": 8138.5,
-   "strategy": "Fade the spike",
-   "target": 8114.5,
-   "time": "18:31:09",
-   "ts": 1797618669.2337646
-  },
   "Oil - US Crude|Fast momentum": {
-   "dir": "BUY",
-   "entry": 8136.0,
+   "dir": "SELL",
+   "entry": 8113.5,
    "hold_s": 120,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 8124.0,
+   "stop": 8125.5,
    "strategy": "Fast momentum",
-   "target": 8148.0,
-   "time": "18:32:09",
-   "ts": 1797618729.2552605
+   "target": 8101.5,
+   "time": "18:42:10",
+   "ts": 1797619330.5753682
+  },
+  "Oil - US Crude|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 8117.5,
+   "hold_s": 900,
+   "market": "Oil - US Crude",
+   "size": 0.04,
+   "spread": 6.0,
+   "stop": 8129.5,
+   "strategy": "Quick RSI 40/60",
+   "target": 8105.5,
+   "time": "18:40:10",
+   "ts": 1797619210.3752203
   },
   "US 500|Fast momentum": {
    "dir": "BUY",
-   "entry": 7296.51,
+   "entry": 7292.34,
    "hold_s": 120,
    "market": "US 500",
    "size": 0.04,
    "spread": 0.5,
-   "stop": 7294.91,
+   "stop": 7290.62,
    "strategy": "Fast momentum",
-   "target": 7298.11,
-   "time": "18:32:09",
-   "ts": 1797618729.2551928
+   "target": 7294.06,
+   "time": "18:41:10",
+   "ts": 1797619270.5794458
   },
   "US Tech 100|Fast momentum": {
    "dir": "BUY",
-   "entry": 27766.8,
+   "entry": 27751.8,
    "hold_s": 120,
    "market": "US Tech 100",
    "size": 0.01,
    "spread": 1.7000000000007276,
-   "stop": 27758.86,
+   "stop": 27743.92,
    "strategy": "Fast momentum",
-   "target": 27774.74,
-   "time": "18:32:09",
-   "ts": 1797618729.2552176
+   "target": 27759.68,
+   "time": "18:42:10",
+   "ts": 1797619330.5753253
+  },
+  "US Tech 100|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 27741.0,
+   "hold_s": 900,
+   "market": "US Tech 100",
+   "size": 0.01,
+   "spread": 1.7000000000007276,
+   "stop": 27761.1,
+   "strategy": "Quick RSI 40/60",
+   "target": 27720.9,
+   "time": "18:40:10",
+   "ts": 1797619210.3749166
   }
  }
 }
