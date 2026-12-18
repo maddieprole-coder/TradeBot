@@ -4299,3 +4299,13 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-18,Quick RSI 40/60,US Tech 100,SELL,0.01,20:15:03,27781.2,1.6,20:20:23,27766.3,14.9,0.15,target hit
 2026-12-18,Fast momentum,US 500,SELL,0.04,20:20:03,7295.46,0.5,20:21:23,7293.38,2.08,0.08,target hit
 2026-12-18,Fast momentum,US Tech 100,SELL,0.01,20:21:03,27757.5,1.6,20:23:04,27756.1,1.4,0.01,2-min time limit
+2026-12-18,Fast momentum,Gold,SELL,0.04,20:22:04,3672.25,0.8,20:24:04,3671.8,0.45,0.02,2-min time limit
+2026-12-18,Fast momentum,US 500,SELL,0.04,20:24:04,7293.39,0.5,20:25:24,7295.38,-1.99,-0.08,stop hit
+2026-12-18,Fast momentum,US Tech 100,SELL,0.01,20:24:04,27750.0,1.6,20:25:24,27757.9,-7.9,-0.08,stop hit
+2026-12-18,Fast momentum,Gold,SELL,0.04,20:25:04,3670.45,0.8,20:27:04,3672.05,-1.6,-0.06,stop hit
+2026-12-18,Fast momentum,Gold,BUY,0.04,20:29:05,3673.85,0.8,20:29:45,3672.25,-1.6,-0.06,stop hit
+2026-12-18,Fast momentum,US 500,BUY,0.04,20:29:05,7301.53,0.5,20:29:45,7299.04,-2.49,-0.1,stop hit
+2026-12-18,Fast momentum,US Tech 100,BUY,0.01,20:28:04,27782.2,1.6,20:30:04,27767.7,-14.5,-0.14,stop hit
+2026-12-18,Fast momentum,Gold,SELL,0.04,20:30:04,3671.95,0.8,20:32:05,3671.15,0.8,0.03,2-min time limit
+2026-12-18,Fast momentum,US 500,SELL,0.04,20:30:04,7297.55,0.5,20:32:05,7298.35,-0.8,-0.03,2-min time limit
+2026-12-18,Fast momentum,US Tech 100,SELL,0.01,20:30:04,27767.7,1.6,20:32:05,27766.9,0.8,0.01,2-min time limit
