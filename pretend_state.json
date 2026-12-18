@@ -26,44 +26,18 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Fade the spike": {
-   "dir": "BUY",
-   "entry": 6073.08,
-   "hold_s": 180,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 6070.08,
-   "strategy": "Fade the spike",
-   "target": 6076.08,
-   "time": "09:50:09",
-   "ts": 1797587409.8872528
-  },
   "EU Stocks 50|Fast momentum": {
-   "dir": "BUY",
-   "entry": 6075.08,
+   "dir": "SELL",
+   "entry": 6082.58,
    "hold_s": 120,
    "market": "EU Stocks 50",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 6072.08,
+   "stop": 6085.58,
    "strategy": "Fast momentum",
-   "target": 6078.08,
-   "time": "09:51:09",
-   "ts": 1797587469.8754516
-  },
-  "EU Stocks 50|Quick RSI 40/60": {
-   "dir": "SELL",
-   "entry": 6071.58,
-   "hold_s": 900,
-   "market": "EU Stocks 50",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 6075.38,
-   "strategy": "Quick RSI 40/60",
-   "target": 6067.78,
-   "time": "09:50:09",
-   "ts": 1797587409.8873835
+   "target": 6079.58,
+   "time": "10:01:11",
+   "ts": 1797588071.0889184
   },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
@@ -104,6 +78,19 @@
    "time": "09:35:10",
    "ts": 1797327310.8232434
   },
+  "France 40|Fast momentum": {
+   "dir": "SELL",
+   "entry": 8114.0,
+   "hold_s": 120,
+   "market": "France 40",
+   "size": 0.04,
+   "spread": 1.199999999999818,
+   "stop": 8116.4,
+   "strategy": "Fast momentum",
+   "target": 8111.6,
+   "time": "10:01:11",
+   "ts": 1797588071.0889032
+  },
   "GBP/USD|Fade the spike": {
    "dir": "SELL",
    "entry": 12824.8,
@@ -117,18 +104,18 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Quick RSI 40/60": {
+  "Germany 40|Fast momentum": {
    "dir": "SELL",
-   "entry": 25284.8,
-   "hold_s": 900,
+   "entry": 25315.7,
+   "hold_s": 120,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25301.92,
-   "strategy": "Quick RSI 40/60",
-   "target": 25267.68,
-   "time": "09:50:09",
-   "ts": 1797587409.8871033
+   "stop": 25322.67,
+   "strategy": "Fast momentum",
+   "target": 25308.73,
+   "time": "10:01:11",
+   "ts": 1797588071.0888793
   },
   "US Tech 100|Fade the spike": {
    "dir": "SELL",
