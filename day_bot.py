@@ -27,7 +27,7 @@ STATE = os.path.join(bot.HERE, "day_state.json")
 LOG = os.path.join(bot.HERE, "day_trades.csv")
 # name, epic guess, IG search term, Yahoo symbol for the 10-day stretch (a fund with real traded prices)
 MARKETS = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40", "EXS1.DE"),
-           ("France 40", "IX.D.CAC.DAILY.IP", "France 40", "CAC.PA"),
+           # France 40 removed 18 Dec (user): lost on 15, 16 and 17 Dec
            ("EU Stocks 50", "IX.D.STXE.DAILY.IP", "EU Stocks 50", "EXW1.DE")]
 POLL_S = 20
 PART1_END, PART2_START, CLOSE_AT = dt.time(13, 30), dt.time(13, 20), dt.time(16, 0)

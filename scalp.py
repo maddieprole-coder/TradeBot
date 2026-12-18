@@ -119,7 +119,7 @@ ORB_NAME = "5-min ORB"
 # 15 Dec 2026, ORB on 19 markets (3 years): US 500 lost before Jul 2025 (-1.75bp a trade) -> dropped.
 # Italy 40 was positive in both periods (+1.1bp, +2.2bp), like Germany 40 / France 40 / US Tech 100 -> added.
 # None of these reach t over 2 on its own: they stay on trial, judged by their real IG results.
-ORB = {"Germany 40": (LDN, T(8, 0), T(16, 25)), "France 40": (LDN, T(8, 0), T(16, 25)),
+ORB = {"Germany 40": (LDN, T(8, 0), T(16, 25)),  # France 40 removed 18 Dec (user): 3 losses in 3 days
        "US Tech 100": (NY, T(9, 30), T(15, 59))}  # Italy 40 removed 16 Dec (user: Europe = Germany and France only)
 ORB_TARGET_R = 10
 ORB_LATE_MIN = 10  # if the bot wasn't watching within 10 minutes of the first bar closing, skip that market today
@@ -149,7 +149,7 @@ TRIAL = {"US Tech 100 3-min ORB": ("US Tech 100", NY, T(9, 30), T(15, 59), 3, "o
          # "Spain 35 5-min ORB" removed 16 Dec (user: Europe = Germany and France only)
          # 16 Dec 08:20, user: "I just want some scalp trades open". NOT tested on Europe (30-min ORB tested only on Russell)
          "Germany 40 30-min ORB": ("Germany 40", LDN, T(8, 0), T(16, 25), 30, "orb", None),
-         "France 40 30-min ORB": ("France 40", LDN, T(8, 0), T(16, 25), 30, "orb", None),
+         # "France 40 30-min ORB" removed 18 Dec (user)
          "EU Stocks 50 30-min ORB": ("EU Stocks 50", LDN, T(8, 0), T(16, 25), 30, "orb", None),
          "EU Stocks 50 5-min ORB": ("EU Stocks 50", LDN, T(8, 0), T(16, 25), 5, "orb", 5),         # -0.1bp, then +2.8bp: user's small trial, 16 Dec
          # added 15 Dec 14:15 ("pile as much in as possible"): also positive in both periods, weaker / overlapping
