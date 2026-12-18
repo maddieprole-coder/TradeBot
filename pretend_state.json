@@ -91,44 +91,18 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Gold|Fast momentum": {
+  "Gold|Fade the spike": {
    "dir": "SELL",
-   "entry": 3665.35,
-   "hold_s": 120,
+   "entry": 3663.9,
+   "hold_s": 180,
    "market": "Gold",
    "size": 0.04,
-   "spread": 0.8000000000001819,
-   "stop": 3666.95,
-   "strategy": "Fast momentum",
-   "target": 3663.75,
-   "time": "17:15:15",
-   "ts": 1797614115.6673996
-  },
-  "Oil - US Crude|Fast momentum": {
-   "dir": "SELL",
-   "entry": 8074.5,
-   "hold_s": 120,
-   "market": "Oil - US Crude",
-   "size": 0.04,
-   "spread": 6.0,
-   "stop": 8086.5,
-   "strategy": "Fast momentum",
-   "target": 8062.5,
-   "time": "17:14:15",
-   "ts": 1797614055.7859554
-  },
-  "US 500|Fast momentum": {
-   "dir": "SELL",
-   "entry": 7309.65,
-   "hold_s": 120,
-   "market": "US 500",
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7311.93,
-   "strategy": "Fast momentum",
-   "target": 7307.37,
-   "time": "17:14:15",
-   "ts": 1797614055.7858963
+   "spread": 0.7999999999997272,
+   "stop": 3665.5,
+   "strategy": "Fade the spike",
+   "target": 3662.3,
+   "time": "17:25:17",
+   "ts": 1797614717.6130078
   }
  }
 }
