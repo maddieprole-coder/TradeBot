@@ -91,18 +91,18 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Japan 225|Quick RSI 40/60": {
+  "Japan 225|Fast momentum": {
    "dir": "SELL",
-   "entry": 60583.1,
-   "hold_s": 900,
+   "entry": 60460.0,
+   "hold_s": 120,
    "market": "Japan 225",
    "size": 0.04,
    "spread": 9.0,
-   "stop": 60631.6,
-   "strategy": "Quick RSI 40/60",
-   "target": 60534.6,
-   "time": "04:25:02",
-   "ts": 1797567902.6558435
+   "stop": 60486.93,
+   "strategy": "Fast momentum",
+   "target": 60433.07,
+   "time": "04:35:04",
+   "ts": 1797568504.054789
   },
   "US Tech 100|Fade the spike": {
    "dir": "SELL",
