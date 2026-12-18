@@ -10,11 +10,18 @@
    "up": 6054.8
   },
   "France 40": {
+   "dealId": "DIAAAAY5PW6ZZA2",
+   "dir": "SELL",
    "dn": 8065.1,
+   "entry": 8064.6,
+   "entry_time": "08:12",
    "epic": "IX.D.CAC.DAILY.IP",
    "open": 8079.1,
+   "size": 0.04,
+   "spread": 1.199999999999818,
+   "stopLevel": 8092.5,
    "stretch": 14.02,
-   "traded": false,
+   "traded": true,
    "up": 8093.1
   },
   "Germany 40": {
