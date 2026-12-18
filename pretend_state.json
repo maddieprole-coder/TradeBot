@@ -90,45 +90,6 @@
    "target": 12821.8,
    "time": "09:34:09",
    "ts": 1797327249.7278926
-  },
-  "Gold|Fade the spike": {
-   "dir": "BUY",
-   "entry": 3668.85,
-   "hold_s": 180,
-   "market": "Gold",
-   "size": 0.04,
-   "spread": 0.7999999999997272,
-   "stop": 3667.25,
-   "strategy": "Fade the spike",
-   "target": 3670.45,
-   "time": "19:21:16",
-   "ts": 1797621676.2682874
-  },
-  "US 500|Fast momentum": {
-   "dir": "BUY",
-   "entry": 7291.47,
-   "hold_s": 120,
-   "market": "US 500",
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7289.7,
-   "strategy": "Fast momentum",
-   "target": 7293.24,
-   "time": "19:22:16",
-   "ts": 1797621736.1129947
-  },
-  "US Tech 100|Fast momentum": {
-   "dir": "BUY",
-   "entry": 27751.0,
-   "hold_s": 120,
-   "market": "US Tech 100",
-   "size": 0.01,
-   "spread": 1.7000000000007276,
-   "stop": 27742.65,
-   "strategy": "Fast momentum",
-   "target": 27759.35,
-   "time": "19:22:16",
-   "ts": 1797621736.1130412
   }
  }
 }
