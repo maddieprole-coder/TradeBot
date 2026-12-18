@@ -30,20 +30,20 @@
    "time": "14:46",
    "ts": 1797605173.308883
   },
-  "US Tech 100|trial|US Tech 100 5-min breakout": {
+  "US Russell 2000|trial|Russell 30-min ORB": {
    "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY5QTB96A5",
+   "dealId": "DIAAAAY5QXB7LA6",
    "dir": "BUY",
-   "entry": 27361.9,
-   "hold_s": 22828.634427,
-   "limit": 27490.5,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 4.0,
-   "stop": 27297.6,
-   "strategy": "Trial: US Tech 100 5-min breakout",
-   "time": "14:38",
-   "ts": 1797604712.1019003
+   "entry": 2680.9,
+   "hold_s": 21525.171862,
+   "limit": 3088.9,
+   "mf": 0.1,
+   "size": 0.04,
+   "spread": 0.3000000000001819,
+   "stop": 2660.5,
+   "strategy": "Trial: Russell 30-min ORB",
+   "time": "15:00",
+   "ts": 1797606015.8355706
   }
  },
  "orb": {
@@ -114,9 +114,9 @@
    "o": 2660.35
   },
   "Russell 30-min ORB": {
-   "c": 2679.65,
+   "c": 2680.15,
    "day": "2026-12-18",
-   "done": false,
+   "done": true,
    "h": 2683.95,
    "l": 2660.35,
    "o": 2660.35
