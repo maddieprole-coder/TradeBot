@@ -91,19 +91,6 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Japan 225|Fade the spike": {
-   "dir": "SELL",
-   "entry": 60500.0,
-   "hold_s": 180,
-   "market": "Japan 225",
-   "size": 0.04,
-   "spread": 9.0,
-   "stop": 60518.0,
-   "strategy": "Fade the spike",
-   "target": 60482.0,
-   "time": "05:05:07",
-   "ts": 1797570307.8548348
-  },
   "US Tech 100|Fade the spike": {
    "dir": "SELL",
    "entry": 27395.4,
