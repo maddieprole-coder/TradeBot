@@ -1,15 +1,15 @@
-TRACKER - every strategy, real IG demo fills. Updated Fri 18 Dec 08:05 UK
+TRACKER - every strategy, real IG demo fills. Updated Fri 18 Dec 08:15 UK
 
 MAIN BANKROLL (compounds): £104.16 (started £100, +4.16 after £1.42 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
   Day breakout (Crabel)         5    20%     -4.07    -0.81     0.26    1.9bp    +1.08    -2.13     -4.07  too early (5 of 30+ trades needed)
   Overnight basket              9    89%     +8.23    +0.91     1.16    3.0bp    +4.26    -2.04     +8.23  too early (9 of 30+ trades needed)
 
-SCALPING EXPERIMENT (separate pot): £111.88 (started £100, +11.88 after £5.51 of costs)
+SCALPING EXPERIMENT (separate pot): £111.16 (started £100, +11.16 after £5.57 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
   1-min momentum               82    46%     +0.32    +0.00     2.54    0.9bp    +0.53    -0.21     +0.32  unclear so far (t=0.2)
   1-min momentum (Asia)         9    33%     -0.30    -0.03     0.36    1.1bp    +0.28    -0.32     -0.30  too early (9 of 30+ trades needed)
-  5-min ORB                     7    29%     +1.22    +0.17     0.30    0.9bp    +4.45    -2.40     +1.22  too early (7 of 30+ trades needed)
+  5-min ORB                     8    25%     +0.50    +0.06     0.35    0.9bp    +4.45    -2.40     +0.50  too early (8 of 30+ trades needed)
   RSI 30/70                     6    33%     -0.81    -0.14     0.15    0.7bp    +0.69    -1.25     -0.81  too early (6 of 30+ trades needed)
   Stochastic 20/80             27    48%     -0.06    -0.00     0.90    0.8bp    +0.85    -1.11     -0.06  too early (27 of 30+ trades needed)
   Stochastic 20/80 (Asia)       2     0%     -0.34    -0.17     0.08    1.1bp    -0.02    -0.32     -0.34  too early (2 of 30+ trades needed)
@@ -30,6 +30,7 @@ BY DAY (last 10 trading days):
   2026-12-15   main   -0.48   scalp   +2.86   trades 55
   2026-12-16   main   +5.14   scalp   -4.03   trades 19
   2026-12-17   main   -0.50   scalp  +11.96   trades 16
+  2026-12-18   main   +0.00   scalp   -0.72   trades 1
 
 'Total £' is AFTER costs. 'Costs £' = the spread paid (IG's only charge here: trades avoid overnight funding).
 'Verdict' needs 30+ trades. t = how sure we are it isn't luck (2+ = fairly sure).
