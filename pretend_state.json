@@ -26,18 +26,18 @@
    "time": "02:00:10",
    "ts": 1797300010.3273551
   },
-  "EU Stocks 50|Fade the spike": {
+  "EU Stocks 50|Fast momentum": {
    "dir": "SELL",
-   "entry": 6077.49,
-   "hold_s": 180,
+   "entry": 6083.5,
+   "hold_s": 120,
    "market": "EU Stocks 50",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 6080.49,
-   "strategy": "Fade the spike",
-   "target": 6074.49,
-   "time": "14:10:06",
-   "ts": 1797603006.7837913
+   "stop": 6086.5,
+   "strategy": "Fast momentum",
+   "target": 6080.5,
+   "time": "14:20:08",
+   "ts": 1797603608.2771392
   },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
@@ -104,31 +104,57 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Fade the spike": {
+  "Germany 40|Fast momentum": {
    "dir": "SELL",
-   "entry": 25321.2,
-   "hold_s": 180,
+   "entry": 25337.7,
+   "hold_s": 120,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25324.92,
-   "strategy": "Fade the spike",
-   "target": 25317.48,
-   "time": "14:10:06",
-   "ts": 1797603006.7834663
+   "stop": 25344.37,
+   "strategy": "Fast momentum",
+   "target": 25331.03,
+   "time": "14:20:08",
+   "ts": 1797603608.2767782
   },
-  "Oil - US Crude|Fade the spike": {
+  "Gold|Fast momentum": {
+   "dir": "SELL",
+   "entry": 3657.45,
+   "hold_s": 120,
+   "market": "Gold",
+   "size": 0.04,
+   "spread": 0.8000000000001819,
+   "stop": 3659.05,
+   "strategy": "Fast momentum",
+   "target": 3655.85,
+   "time": "14:20:08",
+   "ts": 1797603608.2769585
+  },
+  "Gold|Quick RSI 40/60": {
    "dir": "BUY",
-   "entry": 8089.0,
-   "hold_s": 180,
+   "entry": 3658.25,
+   "hold_s": 900,
+   "market": "Gold",
+   "size": 0.04,
+   "spread": 0.8000000000001819,
+   "stop": 3654.54,
+   "strategy": "Quick RSI 40/60",
+   "target": 3661.96,
+   "time": "14:20:08",
+   "ts": 1797603608.2771206
+  },
+  "Oil - US Crude|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 8078.5,
+   "hold_s": 900,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 8077.0,
-   "strategy": "Fade the spike",
-   "target": 8101.0,
-   "time": "14:10:06",
-   "ts": 1797603006.7839494
+   "stop": 8090.5,
+   "strategy": "Quick RSI 40/60",
+   "target": 8066.5,
+   "time": "14:20:08",
+   "ts": 1797603608.2774577
   },
   "US Tech 100|Fade the spike": {
    "dir": "SELL",
