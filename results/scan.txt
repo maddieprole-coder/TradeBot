@@ -1,4 +1,4 @@
-SCAN - UK time Fri 18 Dec 23:12:56 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Fri 18 Dec 23:22:57 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £87.09 (started £100, 21 closed trades) -> bets are 1.00 x IG's minimum
 MONEY IN USE NOW: £0.00 held as margin on open trades (all bots), free £87.09
