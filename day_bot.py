@@ -178,6 +178,7 @@ def check(ig, st, dry):
             why = "paused (bankroll too low)" if bb.paused() else "IG's smallest bet is too big for the bankroll" if stake is None else "total margin cap reached"
             print("%s %s broke, but skipped: %s" % (dt.datetime.now(LDN).strftime("%H:%M"), name, why))
             m["traded"] = True
+            save(st)  # remember the skip (without this it logged the same skip every 20 seconds)
             continue
         print("%s %s broke %s: %s £%.2f/pt at ~%.1f, stop %.1f pts away (spread %.2f)"
               % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, "UP" if side == "BUY" else "DOWN", side, stake, mid, stop_d,
