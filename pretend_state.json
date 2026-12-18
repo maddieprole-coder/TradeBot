@@ -91,19 +91,6 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Japan 225|Fast momentum": {
-   "dir": "BUY",
-   "entry": 60849.0,
-   "hold_s": 120,
-   "market": "Japan 225",
-   "size": 0.04,
-   "spread": 9.0,
-   "stop": 60803.7,
-   "strategy": "Fast momentum",
-   "target": 60894.3,
-   "time": "00:40:11",
-   "ts": 1797554411.6819627
-  },
   "US Tech 100|Fade the spike": {
    "dir": "SELL",
    "entry": 27395.4,
