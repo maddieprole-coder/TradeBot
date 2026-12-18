@@ -90,6 +90,19 @@
    "target": 12821.8,
    "time": "09:34:09",
    "ts": 1797327249.7278926
+  },
+  "Gold|Fast momentum": {
+   "dir": "BUY",
+   "entry": 3674.35,
+   "hold_s": 120,
+   "market": "Gold",
+   "size": 0.04,
+   "spread": 0.7999999999997272,
+   "stop": 3672.75,
+   "strategy": "Fast momentum",
+   "target": 3675.95,
+   "time": "21:39:13",
+   "ts": 1797629953.8433836
   }
  }
 }
