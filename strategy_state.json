@@ -8,6 +8,7 @@
   "2026-12-16 overnight-open": true,
   "2026-12-17 overnight-close": true,
   "2026-12-17 overnight-open": true,
+  "2026-12-18 expiry-eu-close": true,
   "2026-12-18 expiry-eu-open": true,
   "2026-12-18 expiry-us-open": true,
   "2026-12-18 overnight-close": true
@@ -82,19 +83,6 @@
   }
  },
  "open": [
-  {
-   "dealId": "DIAAAAY5PV89UA3",
-   "direction": "SELL",
-   "epic": "IX.D.CAC.DAILY.IP",
-   "guaranteed": true,
-   "level": 8077.3,
-   "market": "France 40",
-   "opened": "2026-12-18 08:00",
-   "size": 0.04,
-   "spread": 1.199999999999818,
-   "stopLevel": 8198.5,
-   "strategy": "expiry-friday"
-  },
   {
    "dealId": "DIAAAAY5QRWFQA4",
    "direction": "SELL",
