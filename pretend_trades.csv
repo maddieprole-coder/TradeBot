@@ -3407,3 +3407,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-17,Fast momentum,Gold,SELL,0.04,21:18:07,3718.95,0.8,21:18:47,3720.55,-1.6,-0.06,stop hit
 2026-12-17,Fast momentum,Gold,BUY,0.04,21:24:08,3720.75,0.8,21:26:08,3719.95,-0.8,-0.03,2-min time limit
 2026-12-18,Quick RSI 40/60,Japan 225,SELL,0.04,00:05:07,60333.5,9.0,00:05:27,60275.0,58.5,2.34,target hit
+2026-12-18,Fast momentum,Japan 225,BUY,0.04,00:26:10,60620.0,9.0,00:28:10,60626.0,6.0,0.24,2-min time limit
