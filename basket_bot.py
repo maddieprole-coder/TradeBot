@@ -6,7 +6,7 @@ Basket bot (IG DEMO only). Runs from GitHub on a schedule and decides what to do
               futures' 10-11pm break, so no overnight funding is charged.) Safety stop on every trade.
     2pm UK  : sell them all, before the US open.
   EXPIRY FRIDAY  (3rd Friday of each month)
-    8am UK        : SELL Germany 40 and France 40.   Close ~4:25pm UK.
+    8am UK        : SELL Germany 40 (France removed 18 Dec). Close ~4:25pm UK.
     9:30am NY     : SELL US 500, US Tech 100, Russell 2000.   Close ~3:50pm NY.
 
 Every trade is logged to strategy_trades.csv with IG's REAL spread at entry, so we learn the true costs.
@@ -64,7 +64,8 @@ def move_24h(name):
         return None
 
 
-EXPIRY_EU = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40"), ("France 40", "IX.D.CAC.DAILY.IP", "France 40")]
+EXPIRY_EU = [("Germany 40", "IX.D.DAX.DAILY.IP", "Germany 40")]  # France 40 removed 18 Dec (user: "it is just a big loser")
+EXPIRY_EU_CLOSE_TOO = ["France 40"]  # still close an expiry trade opened before the removal
 EXPIRY_US = BASKET[:3]
 
 DEFAULTS = {"START_BANKROLL_GBP": 100, "MAX_MARGIN_PCT_PER_TRADE": 30, "MAX_MARGIN_PCT_TOTAL": 90, "PAUSE_BELOW_PCT": 50,
@@ -503,7 +504,7 @@ def run(dry=False, now_utc=None, ig=None):
                 if epic:
                     open_trade(ig, st, "expiry-friday", name, epic, "SELL", c["EXPIRY_STOP_PCT"], dry)
         elif job in ("expiry-eu-close", "expiry-us-close"):
-            close_trades(ig, st, "expiry-friday", dry, [n for n, _, _ in (EXPIRY_EU if job == "expiry-eu-close" else EXPIRY_US)])
+            close_trades(ig, st, "expiry-friday", dry, [n for n, _, _ in (EXPIRY_EU if job == "expiry-eu-close" else EXPIRY_US)] + (EXPIRY_EU_CLOSE_TOO if job == "expiry-eu-close" else []))
         if not dry:
             st["done"][key] = True
     if not dry:
