@@ -27,17 +27,17 @@
    "ts": 1797300010.3273551
   },
   "EU Stocks 50|Fast momentum": {
-   "dir": "SELL",
-   "entry": 6117.01,
+   "dir": "BUY",
+   "entry": 6122.45,
    "hold_s": 120,
    "market": "EU Stocks 50",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 6120.01,
+   "stop": 6119.45,
    "strategy": "Fast momentum",
-   "target": 6114.01,
-   "time": "15:59:03",
-   "ts": 1797609543.7518024
+   "target": 6125.45,
+   "time": "16:08:05",
+   "ts": 1797610085.696807
   },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
@@ -104,31 +104,57 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
+  "Germany 40|Fast momentum": {
+   "dir": "BUY",
+   "entry": 25463.9,
+   "hold_s": 120,
+   "market": "Germany 40",
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 25457.83,
+   "strategy": "Fast momentum",
+   "target": 25469.98,
+   "time": "16:10:05",
+   "ts": 1797610205.6945615
+  },
   "Oil - US Crude|Fast momentum": {
    "dir": "BUY",
-   "entry": 8125.5,
+   "entry": 8130.5,
    "hold_s": 120,
    "market": "Oil - US Crude",
    "size": 0.04,
    "spread": 6.0,
-   "stop": 8113.5,
+   "stop": 8118.5,
    "strategy": "Fast momentum",
-   "target": 8137.5,
-   "time": "15:59:03",
-   "ts": 1797609543.7518244
+   "target": 8142.5,
+   "time": "16:09:05",
+   "ts": 1797610145.3630288
   },
-  "US Tech 100|Fast momentum": {
-   "dir": "SELL",
-   "entry": 27589.6,
+  "US 500|Fast momentum": {
+   "dir": "BUY",
+   "entry": 7287.44,
    "hold_s": 120,
+   "market": "US 500",
+   "size": 0.04,
+   "spread": 0.5,
+   "stop": 7284.59,
+   "strategy": "Fast momentum",
+   "target": 7290.29,
+   "time": "16:10:05",
+   "ts": 1797610205.6941335
+  },
+  "US Tech 100|Fade the spike": {
+   "dir": "SELL",
+   "entry": 27643.2,
+   "hold_s": 180,
    "market": "US Tech 100",
    "size": 0.01,
-   "spread": 1.8000000000029104,
-   "stop": 27606.51,
-   "strategy": "Fast momentum",
-   "target": 27572.69,
-   "time": "15:59:03",
-   "ts": 1797609543.7517447
+   "spread": 1.7999999999992724,
+   "stop": 27652.97,
+   "strategy": "Fade the spike",
+   "target": 27633.43,
+   "time": "16:10:05",
+   "ts": 1797610205.6943634
   }
  }
 }
