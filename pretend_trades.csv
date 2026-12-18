@@ -3712,3 +3712,20 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-18,Fast momentum,EU Stocks 50,BUY,0.04,14:18:07,6085.99,1.5,14:20:08,6083.5,-2.49,-0.1,2-min time limit
 2026-12-18,Fast momentum,Germany 40,BUY,0.04,14:18:07,25342.2,1.5,14:20:08,25337.7,-4.5,-0.18,2-min time limit
 2026-12-18,Fast momentum,Oil - US Crude,SELL,0.04,14:18:07,8081.5,6.0,14:20:08,8084.5,-3.0,-0.12,2-min time limit
+2026-12-18,Fast momentum,Gold,SELL,0.04,14:20:08,3657.45,0.8,14:21:08,3659.15,-1.7,-0.07,stop hit
+2026-12-18,Quick RSI 40/60,Oil - US Crude,SELL,0.04,14:20:08,8078.5,6.0,14:21:08,8090.5,-12.0,-0.48,stop hit
+2026-12-18,Fast momentum,EU Stocks 50,SELL,0.04,14:20:08,6083.5,1.5,14:22:08,6086.0,-2.5,-0.1,2-min time limit
+2026-12-18,Fast momentum,Germany 40,SELL,0.04,14:20:08,25337.7,1.5,14:22:08,25342.7,-5.0,-0.2,2-min time limit
+2026-12-18,Fast momentum,Oil - US Crude,BUY,0.04,14:21:08,8090.5,6.0,14:23:08,8090.0,-0.5,-0.02,2-min time limit
+2026-12-18,Fast momentum,EU Stocks 50,BUY,0.04,14:23:08,6087.0,1.5,14:25:09,6084.5,-2.5,-0.1,2-min time limit
+2026-12-18,Fast momentum,Germany 40,BUY,0.04,14:23:08,25347.7,1.5,14:25:09,25340.3,-7.4,-0.3,stop hit
+2026-12-18,Fast momentum,Gold,BUY,0.04,14:23:08,3660.35,0.8,14:25:09,3658.75,-1.6,-0.06,stop hit
+2026-12-18,Fade the spike,Oil - US Crude,SELL,0.04,14:24:08,8105.5,6.0,14:25:49,8091.5,14.0,0.56,target hit
+2026-12-18,Fast momentum,Gold,BUY,0.04,14:26:09,3660.0,0.8,14:26:29,3658.0,-2.0,-0.08,stop hit
+2026-12-18,Quick RSI 40/60,Gold,BUY,0.04,14:20:08,3658.25,0.8,14:27:09,3653.85,-4.4,-0.18,stop hit
+2026-12-18,Fast momentum,EU Stocks 50,BUY,0.04,14:26:09,6087.0,1.5,14:27:49,6083.5,-3.5,-0.14,stop hit
+2026-12-18,Fast momentum,Germany 40,BUY,0.04,14:27:09,25345.7,1.5,14:28:09,25357.2,11.5,0.46,target hit
+2026-12-18,Fade the spike,Oil - US Crude,BUY,0.04,14:26:09,8087.5,6.0,14:29:11,8081.5,-6.0,-0.24,3-min time limit
+2026-12-18,Fast momentum,Germany 40,SELL,0.04,14:29:11,25351.2,1.5,14:29:29,25357.7,-6.5,-0.26,stop hit
+2026-12-18,Fast momentum,EU Stocks 50,SELL,0.04,14:28:09,6087.5,1.5,14:30:14,6089.07,-1.57,-0.06,2-min time limit
+2026-12-18,Fade the spike,Gold,BUY,0.04,14:27:09,3654.65,0.8,14:30:14,3656.1,1.45,0.06,3-min time limit

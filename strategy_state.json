@@ -9,6 +9,7 @@
   "2026-12-17 overnight-close": true,
   "2026-12-17 overnight-open": true,
   "2026-12-18 expiry-eu-open": true,
+  "2026-12-18 expiry-us-open": true,
   "2026-12-18 overnight-close": true
  },
  "epics": {
@@ -92,6 +93,45 @@
    "size": 0.04,
    "spread": 1.199999999999818,
    "stopLevel": 8198.5,
+   "strategy": "expiry-friday"
+  },
+  {
+   "dealId": "DIAAAAY5QRWFQA4",
+   "direction": "SELL",
+   "epic": "IX.D.SPTRD.DAILY.IP",
+   "guaranteed": true,
+   "level": 7200.63,
+   "market": "US 500",
+   "opened": "2026-12-18 14:30",
+   "size": 0.04,
+   "spread": 0.5,
+   "stopLevel": 7308.63,
+   "strategy": "expiry-friday"
+  },
+  {
+   "dealId": "DIAAAAY5QR9VCB6",
+   "direction": "SELL",
+   "epic": "IX.D.NASDAQ.CASH.IP",
+   "guaranteed": true,
+   "level": 27310.1,
+   "market": "US Tech 100",
+   "opened": "2026-12-18 14:30",
+   "size": 0.01,
+   "spread": 4.0,
+   "stopLevel": 27719.9,
+   "strategy": "expiry-friday"
+  },
+  {
+   "dealId": "DIAAAAY5QRZ5FBU",
+   "direction": "SELL",
+   "epic": "IX.D.RUSSELL.DAILY.IP",
+   "guaranteed": true,
+   "level": 2659.2,
+   "market": "Russell 2000",
+   "opened": "2026-12-18 14:30",
+   "size": 0.04,
+   "spread": 0.29999999999972715,
+   "stopLevel": 2699.1,
    "strategy": "expiry-friday"
   }
  ]
