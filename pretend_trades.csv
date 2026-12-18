@@ -3568,3 +3568,19 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-18,Fade the spike,France 40,SELL,0.04,09:12:05,8091.1,1.2,09:12:45,8095.3,-4.2,-0.17,stop hit
 2026-12-18,Fade the spike,Germany 40,SELL,0.04,09:12:05,25245.8,1.5,09:12:45,25255.6,-9.8,-0.39,stop hit
 2026-12-18,Quick RSI 40/60,Germany 40,SELL,0.04,09:05:04,25233.8,1.5,09:12:45,25255.6,-21.8,-0.87,stop hit
+2026-12-18,Fast momentum,EU Stocks 50,BUY,0.04,09:13:05,6069.28,1.5,09:13:25,6065.78,-3.5,-0.14,stop hit
+2026-12-18,Fast momentum,France 40,BUY,0.04,09:13:05,8096.6,1.2,09:13:25,8092.2,-4.4,-0.18,stop hit
+2026-12-18,Fast momentum,Germany 40,BUY,0.04,09:13:05,25264.2,1.5,09:13:25,25253.6,-10.6,-0.42,stop hit
+2026-12-18,Fast momentum,France 40,SELL,0.04,09:14:05,8093.7,1.2,09:15:45,8096.6,-2.9,-0.12,stop hit
+2026-12-18,Fast momentum,EU Stocks 50,SELL,0.04,09:14:05,6066.78,1.5,09:16:05,6069.28,-2.5,-0.1,2-min time limit
+2026-12-18,Fast momentum,Germany 40,SELL,0.04,09:14:05,25257.6,1.5,09:16:05,25262.7,-5.1,-0.2,2-min time limit
+2026-12-18,Fast momentum,EU Stocks 50,BUY,0.04,09:16:05,6069.28,1.5,09:18:06,6067.78,-1.5,-0.06,2-min time limit
+2026-12-18,Fast momentum,France 40,BUY,0.04,09:16:05,8095.5,1.2,09:18:06,8094.1,-1.4,-0.06,2-min time limit
+2026-12-18,Fast momentum,Germany 40,BUY,0.04,09:16:05,25262.7,1.5,09:18:06,25266.6,3.9,0.16,2-min time limit
+2026-12-18,Fast momentum,France 40,SELL,0.04,09:18:06,8094.1,1.2,09:20:06,8093.7,0.4,0.02,2-min time limit
+2026-12-18,Fast momentum,Germany 40,SELL,0.04,09:18:06,25266.6,1.5,09:20:06,25264.9,1.7,0.07,2-min time limit
+2026-12-18,Fast momentum,EU Stocks 50,SELL,0.04,09:20:06,6067.34,1.5,09:21:06,6070.84,-3.5,-0.14,stop hit
+2026-12-18,Fast momentum,Germany 40,SELL,0.04,09:20:06,25263.4,1.5,09:21:06,25274.4,-11.0,-0.44,stop hit
+2026-12-18,Fast momentum,France 40,SELL,0.04,09:20:06,8092.5,1.2,09:21:26,8097.5,-5.0,-0.2,stop hit
+2026-12-18,Quick RSI 40/60,France 40,SELL,0.04,09:20:06,8092.5,1.2,09:21:46,8098.5,-6.0,-0.24,stop hit
+2026-12-18,Fast momentum,Germany 40,BUY,0.04,09:21:06,25274.4,1.5,09:22:46,25287.9,13.5,0.54,target hit
