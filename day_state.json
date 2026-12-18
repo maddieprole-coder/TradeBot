@@ -2,6 +2,7 @@
  "date": "2026-12-18",
  "markets": {
   "EU Stocks 50": {
+   "closed": true,
    "dealId": "DIAAAAY5PY4UABD",
    "dir": "BUY",
    "dn": 6035.0,
@@ -17,6 +18,7 @@
    "up": 6054.8
   },
   "France 40": {
+   "closed": true,
    "dealId": "DIAAAAY5PW6ZZA2",
    "dir": "SELL",
    "dn": 8065.1,
@@ -36,7 +38,7 @@
    "epic": "IX.D.DAX.DAILY.IP",
    "open": 25192.15,
    "stretch": 57.56,
-   "traded": false,
+   "traded": true,
    "up": 25249.7
   }
  }
