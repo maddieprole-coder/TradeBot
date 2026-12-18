@@ -78,19 +78,6 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Fast momentum": {
-   "dir": "BUY",
-   "entry": 25211.5,
-   "hold_s": 120,
-   "market": "Germany 40",
-   "size": 0.04,
-   "spread": 1.5,
-   "stop": 25198.92,
-   "strategy": "Fast momentum",
-   "target": 25224.08,
-   "time": "08:26:14",
-   "ts": 1797582374.3070922
-  },
   "US Tech 100|Fade the spike": {
    "dir": "SELL",
    "entry": 27395.4,
