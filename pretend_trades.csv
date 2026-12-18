@@ -4326,3 +4326,18 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-18,Fast momentum,US 500,BUY,0.04,20:47:07,7301.12,0.5,20:48:07,7298.14,-2.98,-0.12,stop hit
 2026-12-18,Fade the spike,Gold,SELL,0.04,20:47:07,3670.9,0.8,20:50:07,3669.0,1.9,0.08,target hit
 2026-12-18,Fast momentum,US Tech 100,BUY,0.01,20:49:08,27772.0,1.6,20:50:07,27745.5,-26.5,-0.27,stop hit
+2026-12-18,Fast momentum,US Tech 100,BUY,0.01,20:50:07,27749.5,4.0,20:50:47,27764.4,14.9,0.15,target hit
+2026-12-18,Fast momentum,Gold,SELL,0.04,20:50:07,3668.2,0.8,20:51:08,3670.25,-2.05,-0.08,stop hit
+2026-12-18,Fade the spike,US 500,SELL,0.04,20:51:08,7299.62,0.5,20:52:08,7297.37,2.25,0.09,target hit
+2026-12-18,Fade the spike,US Tech 100,SELL,0.01,20:51:08,27777.9,4.0,20:52:08,27769.4,8.5,0.09,target hit
+2026-12-18,Fast momentum,Gold,SELL,0.04,20:52:08,3667.75,0.8,20:54:08,3669.45,-1.7,-0.07,stop hit
+2026-12-18,Fast momentum,US 500,BUY,0.04,20:53:08,7297.23,0.5,20:54:08,7299.73,2.5,0.1,target hit
+2026-12-18,Fade the spike,US Tech 100,SELL,0.01,20:54:08,27783.2,4.0,20:54:48,27795.9,-12.7,-0.13,stop hit
+2026-12-18,Fast momentum,US 500,BUY,0.04,20:54:08,7300.23,0.5,20:55:08,7306.82,6.59,0.26,target hit
+2026-12-18,Fast momentum,US 500,BUY,0.04,20:55:08,7307.32,0.5,20:55:28,7299.76,-7.56,-0.3,stop hit
+2026-12-18,Fast momentum,US Tech 100,BUY,0.01,20:55:08,27832.9,4.0,20:55:28,27803.1,-29.8,-0.3,stop hit
+2026-12-18,Fade the spike,US Tech 100,BUY,0.01,20:56:08,27802.3,1.7,20:56:28,27810.4,8.1,0.08,target hit
+2026-12-18,Fast momentum,Gold,BUY,0.04,20:57:08,3667.15,0.8,20:58:08,3665.5,-1.65,-0.07,stop hit
+2026-12-18,Fade the spike,Gold,BUY,0.04,20:56:08,3666.8,0.8,20:58:28,3665.15,-1.65,-0.07,stop hit
+2026-12-18,Fade the spike,US 500,BUY,0.04,20:56:08,7299.17,0.5,20:58:48,7303.25,4.08,0.16,target hit
+2026-12-18,Fast momentum,US Tech 100,SELL,0.01,20:58:08,27800.5,1.7,20:58:48,27818.6,-18.1,-0.18,stop hit
