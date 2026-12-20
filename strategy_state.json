@@ -12,7 +12,8 @@
   "2026-12-18 expiry-eu-open": true,
   "2026-12-18 expiry-us-close": true,
   "2026-12-18 expiry-us-open": true,
-  "2026-12-18 overnight-close": true
+  "2026-12-18 overnight-close": true,
+  "2026-12-20 overnight-open": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
@@ -58,7 +59,9 @@
    "US Tech 100",
    "Russell 2000",
    "Gold",
-   "EUR/JPY"
+   "EUR/JPY",
+   "EUR/GBP",
+   "USD/CAD"
   ]
  },
  "moves": {
@@ -124,6 +127,19 @@
    "size": 0.04,
    "spread": 3.599999999998545,
    "stopLevel": 17082.1,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY5SZ33MBS",
+   "direction": "BUY",
+   "epic": "CS.D.EURGBP.TODAY.IP",
+   "guaranteed": true,
+   "level": 8355.3,
+   "market": "EUR/GBP",
+   "opened": "2026-12-20 23:05",
+   "size": 0.04,
+   "spread": 1.5,
+   "stopLevel": 8271.8,
    "strategy": "overnight"
   }
  ]
