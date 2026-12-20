@@ -56,7 +56,8 @@
   "2026-12-20 overnight-open": [
    "US 500",
    "US Tech 100",
-   "Russell 2000"
+   "Russell 2000",
+   "Gold"
   ]
  },
  "moves": {
@@ -97,5 +98,19 @@
    "USD/CAD": -0.09005932800678629
   }
  },
- "open": []
+ "open": [
+  {
+   "dealId": "DIAAAAY5SZPB4BZ",
+   "direction": "BUY",
+   "epic": "MT.D.GC.Month1.IP",
+   "guaranteed": true,
+   "level": 3677.05,
+   "market": "Gold",
+   "opened": "2026-12-20 23:00",
+   "size": 0.04,
+   "spread": 0.7999999999997272,
+   "stopLevel": 3566.75,
+   "strategy": "overnight"
+  }
+ ]
 }
