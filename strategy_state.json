@@ -57,7 +57,8 @@
    "US 500",
    "US Tech 100",
    "Russell 2000",
-   "Gold"
+   "Gold",
+   "EUR/JPY"
   ]
  },
  "moves": {
@@ -110,6 +111,19 @@
    "size": 0.04,
    "spread": 0.7999999999997272,
    "stopLevel": 3566.75,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY5SZQBWA6",
+   "direction": "BUY",
+   "epic": "CS.D.EURJPY.TODAY.IP",
+   "guaranteed": true,
+   "level": 17254.6,
+   "market": "EUR/JPY",
+   "opened": "2026-12-20 23:01",
+   "size": 0.04,
+   "spread": 3.599999999998545,
+   "stopLevel": 17082.1,
    "strategy": "overnight"
   }
  ]
