@@ -1,0 +1,60 @@
+THE TAKE-PROFIT RULE ON EVERY SCALP SINCE 15 DEC (44 trades, ORB and trial scalps). Made 2026-12-21 11:42 UTC
+Real = what really happened. Peak = best open profit before the real exit (1-minute prices, after the spread).
+
+Day         Strategy                           Market         Side     Real     Peak
+2026-12-15  Trial: US Tech 100 1-min ORB       US Tech 100    SELL    -0.06 -9000000000.00
+2026-12-15  Trial: US Tech 100 5-min breakout  US Tech 100    SELL    -0.56     0.08
+2026-12-15  Trial: Russell 15-min breakout     US Russell 2000 SELL    -0.25     0.06
+2026-12-15  Trial: US 500 15-min breakout      US 500         SELL     0.88     0.88
+2026-12-15  5-min ORB                          US Tech 100    SELL     4.45     4.68
+2026-12-15  Trial: US Tech 100 3-min ORB       US Tech 100    SELL     4.64     4.61
+2026-12-15  Trial: Russell 30-min ORB          US Russell 2000 SELL     1.76     1.91
+2026-12-16  Trial: EU Stocks 50 5-min ORB      EU Stocks 50   SELL    -0.28 -9000000000.00
+2026-12-16  5-min ORB                          Germany 40     SELL    -1.82 -9000000000.00
+2026-12-16  5-min ORB                          France 40      SELL    -0.64    -0.05
+2026-12-16  Trial: France 40 30-min ORB        France 40      SELL    -0.60     0.17
+2026-12-16  Trial: Germany 40 30-min ORB       Germany 40     SELL    -1.57     3.80
+2026-12-16  Trial: US Tech 100 1-min ORB       US Tech 100    SELL    -0.70     0.15
+2026-12-16  Trial: US Tech 100 3-min ORB       US Tech 100    SELL    -0.17 -9000000000.00
+2026-12-16  5-min ORB                          US Tech 100    BUY     -0.46     0.04
+2026-12-16  Trial: US Tech 100 5-min breakout  US Tech 100    SELL     1.04     0.90
+2026-12-16  Trial: US 500 15-min breakout      US 500         SELL     0.72     0.83
+2026-12-16  Trial: EU Stocks 50 30-min ORB     EU Stocks 50   SELL     1.20     1.50
+2026-12-16  Trial: Russell 15-min breakout     US Russell 2000 SELL    -0.18     0.35
+2026-12-16  Trial: Russell 30-min ORB          US Russell 2000 SELL    -0.57     0.21
+2026-12-17  5-min ORB                          France 40      SELL    -0.48     0.21
+2026-12-17  Trial: France 40 30-min ORB        France 40      BUY     -0.48    -0.06
+2026-12-17  5-min ORB                          Germany 40     BUY     -2.40     3.80
+2026-12-17  Trial: US Tech 100 5-min breakout  US Tech 100    BUY      1.02     1.05
+2026-12-17  5-min ORB                          US Tech 100    BUY      2.57     2.41
+2026-12-17  Trial: US Tech 100 1-min ORB       US Tech 100    BUY      2.94     2.64
+2026-12-17  Trial: US Tech 100 3-min ORB       US Tech 100    BUY      2.89     2.52
+2026-12-17  Trial: US 500 15-min breakout      US 500         BUY      1.54     1.41
+2026-12-17  Trial: EU Stocks 50 5-min ORB      EU Stocks 50   BUY      2.00     2.00
+2026-12-17  Trial: Russell 15-min breakout     US Russell 2000 BUY      1.45     1.57
+2026-12-17  Trial: Russell 30-min ORB          US Russell 2000 BUY      0.91     1.01
+2026-12-18  5-min ORB                          Germany 40     SELL    -0.72 -9000000000.00
+2026-12-18  5-min ORB                          France 40      SELL    -0.48     0.65
+2026-12-18  Trial: France 40 30-min ORB        France 40      SELL    -0.20     0.06
+2026-12-18  Trial: Germany 40 30-min ORB       Germany 40     BUY      2.62     2.55
+2026-12-18  Trial: US Tech 100 3-min ORB       US Tech 100    SELL    -0.57     0.49
+2026-12-18  5-min ORB                          US Tech 100    SELL    -0.94     0.19
+2026-12-18  Trial: US Tech 100 5-min breakout  US Tech 100    BUY     -0.64     1.11
+2026-12-18  Trial: US 500 15-min breakout      US 500         BUY      1.83     1.71
+2026-12-18  Trial: Russell 15-min breakout     US Russell 2000 BUY      0.29     1.11
+2026-12-18  Trial: Russell 30-min ORB          US Russell 2000 BUY      0.23     0.95
+2026-12-21  Trial: EU Stocks 50 5-min ORB      EU Stocks 50   BUY     -0.44    -0.06
+2026-12-21  Trial: Germany 40 30-min ORB       Germany 40     BUY      2.65     1.88
+2026-12-21  5-min ORB                          Germany 40     BUY      2.54     2.83
+
+If every trade had used a take-profit at this level (trades already closed by a take-profit count as they were):
+Level         Total £   Helped     Hurt vs no rule
+none            24.96        -        -          -
+£2.00           27.84        2        2      +2.88
+£2.50           29.84        2        2      +4.88
+£3.00           31.84        2        2      +6.88
+£4.00           23.87        0        2      -1.09
+£5.00           24.96        0        0      +0.00
+
+Note: 'none' keeps the real result for trades the rule already closed; the separate 'Was £2.50 right?' check
+shows what those would have made if held.
