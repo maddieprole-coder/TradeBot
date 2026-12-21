@@ -1,0 +1,67 @@
+{
+ "note": "21 Dec: two scalps the bot lost track of after the 09:09 crash, and two closes it did not log. Added once (st['adopted']).",
+ "open": {
+  "Germany 40|orb": {
+   "hold_s": 29988.0,
+   "strategy": "5-min ORB",
+   "dealId": "DIAAAAY5WFYE5BB",
+   "dir": "BUY",
+   "size": 0.05,
+   "entry": 25663.8,
+   "stop": 25588.5,
+   "limit": 26430.0,
+   "spread": 1.5,
+   "mf": 0.05,
+   "ts": 1797840312.0,
+   "time": "08:05",
+   "close_reason": "16:25 session close"
+  },
+  "EU Stocks 50|trial|EU Stocks 50 30-min ORB": {
+   "hold_s": 28485.0,
+   "strategy": "Trial: EU Stocks 50 30-min ORB",
+   "dealId": "DIAAAAY5WH34EBK",
+   "dir": "BUY",
+   "size": 0.04,
+   "entry": 6143.82,
+   "stop": 6138.8,
+   "limit": 6249.5,
+   "spread": 1.5,
+   "mf": 0.05,
+   "ts": 1797841815.0,
+   "time": "08:30",
+   "close_reason": "16:25 session close"
+  }
+ },
+ "closed": {
+  "2026-12-21 EU Stocks 50 5-min": [
+   "2026-12-21",
+   "Trial: EU Stocks 50 5-min ORB",
+   "EU Stocks 50",
+   "BUY",
+   0.04,
+   "08:05",
+   6149.8,
+   1.5,
+   "08:22",
+   6138.8,
+   -11.0,
+   -0.44,
+   "stop hit"
+  ],
+  "2026-12-21 Germany 40 30-min": [
+   "2026-12-21",
+   "Trial: Germany 40 30-min ORB",
+   "Germany 40",
+   "BUY",
+   0.05,
+   "08:30",
+   25632.0,
+   1.5,
+   "08:38",
+   25685.0,
+   53.0,
+   2.65,
+   "over £2.5 profit: taken"
+  ]
+ }
+}

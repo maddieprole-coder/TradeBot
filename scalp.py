@@ -179,6 +179,29 @@ def load():
         return {"open": {}}
 
 
+ADOPT = os.path.join(bot.HERE, "scalp_adopt.json")
+
+
+def adopt(st):
+    """Give back scalps the bot lost track of (and closes it did not log), listed by hand in scalp_adopt.json. Each only once."""
+    try:
+        with open(ADOPT) as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return
+    done = st.setdefault("adopted", [])
+    for key, pos in d.get("open", {}).items():
+        if pos["dealId"] not in done:
+            st["open"][key] = pos
+            done.append(pos["dealId"])
+            print("  scalp: took back %s %s (%s)" % (key.split("|")[0], pos["dir"], pos["strategy"]))
+    for rid, row in d.get("closed", {}).items():
+        if rid not in done:
+            log(row)
+            done.append(rid)
+            print("  scalp: logged the missed close %s: %s" % (rid, bot.money(row[11])))
+
+
 def save(st):
     with open(STATE, "w") as f:
         json.dump(st, f, indent=1, sort_keys=True)
@@ -343,6 +366,8 @@ def tick(ig, dry=False):
     now = time.time()
     lt = dt.datetime.now(LDN)
     st = load()
+    if not dry:
+        adopt(st)
     live = None
     active = [m for m in MARKETS if (in_session(m[0], m[4], m[5], lt) and not orb_mode())
               or any(k.split("|")[0] == m[0] for k in st["open"]) or (orb_mode() and orb_window(m[0])) or gotobi_window(m[0])

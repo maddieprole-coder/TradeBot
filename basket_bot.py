@@ -629,14 +629,14 @@ def git_save(msg, files=None):
     if not os.environ.get("GITHUB_ACTIONS"):
         return
     files = [f for f in (files or ("strategy_state.json", "strategy_trades.csv", "results/scan.txt", "results/tracker.txt", "scalp_state.json", "scalp_trades.csv",
-                                     "pretend_state.json", "pretend_trades.csv", "compound_carry.json")) if os.path.exists(os.path.join(bot.HERE, f))]
+                                     "pretend_state.json", "pretend_trades.csv", "compound_carry.json", "day_state.json")) if os.path.exists(os.path.join(bot.HERE, f))]
     sh = lambda *a: subprocess.run(a, cwd=bot.HERE, capture_output=True, text=True)  # noqa: E731
     sh("git", "add", *files)
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:
         return
     sh("git", "commit", "-q", "-m", msg + " [skip ci]")
     for _ in range(4):
-        if sh("git", "pull", "--rebase", "-q").returncode == 0 and sh("git", "push", "-q").returncode == 0:
+        if sh("git", "pull", "--rebase", "--autostash", "-q").returncode == 0 and sh("git", "push", "-q").returncode == 0:
             return
 
 
