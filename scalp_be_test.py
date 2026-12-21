@@ -1,8 +1,9 @@
 """3-YEAR TEST OF THE EXIT RULES on the live scalps (no trades). For every scalp the bot runs now, on 3 years of
 1-minute prices after IG's spread, three exits:
   none      : the scalp's own stop / target / close only
-  close 2.50: close as soon as open profit reaches £2.50 (the old rule)
-  BE at £3  : once open profit reaches £3, move the stop to the entry price (the rule live since 21 Dec)
+  BE at £3  : at £3 open profit, stop to the entry price
+  £3 lock £1: at £3, stop to +£1
+  steps     : at £3 lock £1, at £6 lock £3, at £10 lock £6
 £ levels are turned into a % move with today's bet size and price for each market. TRAIN before the split,
 TEST after. Writes results/scalp-be-test.txt"""
 import datetime as dt
@@ -27,26 +28,27 @@ LIVE = {"usatechidxusd": [("1-min ORB", 1, "orb", None), ("3-min ORB", 3, "orb",
         "ussc2000idxusd": [("15-min breakout", 15, "break", None), ("30-min ORB", 30, "orb", None)],
         "deuidxeur": [("5-min ORB", 5, "orb", 10), ("30-min ORB", 30, "orb", None)],
         "eusidxeur": [("5-min ORB", 5, "orb", 5), ("30-min ORB", 30, "orb", None)]}
-EXITS = ("none", "close 2.50", "BE at £3")
+EXITS = ("none", "BE at £3", "£3 lock £1", "steps")
+# steps in £: (profit reached, profit locked)
+STEPS = {"none": [], "BE at £3": [(3, 0)], "£3 lock £1": [(3, 1)], "steps": [(3, 1), (6, 3), (10, 6)]}
 
 
-def run(b, i, side, stop, tgt, last, tp_lvl, be_lvl):
-    """Returns the exit price. tp_lvl: close there; be_lvl: once reached, stop moves to the entry."""
-    e, armed = b[i]["o"], False
+def run(b, i, side, stop, tgt, last, steps):
+    """Returns the exit price. steps: [(price reached, new stop)], in order. A new stop applies from the next bar."""
+    k = 0
     for j in range(i, last + 1):
         x = b[j]
         if (x["l"] <= stop) if side > 0 else (x["h"] >= stop):
             return stop
-        if tp_lvl is not None and ((x["h"] >= tp_lvl) if side > 0 else (x["l"] <= tp_lvl)):
-            return tp_lvl
         if tgt is not None and ((x["h"] >= tgt) if side > 0 else (x["l"] <= tgt)):
             return tgt
-        if be_lvl is not None and not armed and ((x["h"] >= be_lvl) if side > 0 else (x["l"] <= be_lvl)):
-            armed, stop = True, e  # from the next bar the stop is at the entry
+        while k < len(steps) and ((x["h"] >= steps[k][0]) if side > 0 else (x["l"] <= steps[k][0])):
+            stop = steps[k][1]
+            k += 1
     return b[last]["c"]
 
 
-def trades(b, tz, o_hm, c_hm, N, mode, tm, sp, tp_pct, be_pct):
+def trades(b, tz, o_hm, c_hm, N, mode, tm, sp, pct):
     days = R.by_day_minute(b, tz)
     out = {k: [] for k in EXITS}
     for d, mi in days.items():
@@ -80,8 +82,9 @@ def trades(b, tz, o_hm, c_hm, N, mode, tm, sp, tp_pct, be_pct):
         if risk <= 0:
             continue
         tgt = None if tm is None else e + side * tm * risk
-        for k, tp, be in (("none", None, None), ("close 2.50", e * (1 + side * tp_pct), None), ("BE at £3", None, e * (1 + side * be_pct))):
-            out[k].append((b[ie]["t"], R.bp(e, run(b, ie, side, stop, tgt, ic, tp, be), side) - sp))
+        for k in EXITS:
+            st = [(e * (1 + side * a * pct), e * (1 + side * z * pct)) for a, z in STEPS[k]]
+            out[k].append((b[ie]["t"], R.bp(e, run(b, ie, side, stop, tgt, ic, st), side) - sp))
     return out
 
 
@@ -106,10 +109,10 @@ def main():
         if len(b) < 5000:
             p("%s: no data" % nm)
             continue
-        tp_pct, be_pct = 2.5 / stake / px, 3.0 / stake / px
-        p("%s (spread %.2fbp; £2.50 = %.2f%% move, £3 = %.2f%% move)" % (nm, sp, tp_pct * 100, be_pct * 100))
+        pct = 1.0 / stake / px  # a £1 move as a fraction of the price
+        p("%s (spread %.2fbp; £3 = %.2f%% move)" % (nm, sp, 3 * pct * 100))
         for lab, N, mode, tm in strats:
-            res = trades(b, tz, o, c, N, mode, tm, sp, tp_pct, be_pct)
+            res = trades(b, tz, o, c, N, mode, tm, sp, pct)
             for k in EXITS:
                 tr = [r for t, r in res[k] if t < R.SPLIT]
                 te = [r for t, r in res[k] if t >= R.SPLIT]
