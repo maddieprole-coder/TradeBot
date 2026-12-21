@@ -1,8 +1,8 @@
-TRACKER - every strategy, real IG demo fills. Updated Mon 21 Dec 15:56 UK
+TRACKER - every strategy, real IG demo fills. Updated Mon 21 Dec 16:06 UK
 
-MAIN BANKROLL (compounds): £89.00 (started £100, -11.00 after £2.01 of costs)
+MAIN BANKROLL (compounds): £89.24 (started £100, -10.76 after £2.07 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
-  Day breakout (Crabel)         7    14%     -6.35    -0.91     0.37    1.9bp    +1.08    -2.13     -6.35  too early (7 of 30+ trades needed)
+  Day breakout (Crabel)         8    25%     -6.11    -0.76     0.43    2.0bp    +1.08    -2.13     -6.11  too early (8 of 30+ trades needed)
   Expiry Friday                 4     0%    -14.87    -3.72     0.12    1.2bp    -1.60    -4.85    -14.87  too early (4 of 30+ trades needed)
   Overnight basket             13    85%    +10.22    +0.79     1.51    2.7bp    +4.26    -2.04    +10.22  too early (13 of 30+ trades needed)
 
@@ -38,7 +38,7 @@ BY DAY (last 10 trading days):
   2026-12-16   main   +5.14   scalp   -4.03   trades 19
   2026-12-17   main   -0.50   scalp  +11.96   trades 16
   2026-12-18   main  -17.07   scalp   +1.42   trades 17
-  2026-12-21   main   +1.91   scalp   +3.61   trades 38
+  2026-12-21   main   +2.15   scalp   +3.61   trades 39
 
 'Total £' is AFTER costs. 'Costs £' = the spread paid (IG's only charge here: trades avoid overnight funding).
 'Verdict' needs 30+ trades. t = how sure we are it isn't luck (2+ = fairly sure).
