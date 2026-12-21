@@ -1,45 +1,21 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-21",
  "markets": {
   "EU Stocks 50": {
-   "closed": true,
-   "dealId": "DIAAAAY5PY4UABD",
-   "dir": "BUY",
-   "dn": 6035.0,
-   "entry": 6064.7,
-   "entry_time": "08:42",
+   "dn": 6126.7,
    "epic": "IX.D.STXE.CASH.IP",
-   "open": 6044.9,
-   "size": 0.04,
-   "spread": 1.5,
-   "stopLevel": 6035.8,
-   "stretch": 9.92,
-   "traded": true,
-   "up": 6054.8
-  },
-  "France 40": {
-   "closed": true,
-   "dealId": "DIAAAAY5PW6ZZA2",
-   "dir": "SELL",
-   "dn": 8065.1,
-   "entry": 8064.6,
-   "entry_time": "08:12",
-   "epic": "IX.D.CAC.DAILY.IP",
-   "open": 8079.1,
-   "size": 0.04,
-   "spread": 1.199999999999818,
-   "stopLevel": 8092.5,
-   "stretch": 14.02,
-   "traded": true,
-   "up": 8093.1
+   "open": 6136.8,
+   "stretch": 10.09,
+   "traded": false,
+   "up": 6146.9
   },
   "Germany 40": {
-   "dn": 25134.6,
+   "dn": 25538.6,
    "epic": "IX.D.DAX.DAILY.IP",
-   "open": 25192.15,
-   "stretch": 57.56,
-   "traded": true,
-   "up": 25249.7
+   "open": 25598.55,
+   "stretch": 59.92,
+   "traded": false,
+   "up": 25658.5
   }
  }
 }
