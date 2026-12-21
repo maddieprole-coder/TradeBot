@@ -4384,3 +4384,7 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-21,Fast momentum,Japan 225,SELL,0.04,01:16:08,61015.0,9.0,01:18:08,61021.5,-6.5,-0.26,2-min time limit
 2026-12-21,Fast momentum,Japan 225,SELL,0.04,01:20:08,60985.0,9.0,01:21:08,61024.0,-39.0,-1.56,stop hit
 2026-12-21,Fast momentum,Japan 225,SELL,0.04,01:23:08,60962.5,9.0,01:23:48,60999.0,-36.5,-1.46,stop hit
+2026-12-21,Fast momentum,Japan 225,BUY,0.04,01:24:08,60976.5,9.0,01:26:08,60995.0,18.5,0.74,2-min time limit
+2026-12-21,Quick RSI 40/60,Japan 225,BUY,0.04,01:15:07,61034.0,9.0,01:27:28,60945.0,-89.0,-3.56,stop hit
+2026-12-21,Fast momentum,Japan 225,SELL,0.04,01:31:09,61005.0,9.0,01:31:49,61049.0,-44.0,-1.76,stop hit
+2026-12-21,Fast momentum,Japan 225,BUY,0.04,01:32:09,61061.5,9.0,01:33:30,61032.5,-29.0,-1.16,stop hit
