@@ -1,0 +1,45 @@
+date_uk,entry_time,strategy,market,direction,real_gbp,new_gbp,change
+2026-12-15,14:31,Trial: US Tech 100 1-min ORB,US Tech 100,SELL,-0.06,-0.06,
+2026-12-15,14:35,Trial: US Tech 100 5-min breakout,US Tech 100,SELL,-0.56,-0.56,
+2026-12-15,14:48,Trial: Russell 15-min breakout,US Russell 2000,SELL,-0.25,-0.25,
+2026-12-15,14:46,Trial: US 500 15-min breakout,US 500,SELL,0.88,0.88,
+2026-12-15,14:35,5-min ORB,US Tech 100,SELL,4.45,4.45,"stop moved to the entry, trade ran on"
+2026-12-15,14:33,Trial: US Tech 100 3-min ORB,US Tech 100,SELL,4.64,4.64,"stop moved to the entry, trade ran on"
+2026-12-15,15:00,Trial: Russell 30-min ORB,US Russell 2000,SELL,1.76,1.76,
+2026-12-16,08:05,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,SELL,-0.28,-0.28,
+2026-12-16,08:05,5-min ORB,Germany 40,SELL,-1.82,-1.82,
+2026-12-16,08:05,5-min ORB,France 40,SELL,-0.64,-0.64,
+2026-12-16,08:30,Trial: France 40 30-min ORB,France 40,SELL,-0.6,-0.6,
+2026-12-16,08:30,Trial: Germany 40 30-min ORB,Germany 40,SELL,-1.57,0.0,"reached £3, then back to the entry: closed at £0"
+2026-12-16,14:31,Trial: US Tech 100 1-min ORB,US Tech 100,SELL,-0.7,-0.7,
+2026-12-16,14:33,Trial: US Tech 100 3-min ORB,US Tech 100,SELL,-0.17,-0.17,
+2026-12-16,14:35,5-min ORB,US Tech 100,BUY,-0.46,-0.46,
+2026-12-16,14:44,Trial: US Tech 100 5-min breakout,US Tech 100,SELL,1.04,1.04,
+2026-12-16,14:46,Trial: US 500 15-min breakout,US 500,SELL,0.72,0.72,
+2026-12-16,08:30,Trial: EU Stocks 50 30-min ORB,EU Stocks 50,SELL,1.2,1.2,
+2026-12-16,14:47,Trial: Russell 15-min breakout,US Russell 2000,SELL,-0.18,-0.18,
+2026-12-16,15:00,Trial: Russell 30-min ORB,US Russell 2000,SELL,-0.57,-0.57,
+2026-12-17,08:05,5-min ORB,France 40,SELL,-0.48,-0.48,
+2026-12-17,08:30,Trial: France 40 30-min ORB,France 40,BUY,-0.48,-0.48,
+2026-12-17,08:05,5-min ORB,Germany 40,BUY,-2.4,0.0,"reached £3, then back to the entry: closed at £0"
+2026-12-17,14:35,Trial: US Tech 100 5-min breakout,US Tech 100,BUY,1.02,1.02,
+2026-12-17,14:35,5-min ORB,US Tech 100,BUY,2.57,5.68,was closed early at 2.57; held to 20:59 instead
+2026-12-17,14:31,Trial: US Tech 100 1-min ORB,US Tech 100,BUY,2.94,5.91,was closed early at 2.94; held to 20:59 instead
+2026-12-17,14:33,Trial: US Tech 100 3-min ORB,US Tech 100,BUY,2.89,5.79,was closed early at 2.89; held to 20:59 instead
+2026-12-17,14:46,Trial: US 500 15-min breakout,US 500,BUY,1.54,1.54,
+2026-12-17,08:05,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,BUY,2.0,2.0,
+2026-12-17,14:46,Trial: Russell 15-min breakout,US Russell 2000,BUY,1.45,1.45,
+2026-12-17,15:00,Trial: Russell 30-min ORB,US Russell 2000,BUY,0.91,0.91,
+2026-12-18,08:05,5-min ORB,Germany 40,SELL,-0.72,-0.72,
+2026-12-18,08:05,5-min ORB,France 40,SELL,-0.48,-0.48,
+2026-12-18,08:30,Trial: France 40 30-min ORB,France 40,SELL,-0.2,-0.2,
+2026-12-18,08:30,Trial: Germany 40 30-min ORB,Germany 40,BUY,2.62,12.7,was closed early at 2.62; held to 16:25 instead
+2026-12-18,14:33,Trial: US Tech 100 3-min ORB,US Tech 100,SELL,-0.57,-0.57,
+2026-12-18,14:35,5-min ORB,US Tech 100,SELL,-0.94,-0.94,
+2026-12-18,14:38,Trial: US Tech 100 5-min breakout,US Tech 100,BUY,-0.64,-0.64,
+2026-12-18,14:45,Trial: US 500 15-min breakout,US 500,BUY,1.83,1.83,
+2026-12-18,14:46,Trial: Russell 15-min breakout,US Russell 2000,BUY,0.29,0.29,
+2026-12-18,15:00,Trial: Russell 30-min ORB,US Russell 2000,BUY,0.23,0.23,
+2026-12-21,08:05,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,BUY,-0.44,-0.44,
+2026-12-21,08:30,Trial: Germany 40 30-min ORB,Germany 40,BUY,2.65,2.65,
+2026-12-21,08:05,5-min ORB,Germany 40,BUY,2.54,2.54,
