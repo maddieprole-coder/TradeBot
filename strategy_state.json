@@ -14,7 +14,8 @@
   "2026-12-18 expiry-us-open": true,
   "2026-12-18 overnight-close": true,
   "2026-12-20 overnight-open": true,
-  "2026-12-21 overnight-close": true
+  "2026-12-21 overnight-close": true,
+  "2026-12-21 overnight-open": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
@@ -70,7 +71,8 @@
    "Russell 2000",
    "EUR/GBP",
    "EUR/JPY",
-   "Gold"
+   "Gold",
+   "USD/CAD"
   ]
  },
  "moves": {
@@ -132,6 +134,19 @@
    "size": 0.04,
    "spread": 0.8000000000001819,
    "stopLevel": 3527.95,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY5ZGAP5A7",
+   "direction": "BUY",
+   "epic": "CS.D.USDCAD.TODAY.IP",
+   "guaranteed": true,
+   "level": 14370.5,
+   "market": "USD/CAD",
+   "opened": "2026-12-21 23:05",
+   "size": 0.04,
+   "spread": 2.7999999999992724,
+   "stopLevel": 14226.8,
    "strategy": "overnight"
   }
  ]
