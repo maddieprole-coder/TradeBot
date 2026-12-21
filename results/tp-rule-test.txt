@@ -1,4 +1,4 @@
-THE TAKE-PROFIT RULE ON EVERY SCALP SINCE 15 DEC (44 trades, ORB and trial scalps). Made 2026-12-21 12:09 UTC
+THE TAKE-PROFIT RULE ON EVERY SCALP SINCE 15 DEC (51 trades, ORB and trial scalps). Made 2026-12-21 16:36 UTC
 Real = what really happened. Peak = best open profit before the real exit (1-minute prices, after the spread).
 
 Day         Strategy                           Market         Side     Real     Peak
@@ -46,37 +46,44 @@ Day         Strategy                           Market         Side     Real     
 2026-12-21  Trial: EU Stocks 50 5-min ORB      EU Stocks 50   BUY     -0.44    -0.06
 2026-12-21  Trial: Germany 40 30-min ORB       Germany 40     BUY      2.65     1.88
 2026-12-21  5-min ORB                          Germany 40     BUY      2.54     2.83
+2026-12-21  Trial: US Tech 100 1-min ORB       US Tech 100    BUY     -0.60     0.28
+2026-12-21  Trial: US Tech 100 3-min ORB       US Tech 100    BUY     -0.19 -9000000000.00
+2026-12-21  5-min ORB                          US Tech 100    BUY     -0.73     0.11
+2026-12-21  Trial: US Tech 100 5-min breakout  US Tech 100    SELL     2.29     2.05
+2026-12-21  Trial: US 500 15-min breakout      US 500         SELL    -0.87     0.75
+2026-12-21  Trial: Russell 15-min breakout     US Russell 2000 SELL    -0.36     0.53
+2026-12-21  Trial: EU Stocks 50 30-min ORB     EU Stocks 50   BUY      0.63     1.26
 
 If every trade had used a take-profit at this level (trades already closed by a take-profit count as they were):
 Level         Total £   Helped     Hurt vs no rule
-none            24.96        -        -          -
-£2.00           27.84        2        2      +2.88
-£2.50           29.84        2        2      +4.88
-£3.00           31.84        2        2      +6.88
-£4.00           23.87        0        2      -1.09
-£5.00           24.96        0        0      +0.00
+none            25.13        -        -          -
+£2.00           27.72        2        3      +2.59
+£2.50           30.01        2        2      +4.88
+£3.00           32.01        2        2      +6.88
+£4.00           24.04        0        2      -1.09
+£5.00           25.13        0        0      +0.00
 
 Note: 'none' keeps the real result for trades the rule already closed; the separate 'Was £2.50 right?' check
 shows what those would have made if held.
 
 LOCK A MINIMUM PROFIT: once open profit reaches the trigger, the stop moves to lock this much profit.
-Early-closed trades run to where holding took them. 44 trades.
+Early-closed trades run to where holding took them. 51 trades.
 Trigger   Lock        Total £  Locks hit
-none      -             44.02          -
-£2.00     £0.00         45.45          3
-£2.00     £0.50         26.66          6
-£2.00     £1.00         29.66          6
-£2.00     £1.50         28.48          7
-£2.50     £0.00         45.45          3
-£2.50     £0.50         34.75          4
-£2.50     £1.00         29.66          6
-£2.50     £1.50         32.66          6
-£2.50     £2.00         28.19          8
-£3.00     £0.00         47.99          2
-£3.00     £0.50         36.79          3
-£3.00     £1.00         38.29          3
-£3.00     £1.50         39.79          3
-£3.00     £2.00         37.50          4
+none      -             51.40          -
+£2.00     £0.00         42.97          4
+£2.00     £0.50         24.68          7
+£2.00     £1.00         28.18          7
+£2.00     £1.50         26.71          9
+£2.50     £0.00         42.97          4
+£2.50     £0.50         32.77          5
+£2.50     £1.00         28.18          7
+£2.50     £1.50         31.68          7
+£2.50     £2.00         27.71          9
+£3.00     £0.00         48.57          3
+£3.00     £0.50         37.87          4
+£3.00     £1.00         39.87          4
+£3.00     £1.50         37.77          5
+£3.00     £2.00         36.48          6
 
 TRADE BY TRADE with the rule now live (at £3 profit, stop to the entry price):
 Day         Strategy                           Market          Side   Really New rule  What changed
@@ -122,6 +129,13 @@ Day         Strategy                           Market          Side   Really New
 2026-12-18  Trial: Russell 15-min breakout     US Russell 2000 BUY      0.29     0.29  
 2026-12-18  Trial: Russell 30-min ORB          US Russell 2000 BUY      0.23     0.23  
 2026-12-21  Trial: EU Stocks 50 5-min ORB      EU Stocks 50    BUY     -0.44    -0.44  
-2026-12-21  Trial: Germany 40 30-min ORB       Germany 40      BUY      2.65     2.65  
-2026-12-21  5-min ORB                          Germany 40      BUY      2.54     2.54  
-TOTAL                                                                  24.96    47.99
+2026-12-21  Trial: Germany 40 30-min ORB       Germany 40      BUY      2.65     0.00  reached £3, then back to the entry: closed at £0
+2026-12-21  5-min ORB                          Germany 40      BUY      2.54     5.60  was closed early at 2.54; held to 16:25 instead
+2026-12-21  Trial: US Tech 100 1-min ORB       US Tech 100     BUY     -0.60    -0.60  
+2026-12-21  Trial: US Tech 100 3-min ORB       US Tech 100     BUY     -0.19    -0.19  
+2026-12-21  5-min ORB                          US Tech 100     BUY     -0.73    -0.73  
+2026-12-21  Trial: US Tech 100 5-min breakout  US Tech 100     SELL     2.29     2.29  
+2026-12-21  Trial: US 500 15-min breakout      US 500          SELL    -0.87    -0.87  
+2026-12-21  Trial: Russell 15-min breakout     US Russell 2000 SELL    -0.36    -0.36  
+2026-12-21  Trial: EU Stocks 50 30-min ORB     EU Stocks 50    BUY      0.63     0.63  
+TOTAL                                                                  25.13    48.57
