@@ -199,3 +199,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-21,Fast: Germany 40 1-min momentum,Germany 40,BUY,0.04,11:27,25730.1,1.5,11:30,25726.3,-3.8,-0.15,3-minute time limit
 2026-12-21,Trial: US Tech 100 1-min ORB,US Tech 100,BUY,0.01,14:31,28004.2,4.0,14:33,27944.6,-59.6,-0.6,stop hit
 2026-12-21,Trial: US Tech 100 3-min ORB,US Tech 100,BUY,0.01,14:33,27962.9,4.0,14:33,27944.0,-18.9,-0.19,stop hit
+2026-12-21,5-min ORB,US Tech 100,BUY,0.01,14:35,27992.3,4.0,14:37,27919.0,-73.3,-0.73,stop hit
