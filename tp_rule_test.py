@@ -20,6 +20,65 @@ def bars(path):
     return out
 
 
+def lock_test(B):
+    """Once open profit reaches TRIGGER, move the stop to lock LOCK profit. Trades the rule closed early run to their
+    held end (from results/tp_review_past.csv); others to their real exit."""
+    held = {}
+    if os.path.exists("results/tp_review_past.csv"):
+        with open("results/tp_review_past.csv") as f:
+            for r in csv.DictReader(f):
+                held[(r["date_uk"], r["strategy"], r["market"])] = r
+    with open("scalp_trades.csv") as f:
+        rows = [r for r in csv.DictReader(f) if r["date_uk"] >= "2026-12-15" and r["profit_gbp"] and r["market"] in B
+                and not r["strategy"].startswith("Fast:") and r["strategy"] not in CLASSIC]
+    paths = []
+    for r in rows:
+        b, d, size, entry = B[r["market"]], 1 if r["direction"] == "BUY" else -1, float(r["stake"]), float(r["entry"])
+        k0 = "%s %s" % (r["date_uk"], r["entry_time"])
+        if k0 not in b:
+            continue
+        off, sp = entry - b[k0][2], float(r["spread"]) * size
+        h = held.get((r["date_uk"], r["strategy"], r["market"]))
+        if h:
+            t_end, final = h["held_until"], float(h["held_gbp"])
+        else:
+            t_end, final = r["exit_time"], float(r["profit_gbp"])
+        t = dt.datetime.strptime(k0, "%Y-%m-%d %H:%M") + dt.timedelta(minutes=1)
+        end = dt.datetime.strptime("%s %s" % (r["date_uk"], t_end), "%Y-%m-%d %H:%M")
+        if end < t - dt.timedelta(minutes=1):
+            end += dt.timedelta(days=1)
+        p = []
+        while t < end:
+            k = t.strftime("%Y-%m-%d %H:%M")
+            if k in b:
+                hi, lo, _ = (x + off for x in b[k])
+                best, worst = ((hi if d > 0 else lo) - entry) * d * size - sp, ((lo if d > 0 else hi) - entry) * d * size - sp
+                p.append((best, worst))
+            t += dt.timedelta(minutes=1)
+        paths.append((p, final))
+    out = ["", "LOCK A MINIMUM PROFIT: once open profit reaches the trigger, the stop moves to lock this much profit.",
+           "Early-closed trades run to where holding took them. %d trades." % len(paths),
+           "%-9s %-8s %10s %10s" % ("Trigger", "Lock", "Total £", "Locks hit")]
+    hold = sum(f for _, f in paths)
+    out.append("%-9s %-8s %10.2f %10s" % ("none", "-", hold, "-"))
+    for trig in (2.0, 2.5, 3.0):
+        for lock in (0.0, 0.5, 1.0, 1.5, 2.0):
+            if lock >= trig:
+                continue
+            tot = hits = 0
+            for p, final in paths:
+                armed, res = False, final
+                for best, worst in p:
+                    if armed and worst <= lock:
+                        res, hits = lock, hits + 1
+                        break
+                    if best >= trig:
+                        armed = True
+                tot += res
+            out.append("%-9s %-8s %10.2f %10d" % ("£%.2f" % trig, "£%.2f" % lock, tot, hits))
+    return out
+
+
 def main(data, levels=(2.0, 2.5, 3.0, 4.0, 5.0)):
     B = {m: bars(os.path.join(data, i + ".csv")) for m, i in INST.items() if os.path.exists(os.path.join(data, i + ".csv"))}
     with open("scalp_trades.csv") as f:
@@ -78,6 +137,7 @@ def main(data, levels=(2.0, 2.5, 3.0, 4.0, 5.0)):
     out.append("")
     out.append("Note: 'none' keeps the real result for trades the rule already closed; the separate 'Was £2.50 right?' check")
     out.append("shows what those would have made if held.")
+    out += lock_test(B)
     text = "\n".join(out)
     print(text)
     os.makedirs("results", exist_ok=True)
