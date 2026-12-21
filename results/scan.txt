@@ -1,20 +1,20 @@
-SCAN - UK time Mon 21 Dec 11:11:44 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Mon 21 Dec 11:16:44 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £87.09 (started £100, 21 closed trades) -> bets are 1.00 x IG's minimum
-MONEY IN USE NOW: £83.17 held as margin on open trades (all bots), free £3.92
+MONEY IN USE NOW: £108.73 held as margin on open trades (all bots), free £-21.64
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         +0.44% in 24h  up - no trade  spread 1.0bp (needs <= 3.8bp at 11pm)
-  US Tech 100    +0.59% in 24h  up - no trade  spread 1.0bp (needs <= 3.8bp at 11pm)
-  Russell 2000   +0.24% in 24h  up - no trade  spread 1.1bp (needs <= 6.0bp at 11pm)
-  Gold           -0.43% in 24h  would BUY tonight  [£0.04/pt]  spread 2.2bp (needs <= 3.0bp at 11pm)
-  EUR/GBP        +0.25% in 24h  up - no trade  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        -0.09% in 24h  would BUY tonight  [£0.04/pt]  spread 0.9bp (needs <= 2.2bp at 11pm)
-  EUR/JPY        +0.18% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
+  US 500         +0.43% in 24h  up - no trade  spread 1.0bp (needs <= 3.8bp at 11pm)
+  US Tech 100    +0.58% in 24h  up - no trade  spread 1.0bp (needs <= 3.8bp at 11pm)
+  Russell 2000   +0.25% in 24h  up - no trade  spread 1.1bp (needs <= 6.0bp at 11pm)
+  Gold           -0.42% in 24h  would BUY tonight  [£0.04/pt]  spread 2.2bp (needs <= 3.0bp at 11pm)
+  EUR/GBP        +0.27% in 24h  up - no trade  spread 1.1bp (needs <= 2.2bp at 11pm)
+  USD/CAD        -0.07% in 24h  would BUY tonight  [£0.04/pt]  spread 1.5bp (needs <= 2.2bp at 11pm)
+  EUR/JPY        +0.17% in 24h  up - no trade  spread 1.2bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
-  EU Stocks 50  BUY above 6146.9 / SELL below 6126.7, now 6166.1 (ABOVE the buy level) - in a BUY trade from 6152.55
-  Germany 40    BUY above 25658.5 / SELL below 25538.6, now 25722.2 (ABOVE the buy level) - waiting for a break
+  EU Stocks 50  BUY above 6146.9 / SELL below 6126.7, now 6164.1 (ABOVE the buy level) - in a BUY trade from 6152.55
+  Germany 40    BUY above 25658.5 / SELL below 25538.6, now 25715.8 (ABOVE the buy level) - waiting for a break
 
 SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £124.96 (bets sized from £120.21), Asia pot £100.00
   Stochastic 20/80    27 trades,  48% wins, total -£0.06
@@ -36,10 +36,11 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Trial: EU Stocks 50 30-min ORB   1 trades, 100% wins, total £1.20
   Fast: FTSE 100 1-min momentum   4 trades,  25% wins, total -£0.33
   Fast: GBP/USD 1-min momentum   3 trades,  33% wins, total £0.16
-  Fast: EU Stocks 50 1-min momentum   2 trades,  50% wins, total £0.00
-  Fast: Germany 40 1-min momentum   5 trades,  60% wins, total £0.57
+  Fast: EU Stocks 50 1-min momentum   3 trades,  33% wins, total -£0.06
+  Fast: Germany 40 1-min momentum   6 trades,  67% wins, total £0.59
   Fast: EUR/USD 1-min momentum   2 trades,   0% wins, total £0.00
   Fast: USD/JPY 1-min momentum   2 trades,   0% wins, total -£0.06
   open: Trial: EU Stocks 50 30-min ORB EU Stocks 50 BUY at 6143.82 since 08:30
+  open: Fast: GBP/USD 1-min momentum GBP/USD SELL at 12781.9 since 11:15
 
 EXPIRY FRIDAY: next one is Fri 15 Jan

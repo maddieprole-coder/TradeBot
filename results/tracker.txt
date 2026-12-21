@@ -1,4 +1,4 @@
-TRACKER - every strategy, real IG demo fills. Updated Mon 21 Dec 11:11 UK
+TRACKER - every strategy, real IG demo fills. Updated Mon 21 Dec 11:16 UK
 
 MAIN BANKROLL (compounds): £87.09 (started £100, -12.91 after £1.77 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
@@ -6,16 +6,16 @@ MAIN BANKROLL (compounds): £87.09 (started £100, -12.91 after £1.77 of costs)
   Expiry Friday                 4     0%    -14.87    -3.72     0.12    1.2bp    -1.60    -4.85    -14.87  too early (4 of 30+ trades needed)
   Overnight basket             10    90%     +8.31    +0.83     1.28    2.9bp    +4.26    -2.04     +8.31  too early (10 of 30+ trades needed)
 
-SCALPING EXPERIMENT (separate pot): £118.39 (started £100, +18.39 after £7.08 of costs)
+SCALPING EXPERIMENT (separate pot): £118.35 (started £100, +18.35 after £7.20 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
   1-min momentum               82    46%     +0.32    +0.00     2.54    0.9bp    +0.53    -0.21     +0.32  unclear so far (t=0.2)
   1-min momentum (Asia)         9    33%     -0.30    -0.03     0.36    1.1bp    +0.28    -0.32     -0.30  too early (9 of 30+ trades needed)
   5-min ORB                    11    27%     +1.62    +0.15     0.57    1.0bp    +4.45    -2.40     +1.62  too early (11 of 30+ trades needed)
-  Fast: EU Stocks 50 1-min momentum      2    50%     +0.00    +0.00     0.12    2.4bp    +0.02    -0.02     +0.00  too early (2 of 30+ trades needed)
+  Fast: EU Stocks 50 1-min momentum      3    33%     -0.06    -0.02     0.18    2.4bp    +0.02    -0.06     -0.06  too early (3 of 30+ trades needed)
   Fast: EUR/USD 1-min momentum      2     0%     +0.00    +0.00     0.07    0.8bp    +0.00    +0.00     +0.00  too early (2 of 30+ trades needed)
   Fast: FTSE 100 1-min momentum      4    25%     -0.33    -0.08     0.16    0.9bp    +0.01    -0.16     -0.33  too early (4 of 30+ trades needed)
   Fast: GBP/USD 1-min momentum      3    33%     +0.16    +0.05     0.18    1.2bp    +0.20    -0.04     +0.16  too early (3 of 30+ trades needed)
-  Fast: Germany 40 1-min momentum      5    60%     +0.57    +0.11     0.30    0.6bp    +0.40    -0.16     +0.57  too early (5 of 30+ trades needed)
+  Fast: Germany 40 1-min momentum      6    67%     +0.59    +0.10     0.36    0.6bp    +0.40    -0.16     +0.59  too early (6 of 30+ trades needed)
   Fast: USD/JPY 1-min momentum      2     0%     -0.06    -0.03     0.08    0.6bp    -0.01    -0.05     -0.06  too early (2 of 30+ trades needed)
   RSI 30/70                     6    33%     -0.81    -0.14     0.15    0.7bp    +0.69    -1.25     -0.81  too early (6 of 30+ trades needed)
   Stochastic 20/80             27    48%     -0.06    -0.00     0.90    0.8bp    +0.85    -1.11     -0.06  too early (27 of 30+ trades needed)
@@ -38,7 +38,7 @@ BY DAY (last 10 trading days):
   2026-12-16   main   +5.14   scalp   -4.03   trades 19
   2026-12-17   main   -0.50   scalp  +11.96   trades 16
   2026-12-18   main  -17.07   scalp   +1.42   trades 17
-  2026-12-21   main   +0.00   scalp   +5.09   trades 21
+  2026-12-21   main   +0.00   scalp   +5.05   trades 23
 
 'Total £' is AFTER costs. 'Costs £' = the spread paid (IG's only charge here: trades avoid overnight funding).
 'Verdict' needs 30+ trades. t = how sure we are it isn't luck (2+ = fairly sure).
