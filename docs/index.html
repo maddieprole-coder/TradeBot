@@ -254,17 +254,17 @@ function render(d){
   const isS=l=>/scalp/i.test(l);
   $("lS").textContent=(d.log||[]).filter(isS).reverse().join("\n")||"Nothing yet.";
   /* ---------- replay with the new rule ---------- */
-  const rp=d.replay||[], rdays={};
-  for(const r of rp){const x=rdays[r.date_uk]||(rdays[r.date_uk]=[0,0,0]);x[0]+=+r.new_rule;x[1]++;x[2]+=+r.new_rule>0;}
+  const rp=d.tp_replay||[], rdays={};
+  for(const r of rp){const x=rdays[r.date_uk]||(rdays[r.date_uk]=[0,0,0]);x[0]+=+r.new_gbp;x[1]++;x[2]+=+r.new_gbp>0;}
   for(const v of Object.values(rdays))v[0]=Math.round(v[0]*100)/100;
-  const rReal=rp.reduce((a,r)=>a+(+r.really||0),0),rNew=rp.reduce((a,r)=>a+(+r.new_rule||0),0),rCh=rp.filter(r=>r.changed).length;
+  const rReal=rp.reduce((a,r)=>a+(+r.real_gbp||0),0),rNew=rp.reduce((a,r)=>a+(+r.new_gbp||0),0),rCh=rp.filter(r=>r.change).length;
   kp("kF",[[`<span class="${cls(rNew)}">${gbp(rNew)}</span>`,"With the new rule ("+rp.length+" trades)"],
     [`<span class="${cls(rReal)}">${gbp(rReal)}</span>`,"What really happened"],
     [`<span class="${cls(rNew-rReal)}">${gbp(rNew-rReal)}</span>`,"Difference"],
     [rCh+"","Trades the rule changes"]]);
   results("R",rdays);
-  table($("rR"),["Day","Opened","Closed","Strategy","Market","Side","Really","New rule","What changed"],
-    rp.slice().reverse().map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.entry_time)}</td><td>${esc(r.exit_time)}</td><td>${esc(r.strategy)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td class="${cls(r.really)}">${gbp(r.really)}</td><td class="${cls(r.new_rule)}">${gbp(r.new_rule)}</td><td>${esc(r.changed)}</td></tr>`),"The replay appears after the next check runs.");
+  table($("rR"),["Day","Opened","Strategy","Market","Side","Really","New rule","What changed"],
+    rp.slice().reverse().map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.entry_time)}</td><td>${esc(r.strategy)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td class="${cls(r.real_gbp)}">${gbp(r.real_gbp)}</td><td class="${cls(r.new_gbp)}">${gbp(r.new_gbp)}</td><td>${esc(r.change)}</td></tr>`),"The replay appears after the next check runs.");
   /* ---------- day trading ---------- */
   const dm=Object.entries((d.day||{}).markets||{});
   const MK=d.marks||{},markTxt=x=>{const m=MK[x.dealId];return m?`${m.now} · <span class="${cls(m.gbp)}">${gbp(m.gbp)}</span> (${m.t})`:"–"};
@@ -353,7 +353,7 @@ async function load(){
     const r=await fetch(URL1+"&t="+Date.now(),{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});
     if(!r.ok)throw new Error(r.status===404?"No live data yet: the watcher publishes it once it is running.":r.status===403?"GitHub's hourly limit for this browser was reached; it will retry.":"GitHub said "+r.status);
     const full=await r.json();
-    if(!D||new Date(full.updated_utc)>=new Date(D.updated_utc))D=full;else{D.trades_main=full.trades_main;D.trades_scalp=full.trades_scalp;D.trades_fast=full.trades_fast;D.tp_review=full.tp_review;D.replay=full.replay;D.tp_watch=full.tp_watch;D.trades_day=full.trades_day;D.scan=full.scan;D.day=full.day;}
+    if(!D||new Date(full.updated_utc)>=new Date(D.updated_utc))D=full;else{D.trades_main=full.trades_main;D.trades_scalp=full.trades_scalp;D.trades_fast=full.trades_fast;D.tp_review=full.tp_review;D.tp_replay=full.tp_replay;D.tp_watch=full.tp_watch;D.trades_day=full.trades_day;D.scan=full.scan;D.day=full.day;}
     render(D);$("err").style.display="none";
   }catch(e){$("err").textContent=e.message;$("err").style.display="block";}
   next=300;
@@ -363,7 +363,7 @@ setInterval(()=>{next--;$("cd").textContent=last?"Updated "+Math.max(0,Math.roun
 function quick(q){
   if(!q||!q.quick)return;
   if(D&&new Date(q.updated_utc)<new Date(D.updated_utc))return;
-  const keep=D?{replay:D.replay,tp_review:D.tp_review,tp_watch:D.tp_watch,trades_fast:D.trades_fast,trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily,pretend:D.pretend}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
+  const keep=D?{tp_replay:D.tp_replay,tp_review:D.tp_review,tp_watch:D.tp_watch,trades_fast:D.trades_fast,trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily,pretend:D.pretend}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
   for(const v of Object.values(q.scalp_live||{}))if(v.mz&&!v.mins)v.mins=[v.mz[0],...v.mz.slice(1).map(x=>v.mz[0]+x/10)];
   const log=D&&D.log?[...new Set([...D.log,...q.log])].slice(-60):q.log;
   if(q.pretend_q){keep.pretend=Object.assign({},keep.pretend||{},{pot:q.pretend_q.pot,feed:[...new Set([...((keep.pretend||{}).feed||[]),...q.pretend_q.feed])].slice(-60)});}
