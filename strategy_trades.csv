@@ -14,3 +14,6 @@ expiry-friday,France 40,SELL,0.04,2026-12-18 08:00,8077.3,1.2,1.49,2026-12-18 16
 expiry-friday,US 500,SELL,0.04,2026-12-18 14:30,7200.63,0.5,0.69,2026-12-18 20:40,7308.63,-108.0,-4.32,-149.99,gone: safety stop hit or closed on IG
 expiry-friday,US Tech 100,SELL,0.01,2026-12-18 14:30,27310.1,4.0,1.46,2026-12-18 20:40,27719.9,-409.8,-4.1,-150.05,gone: safety stop hit or closed on IG
 expiry-friday,Russell 2000,SELL,0.04,2026-12-18 14:30,2659.2,0.3,1.13,2026-12-18 20:40,2699.1,-39.9,-1.6,-150.05,gone: safety stop hit or closed on IG
+overnight,Gold,BUY,0.04,2026-12-20 23:00,3677.05,0.8,2.18,2026-12-21 14:00,3644.95,-32.1,-1.28,-87.3,planned exit
+overnight,EUR/JPY,BUY,0.04,2026-12-20 23:01,17254.6,3.6,2.09,2026-12-21 14:00,17317.9,63.3,2.53,36.69,planned exit
+overnight,EUR/GBP,BUY,0.04,2026-12-20 23:05,8355.3,1.5,1.8,2026-12-21 14:00,8371.8,16.5,0.66,19.75,planned exit
