@@ -1,4 +1,4 @@
-THE TAKE-PROFIT RULE ON EVERY SCALP SINCE 15 DEC (44 trades, ORB and trial scalps). Made 2026-12-21 11:42 UTC
+THE TAKE-PROFIT RULE ON EVERY SCALP SINCE 15 DEC (44 trades, ORB and trial scalps). Made 2026-12-21 11:45 UTC
 Real = what really happened. Peak = best open profit before the real exit (1-minute prices, after the spread).
 
 Day         Strategy                           Market         Side     Real     Peak
@@ -58,3 +58,22 @@ none            24.96        -        -          -
 
 Note: 'none' keeps the real result for trades the rule already closed; the separate 'Was £2.50 right?' check
 shows what those would have made if held.
+
+LOCK A MINIMUM PROFIT: once open profit reaches the trigger, the stop moves to lock this much profit.
+Early-closed trades run to where holding took them. 44 trades.
+Trigger   Lock        Total £  Locks hit
+none      -             44.02          -
+£2.00     £0.00         45.45          3
+£2.00     £0.50         26.66          6
+£2.00     £1.00         29.66          6
+£2.00     £1.50         28.48          7
+£2.50     £0.00         45.45          3
+£2.50     £0.50         34.75          4
+£2.50     £1.00         29.66          6
+£2.50     £1.50         32.66          6
+£2.50     £2.00         28.19          8
+£3.00     £0.00         47.99          2
+£3.00     £0.50         36.79          3
+£3.00     £1.00         38.29          3
+£3.00     £1.50         39.79          3
+£3.00     £2.00         37.50          4
