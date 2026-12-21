@@ -41,12 +41,14 @@ def main(data):
         t = dt.datetime.strptime("%s %s" % (day, t_out), "%Y-%m-%d %H:%M") + dt.timedelta(minutes=1)
         end = dt.datetime.strptime("%s %s" % (day, t_end), "%Y-%m-%d %H:%M")
         out = how = None
-        last = None
+        last, low = None, None
         while t <= end:
             k = t.strftime("%Y-%m-%d %H:%M")
             if k in b:
                 hi, lo, cl = (x + off for x in b[k])
                 last = cl
+                if low is None or lo < low[0]:
+                    low = (lo, k[11:])
                 if lo <= stop:
                     out, how = stop, "its stop"
                     break
@@ -60,6 +62,9 @@ def main(data):
         rows.append([day, strat, mkt, "BUY", size, entry, t_out, taken, round(tk, 2), t.strftime("%H:%M") if how != "its time limit" else t_end,
                      round(out, 1), round(hd, 2), how + " (estimated from 1-minute prices)", "right" if tk >= hd else "wrong", round(tk - hd, 2)])
         print(rows[-1])
+        if low:
+            print("   lowest after the early close: %.1f at %s = %.1f pts above its stop %.1f (%.1f pts below the early close)"
+                  % (low[0], low[1], low[0] - stop, stop, taken - low[0]))
     os.makedirs("results", exist_ok=True)
     old = []
     if os.path.exists("results/tp_review_past.csv"):
