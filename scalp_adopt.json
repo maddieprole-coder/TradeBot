@@ -63,5 +63,30 @@
    2.65,
    "over £2.5 profit: taken"
   ]
+ },
+ "fix": {
+  "2026-12-21 Germany 40 5-min closed by hand": {
+   "match": [
+    "2026-12-21",
+    "5-min ORB",
+    "Germany 40",
+    "08:05"
+   ],
+   "row": [
+    "2026-12-21",
+    "5-min ORB",
+    "Germany 40",
+    "BUY",
+    0.05,
+    "08:05",
+    25663.8,
+    1.5,
+    "10:26",
+    25714.6,
+    50.8,
+    2.54,
+    "closed by hand on IG (over £2.50; the bot was reloading)"
+   ]
+  }
  }
 }

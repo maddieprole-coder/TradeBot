@@ -270,6 +270,17 @@ def adopt(st):
             st["open"][key] = pos
             done.append(pos["dealId"])
             print("  scalp: took back %s %s (%s)" % (key.split("|")[0], pos["dir"], pos["strategy"]))
+    for rid, fx in d.get("fix", {}).items():
+        if rid not in done and os.path.exists(LOG):
+            with open(LOG) as f:
+                rows = list(csv.reader(f))
+            hit = [i for i, r in enumerate(rows) if r[:3] == fx["match"][:3] and r[5] == fx["match"][3]]
+            if hit:
+                rows[hit[-1]] = fx["row"]
+                with open(LOG, "w", newline="") as f:
+                    csv.writer(f).writerows(rows)
+                print("  scalp: corrected the log for %s: %s" % (rid, bot.money(fx["row"][11])))
+            done.append(rid)
     for rid, row in d.get("closed", {}).items():
         if rid not in done:
             log(row)
@@ -907,6 +918,8 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
         cands = [x for x in (pos.get("limit"), pos.get("stop")) if x]
         lvl = min(cands, key=lambda x: abs(x - mid)) if cands else mid
         how = "target hit" if lvl == pos.get("limit") else "stop hit"
+        if cands and abs(lvl - mid) > max(3 * pos.get("spread", 1), 0.25 * abs(pos["entry"] - (pos.get("stop") or pos["entry"]))):
+            lvl, how = mid, "closed on IG, not by the bot (price at the time)"  # e.g. closed by hand: neither level is near
     elif time.time() - pos["ts"] > pos.get("hold_s", MAX_HOLD.total_seconds()) and not dry:
         res = ig.close(pos["dealId"], pos["dir"], pos["size"])
         if res.get("dealStatus") != "ACCEPTED":
