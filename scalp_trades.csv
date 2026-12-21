@@ -179,3 +179,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-21,Fast: Germany 40 1-min momentum,Germany 40,SELL,0.04,10:49,25705.1,1.5,10:53,25709.2,-4.1,-0.16,3-minute time limit
 2026-12-21,Fast: GBP/USD 1-min momentum,GBP/USD,BUY,0.04,10:51,12788.8,1.5,10:54,12793.8,5.0,0.2,target hit
 2026-12-21,Fast: EUR/USD 1-min momentum,EUR/USD,BUY,0.04,10:52,10707.2,0.9,10:56,10707.3,0.1,0.0,3-minute time limit
+2026-12-21,Fast: USD/JPY 1-min momentum,USD/JPY,SELL,0.04,10:53,16150.6,1.0,10:56,16150.8,-0.2,-0.01,3-minute time limit
