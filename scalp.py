@@ -48,6 +48,7 @@ MARKETS += [("US Russell 2000", "IX.D.RUSSELL.DAILY.IP", "US Russell 2000", "^RU
             ("Gold", "CS.D.USCGC.TODAY.IP", "Spot Gold", "GC=F", T(0, 0), T(0, 0)),  # trial only (spot gold)
             ("Italy 40", "IX.D.MIB.DAILY.IP", "Italy 40", "FTSEMIB.MI", T(0, 0), T(0, 0)),  # 5-min ORB only
             ("USD/JPY", "CS.D.USDJPY.TODAY.IP", "USD/JPY", "JPY=X", T(0, 0), T(0, 0)),
+            ("Wall Street", "IX.D.DOW.DAILY.IP", "Wall Street", "^DJI", T(0, 0), T(0, 0)),  # fast test only
             ("EUR/JPY", "CS.D.EURJPY.TODAY.IP", "EUR/JPY", "EURJPY=X", T(0, 0), T(0, 0))]
 ASIA = {"Australia 200"}  # Japan 225 left out: IG's smallest bet needs ~£117 margin, more than the scalp pot
 # Dropped after the 60-day history test: Gold (-1.95bp a trade) and EU Stocks 50 (-2.46bp a trade).
@@ -190,7 +191,14 @@ FAST_PREFIX = "Fast:"
 FAST = {"US Tech 100": (T(8, 0), T(20, 55), 8.0, 10.0, 0.02, 2.0),
         "Germany 40": (T(8, 0), T(16, 25), 8.0, 10.0, 0.04, 2.5),
         "US 500": (T(14, 30), T(20, 55), 2.0, 3.0, 0.04, 0.8),
-        "US Russell 2000": (T(14, 30), T(20, 55), 1.0, 1.5, 0.04, 0.5)}
+        "US Russell 2000": (T(14, 30), T(20, 55), 1.0, 1.5, 0.04, 0.5),
+        # added 21 Dec 10:35 (user: "there are more markets out there"). France 40 and Gold left out: the user removed them.
+        "FTSE 100": (T(8, 0), T(16, 25), 3.0, 4.0, 0.04, 1.6),
+        "EU Stocks 50": (T(8, 0), T(16, 25), 2.5, 4.0, 0.04, 2.0),
+        "Wall Street": (T(14, 30), T(20, 55), 15.0, 20.0, 0.02, 3.5),
+        "EUR/USD": (T(8, 0), T(17, 0), 3.0, 4.0, 0.04, 1.2),
+        "GBP/USD": (T(8, 0), T(17, 0), 3.0, 5.0, 0.04, 2.0),
+        "USD/JPY": (T(8, 0), T(17, 0), 4.0, 5.0, 0.04, 1.5)}
 FAST_HOLD = dt.timedelta(minutes=3)
 FAST_MAX, FAST_LOSS = 150, 10.0
 
