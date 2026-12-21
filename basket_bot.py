@@ -629,7 +629,7 @@ def git_save(msg, files=None):
     if not os.environ.get("GITHUB_ACTIONS"):
         return
     files = [f for f in (files or ("strategy_state.json", "strategy_trades.csv", "results/scan.txt", "results/tracker.txt", "scalp_state.json", "scalp_trades.csv",
-                                     "pretend_state.json", "pretend_trades.csv", "compound_carry.json", "day_state.json")) if os.path.exists(os.path.join(bot.HERE, f))]
+                                     "pretend_state.json", "pretend_trades.csv", "compound_carry.json", "day_state.json", "tp_review.csv")) if os.path.exists(os.path.join(bot.HERE, f))]
     sh = lambda *a: subprocess.run(a, cwd=bot.HERE, capture_output=True, text=True)  # noqa: E731
     sh("git", "add", *files)
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:
@@ -776,8 +776,9 @@ def publish_live(tee, end, ig=None):
     try:
         import scalp
         sc_open, sc_live, sc_pot = scalp.load().get("open", {}), scalp.LIVE, scalp.pot()
+        sc_shadow = scalp.load().get("shadow", {})
     except Exception:  # noqa: BLE001
-        sc_open, sc_live, sc_pot = {}, {}, None
+        sc_open, sc_live, sc_pot, sc_shadow = {}, {}, None, {}
     day = {}
     try:
         with open(os.path.join(bot.HERE, "day_state.json")) as f:
@@ -806,6 +807,8 @@ def publish_live(tee, end, ig=None):
                                           and not r.get("strategy", "").startswith("Fast:")][-40:],
         "trades_fast": [r for r in _rows(os.path.join(bot.HERE, "scalp_trades.csv"), 400) if r.get("strategy", "").startswith("Fast:")][-100:],
         "fast_pot": _fast_pot(),
+        "tp_review": _rows(os.path.join(bot.HERE, "results", "tp_review_past.csv"), 100) + _rows(os.path.join(bot.HERE, "tp_review.csv"), 200),
+        "tp_watch": list(sc_shadow.values()),
         "trades_day": _rows(os.path.join(bot.HERE, "day_trades.csv")),
         "pretend": _pretend(60),
         "log": tee.lines[-60:], "scan": scan_txt,

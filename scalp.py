@@ -187,6 +187,7 @@ def load():
 # Rule: if the price moved `move` points or more in the last minute, go with it. Stop and target `stop` points.
 # Out after FAST_HOLD at the latest. One trade per market at a time. Stops for the day after FAST_MAX trades or a £FAST_LOSS loss.
 FAST_PREFIX = "Fast:"
+FAST_ON = False  # 21 Dec, user: stop the fast test; its tab became the "Was £2.50 right?" check
 PRETEND_ON = False  # 21 Dec, user: "you can remove pretend now" (pretend.py and its log are kept)
 # market: (UK start, UK end, move pts, stop pts, £/pt, widest spread). Moves are about 3bp a minute.
 FAST = {"US Tech 100": (T(8, 0), T(20, 55), 8.0, 10.0, 0.02, 2.0),
@@ -218,7 +219,7 @@ def fast_pot():
 
 
 def fast_window(name):
-    if name not in FAST:
+    if not FAST_ON or name not in FAST:
         return False
     a, b = FAST[name][:2]
     loc = dt.datetime.now(LDN)
@@ -262,6 +263,52 @@ def fast_step(ig, st, name, epic, sn, mid, dry):
     rec["last"], rec["n"] = now, rec["n"] + 1
     enter(ig, st, name, key, epic, ("Fast: %s 1-min momentum" % name, side), sn, mid, None, FAST_HOLD, dry, stop_d, stop_d,
           size=max(size, sn["min"]))
+
+
+# "WAS £2.50 RIGHT?" (21 Dec, user): after a trade is closed early (the £2.50 rule, or by hand on IG), keep following
+# the price as if it were still open, until its own stop, target or time limit. Then log both results side by side.
+TP_LOG = os.path.join(bot.HERE, "tp_review.csv")
+TP_COLS = ["date_uk", "strategy", "market", "direction", "stake", "entry", "closed_at", "taken_exit", "taken_gbp",
+           "held_until", "held_exit", "held_gbp", "held_how", "verdict", "difference_gbp"]
+
+
+def shadow_start(st, key, pos, lvl, how):
+    st.setdefault("shadow", {})["%s|%d" % (key, pos["ts"])] = dict(
+        market=key.split("|")[0], strategy=pos["strategy"], dir=pos["dir"], size=pos["size"], entry=pos["entry"],
+        stop=pos.get("stop"), limit=pos.get("limit"), end=pos["ts"] + pos.get("hold_s", MAX_HOLD.total_seconds()),
+        taken=float(lvl), how=how, closed=dt.datetime.now(LDN).strftime("%H:%M"), day=dt.datetime.now(LDN).strftime("%Y-%m-%d"))
+    print("  £2.50 check: now following %s %s as if still open" % (key.split("|")[0], pos["dir"]))
+
+
+def shadow_step(st, name, sn, mid):
+    for k, v in list(st.get("shadow", {}).items()):
+        if v["market"] != name:
+            continue
+        d = 1 if v["dir"] == "BUY" else -1
+        px = sn["bid"] if d > 0 else sn["offer"]  # the price it would close at
+        out = how = None
+        if v.get("stop") and (px - v["stop"]) * d <= 0:
+            out, how = v["stop"], "its stop"
+        elif v.get("limit") and (px - v["limit"]) * d >= 0:
+            out, how = v["limit"], "its target"
+        elif time.time() >= v["end"]:
+            out, how = px, "its time limit"
+        if out is None:
+            continue
+        taken = (v["taken"] - v["entry"]) * d * v["size"]
+        held = (out - v["entry"]) * d * v["size"]
+        verdict = "right" if taken >= held else "wrong"
+        new = not os.path.exists(TP_LOG)
+        with open(TP_LOG, "a", newline="") as f:
+            w = csv.writer(f)
+            if new:
+                w.writerow(TP_COLS)
+            w.writerow([v["day"], v["strategy"], v["market"], v["dir"], v["size"], v["entry"], v["closed"], v["taken"],
+                        round(taken, 2), dt.datetime.now(LDN).strftime("%H:%M"), round(out, 2), round(held, 2), how,
+                        verdict, round(taken - held, 2)])
+        print("  £2.50 check %s: taking it was %s (took %s, holding to %s gave %s)"
+              % (name, verdict.upper(), bot.money(taken), how, bot.money(held)))
+        del st["shadow"][k]
 
 
 ADOPT = os.path.join(bot.HERE, "scalp_adopt.json")
@@ -467,7 +514,8 @@ def tick(ig, dry=False):
     live = None
     active = [m for m in MARKETS if (in_session(m[0], m[4], m[5], lt) and not orb_mode())
               or any(k.split("|")[0] == m[0] for k in st["open"]) or (orb_mode() and orb_window(m[0])) or gotobi_window(m[0])
-              or (orb_mode() and trial_window(m[0])) or fast_window(m[0])]
+              or (orb_mode() and trial_window(m[0])) or fast_window(m[0])
+              or any(v["market"] == m[0] for v in st.get("shadow", {}).values())]
     if orb_mode():
         for key, pos in st["open"].items():  # switching to the 5-min ORB: close the old scalps now
             if is_classic(pos["strategy"]) and pos.get("hold_s") != 0:
@@ -521,6 +569,10 @@ def tick(ig, dry=False):
             if live is None:
                 live = {p["position"]["dealId"] for p in ig.req("GET", "/positions", 2).get("positions", [])}
             manage(ig, st, key, st["open"][key], sn, mid, dry, live)
+        try:
+            shadow_step(st, name, sn, mid)
+        except (OSError, KeyError, ValueError, TypeError) as e:
+            print("  (£2.50 check hiccup on %s: %s)" % (name, str(e)[:100]))
         if orb_mode() and name in ORB:
             try:
                 orb_step(ig, st, name, _epics.get(name), sn, mid, dry)
@@ -957,6 +1009,8 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
     fast or bot.notify("CLOSED %s %s" % (name, bot.money(pts * pos["size"])),
                "%+.1f pts (scalp: %s, %s)\nMargin of £%.2f returned to the scalp pot.\nResult after costs: %s (spread cost was £%.2f)\nScalp pot now £%.2f"
                % (pts, pos["strategy"], how, pos["size"] * pos["entry"] * pos.get("mf", 0.05), bot.money(pts * pos["size"]), pos["spread"] * pos["size"], pot(name in ASIA)), "white_check_mark" if pts > 0 else "x")
+    if not dry and pts > 0 and (how.startswith("over £") or how.startswith("closed on IG")):
+        shadow_start(st, key, pos, lvl, how)
     del st["open"][key]
 
 

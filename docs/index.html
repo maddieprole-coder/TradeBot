@@ -85,7 +85,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <button role="tab" id="t-scalp" aria-selected="true" aria-controls="scalp">Scalping</button>
 <button role="tab" id="t-day" aria-selected="false" aria-controls="day">Day trading</button>
 <button role="tab" id="t-pretend" aria-selected="false" aria-controls="pretend" hidden>Pretend</button>
-<button role="tab" id="t-fast" aria-selected="false" aria-controls="fast">Fast test</button>
+<button role="tab" id="t-fast" aria-selected="false" aria-controls="fast">Was £2.50 right?</button>
 </div>
 
 <section id="scalp" role="tabpanel" aria-labelledby="t-scalp">
@@ -145,10 +145,10 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 
 <section id="fast" role="tabpanel" aria-labelledby="t-fast" hidden>
 <div class="kpis" id="kF"></div>
-<p class="say">An experiment, not a tested edge. If a price moves fast in one minute, the bot follows it, with stop and target the same size, and out after 3 minutes at the latest. US Tech 100 (08:00–20:55 UK, 8-pt move, 10-pt stop, £0.02/pt), Germany 40 (08:00–16:25, 8-pt move, 10-pt stop, £0.04/pt), US 500 (14:30–20:55, 2-pt move, 3-pt stop, £0.04/pt), Russell 2000 (14:30–20:55, 1-pt move, 1.5-pt stop, £0.04/pt). Added 21 Dec: FTSE 100 and EU Stocks 50 (08:00–16:25), Wall Street (14:30–20:55, £0.02/pt), EUR/USD, GBP/USD and USD/JPY (08:00–17:00). One trade per market at a time. It stops for the day after 150 trades or a £10 loss. It has its own £100 pot and sends no phone alerts.</p>
-<h2>Open fast trades</h2>
+<p class="say">When a trade closes early with a profit (the £2.50 rule, or you close it by hand on IG), the bot keeps following the price as if the trade were still open. It stops at the trade's own stop, target or time limit. <b>Right</b> = taking the profit early gave more than holding. <b>Wrong</b> = holding would have given more. Trades before 21 Dec are estimated from 1-minute prices.</p>
+<h2>Still being followed</h2>
 <div class="scroll"><table id="oF"></table></div>
-<h2>Last 100 fast trades</h2>
+<h2>Results</h2>
 <div class="scroll"><table id="rF"></table></div>
 </section>
 
@@ -251,15 +251,15 @@ function render(d){
     rs.map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.exit_time)}</td><td>${esc(r.strategy)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No scalp trades yet.");
   const isS=l=>/scalp/i.test(l);
   $("lS").textContent=(d.log||[]).filter(isS).reverse().join("\n")||"Nothing yet.";
-  /* ---------- fast test ---------- */
-  const fr=d.trades_fast||[], ft=fr.filter(r=>r.date_uk===today), fpl=ft.reduce((a,r)=>a+(+r.profit_gbp||0),0), fw=ft.filter(r=>+r.profit_gbp>0).length;
-  kp("kF",[[d.fast_pot==null?"–":gbp(d.fast_pot),"Fast test pot (started £100)"],
-    [`<span class="${cls(fpl)}">${gbp(fpl)}</span>`,"Profit today ("+ft.length+" trades)"],
-    [ft.length?Math.round(fw/ft.length*100)+"%":"–","Wins today"],
-    [(d.open_scalp||[]).filter(x=>/^Fast:/.test(x.strategy)).length+"","Open now"]]);
-  table($("oF"),["Market","Side","£/pt","Entry","Opened"],(d.open_scalp||[]).filter(x=>/^Fast:/.test(x.strategy)).map(x=>"<tr>"+[x.market,x.dir,x.size,x.entry,x.time].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No fast trades open.");
-  table($("rF"),["Day","Opened","Closed","Market","Side","Points","Profit","How it closed"],
-    fr.slice().reverse().map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.entry_time)}</td><td>${esc(r.exit_time)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No fast trades yet.");
+  /* ---------- was £2.50 right? ---------- */
+  const tr=d.tp_review||[], tw=d.tp_watch||[], nR=tr.filter(r=>r.verdict==="right").length, net=tr.reduce((a,r)=>a+(+r.difference_gbp||0),0);
+  kp("kF",[[tr.length?nR+" of "+tr.length:"–","Times taking it early was right"],
+    [`<span class="${cls(net)}">${gbp(net)}</span>`,"Early closes vs holding, total (+ = early was better)"],
+    [tr.reduce((a,r)=>a+(+r.taken_gbp||0),0)?gbp(tr.reduce((a,r)=>a+(+r.taken_gbp||0),0)):"–","Profit taken early"],
+    [tr.length?gbp(tr.reduce((a,r)=>a+(+r.held_gbp||0),0)):"–","If all had been held"]]);
+  table($("oF"),["Day","Market","Strategy","Side","Entry","Closed at","Taken","Its stop","Its target"],tw.map(v=>"<tr>"+[v.day,v.market,v.strategy,v.dir,v.entry,v.closed,v.taken,v.stop,v.limit].map(x=>"<td>"+esc(x)+"</td>").join("")+"</tr>"),"Nothing being followed right now.");
+  table($("rF"),["Day","Market","Strategy","Closed","Taken","Held until","If held","Ended by","Verdict","Difference"],
+    tr.slice().reverse().map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.market)}</td><td>${esc(r.strategy)}</td><td>${esc(r.closed_at)}</td><td class="${cls(r.taken_gbp)}">${gbp(r.taken_gbp)}</td><td>${esc(r.held_until)}</td><td class="${cls(r.held_gbp)}">${gbp(r.held_gbp)}</td><td>${esc(r.held_how)}</td><td><b class="${r.verdict==="right"?"up":"down"}">${esc(r.verdict.toUpperCase())}</b></td><td class="${cls(r.difference_gbp)}">${gbp(r.difference_gbp)}</td></tr>`),"No early closes checked yet.");
   /* ---------- day trading ---------- */
   const dm=Object.entries((d.day||{}).markets||{});
   const MK=d.marks||{},markTxt=x=>{const m=MK[x.dealId];return m?`${m.now} · <span class="${cls(m.gbp)}">${gbp(m.gbp)}</span> (${m.t})`:"–"};
@@ -348,7 +348,7 @@ async function load(){
     const r=await fetch(URL1+"&t="+Date.now(),{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});
     if(!r.ok)throw new Error(r.status===404?"No live data yet: the watcher publishes it once it is running.":r.status===403?"GitHub's hourly limit for this browser was reached; it will retry.":"GitHub said "+r.status);
     const full=await r.json();
-    if(!D||new Date(full.updated_utc)>=new Date(D.updated_utc))D=full;else{D.trades_main=full.trades_main;D.trades_scalp=full.trades_scalp;D.trades_fast=full.trades_fast;D.trades_day=full.trades_day;D.scan=full.scan;D.day=full.day;}
+    if(!D||new Date(full.updated_utc)>=new Date(D.updated_utc))D=full;else{D.trades_main=full.trades_main;D.trades_scalp=full.trades_scalp;D.trades_fast=full.trades_fast;D.tp_review=full.tp_review;D.tp_watch=full.tp_watch;D.trades_day=full.trades_day;D.scan=full.scan;D.day=full.day;}
     render(D);$("err").style.display="none";
   }catch(e){$("err").textContent=e.message;$("err").style.display="block";}
   next=300;
@@ -358,7 +358,7 @@ setInterval(()=>{next--;$("cd").textContent=last?"Updated "+Math.max(0,Math.roun
 function quick(q){
   if(!q||!q.quick)return;
   if(D&&new Date(q.updated_utc)<new Date(D.updated_utc))return;
-  const keep=D?{trades_fast:D.trades_fast,trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily,pretend:D.pretend}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
+  const keep=D?{tp_review:D.tp_review,tp_watch:D.tp_watch,trades_fast:D.trades_fast,trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily,pretend:D.pretend}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
   for(const v of Object.values(q.scalp_live||{}))if(v.mz&&!v.mins)v.mins=[v.mz[0],...v.mz.slice(1).map(x=>v.mz[0]+x/10)];
   const log=D&&D.log?[...new Set([...D.log,...q.log])].slice(-60):q.log;
   if(q.pretend_q){keep.pretend=Object.assign({},keep.pretend||{},{pot:q.pretend_q.pot,feed:[...new Set([...((keep.pretend||{}).feed||[]),...q.pretend_q.feed])].slice(-60)});}

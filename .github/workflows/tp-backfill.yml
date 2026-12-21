@@ -1,0 +1,44 @@
+name: "Was £2.50 right? - past early closes (no trades)"
+# On demand only. Places no trades and needs no IG login: prices come from Dukascopy.
+on:
+  workflow_dispatch:
+  push:
+    paths: [tp_backfill_now.txt]
+permissions:
+  contents: write
+concurrency:
+  group: tpbackfill
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download 1-minute prices (17-21 Dec)
+        run: |
+          mkdir -p data
+          for inst in usatechidxusd deuidxeur; do
+            for try in 1 2; do
+              npx -y dukascopy-node@1.52.0 -i "$inst" -from 2026-12-17 -to 2026-12-22 -t m1 -p bid -f csv \
+                -dir data -fn "$inst" -bs 20 -bp 300 -r 3 -s && [ -s "data/$inst.csv" ] && break
+              echo "$inst: download try $try failed"; sleep 10
+            done
+            ls -la "data/$inst.csv" 2>/dev/null && head -2 "data/$inst.csv"
+          done
+      - name: Check
+        run: python -u tp_backfill.py data
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/tp_review_past.csv 2>/dev/null || true
+          git commit -q -m "Was £2.50 right? past closes $(date -u +'%F %H:%M') [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && break; sleep 5; done
