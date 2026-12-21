@@ -24,21 +24,23 @@ jobs:
       - name: Download 1-minute prices (17-21 Dec)
         run: |
           mkdir -p data
-          for inst in usatechidxusd deuidxeur; do
+          for inst in usatechidxusd deuidxeur fraidxeur eusidxeur ussc2000idxusd usa500idxusd; do
             for try in 1 2; do
-              npx -y dukascopy-node@1.52.0 -i "$inst" -from 2026-12-17 -to 2026-12-22 -t m1 -p bid -f csv \
+              npx -y dukascopy-node@1.52.0 -i "$inst" -from 2026-12-15 -to 2026-12-22 -t m1 -p bid -f csv \
                 -dir data -fn "$inst" -bs 20 -bp 300 -r 3 -s && [ -s "data/$inst.csv" ] && break
               echo "$inst: download try $try failed"; sleep 10
             done
             ls -la "data/$inst.csv" 2>/dev/null && head -2 "data/$inst.csv"
           done
       - name: Check
-        run: python -u tp_backfill.py data
+        run: |
+          python -u tp_backfill.py data
+          python -u tp_rule_test.py data
       - name: Save the result
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/tp_review_past.csv 2>/dev/null || true
+          git add results/tp_review_past.csv results/tp-rule-test.txt 2>/dev/null || true
           git commit -q -m "Was £2.50 right? past closes $(date -u +'%F %H:%M') [skip ci]" || exit 0
           for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && break; sleep 5; done
