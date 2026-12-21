@@ -83,7 +83,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <div class="err" id="err"></div>
 <div class="tabs" role="tablist">
 <button role="tab" id="t-scalp" aria-selected="true" aria-controls="scalp">Scalping</button>
-<button role="tab" id="t-day" aria-selected="false" aria-controls="day">Day trading</button>
+<button role="tab" id="t-day" aria-selected="false" aria-controls="day">Basket</button>
 <button role="tab" id="t-pretend" aria-selected="false" aria-controls="pretend" hidden>Pretend</button>
 <button role="tab" id="t-fast" aria-selected="false" aria-controls="fast">Was £2.50 right?</button>
 </div>
@@ -125,13 +125,13 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <div class="grid" id="cD"></div>
 <h2>Black-swan safety</h2>
 <div class="per" id="sD"></div>
-<h2>Day breakout today (Europe)</h2>
+<h2>Day breakout today (Europe · stopped from 22 Dec)</h2>
 <div class="scroll"><table id="bD"></table></div>
-<h2>Open day trades</h2>
+<h2>Open trades (basket, expiry Friday, day breakout)</h2>
 <div class="scroll"><table id="oD"></table></div>
-<h2>Day-trading activity</h2>
+<h2>Activity</h2>
 <pre id="lD">…</pre>
-<h2>Last 30 day trades</h2>
+<h2>Last 30 trades</h2>
 <div class="scroll"><table id="rD"></table></div>
 <h2>The plan (UK time)</h2>
 <div class="plan">
@@ -266,7 +266,7 @@ function render(d){
   const dOpen=[...d.open_main.map(x=>[x.strategy,x.market,x.direction,x.size,x.level,x.opened,{h:markTxt(x)},x.stopLevel+(x.guaranteed?" (guaranteed)":""),x.strategy==="overnight"?"14:00 today":"end of day"])
               ,...dm.filter(([n,m])=>m.dealId&&!m.closed).map(([n,m])=>["Day breakout",n,m.dir,m.size,m.entry,m.entry_time,"–",m.stopLevel,"16:00"])];
   const used=marg(d.open_main)+dm.filter(([n,m])=>m.dealId&&!m.closed).reduce((a,[n,m])=>a+(+m.size||0)*(+m.entry||0)*0.05,0);
-  kp("kD",[[gbp(d.bankroll),"Day-trading pot (started "+gbp(d.start_bankroll)+")"],
+  kp("kD",[[gbp(d.bankroll),"Basket pot (started "+gbp(d.start_bankroll)+")"],
     [`<span class="${cls(T.day.gbp)}">${gbp(T.day.gbp)}</span>`,"Profit today ("+T.day.n+" trades)"],
     [gbp(used),"Held as margin now · free "+gbp(d.bankroll-used)],
     [dOpen.length+"","Open trades"],
