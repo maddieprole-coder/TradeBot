@@ -39,6 +39,19 @@
    "time": "10:54:20",
    "ts": 1797850460.3750103
   },
+  "EUR/USD|Fast momentum": {
+   "dir": "SELL",
+   "entry": 10709.0,
+   "hold_s": 120,
+   "market": "EUR/USD",
+   "size": 0.04,
+   "spread": 0.8999999999996362,
+   "stop": 10710.8,
+   "strategy": "Fast momentum",
+   "target": 10707.2,
+   "time": "10:55:00",
+   "ts": 1797850500.6353085
+  },
   "FTSE 100|Fast momentum": {
    "dir": "BUY",
    "entry": 10701.2,
@@ -77,6 +90,19 @@
    "target": 12790.2,
    "time": "10:53:20",
    "ts": 1797850400.5142615
+  },
+  "GBP/USD|Fast momentum": {
+   "dir": "SELL",
+   "entry": 12791.3,
+   "hold_s": 120,
+   "market": "GBP/USD",
+   "size": 0.03,
+   "spread": 1.5,
+   "stop": 12794.3,
+   "strategy": "Fast momentum",
+   "target": 12788.3,
+   "time": "10:55:00",
+   "ts": 1797850500.635523
   }
  }
 }
