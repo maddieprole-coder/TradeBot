@@ -201,3 +201,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-21,Trial: US Tech 100 3-min ORB,US Tech 100,BUY,0.01,14:33,27962.9,4.0,14:33,27944.0,-18.9,-0.19,stop hit
 2026-12-21,5-min ORB,US Tech 100,BUY,0.01,14:35,27992.3,4.0,14:37,27919.0,-73.3,-0.73,stop hit
 2026-12-21,Trial: US Tech 100 5-min breakout,US Tech 100,SELL,0.02,14:36,27927.2,4.0,14:47,27812.7,114.5,2.29,target hit
+2026-12-21,Trial: US 500 15-min breakout,US 500,SELL,0.05,14:46,7331.63,0.5,15:44,7349.03,-17.4,-0.87,stop hit
