@@ -55,18 +55,18 @@ def lock_test(B):
                 best, worst = ((hi if d > 0 else lo) - entry) * d * size - sp, ((lo if d > 0 else hi) - entry) * d * size - sp
                 p.append((best, worst))
             t += dt.timedelta(minutes=1)
-        paths.append((p, final))
+        paths.append((p, final, r, h))
     out = ["", "LOCK A MINIMUM PROFIT: once open profit reaches the trigger, the stop moves to lock this much profit.",
            "Early-closed trades run to where holding took them. %d trades." % len(paths),
            "%-9s %-8s %10s %10s" % ("Trigger", "Lock", "Total £", "Locks hit")]
-    hold = sum(f for _, f in paths)
+    hold = sum(x[1] for x in paths)
     out.append("%-9s %-8s %10.2f %10s" % ("none", "-", hold, "-"))
     for trig in (2.0, 2.5, 3.0):
         for lock in (0.0, 0.5, 1.0, 1.5, 2.0):
             if lock >= trig:
                 continue
             tot = hits = 0
-            for p, final in paths:
+            for p, final, r, h in paths:
                 armed, res = False, final
                 for best, worst in p:
                     if armed and worst <= lock:
@@ -76,6 +76,26 @@ def lock_test(B):
                         armed = True
                 tot += res
             out.append("%-9s %-8s %10.2f %10d" % ("£%.2f" % trig, "£%.2f" % lock, tot, hits))
+    out += ["", "TRADE BY TRADE with the rule now live (at £3 profit, stop to the entry price):",
+            "%-11s %-34s %-15s %-4s %8s %8s  %s" % ("Day", "Strategy", "Market", "Side", "Really", "New rule", "What changed")]
+    real_tot = new_tot = 0
+    for p, final, r, h in paths:
+        armed, res, note = False, final, "same"
+        for best, worst in p:
+            if armed and worst <= 0:
+                res, note = 0.0, "reached £3, then back to the entry: closed at £0"
+                break
+            if best >= 3.0:
+                armed = True
+        real = float(r["profit_gbp"])
+        if note == "same" and h:
+            note = "was closed early at %s; held to %s instead" % (r["profit_gbp"], h["held_until"])
+        elif note == "same" and armed:
+            note = "stop moved to the entry, trade ran on"
+        real_tot, new_tot = real_tot + real, new_tot + res
+        out.append("%-11s %-34s %-15s %-4s %8.2f %8.2f  %s" % (r["date_uk"], r["strategy"][:34], r["market"], r["direction"], real, res,
+                                                               "" if abs(res - real) < 0.005 and note == "same" else note))
+    out.append("%-11s %-34s %-15s %-4s %8.2f %8.2f" % ("TOTAL", "", "", "", real_tot, new_tot))
     return out
 
 
