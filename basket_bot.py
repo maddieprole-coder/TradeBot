@@ -822,6 +822,7 @@ def publish_live(tee, end, ig=None):
         "fast_pot": _fast_pot(),
         "tp_review": _rows(os.path.join(bot.HERE, "results", "tp_review_past.csv"), 100) + _rows(os.path.join(bot.HERE, "tp_review.csv"), 200),
         "tp_watch": list(sc_shadow.values()),
+        "tp_replay": _rows(os.path.join(bot.HERE, "results", "tp_replay.csv"), 300),
         "trades_day": [],  # day breakout wiped 21 Dec
         "pretend": _pretend(60),
         "log": tee.lines[-60:], "scan": scan_txt,

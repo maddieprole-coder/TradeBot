@@ -79,6 +79,7 @@ def lock_test(B):
     out += ["", "TRADE BY TRADE with the rule now live (at £3 profit, stop to the entry price):",
             "%-11s %-34s %-15s %-4s %8s %8s  %s" % ("Day", "Strategy", "Market", "Side", "Really", "New rule", "What changed")]
     real_tot = new_tot = 0
+    rep = []
     for p, final, r, h in paths:
         armed, res, note = False, final, "same"
         for best, worst in p:
@@ -93,9 +94,15 @@ def lock_test(B):
         elif note == "same" and armed:
             note = "stop moved to the entry, trade ran on"
         real_tot, new_tot = real_tot + real, new_tot + res
+        rep.append([r["date_uk"], r["entry_time"], r["strategy"], r["market"], r["direction"], round(real, 2), round(res, 2),
+                    "" if abs(res - real) < 0.005 and note == "same" else note])
         out.append("%-11s %-34s %-15s %-4s %8.2f %8.2f  %s" % (r["date_uk"], r["strategy"][:34], r["market"], r["direction"], real, res,
                                                                "" if abs(res - real) < 0.005 and note == "same" else note))
     out.append("%-11s %-34s %-15s %-4s %8.2f %8.2f" % ("TOTAL", "", "", "", real_tot, new_tot))
+    with open("results/tp_replay.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["date_uk", "entry_time", "strategy", "market", "direction", "real_gbp", "new_gbp", "change"])
+        w.writerows(rep)
     return out
 
 
@@ -157,6 +164,7 @@ def main(data, levels=(2.0, 2.5, 3.0, 4.0, 5.0)):
     out.append("")
     out.append("Note: 'none' keeps the real result for trades the rule already closed; the separate 'Was £2.50 right?' check")
     out.append("shows what those would have made if held.")
+    os.makedirs("results", exist_ok=True)
     out += lock_test(B)
     text = "\n".join(out)
     print(text)
