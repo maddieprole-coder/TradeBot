@@ -162,6 +162,14 @@ def snapshot(ig, epic):
             "margin": mf, "min_gstop": gstop}
 
 
+WIPED = {"expiry-friday"}  # 21 Dec, user: "wipe them from the history": rows stay in the CSV files but never count
+
+
+def _wiped(path, r):
+    """Expiry Friday and the day breakout were stopped and wiped from the pot and the dashboard on 21 Dec (user)."""
+    return os.path.basename(path) == "day_trades.csv" or r.get("strategy") in WIPED
+
+
 def _profits():
     """Every closed trade's £ result since START_DATE, from all three bots' logs."""
     out = []
@@ -169,7 +177,7 @@ def _profits():
         if os.path.exists(path):
             with open(path) as f:
                 out += [float(r[pcol]) for r in csv.DictReader(f)
-                        if r.get(pcol) and r.get(dcol, "")[:10] >= START_DATE and r.get("strategy") != "test"]
+                        if r.get(pcol) and r.get(dcol, "")[:10] >= START_DATE and r.get("strategy") != "test" and not _wiped(path, r)]
     if os.path.exists(bot.TRADE_LOG):  # swing trades: points x stake
         with open(bot.TRADE_LOG) as f:
             for r in csv.DictReader(f):
@@ -720,7 +728,7 @@ def profit_today():
             with open(path) as f:
                 for r in csv.DictReader(f):
                     if str(r.get(dcol, "")).startswith(day) and r.get("profit_gbp", "") != "" and r.get("strategy") != "test" \
-                            and (grp != "scalp" or _scalp_counts(r)):
+                            and (grp != "scalp" or _scalp_counts(r)) and not _wiped(path, r):
                         g = "asia" if grp == "scalp" and r.get("strategy", "").endswith("(Asia)") else grp
                         out[g][0] += float(r["profit_gbp"])
                         out[g][1] += 1
@@ -736,7 +744,7 @@ def daily_totals():
         if os.path.exists(path):
             with open(path) as f:
                 for r in csv.DictReader(f):
-                    if r.get("profit_gbp", "") == "" or r.get("strategy") == "test" or (grp == "scalp" and not _scalp_counts(r)):
+                    if r.get("profit_gbp", "") == "" or r.get("strategy") == "test" or (grp == "scalp" and not _scalp_counts(r)) or _wiped(path, r):
                         continue
                     d = str(r.get(dcol, ""))[:10]
                     g = "asia" if grp == "scalp" and r.get("strategy", "").endswith("(Asia)") else grp
@@ -808,13 +816,13 @@ def publish_live(tee, end, ig=None):
         "open_main": load_state().get("open", []), "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
         "due_now": [j[0] for j in jobs(now)],
         "scalp_live": sc_live, "day": day,
-        "trades_main": _rows(LOG), "trades_scalp": [r for r in _rows(os.path.join(bot.HERE, "scalp_trades.csv"), 400) if r.get("market") != "Gold"
+        "trades_main": [r for r in _rows(LOG, 200) if not _wiped(LOG, r)][-40:], "trades_scalp": [r for r in _rows(os.path.join(bot.HERE, "scalp_trades.csv"), 400) if r.get("market") != "Gold"
                                           and not r.get("strategy", "").startswith("Fast:")][-40:],
         "trades_fast": [r for r in _rows(os.path.join(bot.HERE, "scalp_trades.csv"), 400) if r.get("strategy", "").startswith("Fast:")][-100:],
         "fast_pot": _fast_pot(),
         "tp_review": _rows(os.path.join(bot.HERE, "results", "tp_review_past.csv"), 100) + _rows(os.path.join(bot.HERE, "tp_review.csv"), 200),
         "tp_watch": list(sc_shadow.values()),
-        "trades_day": _rows(os.path.join(bot.HERE, "day_trades.csv")),
+        "trades_day": [],  # day breakout wiped 21 Dec
         "pretend": _pretend(60),
         "log": tee.lines[-60:], "scan": scan_txt,
     }
