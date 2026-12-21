@@ -28,7 +28,7 @@ LIVE = {"usatechidxusd": [("1-min ORB", 1, "orb", None), ("3-min ORB", 3, "orb",
         "ussc2000idxusd": [("15-min breakout", 15, "break", None), ("30-min ORB", 30, "orb", None)],
         "deuidxeur": [("5-min ORB", 5, "orb", 10), ("30-min ORB", 30, "orb", None)],
         "eusidxeur": [("5-min ORB", 5, "orb", 5), ("30-min ORB", 30, "orb", None)]}
-EXITS = ("none", "BE at £3", "£3 lock £1", "steps")
+EXITS = ("none", "BE at £3", "£3 lock £1", "steps") + tuple("%gR lock %gR" % (a, z) for a in (1, 1.5, 2, 3) for z in (0, 0.25, 0.5))
 # steps in £: (profit reached, profit locked)
 STEPS = {"none": [], "BE at £3": [(3, 0)], "£3 lock £1": [(3, 1)], "steps": [(3, 1), (6, 3), (10, 6)]}
 
@@ -83,7 +83,11 @@ def trades(b, tz, o_hm, c_hm, N, mode, tm, sp, pct):
             continue
         tgt = None if tm is None else e + side * tm * risk
         for k in EXITS:
-            st = [(e * (1 + side * a * pct), e * (1 + side * z * pct)) for a, z in STEPS[k]]
+            if k.endswith("R"):  # R = the trade's own risk (entry to first stop)
+                a, z = (float(v) for v in k.replace("R", "").split(" lock "))
+                st = [(e + side * a * risk, e + side * z * risk)]
+            else:
+                st = [(e * (1 + side * a * pct), e * (1 + side * z * pct)) for a, z in STEPS[k]]
             out[k].append((b[ie]["t"], R.bp(e, run(b, ie, side, stop, tgt, ic, st), side) - sp))
     return out
 
