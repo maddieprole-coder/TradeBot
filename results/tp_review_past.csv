@@ -1,0 +1,5 @@
+date_uk,strategy,market,direction,stake,entry,closed_at,taken_exit,taken_gbp,held_until,held_exit,held_gbp,held_how,verdict,difference_gbp
+2026-12-17,5-min ORB,US Tech 100,BUY,0.01,26828.2,15:07,27084.8,2.57,20:59,27396.1,5.68,its time limit (estimated from 1-minute prices),wrong,-3.11
+2026-12-17,Trial: US Tech 100 1-min ORB,US Tech 100,BUY,0.01,26794.3,15:07,27087.8,2.94,20:59,27385.7,5.91,its time limit (estimated from 1-minute prices),wrong,-2.98
+2026-12-17,Trial: US Tech 100 3-min ORB,US Tech 100,BUY,0.01,26798.5,15:07,27087.8,2.89,20:59,27377.1,5.79,its time limit (estimated from 1-minute prices),wrong,-2.89
+2026-12-18,Trial: Germany 40 30-min ORB,Germany 40,BUY,0.05,25216.5,08:42,25269.0,2.62,16:25,25470.5,12.7,its time limit (estimated from 1-minute prices),wrong,-10.07
