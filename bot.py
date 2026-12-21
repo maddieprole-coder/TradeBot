@@ -282,6 +282,14 @@ class IG:
         ref = self.req("POST", "/positions/otc", 2, json=body)["dealReference"]
         return self.confirm(ref)
 
+    def amend(self, deal_id, stop_level, limit_level=None):
+        """Move an open position's stop (and keep its target). Used for the break-even stop."""
+        body = {"stopLevel": round(stop_level, 2), "trailingStop": False}
+        if limit_level:
+            body["limitLevel"] = round(limit_level, 2)
+        ref = self.req("PUT", "/positions/otc/" + deal_id, 2, json=body)["dealReference"]
+        return self.confirm(ref)
+
     def close(self, deal_id, side, size):
         body = {"dealId": deal_id, "direction": "SELL" if side == "BUY" else "BUY", "size": round(size, 2), "orderType": "MARKET"}
         ref = self.req("POST", "/positions/otc", 1, headers={"_method": "DELETE"}, json=body)["dealReference"]

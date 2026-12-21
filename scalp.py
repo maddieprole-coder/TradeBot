@@ -110,7 +110,9 @@ def in_session(name, h0, h1, lt):
     if t >= h0:
         return lt.weekday() in (6, 0, 1, 2, 3)  # Sun-Thu evening = Mon-Fri session
     return t < h1 and lt.weekday() < 5
-TAKE_PROFIT_GBP = 2.5  # (raised from £2, 17 Dec) 17 Dec, user: "any scalp in over £2 profit close" (any scalp, open profit at the closing price)
+BE_TRIGGER_GBP = 3.0  # 21 Dec, user: once a scalp is £3 in profit, move its stop to the entry price (replaces the £2.50 close;
+#                       test on 44 trades: £47.99 vs £44.02 holding vs ~£30 closing at £2.50)
+TAKE_PROFIT_GBP = 2.5  # NOT USED since 21 Dec (kept for the record). (raised from £2, 17 Dec) 17 Dec, user: "any scalp in over £2 profit close" (any scalp, open profit at the closing price)
 DAILY_LOSS_LIMIT = 10   # (raised from £5 on 15 Dec: "pile as much in as possible") £: the scalp pot's closed losses today reach this -> no more scalps until tomorrow
 SPIKE_SKIP = 6          # a 1-minute move over 6x normal = news shock: don't jump on it (prices slip, spreads blow out)
 MAX_MARGIN_PCT = 55   # skip a market if IG's smallest bet would tie up more than this % of the scalp pot
@@ -984,7 +986,7 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
         # IG closed it at the target or the stop: whichever is nearer the current price
         cands = [x for x in (pos.get("limit"), pos.get("stop")) if x]
         lvl = min(cands, key=lambda x: abs(x - mid)) if cands else mid
-        how = "target hit" if lvl == pos.get("limit") else "stop hit"
+        how = "target hit" if lvl == pos.get("limit") else ("stop at entry hit" if pos.get("be") else "stop hit")
         if cands and abs(lvl - mid) > max(3 * pos.get("spread", 1), 0.25 * abs(pos["entry"] - (pos.get("stop") or pos["entry"]))):
             lvl, how = mid, "closed on IG, not by the bot (price at the time)"  # e.g. closed by hand: neither level is near
     elif time.time() - pos["ts"] > pos.get("hold_s", MAX_HOLD.total_seconds()) and not dry:
@@ -992,11 +994,21 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
         if res.get("dealStatus") != "ACCEPTED":
             return
         lvl, how = res.get("level"), pos.get("close_reason") or "%d-minute time limit" % (pos.get("hold_s", 1200) // 60)
-    elif not dry and sn.get("bid") and ((sn["bid"] if d > 0 else sn["offer"]) - pos["entry"]) * d * pos["size"] > TAKE_PROFIT_GBP:
-        res = ig.close(pos["dealId"], pos["dir"], pos["size"])
-        if res.get("dealStatus") != "ACCEPTED":
-            return
-        lvl, how = res.get("level"), "over £%g profit: taken" % TAKE_PROFIT_GBP
+    elif not dry and not pos.get("be") and sn.get("bid") and ((sn["bid"] if d > 0 else sn["offer"]) - pos["entry"]) * d * pos["size"] >= BE_TRIGGER_GBP:
+        try:
+            res = ig.amend(pos["dealId"], pos["entry"], pos.get("limit"))
+        except bot.IGError as e:
+            res = {"reason": str(e)[:120]}
+        if res.get("dealStatus") == "ACCEPTED":
+            pos["stop"], pos["be"] = pos["entry"], True
+            print("%s SCALP %s %s: over £%g profit - stop moved to the entry price %s (it can no longer lose)"
+                  % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], BE_TRIGGER_GBP, pos["entry"]))
+            pos["strategy"].startswith(FAST_PREFIX) or bot.notify("STOP TO ENTRY %s" % name, "Over £%g profit: the stop is now at the entry price %s.\n"
+                                                                     "This trade can no longer lose money." % (BE_TRIGGER_GBP, pos["entry"]), "lock")
+        else:
+            pos["be_fail"] = pos.get("be_fail", 0) + 1
+            if pos["be_fail"] in (1, 10):
+                print("  scalp: IG would not move the stop on %s: %s" % (name, res.get("reason", res)))
     if lvl is None:
         return
     pts = (float(lvl) - pos["entry"]) * d
