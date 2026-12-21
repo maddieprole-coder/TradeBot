@@ -312,7 +312,10 @@ def tick(ig):
         subprocess.run(["git", "pull", "--rebase", "--autostash", "-q"], cwd=bot.HERE, capture_output=True)
         _pulled.append(1)
     st, today = load(), now.date()
+    off = bot.read_kv(bot.SETTINGS_FILE).get("DAY_BREAKOUT", "1").strip() == "0"  # 0 = no new day trades (open ones still close)
     if st.get("date") != today.isoformat():
+        if off:
+            return
         if now.time() < CLOSE_AT:
             setup(ig, st, today, False)
         return
@@ -320,7 +323,7 @@ def tick(ig):
         if any(m.get("dealId") and not m.get("closed") for m in st["markets"].values()):
             close_all(ig, st, False)
         return
-    if not all(m["traded"] for m in st["markets"].values()):
+    if not off and not all(m["traded"] for m in st["markets"].values()):
         check(ig, st, False)
     if any(m.get("dealId") and not m.get("closed") for m in st["markets"].values()):
         take_profit(ig, st)

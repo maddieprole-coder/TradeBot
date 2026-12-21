@@ -57,3 +57,5 @@ ASIA_SCALP=0
 SCALP_MODE=orb5
 # The scalp pot restarted at £100 from this UK time (earlier scalps are kept in the log but not counted)
 SCALP_START=2026-12-15 09:35
+# Day breakout (Germany 40, EU Stocks 50 from 8am): 1 = on, 0 = off. Stopped 21 Dec: lost on 4 of 4 days, never passed a test on IG prices.
+DAY_BREAKOUT=0
