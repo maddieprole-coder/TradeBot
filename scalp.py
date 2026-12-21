@@ -257,6 +257,7 @@ def fast_step(ig, st, name, epic, sn, mid, dry):
     if used + size * mid * sn["margin"] > fast_pot() * MARGIN_USE:
         return  # the fast pot's own money is all in use
     side = "BUY" if move > 0 else "SELL"
+    stop_d = max(stop_d, sn.get("min_stop", 0) * 1.1)  # IG refuses a stop nearer than its minimum (Germany 40, 21 Dec)
     rec["last"], rec["n"] = now, rec["n"] + 1
     enter(ig, st, name, key, epic, ("Fast: %s 1-min momentum" % name, side), sn, mid, None, FAST_HOLD, dry, stop_d, stop_d,
           size=max(size, sn["min"]))
