@@ -93,16 +93,16 @@
   },
   "Japan 225|Fast momentum": {
    "dir": "SELL",
-   "entry": 60995.0,
+   "entry": 60970.0,
    "hold_s": 120,
    "market": "Japan 225",
    "size": 0.04,
    "spread": 9.0,
-   "stop": 61033.81,
+   "stop": 61013.12,
    "strategy": "Fast momentum",
-   "target": 60956.19,
-   "time": "00:35:04",
-   "ts": 1797813304.4723876
+   "target": 60926.88,
+   "time": "00:45:05",
+   "ts": 1797813905.2697349
   }
  }
 }
