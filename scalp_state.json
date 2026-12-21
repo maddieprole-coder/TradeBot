@@ -1,5 +1,42 @@
 {
- "open": {},
+ "adopted": [
+  "DIAAAAY5WFYE5BB",
+  "DIAAAAY5WH34EBK",
+  "2026-12-21 EU Stocks 50 5-min",
+  "2026-12-21 Germany 40 30-min"
+ ],
+ "open": {
+  "EU Stocks 50|trial|EU Stocks 50 30-min ORB": {
+   "close_reason": "16:25 session close",
+   "dealId": "DIAAAAY5WH34EBK",
+   "dir": "BUY",
+   "entry": 6143.82,
+   "hold_s": 28485.0,
+   "limit": 6249.5,
+   "mf": 0.05,
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 6138.8,
+   "strategy": "Trial: EU Stocks 50 30-min ORB",
+   "time": "08:30",
+   "ts": 1797841815.0
+  },
+  "Germany 40|orb": {
+   "close_reason": "16:25 session close",
+   "dealId": "DIAAAAY5WFYE5BB",
+   "dir": "BUY",
+   "entry": 25663.8,
+   "hold_s": 29988.0,
+   "limit": 26430.0,
+   "mf": 0.05,
+   "size": 0.05,
+   "spread": 1.5,
+   "stop": 25588.5,
+   "strategy": "5-min ORB",
+   "time": "08:05",
+   "ts": 1797840312.0
+  }
+ },
  "orb": {
   "France 40": {
    "c": 8073.0,
