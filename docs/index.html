@@ -84,7 +84,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <div class="tabs" role="tablist">
 <button role="tab" id="t-scalp" aria-selected="true" aria-controls="scalp">Scalping</button>
 <button role="tab" id="t-day" aria-selected="false" aria-controls="day">Day trading</button>
-<button role="tab" id="t-pretend" aria-selected="false" aria-controls="pretend">Pretend</button>
+<button role="tab" id="t-pretend" aria-selected="false" aria-controls="pretend" hidden>Pretend</button>
 <button role="tab" id="t-fast" aria-selected="false" aria-controls="fast">Fast test</button>
 </div>
 
@@ -340,7 +340,7 @@ $("t-scalp").addEventListener("click",()=>tab("scalp"));
 $("t-day").addEventListener("click",()=>tab("day"));
 $("t-pretend").addEventListener("click",()=>tab("pretend"));
 $("t-fast").addEventListener("click",()=>tab("fast"));
-const TABS=["scalp","day","pretend","fast"];
+const TABS=["scalp","day","fast"];  /* Pretend removed 21 Dec (its section stays hidden) */
 addEventListener("keydown",e=>{if(e.target.getAttribute("role")==="tab"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const i=TABS.indexOf(e.target.id.slice(2)),n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length];tab(n);$("t-"+n).focus();}});
 tab(TABS.includes(location.hash.slice(1))?location.hash.slice(1):"scalp");
 async function load(){

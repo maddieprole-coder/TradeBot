@@ -187,6 +187,7 @@ def load():
 # Rule: if the price moved `move` points or more in the last minute, go with it. Stop and target `stop` points.
 # Out after FAST_HOLD at the latest. One trade per market at a time. Stops for the day after FAST_MAX trades or a £FAST_LOSS loss.
 FAST_PREFIX = "Fast:"
+PRETEND_ON = False  # 21 Dec, user: "you can remove pretend now" (pretend.py and its log are kept)
 # market: (UK start, UK end, move pts, stop pts, £/pt, widest spread). Moves are about 3bp a minute.
 FAST = {"US Tech 100": (T(8, 0), T(20, 55), 8.0, 10.0, 0.02, 2.0),
         "Germany 40": (T(8, 0), T(16, 25), 8.0, 10.0, 0.04, 2.5),
@@ -480,13 +481,18 @@ def tick(ig, dry=False):
     for m in active:
         if m[0] not in _epics:
             _epics[m[0]] = bb.resolve(ig, {"epics": {}}, m[0], m[1], m[2])
+    pretend, extra = None, []
     try:
+        if not PRETEND_ON:
+            raise StopIteration  # the Pretend experiment is off (user, 21 Dec)
         import pretend
         extra = [m for m in pretend.EXTRA if in_session(m[0], m[4], m[5], lt)
                  or any(p["market"] == m[0] for p in pretend.load()["open"].values())]
         for m in extra:
             if m[0] not in _epics:
                 _epics[m[0]] = bb.resolve(ig, {"epics": {}}, m[0], m[1], m[2])
+    except StopIteration:
+        pass
     except Exception as e:  # noqa: BLE001 - pretend trading must never stop real trading
         print("  (pretend hiccup: %s)" % str(e)[:100])
         pretend, extra = None, []
