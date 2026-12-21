@@ -182,14 +182,17 @@ def load():
 
 
 # FAST TEST SCALP (21 Dec, user: "an exciting test scalp that will open and close a lot, in a separate thing").
-# Not a tested edge: a live experiment. US Tech 100, £0.04/pt, its own £100 pot, no phone alerts.
-# Rule: if the price moved FAST_MOVE points or more in the last minute, go with it. Stop and target FAST_STOP points.
-# Out after FAST_HOLD at the latest. One trade at a time. Stops for the day after FAST_MAX trades or a £FAST_LOSS loss.
+# Not a tested edge: a live experiment. Its own £100 pot (margin too), no phone alerts.
+# Rule: if the price moved `move` points or more in the last minute, go with it. Stop and target `stop` points.
+# Out after FAST_HOLD at the latest. One trade per market at a time. Stops for the day after FAST_MAX trades or a £FAST_LOSS loss.
 FAST_PREFIX = "Fast:"
-FAST_NAME = "Fast: US Tech 100 1-min momentum"
-FAST = {"US Tech 100": (LDN, T(8, 0), T(20, 55))}
-FAST_MOVE, FAST_STOP, FAST_HOLD = 8.0, 10.0, dt.timedelta(minutes=3)
-FAST_MAX, FAST_LOSS, FAST_SPREAD, FAST_SIZE = 60, 10.0, 2.0, 0.04  # £0.04/pt: a 10-pt stop risks £0.40
+# market: (UK start, UK end, move pts, stop pts, £/pt, widest spread). Moves are about 3bp a minute.
+FAST = {"US Tech 100": (T(8, 0), T(20, 55), 8.0, 10.0, 0.02, 2.0),
+        "Germany 40": (T(8, 0), T(16, 25), 8.0, 10.0, 0.04, 2.5),
+        "US 500": (T(14, 30), T(20, 55), 2.0, 3.0, 0.04, 0.8),
+        "US Russell 2000": (T(14, 30), T(20, 55), 1.0, 1.5, 0.04, 0.5)}
+FAST_HOLD = dt.timedelta(minutes=3)
+FAST_MAX, FAST_LOSS = 150, 10.0
 
 
 def fast_rows(today_only=False):
@@ -208,13 +211,17 @@ def fast_pot():
 def fast_window(name):
     if name not in FAST:
         return False
-    tz, a, b = FAST[name]
-    loc = dt.datetime.now(tz)
+    a, b = FAST[name][:2]
+    loc = dt.datetime.now(LDN)
     return loc.weekday() < 5 and a <= loc.time() < b
 
 
 def fast_step(ig, st, name, epic, sn, mid, dry):
-    rec = st.setdefault("fast", {})
+    move_min, stop_d, size, max_sp = FAST[name][2:]
+    allr = st.setdefault("fast", {})
+    if "day" in allr:  # the first version kept one record for US Tech 100 only
+        allr.clear()
+    rec = allr.setdefault(name, {})
     today = dt.datetime.now(LDN).strftime("%Y-%m-%d")
     if rec.get("day") != today:
         rec.clear()
@@ -228,7 +235,7 @@ def fast_step(ig, st, name, epic, sn, mid, dry):
     if not old:
         return
     move = mid - old[0][1]
-    if abs(move) < FAST_MOVE:
+    if abs(move) < move_min:
         return
     rows = fast_rows(True)
     if len(rows) >= FAST_MAX or sum(float(r["profit_gbp"]) for r in rows) <= -FAST_LOSS:
@@ -236,11 +243,15 @@ def fast_step(ig, st, name, epic, sn, mid, dry):
             rec["stopped"] = True
             print("  fast test: done for today (%d trades or the £%g loss limit)" % (len(rows), FAST_LOSS))
         return
-    if sn["offer"] - sn["bid"] > FAST_SPREAD:
+    if sn["offer"] - sn["bid"] > max_sp:
         return
+    used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values() if p["strategy"].startswith(FAST_PREFIX))
+    if used + size * mid * sn["margin"] > fast_pot() * MARGIN_USE:
+        return  # the fast pot's own money is all in use
     side = "BUY" if move > 0 else "SELL"
     rec["last"], rec["n"] = now, rec["n"] + 1
-    enter(ig, st, name, key, epic, (FAST_NAME, side), sn, mid, None, FAST_HOLD, dry, FAST_STOP, FAST_STOP, size=max(FAST_SIZE, sn["min"]))
+    enter(ig, st, name, key, epic, ("Fast: %s 1-min momentum" % name, side), sn, mid, None, FAST_HOLD, dry, stop_d, stop_d,
+          size=max(size, sn["min"]))
 
 
 ADOPT = os.path.join(bot.HERE, "scalp_adopt.json")
@@ -863,8 +874,8 @@ def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry, stop_d=None, limi
     asia = name in ASIA
     fast = strat.startswith(FAST_PREFIX)
     size = size or stake_for(sn, asia, name)
-    used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values())
-    if used + size * mid * sn["margin"] > pot(asia) * MARGIN_USE and name not in MARGIN_OVER_POT:
+    used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values() if not p["strategy"].startswith(FAST_PREFIX))
+    if not fast and used + size * mid * sn["margin"] > pot(asia) * MARGIN_USE and name not in MARGIN_OVER_POT:
         print("  scalp: %s signal skipped - not enough free money in the scalp pot" % name)
         return
     print("%s SCALP %s %s %s £%s/pt at ~%.1f, stop %.1f pts, target %.1f pts (spread %.2f)"

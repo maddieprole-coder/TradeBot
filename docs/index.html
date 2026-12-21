@@ -145,8 +145,8 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 
 <section id="fast" role="tabpanel" aria-labelledby="t-fast" hidden>
 <div class="kpis" id="kF"></div>
-<p class="say">An experiment, not a tested edge. US Tech 100, 08:00–20:55 UK on weekdays. If the price moves 8 points or more in one minute, the bot follows it: £0.04 a point, stop and target 10 points, out after 3 minutes at the latest. One trade at a time. It stops for the day after 60 trades or a £10 loss. It has its own £100 pot and sends no phone alerts.</p>
-<h2>Open fast trade</h2>
+<p class="say">An experiment, not a tested edge. If a price moves fast in one minute, the bot follows it, with stop and target the same size, and out after 3 minutes at the latest. US Tech 100 (08:00–20:55 UK, 8-pt move, 10-pt stop, £0.02/pt), Germany 40 (08:00–16:25, 8-pt move, 10-pt stop, £0.04/pt), US 500 (14:30–20:55, 2-pt move, 3-pt stop, £0.04/pt), Russell 2000 (14:30–20:55, 1-pt move, 1.5-pt stop, £0.04/pt). One trade per market at a time. It stops for the day after 150 trades or a £10 loss. It has its own £100 pot and sends no phone alerts.</p>
+<h2>Open fast trades</h2>
 <div class="scroll"><table id="oF"></table></div>
 <h2>Last 100 fast trades</h2>
 <div class="scroll"><table id="rF"></table></div>
@@ -257,9 +257,9 @@ function render(d){
     [`<span class="${cls(fpl)}">${gbp(fpl)}</span>`,"Profit today ("+ft.length+" trades)"],
     [ft.length?Math.round(fw/ft.length*100)+"%":"–","Wins today"],
     [(d.open_scalp||[]).filter(x=>/^Fast:/.test(x.strategy)).length+"","Open now"]]);
-  table($("oF"),["Side","£/pt","Entry","Opened"],(d.open_scalp||[]).filter(x=>/^Fast:/.test(x.strategy)).map(x=>"<tr>"+[x.dir,x.size,x.entry,x.time].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No fast trade open.");
-  table($("rF"),["Day","Opened","Closed","Side","Points","Profit","How it closed"],
-    fr.slice().reverse().map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.entry_time)}</td><td>${esc(r.exit_time)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No fast trades yet.");
+  table($("oF"),["Market","Side","£/pt","Entry","Opened"],(d.open_scalp||[]).filter(x=>/^Fast:/.test(x.strategy)).map(x=>"<tr>"+[x.market,x.dir,x.size,x.entry,x.time].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No fast trades open.");
+  table($("rF"),["Day","Opened","Closed","Market","Side","Points","Profit","How it closed"],
+    fr.slice().reverse().map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.entry_time)}</td><td>${esc(r.exit_time)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No fast trades yet.");
   /* ---------- day trading ---------- */
   const dm=Object.entries((d.day||{}).markets||{});
   const MK=d.marks||{},markTxt=x=>{const m=MK[x.dealId];return m?`${m.now} · <span class="${cls(m.gbp)}">${gbp(m.gbp)}</span> (${m.t})`:"–"};
