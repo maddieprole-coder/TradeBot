@@ -55,6 +55,23 @@ def main(day=None):
         b = a.get("balance") or {}
         p("IG account %s: balance £%.2f, open P/L £%.2f, available £%.2f, deposit (margin) £%.2f"
           % (a.get("accountId"), b.get("balance", 0), b.get("profitLoss", 0), b.get("available", 0), b.get("deposit", 0)))
+    import json
+    known = set()
+    for f, path in (("scalp_state.json", ("open",)), ("strategy_state.json", ("open",)), ("day_state.json", ("markets",))):
+        try:
+            st = json.load(open(f))
+            v = st.get(path[0], {})
+            for x in (v.values() if isinstance(v, dict) else v):
+                if isinstance(x, dict) and x.get("dealId"):
+                    known.add(x["dealId"])
+        except Exception:  # noqa: BLE001
+            pass
+    p("")
+    p("OPEN ON IG NOW (marked ORPHAN if no bot state knows it):")
+    for q in ig.req("GET", "/positions", 2).get("positions", []):
+        pos, mk = q["position"], q["market"]
+        p("  %-7s %-28s %-4s %5s at %-9s opened %s  %s" % ("" if pos["dealId"] in known else "ORPHAN", mk.get("instrumentName", "")[:28],
+          pos["direction"], pos["size"], pos["level"], pos.get("createdDate", "")[:16], pos["dealId"]))
     ig_total = sum(gbp(t.get("profitAndLoss")) for t in deals)
     p("")
     p("Closed trades: IG booked %d, our logs have %d" % (len(deals), len(mine)))
