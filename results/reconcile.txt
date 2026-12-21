@@ -1,22 +1,22 @@
-RECONCILE 2026-12-21 (IG DEMO) - made 09:12 UTC
+RECONCILE 2026-12-21 (IG DEMO) - made 10:27 UTC
 IG account Z6B2TF: balance £10000.00, open P/L £0.00, available £10000.00, deposit (margin) £0.00
-IG account Z6B2TG: balance £10172.48, open P/L £3.36, available £10045.52, deposit (margin) £130.32
+IG account Z6B2TG: balance £10175.02, open P/L £2.73, available £10111.65, deposit (margin) £66.10
 
 OPEN ON IG NOW (marked ORPHAN if no bot state knows it):
           Gold                         BUY   0.04 at 3677.05   opened 2026/12/20 23:00  DIAAAAY5SZPB4BZ
           EUR/JPY                      BUY   0.04 at 17254.6   opened 2026/12/20 23:01  DIAAAAY5SZQBWA6
           EUR/GBP                      BUY   0.04 at 8355.3    opened 2026/12/20 23:05  DIAAAAY5SZ33MBS
           EU Stocks 50                 BUY   0.04 at 6152.55   opened 2026/12/21 08:01  DIAAAAY5WE5Y5BQ
-  ORPHAN  Germany 40                   BUY   0.05 at 25663.8   opened 2026/12/21 08:05  DIAAAAY5WFYE5BB
-  ORPHAN  EU Stocks 50                 BUY   0.04 at 6143.82   opened 2026/12/21 08:30  DIAAAAY5WH34EBK
+          EU Stocks 50                 BUY   0.04 at 6143.82   opened 2026/12/21 08:30  DIAAAAY5WH34EBK
 
-Closed trades: IG booked 2, our logs have 0
-Profit/loss:   IG says £2.21, our logs say £0.00, difference £2.21
+Closed trades: IG booked 3, our logs have 3
+Profit/loss:   IG says £4.75, our logs say £-1.55, difference £6.30
 
 By market                      IG n     IG £    log n    log £   diff £
-EU Stocks 50                      1    -0.44        0     0.00    -0.44
-Germany 40                        1     2.65        0     0.00     2.65
+EU Stocks 50                      1    -0.44        1    -0.44     0.00
+Germany 40                        2     5.19        2    -1.11     6.30
 
 IG's own list (newest first):
+  2026-12-21T10:26:41  Germany 40                   size +0.05  open 25663.8    close 25714.6    £2.54
   2026-12-21T08:38:35  Germany 40                   size +0.05  open 25632.3    close 25685.3    £2.65
   2026-12-21T08:22:19  EU Stocks 50                 size +0.04  open 6150.55    close 6139.55    £-0.44
