@@ -762,6 +762,14 @@ def _sc_start():
         return None
 
 
+def _fast_pot():
+    try:
+        import scalp
+        return round(scalp.fast_pot(), 2)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def publish_live(tee, end, ig=None):
     """Write results/live.json and force-push it alone to the 'live' branch (no history, no clutter on main)."""
     import subprocess
@@ -794,7 +802,10 @@ def publish_live(tee, end, ig=None):
         "open_main": load_state().get("open", []), "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
         "due_now": [j[0] for j in jobs(now)],
         "scalp_live": sc_live, "day": day,
-        "trades_main": _rows(LOG), "trades_scalp": [r for r in _rows(os.path.join(bot.HERE, "scalp_trades.csv"), 60) if r.get("market") != "Gold"][-40:],
+        "trades_main": _rows(LOG), "trades_scalp": [r for r in _rows(os.path.join(bot.HERE, "scalp_trades.csv"), 400) if r.get("market") != "Gold"
+                                          and not r.get("strategy", "").startswith("Fast:")][-40:],
+        "trades_fast": [r for r in _rows(os.path.join(bot.HERE, "scalp_trades.csv"), 400) if r.get("strategy", "").startswith("Fast:")][-100:],
+        "fast_pot": _fast_pot(),
         "trades_day": _rows(os.path.join(bot.HERE, "day_trades.csv")),
         "pretend": _pretend(60),
         "log": tee.lines[-60:], "scan": scan_txt,
@@ -839,7 +850,7 @@ def publish_quick(tee, end):
          "paused": paused(), "today": profit_today(),
          "scalp_pot": None if sc_pot is None else round(sc_pot, 2), "scalp_start": _sc_start(), "open_main": load_state().get("open", []),
          "open_scalp": [dict(v, market=k.split("|")[0]) for k, v in sc_open.items()],
-         "scalp_live": {k: _squeeze(v, 30) for k, v in sc_live.items()}, "log": tee.lines[-12:]}
+         "scalp_live": {k: _squeeze(v, 30) for k, v in sc_live.items()}, "log": tee.lines[-12:], "fast_pot": _fast_pot()}
     pr = _pretend(8)
     d["pretend_q"] = {"pot": pr.get("pot"), "n_open": len(pr.get("open", [])), "feed": pr.get("feed", [])}
     body = json.dumps(d, default=str, separators=(",", ":"))

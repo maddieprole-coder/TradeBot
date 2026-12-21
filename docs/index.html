@@ -85,6 +85,7 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <button role="tab" id="t-scalp" aria-selected="true" aria-controls="scalp">Scalping</button>
 <button role="tab" id="t-day" aria-selected="false" aria-controls="day">Day trading</button>
 <button role="tab" id="t-pretend" aria-selected="false" aria-controls="pretend">Pretend</button>
+<button role="tab" id="t-fast" aria-selected="false" aria-controls="fast">Fast test</button>
 </div>
 
 <section id="scalp" role="tabpanel" aria-labelledby="t-scalp">
@@ -140,6 +141,15 @@ details summary{cursor:pointer;color:var(--sky);padding:8px 0;min-height:44px}
 <div><b>Compounding</b>Bets grow with the main pot: at £200 they are twice IG's minimum. Pauses if the pot falls below £50.</div>
 </div>
 <details><summary>Latest full scan (every 5 minutes)</summary><pre id="scan"></pre></details>
+</section>
+
+<section id="fast" role="tabpanel" aria-labelledby="t-fast" hidden>
+<div class="kpis" id="kF"></div>
+<p class="say">An experiment, not a tested edge. US Tech 100, 08:00–20:55 UK on weekdays. If the price moves 8 points or more in one minute, the bot follows it: £0.04 a point, stop and target 10 points, out after 3 minutes at the latest. One trade at a time. It stops for the day after 60 trades or a £10 loss. It has its own £100 pot and sends no phone alerts.</p>
+<h2>Open fast trade</h2>
+<div class="scroll"><table id="oF"></table></div>
+<h2>Last 100 fast trades</h2>
+<div class="scroll"><table id="rF"></table></div>
 </section>
 
 <section id="pretend" role="tabpanel" aria-labelledby="t-pretend" hidden>
@@ -226,7 +236,7 @@ function render(d){
   kp("kS",[[gbp(d.scalp_pot),"Scalping pot (started £100)"+(d.scalp_start?" · today's bets sized from "+gbp(d.scalp_start):"")],
     [`<span class="${cls(T.scalp.gbp)}">${gbp(T.scalp.gbp)}</span>`,"Profit today, day session ("+T.scalp.n+" trades)"+(T.asia.n?" · Asia "+gbp(T.asia.gbp)+" ("+T.asia.n+")":"")],
     [gbp(marg(d.open_scalp)),"Held as margin now"],
-    [d.open_scalp.length+"","Open scalp trades"]]);
+    [d.open_scalp.filter(x=>!/^Fast:/.test(x.strategy)).length+"","Open scalp trades"]]);
   const mk=Object.entries(d.scalp_live||{});
   $("mk").innerHTML=mk.length?mk.map(([n,x])=>x.error?`<div class="m"><h3>${esc(n)}</h3><div class="empty">${esc(x.error)}</div></div>`:
    `<div class="m"><h3>${esc(n)} <small>${esc(x.mid)} · spread ${esc(x.spread)} · ${esc(x.t)}</small></h3>${spark(x.mins)}
@@ -235,12 +245,21 @@ function render(d){
     <div class="g"><div class="row"><span>Last minute's move vs usual</span><span>${x.mom_ratio==null?"warming up":x.mom_ratio+"× (needs 1.5×)"}</span></div>
     <div class="bar"><em style="width:${Math.min(100,(x.mom_ratio||0)/3*100)}%"></em><i style="left:50%"></i></div></div>
     <div class="say">${verdict(x)}</div></div>`).join(""):'<div class="empty">Not watching any market right now. Scalping runs 08:00–21:55 UK on weekdays.</div>';
-  table($("oS"),["Strategy","Market","Side","£/pt","Entry","Opened"],d.open_scalp.map(x=>"<tr>"+[x.strategy,x.market,x.dir,x.size,x.entry,x.time].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No open scalp trades.");
+  table($("oS"),["Strategy","Market","Side","£/pt","Entry","Opened"],d.open_scalp.filter(x=>!/^Fast:/.test(x.strategy)).map(x=>"<tr>"+[x.strategy,x.market,x.dir,x.size,x.entry,x.time].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No open scalp trades.");
   const rs=sc.slice().sort((a,b)=>(b.date_uk+b.exit_time).localeCompare(a.date_uk+a.exit_time)).slice(0,30);
   table($("rS"),["Day","Closed","Strategy","Market","Side","Points","Profit","How it closed"],
     rs.map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.exit_time)}</td><td>${esc(r.strategy)}</td><td>${esc(r.market)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No scalp trades yet.");
   const isS=l=>/scalp/i.test(l);
   $("lS").textContent=(d.log||[]).filter(isS).reverse().join("\n")||"Nothing yet.";
+  /* ---------- fast test ---------- */
+  const fr=d.trades_fast||[], ft=fr.filter(r=>r.date_uk===today), fpl=ft.reduce((a,r)=>a+(+r.profit_gbp||0),0), fw=ft.filter(r=>+r.profit_gbp>0).length;
+  kp("kF",[[d.fast_pot==null?"–":gbp(d.fast_pot),"Fast test pot (started £100)"],
+    [`<span class="${cls(fpl)}">${gbp(fpl)}</span>`,"Profit today ("+ft.length+" trades)"],
+    [ft.length?Math.round(fw/ft.length*100)+"%":"–","Wins today"],
+    [(d.open_scalp||[]).filter(x=>/^Fast:/.test(x.strategy)).length+"","Open now"]]);
+  table($("oF"),["Side","£/pt","Entry","Opened"],(d.open_scalp||[]).filter(x=>/^Fast:/.test(x.strategy)).map(x=>"<tr>"+[x.dir,x.size,x.entry,x.time].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>"),"No fast trade open.");
+  table($("rF"),["Day","Opened","Closed","Side","Points","Profit","How it closed"],
+    fr.slice().reverse().map(r=>`<tr><td>${esc(r.date_uk)}</td><td>${esc(r.entry_time)}</td><td>${esc(r.exit_time)}</td><td>${esc(r.direction)}</td><td>${esc(r.points)}</td><td class="${cls(r.profit_gbp)}">${gbp(r.profit_gbp)}</td><td>${esc(r.how_closed)}</td></tr>`),"No fast trades yet.");
   /* ---------- day trading ---------- */
   const dm=Object.entries((d.day||{}).markets||{});
   const MK=d.marks||{},markTxt=x=>{const m=MK[x.dealId];return m?`${m.now} · <span class="${cls(m.gbp)}">${gbp(m.gbp)}</span> (${m.t})`:"–"};
@@ -314,21 +333,22 @@ for(const k of ["S","D","A","P"]){
   $("cn"+k).addEventListener("click",()=>{CM[k]=new Date(CM[k].getFullYear(),CM[k].getMonth()+1,1);D&&render(D)});
 }
 function tab(id){
-  for(const t of ["scalp","day","pretend"]){const on=t===id;$(t).hidden=!on;$("t-"+t).setAttribute("aria-selected",on);}
+  for(const t of ["scalp","day","pretend","fast"]){const on=t===id;$(t).hidden=!on;$("t-"+t).setAttribute("aria-selected",on);}
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
 }
 $("t-scalp").addEventListener("click",()=>tab("scalp"));
 $("t-day").addEventListener("click",()=>tab("day"));
 $("t-pretend").addEventListener("click",()=>tab("pretend"));
-const TABS=["scalp","day","pretend"];
-addEventListener("keydown",e=>{if(e.target.getAttribute("role")==="tab"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const i=TABS.indexOf(e.target.id.slice(2)),n=TABS[(i+(e.key==="ArrowRight"?1:2))%3];tab(n);$("t-"+n).focus();}});
+$("t-fast").addEventListener("click",()=>tab("fast"));
+const TABS=["scalp","day","pretend","fast"];
+addEventListener("keydown",e=>{if(e.target.getAttribute("role")==="tab"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const i=TABS.indexOf(e.target.id.slice(2)),n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length];tab(n);$("t-"+n).focus();}});
 tab(TABS.includes(location.hash.slice(1))?location.hash.slice(1):"scalp");
 async function load(){
   try{
     const r=await fetch(URL1+"&t="+Date.now(),{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});
     if(!r.ok)throw new Error(r.status===404?"No live data yet: the watcher publishes it once it is running.":r.status===403?"GitHub's hourly limit for this browser was reached; it will retry.":"GitHub said "+r.status);
     const full=await r.json();
-    if(!D||new Date(full.updated_utc)>=new Date(D.updated_utc))D=full;else{D.trades_main=full.trades_main;D.trades_scalp=full.trades_scalp;D.trades_day=full.trades_day;D.scan=full.scan;D.day=full.day;}
+    if(!D||new Date(full.updated_utc)>=new Date(D.updated_utc))D=full;else{D.trades_main=full.trades_main;D.trades_scalp=full.trades_scalp;D.trades_fast=full.trades_fast;D.trades_day=full.trades_day;D.scan=full.scan;D.day=full.day;}
     render(D);$("err").style.display="none";
   }catch(e){$("err").textContent=e.message;$("err").style.display="block";}
   next=300;
@@ -338,7 +358,7 @@ setInterval(()=>{next--;$("cd").textContent=last?"Updated "+Math.max(0,Math.roun
 function quick(q){
   if(!q||!q.quick)return;
   if(D&&new Date(q.updated_utc)<new Date(D.updated_utc))return;
-  const keep=D?{trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily,pretend:D.pretend}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
+  const keep=D?{trades_fast:D.trades_fast,trades_main:D.trades_main,trades_scalp:D.trades_scalp,trades_day:D.trades_day,scan:D.scan,day:D.day,start_bankroll:D.start_bankroll,daily:D.daily,pretend:D.pretend}:{trades_main:[],trades_scalp:[],trades_day:[],scan:"",day:{},start_bankroll:100,daily:{}};
   for(const v of Object.values(q.scalp_live||{}))if(v.mz&&!v.mins)v.mins=[v.mz[0],...v.mz.slice(1).map(x=>v.mz[0]+x/10)];
   const log=D&&D.log?[...new Set([...D.log,...q.log])].slice(-60):q.log;
   if(q.pretend_q){keep.pretend=Object.assign({},keep.pretend||{},{pot:q.pretend_q.pot,feed:[...new Set([...((keep.pretend||{}).feed||[]),...q.pretend_q.feed])].slice(-60)});}

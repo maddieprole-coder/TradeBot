@@ -79,6 +79,8 @@ def orb_mode():
 def counted(r):
     """Does this closed scalp count towards the pot? Only trades opened after SCALP_START (a restart at £100),
     and on the restart day only the new 5-min ORB trades (the old scalps closed at the restart don't count)."""
+    if r.get("strategy", "").startswith(FAST_PREFIX):  # the fast test scalp has its own pot (see fast_pot)
+        return False
     if r.get("market") == "Gold":  # gold scalps removed on 15 Dec at the user's request: kept in the log, never counted
         return False
     start = setting("SCALP_START", "")
@@ -177,6 +179,68 @@ def load():
             return json.load(f)
     except (OSError, ValueError):
         return {"open": {}}
+
+
+# FAST TEST SCALP (21 Dec, user: "an exciting test scalp that will open and close a lot, in a separate thing").
+# Not a tested edge: a live experiment. US Tech 100, £0.04/pt, its own £100 pot, no phone alerts.
+# Rule: if the price moved FAST_MOVE points or more in the last minute, go with it. Stop and target FAST_STOP points.
+# Out after FAST_HOLD at the latest. One trade at a time. Stops for the day after FAST_MAX trades or a £FAST_LOSS loss.
+FAST_PREFIX = "Fast:"
+FAST_NAME = "Fast: US Tech 100 1-min momentum"
+FAST = {"US Tech 100": (LDN, T(8, 0), T(20, 55))}
+FAST_MOVE, FAST_STOP, FAST_HOLD = 8.0, 10.0, dt.timedelta(minutes=3)
+FAST_MAX, FAST_LOSS, FAST_SPREAD, FAST_SIZE = 60, 10.0, 2.0, 0.04  # £0.04/pt: a 10-pt stop risks £0.40
+
+
+def fast_rows(today_only=False):
+    if not os.path.exists(LOG):
+        return []
+    today = dt.datetime.now(LDN).strftime("%Y-%m-%d")
+    with open(LOG) as f:
+        return [r for r in csv.DictReader(f) if r["profit_gbp"] and r["strategy"].startswith(FAST_PREFIX)
+                and (not today_only or r["date_uk"] == today)]
+
+
+def fast_pot():
+    return POT_GBP + sum(float(r["profit_gbp"]) for r in fast_rows())
+
+
+def fast_window(name):
+    if name not in FAST:
+        return False
+    tz, a, b = FAST[name]
+    loc = dt.datetime.now(tz)
+    return loc.weekday() < 5 and a <= loc.time() < b
+
+
+def fast_step(ig, st, name, epic, sn, mid, dry):
+    rec = st.setdefault("fast", {})
+    today = dt.datetime.now(LDN).strftime("%Y-%m-%d")
+    if rec.get("day") != today:
+        rec.clear()
+        rec.update(day=today, n=0, hist=[])
+    now = time.time()
+    rec["hist"] = [h for h in rec["hist"] if now - h[0] <= 75] + [[now, mid]]
+    key = name + "|fast"
+    if key in st["open"] or not fast_window(name) or now - rec.get("last", 0) < 60:
+        return
+    old = [h for h in rec["hist"] if 50 <= now - h[0] <= 75]
+    if not old:
+        return
+    move = mid - old[0][1]
+    if abs(move) < FAST_MOVE:
+        return
+    rows = fast_rows(True)
+    if len(rows) >= FAST_MAX or sum(float(r["profit_gbp"]) for r in rows) <= -FAST_LOSS:
+        if not rec.get("stopped"):
+            rec["stopped"] = True
+            print("  fast test: done for today (%d trades or the £%g loss limit)" % (len(rows), FAST_LOSS))
+        return
+    if sn["offer"] - sn["bid"] > FAST_SPREAD:
+        return
+    side = "BUY" if move > 0 else "SELL"
+    rec["last"], rec["n"] = now, rec["n"] + 1
+    enter(ig, st, name, key, epic, (FAST_NAME, side), sn, mid, None, FAST_HOLD, dry, FAST_STOP, FAST_STOP, size=max(FAST_SIZE, sn["min"]))
 
 
 ADOPT = os.path.join(bot.HERE, "scalp_adopt.json")
@@ -371,7 +435,7 @@ def tick(ig, dry=False):
     live = None
     active = [m for m in MARKETS if (in_session(m[0], m[4], m[5], lt) and not orb_mode())
               or any(k.split("|")[0] == m[0] for k in st["open"]) or (orb_mode() and orb_window(m[0])) or gotobi_window(m[0])
-              or (orb_mode() and trial_window(m[0]))]
+              or (orb_mode() and trial_window(m[0])) or fast_window(m[0])]
     if orb_mode():
         for key, pos in st["open"].items():  # switching to the 5-min ORB: close the old scalps now
             if is_classic(pos["strategy"]) and pos.get("hold_s") != 0:
@@ -433,6 +497,11 @@ def tick(ig, dry=False):
                 # Gold squeeze / walk-the-band removed 15 Dec 14:45 at the user's request (gold_squeeze / gold_walk kept below)
             except (bot.IGError, OSError, KeyError, ValueError) as e:
                 print("  (trial hiccup on %s: %s)" % (name, str(e)[:100]))
+        if name in FAST:
+            try:
+                fast_step(ig, st, name, _epics.get(name), sn, mid, dry)
+            except (bot.IGError, OSError, KeyError, ValueError) as e:
+                print("  (fast test hiccup on %s: %s)" % (name, str(e)[:100]))
         if name in GOTOBI:
             try:
                 gotobi_step(ig, st, name, _epics.get(name), sn, mid, dry)
@@ -785,14 +854,15 @@ def look(name, sn, mid, lt, st, h0, h1):
     }
 
 
-def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry, stop_d=None, limit_d=None):
+def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry, stop_d=None, limit_d=None, size=None):
     strat, side = sig
     if name in ASIA:
         strat += " (Asia)"  # its own rows in the tracker and its own calendar
     d = round(max(a, (sn["offer"] - sn["bid"]) * 3, sn.get("min_stop", 0)), 1) if stop_d is None else round(stop_d, 1)
     tgt_d = d if limit_d is None else round(limit_d, 1)
     asia = name in ASIA
-    size = stake_for(sn, asia, name)
+    fast = strat.startswith(FAST_PREFIX)
+    size = size or stake_for(sn, asia, name)
     used = sum(p["size"] * p["entry"] * p.get("mf", 0.05) for p in st["open"].values())
     if used + size * mid * sn["margin"] > pot(asia) * MARGIN_USE and name not in MARGIN_OVER_POT:
         print("  scalp: %s signal skipped - not enough free money in the scalp pot" % name)
@@ -805,9 +875,10 @@ def enter(ig, st, name, key, epic, sig, sn, mid, a, hold, dry, stop_d=None, limi
     if res.get("dealStatus") != "ACCEPTED":
         print("  IG rejected it: %s" % res.get("reason", res))
         return
-    bb.carry_commit(("asia|" if asia else "scalp|") + name, exact_stake(sn, asia), sn["min"], size)
+    if not fast:
+        bb.carry_commit(("asia|" if asia else "scalp|") + name, exact_stake(sn, asia), sn["min"], size)
     sp = sn["offer"] - sn["bid"]
-    bot.notify("%s %s (scalp: %s)" % (side, name, strat),
+    fast or bot.notify("%s %s (scalp: %s)" % (side, name, strat),
                bb.money_msg(size, res.get("level"), res.get("stopLevel"), size * mid * sn["margin"], size * d,
                             sp * size, pot(asia), used + size * mid * sn["margin"], "target %s" % res.get("limitLevel"))
                .replace("Balance ", "Scalp pot "), "arrow_up" if side == "BUY" else "arrow_down")
@@ -840,9 +911,11 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
     pts = (float(lvl) - pos["entry"]) * d
     log([dt.datetime.now(LDN).strftime("%Y-%m-%d"), pos["strategy"], name, pos["dir"], pos["size"], pos["time"], pos["entry"],
          round(pos["spread"], 2), dt.datetime.now(LDN).strftime("%H:%M"), lvl, round(pts, 2), round(pts * pos["size"], 2), how])
-    print("%s SCALP closed %s %s: %+.1f pts = %s (%s). Scalp pot now £%.2f"
-          % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], pts, bot.money(pts * pos["size"]), how, pot(name in ASIA)))
-    bot.notify("CLOSED %s %s" % (name, bot.money(pts * pos["size"])),
+    fast = pos["strategy"].startswith(FAST_PREFIX)
+    print("%s SCALP closed %s %s: %+.1f pts = %s (%s). %s now £%.2f"
+          % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], pts, bot.money(pts * pos["size"]), how,
+             "Fast test pot" if fast else "Scalp pot", fast_pot() if fast else pot(name in ASIA)))
+    fast or bot.notify("CLOSED %s %s" % (name, bot.money(pts * pos["size"])),
                "%+.1f pts (scalp: %s, %s)\nMargin of £%.2f returned to the scalp pot.\nResult after costs: %s (spread cost was £%.2f)\nScalp pot now £%.2f"
                % (pts, pos["strategy"], how, pos["size"] * pos["entry"] * pos.get("mf", 0.05), bot.money(pts * pos["size"]), pos["spread"] * pos["size"], pot(name in ASIA)), "white_check_mark" if pts > 0 else "x")
     del st["open"][key]
