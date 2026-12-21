@@ -1,4 +1,4 @@
-3-YEAR TEST OF THE EXIT RULES on the live scalps (1-minute prices, AFTER IG's spread). Made 2026-12-21 12:39 UTC
+3-YEAR TEST OF THE EXIT RULES on the live scalps (1-minute prices, AFTER IG's spread). Made 2026-12-21 12:52 UTC
 bp = 0.01% of the price per trade. TRAIN before 2025-07-01, TEST after. £ levels use today's bet size and price.
 
 US Tech 100 (spread 0.46bp; £3 = 1.11% move)
@@ -6,57 +6,201 @@ US Tech 100 (spread 0.46bp; £3 = 1.11% move)
    1-min ORB        BE at £3    TRAIN  383 avg  +1.36bp t=+0.68 | TEST  368 avg  +2.36bp t=+0.96
    1-min ORB        £3 lock £1  TRAIN  383 avg  +1.99bp t=+0.99 | TEST  368 avg  +2.79bp t=+1.13
    1-min ORB        steps       TRAIN  383 avg  +1.99bp t=+0.99 | TEST  368 avg  +2.75bp t=+1.11
+   1-min ORB        1R lock 0R  TRAIN  383 avg  +0.45bp t=+0.29 | TEST  368 avg  +1.85bp t=+0.86
+   1-min ORB        1R lock 0.25R TRAIN  383 avg  +0.34bp t=+0.24 | TEST  368 avg  +1.97bp t=+0.94
+   1-min ORB        1R lock 0.5R TRAIN  383 avg  +0.63bp t=+0.48 | TEST  368 avg  +1.89bp t=+0.93
+   1-min ORB        1.5R lock 0R TRAIN  383 avg  +0.40bp t=+0.24 | TEST  368 avg  +1.79bp t=+0.81
+   1-min ORB        1.5R lock 0.25R TRAIN  383 avg  +0.32bp t=+0.20 | TEST  368 avg  +1.68bp t=+0.79
+   1-min ORB        1.5R lock 0.5R TRAIN  383 avg  +0.33bp t=+0.22 | TEST  368 avg  +1.83bp t=+0.88
+   1-min ORB        2R lock 0R  TRAIN  383 avg  +2.22bp t=+1.15 | TEST  368 avg  +2.44bp t=+1.05
+   1-min ORB        2R lock 0.25R TRAIN  383 avg  +2.00bp t=+1.09 | TEST  368 avg  +2.05bp t=+0.90
+   1-min ORB        2R lock 0.5R TRAIN  383 avg  +1.84bp t=+1.03 | TEST  368 avg  +2.43bp t=+1.08
+   1-min ORB        3R lock 0R  TRAIN  383 avg  +1.72bp t=+0.88 | TEST  368 avg  +2.64bp t=+1.09
+   1-min ORB        3R lock 0.25R TRAIN  383 avg  +2.00bp t=+1.02 | TEST  368 avg  +2.52bp t=+1.05
+   1-min ORB        3R lock 0.5R TRAIN  383 avg  +2.39bp t=+1.22 | TEST  368 avg  +2.80bp t=+1.17
    3-min ORB        none        TRAIN  383 avg  +6.17bp t=+1.57 | TEST  370 avg  +2.36bp t=+0.85
    3-min ORB        BE at £3    TRAIN  383 avg  +2.91bp t=+1.11 | TEST  370 avg  +2.72bp t=+0.99
    3-min ORB        £3 lock £1  TRAIN  383 avg  +3.78bp t=+1.43 | TEST  370 avg  +3.10bp t=+1.13
    3-min ORB        steps       TRAIN  383 avg  +3.67bp t=+1.40 | TEST  370 avg  +3.25bp t=+1.18
+   3-min ORB        1R lock 0R  TRAIN  383 avg  +3.06bp t=+1.36 | TEST  370 avg  +3.19bp t=+1.27
+   3-min ORB        1R lock 0.25R TRAIN  383 avg  +0.42bp t=+0.23 | TEST  370 avg  +3.44bp t=+1.40
+   3-min ORB        1R lock 0.5R TRAIN  383 avg  +0.36bp t=+0.22 | TEST  370 avg  +3.42bp t=+1.46
+   3-min ORB        1.5R lock 0R TRAIN  383 avg  +3.49bp t=+1.44 | TEST  370 avg  +2.99bp t=+1.15
+   3-min ORB        1.5R lock 0.25R TRAIN  383 avg  +1.76bp t=+0.81 | TEST  370 avg  +3.63bp t=+1.40
+   3-min ORB        1.5R lock 0.5R TRAIN  383 avg  +2.11bp t=+1.00 | TEST  370 avg  +4.02bp t=+1.57
+   3-min ORB        2R lock 0R  TRAIN  383 avg  +6.34bp t=+1.66 | TEST  370 avg  +2.14bp t=+0.81
+   3-min ORB        2R lock 0.25R TRAIN  383 avg  +4.98bp t=+1.34 | TEST  370 avg  +2.68bp t=+1.02
+   3-min ORB        2R lock 0.5R TRAIN  383 avg  +4.98bp t=+1.35 | TEST  370 avg  +3.19bp t=+1.23
+   3-min ORB        3R lock 0R  TRAIN  383 avg  +5.87bp t=+1.52 | TEST  370 avg  +1.95bp t=+0.73
+   3-min ORB        3R lock 0.25R TRAIN  383 avg  +5.19bp t=+1.36 | TEST  370 avg  +2.20bp t=+0.82
+   3-min ORB        3R lock 0.5R TRAIN  383 avg  +4.92bp t=+1.30 | TEST  370 avg  +2.39bp t=+0.89
    5-min ORB        none        TRAIN  383 avg  +1.73bp t=+0.61 | TEST  370 avg  +0.59bp t=+0.21
    5-min ORB        BE at £3    TRAIN  383 avg  +0.93bp t=+0.36 | TEST  370 avg  +0.88bp t=+0.31
    5-min ORB        £3 lock £1  TRAIN  383 avg  +1.65bp t=+0.64 | TEST  370 avg  +0.93bp t=+0.33
    5-min ORB        steps       TRAIN  383 avg  +1.21bp t=+0.49 | TEST  370 avg  +0.37bp t=+0.14
+   5-min ORB        1R lock 0R  TRAIN  383 avg  +0.52bp t=+0.24 | TEST  370 avg  +1.10bp t=+0.43
+   5-min ORB        1R lock 0.25R TRAIN  383 avg  +0.13bp t=+0.07 | TEST  370 avg  +1.86bp t=+0.73
+   5-min ORB        1R lock 0.5R TRAIN  383 avg  +1.42bp t=+0.73 | TEST  370 avg  +1.59bp t=+0.67
+   5-min ORB        1.5R lock 0R TRAIN  383 avg  +0.75bp t=+0.32 | TEST  370 avg  +0.48bp t=+0.18
+   5-min ORB        1.5R lock 0.25R TRAIN  383 avg  +1.18bp t=+0.51 | TEST  370 avg  +1.11bp t=+0.42
+   5-min ORB        1.5R lock 0.5R TRAIN  383 avg  +1.44bp t=+0.63 | TEST  370 avg  +0.39bp t=+0.15
+   5-min ORB        2R lock 0R  TRAIN  383 avg  +1.38bp t=+0.55 | TEST  370 avg  +0.35bp t=+0.13
+   5-min ORB        2R lock 0.25R TRAIN  383 avg  +1.32bp t=+0.54 | TEST  370 avg  +0.68bp t=+0.25
+   5-min ORB        2R lock 0.5R TRAIN  383 avg  +1.63bp t=+0.67 | TEST  370 avg  +0.12bp t=+0.04
+   5-min ORB        3R lock 0R  TRAIN  383 avg  +1.10bp t=+0.43 | TEST  370 avg  +0.70bp t=+0.25
+   5-min ORB        3R lock 0.25R TRAIN  383 avg  +1.07bp t=+0.42 | TEST  370 avg  +0.68bp t=+0.24
+   5-min ORB        3R lock 0.5R TRAIN  383 avg  +1.38bp t=+0.54 | TEST  370 avg  +0.67bp t=+0.24
    5-min breakout   none        TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
    5-min breakout   BE at £3    TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
    5-min breakout   £3 lock £1  TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
    5-min breakout   steps       TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
+   5-min breakout   1R lock 0R  TRAIN  383 avg  +0.24bp t=+0.18 | TEST  370 avg  +1.46bp t=+0.98
+   5-min breakout   1R lock 0.25R TRAIN  383 avg  +0.37bp t=+0.29 | TEST  370 avg  +1.45bp t=+1.02
+   5-min breakout   1R lock 0.5R TRAIN  383 avg  +0.39bp t=+0.32 | TEST  370 avg  +1.73bp t=+1.25
+   5-min breakout   1.5R lock 0R TRAIN  383 avg  -0.25bp t=-0.18 | TEST  370 avg  +1.45bp t=+0.88
+   5-min breakout   1.5R lock 0.25R TRAIN  383 avg  -0.08bp t=-0.06 | TEST  370 avg  +1.49bp t=+0.92
+   5-min breakout   1.5R lock 0.5R TRAIN  383 avg  -0.15bp t=-0.11 | TEST  370 avg  +1.67bp t=+1.04
+   5-min breakout   2R lock 0R  TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
+   5-min breakout   2R lock 0.25R TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
+   5-min breakout   2R lock 0.5R TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
+   5-min breakout   3R lock 0R  TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
+   5-min breakout   3R lock 0.25R TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
+   5-min breakout   3R lock 0.5R TRAIN  383 avg  +0.20bp t=+0.13 | TEST  370 avg  +2.13bp t=+1.22
 
 US 500 (spread 0.71bp; £3 = 1.06% move)
    15-min breakout  none        TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
    15-min breakout  BE at £3    TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
    15-min breakout  £3 lock £1  TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
    15-min breakout  steps       TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
+   15-min breakout  1R lock 0R  TRAIN  383 avg  +1.68bp t=+1.21 | TEST  369 avg  +0.26bp t=+0.20
+   15-min breakout  1R lock 0.25R TRAIN  383 avg  +1.88bp t=+1.36 | TEST  369 avg  +0.38bp t=+0.30
+   15-min breakout  1R lock 0.5R TRAIN  383 avg  +1.26bp t=+1.05 | TEST  369 avg  -0.13bp t=-0.11
+   15-min breakout  1.5R lock 0R TRAIN  383 avg  +1.62bp t=+1.13 | TEST  369 avg  +0.20bp t=+0.14
+   15-min breakout  1.5R lock 0.25R TRAIN  383 avg  +1.75bp t=+1.22 | TEST  369 avg  +0.21bp t=+0.15
+   15-min breakout  1.5R lock 0.5R TRAIN  383 avg  +1.80bp t=+1.27 | TEST  369 avg  +0.05bp t=+0.04
+   15-min breakout  2R lock 0R  TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
+   15-min breakout  2R lock 0.25R TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
+   15-min breakout  2R lock 0.5R TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
+   15-min breakout  3R lock 0R  TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
+   15-min breakout  3R lock 0.25R TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
+   15-min breakout  3R lock 0.5R TRAIN  383 avg  +1.47bp t=+0.98 | TEST  369 avg  +0.39bp t=+0.27
 
 Russell 2000 (spread 1.30bp; £3 = 2.84% move)
    15-min breakout  none        TRAIN  378 avg  +2.11bp t=+0.60 | TEST  370 avg  +2.47bp t=+0.79
    15-min breakout  BE at £3    TRAIN  378 avg  +1.94bp t=+0.55 | TEST  370 avg  +2.47bp t=+0.79
    15-min breakout  £3 lock £1  TRAIN  378 avg  +1.76bp t=+0.50 | TEST  370 avg  +2.47bp t=+0.79
    15-min breakout  steps       TRAIN  378 avg  +2.26bp t=+0.64 | TEST  370 avg  +2.47bp t=+0.79
+   15-min breakout  1R lock 0R  TRAIN  378 avg  +1.02bp t=+0.33 | TEST  370 avg  +2.60bp t=+0.94
+   15-min breakout  1R lock 0.25R TRAIN  378 avg  +1.66bp t=+0.56 | TEST  370 avg  +2.37bp t=+0.90
+   15-min breakout  1R lock 0.5R TRAIN  378 avg  -0.32bp t=-0.13 | TEST  370 avg  +1.50bp t=+0.67
+   15-min breakout  1.5R lock 0R TRAIN  378 avg  +1.44bp t=+0.44 | TEST  370 avg  +3.60bp t=+1.19
+   15-min breakout  1.5R lock 0.25R TRAIN  378 avg  +1.14bp t=+0.36 | TEST  370 avg  +3.45bp t=+1.17
+   15-min breakout  1.5R lock 0.5R TRAIN  378 avg  -0.65bp t=-0.23 | TEST  370 avg  +3.63bp t=+1.25
+   15-min breakout  2R lock 0R  TRAIN  378 avg  +2.82bp t=+0.82 | TEST  370 avg  +2.49bp t=+0.81
+   15-min breakout  2R lock 0.25R TRAIN  378 avg  +1.97bp t=+0.59 | TEST  370 avg  +2.64bp t=+0.86
+   15-min breakout  2R lock 0.5R TRAIN  378 avg  +1.19bp t=+0.37 | TEST  370 avg  +2.56bp t=+0.84
+   15-min breakout  3R lock 0R  TRAIN  378 avg  +2.29bp t=+0.65 | TEST  370 avg  +2.78bp t=+0.88
+   15-min breakout  3R lock 0.25R TRAIN  378 avg  +1.78bp t=+0.51 | TEST  370 avg  +2.97bp t=+0.95
+   15-min breakout  3R lock 0.5R TRAIN  378 avg  +0.82bp t=+0.24 | TEST  370 avg  +3.09bp t=+0.99
    30-min ORB       none        TRAIN  383 avg  +1.05bp t=+0.25 | TEST  370 avg  +2.56bp t=+0.68
    30-min ORB       BE at £3    TRAIN  383 avg  +0.75bp t=+0.18 | TEST  370 avg  +2.56bp t=+0.68
    30-min ORB       £3 lock £1  TRAIN  383 avg  +1.50bp t=+0.36 | TEST  370 avg  +2.56bp t=+0.68
    30-min ORB       steps       TRAIN  383 avg  +1.99bp t=+0.47 | TEST  370 avg  +2.56bp t=+0.68
+   30-min ORB       1R lock 0R  TRAIN  383 avg  +1.42bp t=+0.35 | TEST  370 avg  +2.56bp t=+0.70
+   30-min ORB       1R lock 0.25R TRAIN  383 avg  +1.42bp t=+0.36 | TEST  370 avg  +2.40bp t=+0.66
+   30-min ORB       1R lock 0.5R TRAIN  383 avg  +1.95bp t=+0.51 | TEST  370 avg  +1.81bp t=+0.52
+   30-min ORB       1.5R lock 0R TRAIN  383 avg  +1.07bp t=+0.26 | TEST  370 avg  +3.24bp t=+0.87
+   30-min ORB       1.5R lock 0.25R TRAIN  383 avg  +0.85bp t=+0.21 | TEST  370 avg  +3.32bp t=+0.89
+   30-min ORB       1.5R lock 0.5R TRAIN  383 avg  +1.69bp t=+0.42 | TEST  370 avg  +3.50bp t=+0.95
+   30-min ORB       2R lock 0R  TRAIN  383 avg  +0.66bp t=+0.16 | TEST  370 avg  +3.24bp t=+0.86
+   30-min ORB       2R lock 0.25R TRAIN  383 avg  +1.27bp t=+0.31 | TEST  370 avg  +3.39bp t=+0.91
+   30-min ORB       2R lock 0.5R TRAIN  383 avg  +1.94bp t=+0.47 | TEST  370 avg  +3.41bp t=+0.91
+   30-min ORB       3R lock 0R  TRAIN  383 avg  +1.28bp t=+0.31 | TEST  370 avg  +2.63bp t=+0.70
+   30-min ORB       3R lock 0.25R TRAIN  383 avg  +1.44bp t=+0.35 | TEST  370 avg  +2.47bp t=+0.66
+   30-min ORB       3R lock 0.5R TRAIN  383 avg  +1.59bp t=+0.38 | TEST  370 avg  +2.21bp t=+0.59
 
 Germany 40 (spread 0.59bp; £3 = 0.23% move)
    5-min ORB        none        TRAIN  384 avg  +0.48bp t=+0.23 | TEST  376 avg  +2.92bp t=+1.23
    5-min ORB        BE at £3    TRAIN  384 avg  +1.42bp t=+0.78 | TEST  376 avg  +2.37bp t=+1.09
    5-min ORB        £3 lock £1  TRAIN  384 avg  +1.17bp t=+0.68 | TEST  376 avg  +1.41bp t=+0.72
    5-min ORB        steps       TRAIN  384 avg  +0.80bp t=+0.62 | TEST  376 avg  +1.34bp t=+0.72
+   5-min ORB        1R lock 0R  TRAIN  384 avg  +0.71bp t=+0.39 | TEST  376 avg  +3.30bp t=+1.51
+   5-min ORB        1R lock 0.25R TRAIN  384 avg  -0.41bp t=-0.27 | TEST  376 avg  +2.63bp t=+1.28
+   5-min ORB        1R lock 0.5R TRAIN  384 avg  -1.06bp t=-0.81 | TEST  376 avg  +2.57bp t=+1.30
+   5-min ORB        1.5R lock 0R TRAIN  384 avg  +0.53bp t=+0.27 | TEST  376 avg  +3.65bp t=+1.59
+   5-min ORB        1.5R lock 0.25R TRAIN  384 avg  +0.88bp t=+0.45 | TEST  376 avg  +3.48bp t=+1.55
+   5-min ORB        1.5R lock 0.5R TRAIN  384 avg  +0.06bp t=+0.03 | TEST  376 avg  +2.90bp t=+1.33
+   5-min ORB        2R lock 0R  TRAIN  384 avg  +0.93bp t=+0.46 | TEST  376 avg  +3.58bp t=+1.53
+   5-min ORB        2R lock 0.25R TRAIN  384 avg  +1.07bp t=+0.53 | TEST  376 avg  +3.10bp t=+1.35
+   5-min ORB        2R lock 0.5R TRAIN  384 avg  +0.65bp t=+0.34 | TEST  376 avg  +2.34bp t=+1.05
+   5-min ORB        3R lock 0R  TRAIN  384 avg  +0.77bp t=+0.38 | TEST  376 avg  +3.04bp t=+1.29
+   5-min ORB        3R lock 0.25R TRAIN  384 avg  +0.85bp t=+0.42 | TEST  376 avg  +2.94bp t=+1.26
+   5-min ORB        3R lock 0.5R TRAIN  384 avg  +0.92bp t=+0.45 | TEST  376 avg  +2.62bp t=+1.14
    30-min ORB       none        TRAIN  385 avg  -0.20bp t=-0.08 | TEST  375 avg  +2.53bp t=+0.98
    30-min ORB       BE at £3    TRAIN  385 avg  +0.79bp t=+0.36 | TEST  375 avg  +1.35bp t=+0.59
    30-min ORB       £3 lock £1  TRAIN  385 avg  +0.88bp t=+0.42 | TEST  375 avg  +0.87bp t=+0.42
    30-min ORB       steps       TRAIN  385 avg  -0.03bp t=-0.02 | TEST  375 avg  +0.07bp t=+0.04
+   30-min ORB       1R lock 0R  TRAIN  385 avg  -1.47bp t=-0.63 | TEST  375 avg  +1.22bp t=+0.51
+   30-min ORB       1R lock 0.25R TRAIN  385 avg  -1.36bp t=-0.59 | TEST  375 avg  +1.36bp t=+0.59
+   30-min ORB       1R lock 0.5R TRAIN  385 avg  -0.90bp t=-0.41 | TEST  375 avg  +1.64bp t=+0.74
+   30-min ORB       1.5R lock 0R TRAIN  385 avg  -1.02bp t=-0.42 | TEST  375 avg  +1.92bp t=+0.78
+   30-min ORB       1.5R lock 0.25R TRAIN  385 avg  -0.92bp t=-0.38 | TEST  375 avg  +2.07bp t=+0.85
+   30-min ORB       1.5R lock 0.5R TRAIN  385 avg  -0.26bp t=-0.11 | TEST  375 avg  +2.62bp t=+1.07
+   30-min ORB       2R lock 0R  TRAIN  385 avg  -0.81bp t=-0.33 | TEST  375 avg  +2.02bp t=+0.81
+   30-min ORB       2R lock 0.25R TRAIN  385 avg  -0.76bp t=-0.31 | TEST  375 avg  +2.09bp t=+0.84
+   30-min ORB       2R lock 0.5R TRAIN  385 avg  -0.46bp t=-0.19 | TEST  375 avg  +1.92bp t=+0.78
+   30-min ORB       3R lock 0R  TRAIN  385 avg  -0.31bp t=-0.12 | TEST  375 avg  +2.67bp t=+1.04
+   30-min ORB       3R lock 0.25R TRAIN  385 avg  -0.31bp t=-0.12 | TEST  375 avg  +2.55bp t=+0.99
+   30-min ORB       3R lock 0.5R TRAIN  385 avg  -0.15bp t=-0.06 | TEST  375 avg  +2.52bp t=+0.98
 
 EU Stocks 50 (spread 2.00bp; £3 = 1.22% move)
    5-min ORB        none        TRAIN  373 avg  -0.16bp t=-0.08 | TEST  369 avg  +2.86bp t=+1.39
    5-min ORB        BE at £3    TRAIN  373 avg  -0.16bp t=-0.08 | TEST  369 avg  +2.86bp t=+1.39
    5-min ORB        £3 lock £1  TRAIN  373 avg  -0.16bp t=-0.08 | TEST  369 avg  +2.45bp t=+1.21
    5-min ORB        steps       TRAIN  373 avg  -0.16bp t=-0.08 | TEST  369 avg  +2.45bp t=+1.21
+   5-min ORB        1R lock 0R  TRAIN  373 avg  -1.58bp t=-0.93 | TEST  369 avg  +1.16bp t=+0.66
+   5-min ORB        1R lock 0.25R TRAIN  373 avg  -2.37bp t=-1.51 | TEST  369 avg  +1.40bp t=+0.83
+   5-min ORB        1R lock 0.5R TRAIN  373 avg  -2.95bp t=-2.52 | TEST  369 avg  +2.08bp t=+1.26
+   5-min ORB        1.5R lock 0R TRAIN  373 avg  -0.94bp t=-0.51 | TEST  369 avg  +2.10bp t=+1.10
+   5-min ORB        1.5R lock 0.25R TRAIN  373 avg  -1.48bp t=-0.84 | TEST  369 avg  +2.32bp t=+1.24
+   5-min ORB        1.5R lock 0.5R TRAIN  373 avg  -1.55bp t=-0.90 | TEST  369 avg  +2.38bp t=+1.31
+   5-min ORB        2R lock 0R  TRAIN  373 avg  -0.47bp t=-0.25 | TEST  369 avg  +2.13bp t=+1.09
+   5-min ORB        2R lock 0.25R TRAIN  373 avg  -0.86bp t=-0.47 | TEST  369 avg  +1.92bp t=+1.00
+   5-min ORB        2R lock 0.5R TRAIN  373 avg  -0.55bp t=-0.30 | TEST  369 avg  +2.30bp t=+1.20
+   5-min ORB        3R lock 0R  TRAIN  373 avg  -0.52bp t=-0.27 | TEST  369 avg  +2.83bp t=+1.39
+   5-min ORB        3R lock 0.25R TRAIN  373 avg  -0.42bp t=-0.22 | TEST  369 avg  +2.38bp t=+1.19
+   5-min ORB        3R lock 0.5R TRAIN  373 avg  -0.51bp t=-0.27 | TEST  369 avg  +2.44bp t=+1.22
    30-min ORB       none        TRAIN  376 avg  -0.62bp t=-0.23 | TEST  371 avg  +3.24bp t=+1.21
    30-min ORB       BE at £3    TRAIN  376 avg  -1.09bp t=-0.42 | TEST  371 avg  +3.12bp t=+1.17
    30-min ORB       £3 lock £1  TRAIN  376 avg  -0.96bp t=-0.37 | TEST  371 avg  +3.09bp t=+1.17
    30-min ORB       steps       TRAIN  376 avg  -1.22bp t=-0.48 | TEST  371 avg  +3.09bp t=+1.17
+   30-min ORB       1R lock 0R  TRAIN  376 avg  -1.12bp t=-0.45 | TEST  371 avg  +0.58bp t=+0.25
+   30-min ORB       1R lock 0.25R TRAIN  376 avg  -1.22bp t=-0.52 | TEST  371 avg  +0.10bp t=+0.05
+   30-min ORB       1R lock 0.5R TRAIN  376 avg  -1.71bp t=-0.79 | TEST  371 avg  -0.28bp t=-0.14
+   30-min ORB       1.5R lock 0R TRAIN  376 avg  -1.21bp t=-0.47 | TEST  371 avg  +1.55bp t=+0.61
+   30-min ORB       1.5R lock 0.25R TRAIN  376 avg  -1.13bp t=-0.45 | TEST  371 avg  +1.34bp t=+0.54
+   30-min ORB       1.5R lock 0.5R TRAIN  376 avg  -1.37bp t=-0.56 | TEST  371 avg  +0.84bp t=+0.35
+   30-min ORB       2R lock 0R  TRAIN  376 avg  -1.38bp t=-0.53 | TEST  371 avg  +2.60bp t=+1.00
+   30-min ORB       2R lock 0.25R TRAIN  376 avg  -1.15bp t=-0.44 | TEST  371 avg  +2.30bp t=+0.89
+   30-min ORB       2R lock 0.5R TRAIN  376 avg  -1.78bp t=-0.71 | TEST  371 avg  +1.83bp t=+0.72
+   30-min ORB       3R lock 0R  TRAIN  376 avg  -0.46bp t=-0.17 | TEST  371 avg  +2.87bp t=+1.09
+   30-min ORB       3R lock 0.25R TRAIN  376 avg  -0.36bp t=-0.14 | TEST  371 avg  +3.05bp t=+1.16
+   30-min ORB       3R lock 0.5R TRAIN  376 avg  -0.69bp t=-0.26 | TEST  371 avg  +2.70bp t=+1.04
 
 ALL LIVE SCALPS TOGETHER
    none        TRAIN  4194 avg  +1.51bp t=+1.73 | TEST  4078 avg  +2.18bp t=+2.78 | about £+575 over 3 years at today's bets
    BE at £3    TRAIN  4194 avg  +0.96bp t=+1.26 | TEST  4078 avg  +2.11bp t=+2.74 | about £+518 over 3 years at today's bets
    £3 lock £1  TRAIN  4194 avg  +1.21bp t=+1.60 | TEST  4078 avg  +2.02bp t=+2.66 | about £+472 over 3 years at today's bets
    steps       TRAIN  4194 avg  +1.11bp t=+1.50 | TEST  4078 avg  +1.89bp t=+2.54 | about £+358 over 3 years at today's bets
+   1R lock 0R  TRAIN  4194 avg  +0.45bp t=+0.65 | TEST  4078 avg  +1.75bp t=+2.46 | about £+342 over 3 years at today's bets
+   1R lock 0.25R TRAIN  4194 avg  +0.08bp t=+0.13 | TEST  4078 avg  +1.76bp t=+2.55 | about £+241 over 3 years at today's bets
+   1R lock 0.5R TRAIN  4194 avg  -0.08bp t=-0.13 | TEST  4078 avg  +1.62bp t=+2.48 | about £+226 over 3 years at today's bets
+   1.5R lock 0R TRAIN  4194 avg  +0.54bp t=+0.73 | TEST  4078 avg  +2.09bp t=+2.80 | about £+426 over 3 years at today's bets
+   1.5R lock 0.25R TRAIN  4194 avg  +0.39bp t=+0.55 | TEST  4078 avg  +2.19bp t=+2.97 | about £+441 over 3 years at today's bets
+   1.5R lock 0.5R TRAIN  4194 avg  +0.32bp t=+0.46 | TEST  4078 avg  +2.17bp t=+2.99 | about £+427 over 3 years at today's bets
+   2R lock 0R  TRAIN  4194 avg  +1.22bp t=+1.52 | TEST  4078 avg  +2.14bp t=+2.80 | about £+533 over 3 years at today's bets
+   2R lock 0.25R TRAIN  4194 avg  +1.05bp t=+1.33 | TEST  4078 avg  +2.13bp t=+2.80 | about £+504 over 3 years at today's bets
+   2R lock 0.5R TRAIN  4194 avg  +1.02bp t=+1.30 | TEST  4078 avg  +2.06bp t=+2.74 | about £+454 over 3 years at today's bets
+   3R lock 0R  TRAIN  4194 avg  +1.22bp t=+1.50 | TEST  4078 avg  +2.24bp t=+2.88 | about £+561 over 3 years at today's bets
+   3R lock 0.25R TRAIN  4194 avg  +1.18bp t=+1.45 | TEST  4078 avg  +2.21bp t=+2.85 | about £+549 over 3 years at today's bets
+   3R lock 0.5R TRAIN  4194 avg  +1.13bp t=+1.40 | TEST  4078 avg  +2.18bp t=+2.82 | about £+542 over 3 years at today's bets
