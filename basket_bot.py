@@ -382,6 +382,11 @@ def third_friday(d):
     return first + dt.timedelta(days=(4 - first.weekday()) % 7 + 14)
 
 
+def expiry_on():
+    """EXPIRY_FRIDAY=0 in settings.txt: no new expiry-Friday trades (closes still run). Off from 21 Dec (user)."""
+    return bot.read_kv(bot.SETTINGS_FILE).get("EXPIRY_FRIDAY", "1").strip() != "0"
+
+
 def jobs(now_utc):
     """Which jobs are due now. Generous windows, because GitHub's schedule can run late."""
     lt, ny = now_utc.astimezone(LDN), now_utc.astimezone(NY)
@@ -391,12 +396,12 @@ def jobs(now_utc):
     if lt.weekday() < 5 and 14 <= lt.hour < 16:
         out.append(("overnight-close", lt.date()))
     if lt.date() == third_friday(lt.date()):
-        if 8 <= lt.hour < 10:
+        if 8 <= lt.hour < 10 and expiry_on():
             out.append(("expiry-eu-open", lt.date()))
         if (lt.hour, lt.minute) >= (16, 15) and lt.hour < 18:
             out.append(("expiry-eu-close", lt.date()))
     if ny.date() == third_friday(ny.date()):
-        if (ny.hour, ny.minute) >= (9, 30) and ny.hour < 11:
+        if (ny.hour, ny.minute) >= (9, 30) and ny.hour < 11 and expiry_on():
             out.append(("expiry-us-open", ny.date()))
         if (ny.hour, ny.minute) >= (15, 40) and ny.hour < 18:
             out.append(("expiry-us-close", ny.date()))

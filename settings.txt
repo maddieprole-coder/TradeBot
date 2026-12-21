@@ -59,3 +59,5 @@ SCALP_MODE=orb5
 SCALP_START=2026-12-15 09:35
 # Day breakout (Germany 40, EU Stocks 50 from 8am): 1 = on, 0 = off. Stopped 21 Dec: lost on 4 of 4 days, never passed a test on IG prices.
 DAY_BREAKOUT=0
+# Expiry Friday (sell at the open on the 3rd Friday): 1 = on, 0 = off. Off from 21 Dec (user: keep only the basket).
+EXPIRY_FRIDAY=0
