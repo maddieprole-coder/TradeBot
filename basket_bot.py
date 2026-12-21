@@ -871,6 +871,21 @@ def new_code():
     return any(f.endswith(".py") or f == "settings.txt" for f in diff)
 
 
+BUSY_UK = [(dt.time(7, 55), dt.time(8, 40)), (dt.time(13, 55), dt.time(15, 35)), (dt.time(22, 50), dt.time(23, 15)),
+           (dt.time(0, 45), dt.time(1, 20))]  # opens, basket, gotobi: a shift change here misses trades (21 Dec)
+
+
+def quiet_end(end):
+    """Move the end of this shift to before a busy window, so the hand-over to the next shift never lands in one."""
+    loc = end.astimezone(LDN)
+    for a, b in BUSY_UK:
+        if a <= loc.time() < b:
+            early = loc.replace(hour=a.hour, minute=a.minute, second=0) - dt.timedelta(minutes=5)
+            if early - dt.datetime.now(LDN) > dt.timedelta(minutes=30):
+                return early.astimezone(dt.timezone.utc)
+    return end
+
+
 def watch(until_utc):
     """Check every 20 seconds until until_utc (HH:MM, UTC): act the moment a job is due; refresh the scan."""
     import contextlib
@@ -885,6 +900,7 @@ def watch(until_utc):
         if u <= dt.datetime.now(dt.timezone.utc):
             u += dt.timedelta(days=1)
         end = min(end, u)
+    end = quiet_end(end)
     import sys
     tee = sys.stdout = _Tee(sys.stdout)
     last_live = 0.0
