@@ -28,16 +28,29 @@
   },
   "EU Stocks 50|Fast momentum": {
    "dir": "BUY",
-   "entry": 6165.29,
+   "entry": 6162.05,
    "hold_s": 120,
    "market": "EU Stocks 50",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 6162.29,
+   "stop": 6159.05,
    "strategy": "Fast momentum",
-   "target": 6168.29,
-   "time": "10:27:09",
-   "ts": 1797848829.6137018
+   "target": 6165.05,
+   "time": "10:35:13",
+   "ts": 1797849313.0681286
+  },
+  "EU Stocks 50|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 6160.55,
+   "hold_s": 900,
+   "market": "EU Stocks 50",
+   "size": 0.04,
+   "spread": 1.5,
+   "stop": 6163.55,
+   "strategy": "Quick RSI 40/60",
+   "target": 6157.55,
+   "time": "10:35:13",
+   "ts": 1797849313.0683024
   },
   "EUR/USD|Fade the spike": {
    "dir": "SELL",
@@ -104,18 +117,18 @@
    "time": "09:34:09",
    "ts": 1797327249.7278926
   },
-  "Germany 40|Fast momentum": {
-   "dir": "BUY",
-   "entry": 25719.9,
-   "hold_s": 120,
+  "Germany 40|Quick RSI 40/60": {
+   "dir": "SELL",
+   "entry": 25706.7,
+   "hold_s": 900,
    "market": "Germany 40",
    "size": 0.04,
    "spread": 1.5,
-   "stop": 25713.18,
-   "strategy": "Fast momentum",
-   "target": 25726.62,
-   "time": "10:27:09",
-   "ts": 1797848829.6136513
+   "stop": 25716.43,
+   "strategy": "Quick RSI 40/60",
+   "target": 25696.97,
+   "time": "10:35:13",
+   "ts": 1797849313.0680835
   }
  }
 }
