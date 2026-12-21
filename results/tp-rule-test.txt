@@ -1,4 +1,4 @@
-THE TAKE-PROFIT RULE ON EVERY SCALP SINCE 15 DEC (44 trades, ORB and trial scalps). Made 2026-12-21 11:45 UTC
+THE TAKE-PROFIT RULE ON EVERY SCALP SINCE 15 DEC (44 trades, ORB and trial scalps). Made 2026-12-21 12:05 UTC
 Real = what really happened. Peak = best open profit before the real exit (1-minute prices, after the spread).
 
 Day         Strategy                           Market         Side     Real     Peak
@@ -77,3 +77,51 @@ none      -             44.02          -
 £3.00     £1.00         38.29          3
 £3.00     £1.50         39.79          3
 £3.00     £2.00         37.50          4
+
+TRADE BY TRADE with the rule now live (at £3 profit, stop to the entry price):
+Day         Strategy                           Market          Side   Really New rule  What changed
+2026-12-15  Trial: US Tech 100 1-min ORB       US Tech 100     SELL    -0.06    -0.06  
+2026-12-15  Trial: US Tech 100 5-min breakout  US Tech 100     SELL    -0.56    -0.56  
+2026-12-15  Trial: Russell 15-min breakout     US Russell 2000 SELL    -0.25    -0.25  
+2026-12-15  Trial: US 500 15-min breakout      US 500          SELL     0.88     0.88  
+2026-12-15  5-min ORB                          US Tech 100     SELL     4.45     4.45  stop moved to the entry, trade ran on
+2026-12-15  Trial: US Tech 100 3-min ORB       US Tech 100     SELL     4.64     4.64  stop moved to the entry, trade ran on
+2026-12-15  Trial: Russell 30-min ORB          US Russell 2000 SELL     1.76     1.76  
+2026-12-16  Trial: EU Stocks 50 5-min ORB      EU Stocks 50    SELL    -0.28    -0.28  
+2026-12-16  5-min ORB                          Germany 40      SELL    -1.82    -1.82  
+2026-12-16  5-min ORB                          France 40       SELL    -0.64    -0.64  
+2026-12-16  Trial: France 40 30-min ORB        France 40       SELL    -0.60    -0.60  
+2026-12-16  Trial: Germany 40 30-min ORB       Germany 40      SELL    -1.57     0.00  reached £3, then back to the entry: closed at £0
+2026-12-16  Trial: US Tech 100 1-min ORB       US Tech 100     SELL    -0.70    -0.70  
+2026-12-16  Trial: US Tech 100 3-min ORB       US Tech 100     SELL    -0.17    -0.17  
+2026-12-16  5-min ORB                          US Tech 100     BUY     -0.46    -0.46  
+2026-12-16  Trial: US Tech 100 5-min breakout  US Tech 100     SELL     1.04     1.04  
+2026-12-16  Trial: US 500 15-min breakout      US 500          SELL     0.72     0.72  
+2026-12-16  Trial: EU Stocks 50 30-min ORB     EU Stocks 50    SELL     1.20     1.20  
+2026-12-16  Trial: Russell 15-min breakout     US Russell 2000 SELL    -0.18    -0.18  
+2026-12-16  Trial: Russell 30-min ORB          US Russell 2000 SELL    -0.57    -0.57  
+2026-12-17  5-min ORB                          France 40       SELL    -0.48    -0.48  
+2026-12-17  Trial: France 40 30-min ORB        France 40       BUY     -0.48    -0.48  
+2026-12-17  5-min ORB                          Germany 40      BUY     -2.40     0.00  reached £3, then back to the entry: closed at £0
+2026-12-17  Trial: US Tech 100 5-min breakout  US Tech 100     BUY      1.02     1.02  
+2026-12-17  5-min ORB                          US Tech 100     BUY      2.57     5.68  was closed early at 2.57; held to 20:59 instead
+2026-12-17  Trial: US Tech 100 1-min ORB       US Tech 100     BUY      2.94     5.91  was closed early at 2.94; held to 20:59 instead
+2026-12-17  Trial: US Tech 100 3-min ORB       US Tech 100     BUY      2.89     5.79  was closed early at 2.89; held to 20:59 instead
+2026-12-17  Trial: US 500 15-min breakout      US 500          BUY      1.54     1.54  
+2026-12-17  Trial: EU Stocks 50 5-min ORB      EU Stocks 50    BUY      2.00     2.00  
+2026-12-17  Trial: Russell 15-min breakout     US Russell 2000 BUY      1.45     1.45  
+2026-12-17  Trial: Russell 30-min ORB          US Russell 2000 BUY      0.91     0.91  
+2026-12-18  5-min ORB                          Germany 40      SELL    -0.72    -0.72  
+2026-12-18  5-min ORB                          France 40       SELL    -0.48    -0.48  
+2026-12-18  Trial: France 40 30-min ORB        France 40       SELL    -0.20    -0.20  
+2026-12-18  Trial: Germany 40 30-min ORB       Germany 40      BUY      2.62    12.70  was closed early at 2.62; held to 16:25 instead
+2026-12-18  Trial: US Tech 100 3-min ORB       US Tech 100     SELL    -0.57    -0.57  
+2026-12-18  5-min ORB                          US Tech 100     SELL    -0.94    -0.94  
+2026-12-18  Trial: US Tech 100 5-min breakout  US Tech 100     BUY     -0.64    -0.64  
+2026-12-18  Trial: US 500 15-min breakout      US 500          BUY      1.83     1.83  
+2026-12-18  Trial: Russell 15-min breakout     US Russell 2000 BUY      0.29     0.29  
+2026-12-18  Trial: Russell 30-min ORB          US Russell 2000 BUY      0.23     0.23  
+2026-12-21  Trial: EU Stocks 50 5-min ORB      EU Stocks 50    BUY     -0.44    -0.44  
+2026-12-21  Trial: Germany 40 30-min ORB       Germany 40      BUY      2.65     2.65  
+2026-12-21  5-min ORB                          Germany 40      BUY      2.54     2.54  
+TOTAL                                                                  24.96    47.99
