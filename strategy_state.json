@@ -69,7 +69,8 @@
    "US Tech 100",
    "Russell 2000",
    "EUR/GBP",
-   "EUR/JPY"
+   "EUR/JPY",
+   "Gold"
   ]
  },
  "moves": {
@@ -119,5 +120,19 @@
    "USD/CAD": -0.37855541942735105
   }
  },
- "open": []
+ "open": [
+  {
+   "dealId": "DIAAAAY5ZET4EBZ",
+   "direction": "BUY",
+   "epic": "MT.D.GC.Month1.IP",
+   "guaranteed": true,
+   "level": 3637.05,
+   "market": "Gold",
+   "opened": "2026-12-21 23:00",
+   "size": 0.04,
+   "spread": 0.8000000000001819,
+   "stopLevel": 3527.95,
+   "strategy": "overnight"
+  }
+ ]
 }
