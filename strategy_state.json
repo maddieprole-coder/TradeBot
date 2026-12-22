@@ -74,6 +74,11 @@
    "EUR/JPY",
    "Gold",
    "USD/CAD"
+  ],
+  "2026-12-22 overnight-open": [
+   "US 500",
+   "US Tech 100",
+   "Russell 2000"
   ]
  },
  "moves": {
@@ -121,7 +126,56 @@
    "US 500": 0.5968529571350967,
    "US Tech 100": 0.18760057969469113,
    "USD/CAD": -0.37855541942735105
+  },
+  "2026-12-22 overnight-open": {
+   "EUR/GBP": -0.1695223637667831,
+   "EUR/JPY": -0.06355110790853269,
+   "Gold": -0.5172521961975485,
+   "Russell 2000": -0.684179246233585,
+   "US 500": -0.34048004314994884,
+   "US Tech 100": -1.024990238188206,
+   "USD/CAD": -0.11140542735834646
   }
  },
- "open": []
+ "open": [
+  {
+   "dealId": "DIAAAAY6JPJSPBB",
+   "direction": "BUY",
+   "epic": "IX.D.SPTRD.DAILY.IP",
+   "guaranteed": true,
+   "level": 7331.07,
+   "market": "US 500",
+   "opened": "2026-12-22 23:00",
+   "size": 0.04,
+   "spread": 0.6999999999998181,
+   "stopLevel": 7111.17,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY6JPQVWBH",
+   "direction": "BUY",
+   "epic": "IX.D.NASDAQ.CASH.IP",
+   "guaranteed": true,
+   "level": 27641.1,
+   "market": "US Tech 100",
+   "opened": "2026-12-22 23:00",
+   "size": 0.01,
+   "spread": 2.2000000000007276,
+   "stopLevel": 26811.9,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY6JNZX8BG",
+   "direction": "BUY",
+   "epic": "IX.D.RUSSELL.DAILY.IP",
+   "guaranteed": true,
+   "level": 2683.4,
+   "market": "Russell 2000",
+   "opened": "2026-12-22 23:00",
+   "size": 0.04,
+   "spread": 0.3000000000001819,
+   "stopLevel": 2602.9,
+   "strategy": "overnight"
+  }
+ ]
 }
