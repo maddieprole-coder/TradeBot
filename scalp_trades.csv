@@ -206,3 +206,5 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-21,Trial: EU Stocks 50 30-min ORB,EU Stocks 50,BUY,0.04,08:30,6143.82,1.5,16:25,6159.62,15.8,0.63,16:25 session close
 2026-12-21,Trial: Russell 30-min ORB,US Russell 2000,SELL,0.05,15:00,2689.0,0.3,20:59,2697.4,-8.4,-0.42,15:59 session close
 2026-12-22,5-min ORB,Germany 40,BUY,0.05,08:05,26002.7,1.5,09:49,26022.7,20.0,1.0,locked-profit stop hit (+£1)
+2026-12-22,Trial: EU Stocks 50 30-min ORB,EU Stocks 50,BUY,0.05,08:30,6192.67,1.5,10:02,6185.57,-7.1,-0.36,stop hit
+2026-12-22,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,BUY,0.05,08:05,6195.55,1.5,10:03,6185.55,-10.0,-0.5,stop hit
