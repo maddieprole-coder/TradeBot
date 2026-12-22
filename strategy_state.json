@@ -15,7 +15,8 @@
   "2026-12-18 overnight-close": true,
   "2026-12-20 overnight-open": true,
   "2026-12-21 overnight-close": true,
-  "2026-12-21 overnight-open": true
+  "2026-12-21 overnight-open": true,
+  "2026-12-22 overnight-close": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
@@ -122,32 +123,5 @@
    "USD/CAD": -0.37855541942735105
   }
  },
- "open": [
-  {
-   "dealId": "DIAAAAY5ZET4EBZ",
-   "direction": "BUY",
-   "epic": "MT.D.GC.Month1.IP",
-   "guaranteed": true,
-   "level": 3637.05,
-   "market": "Gold",
-   "opened": "2026-12-21 23:00",
-   "size": 0.04,
-   "spread": 0.8000000000001819,
-   "stopLevel": 3527.95,
-   "strategy": "overnight"
-  },
-  {
-   "dealId": "DIAAAAY5ZGAP5A7",
-   "direction": "BUY",
-   "epic": "CS.D.USDCAD.TODAY.IP",
-   "guaranteed": true,
-   "level": 14370.5,
-   "market": "USD/CAD",
-   "opened": "2026-12-21 23:05",
-   "size": 0.04,
-   "spread": 2.7999999999992724,
-   "stopLevel": 14226.8,
-   "strategy": "overnight"
-  }
- ]
+ "open": []
 }
