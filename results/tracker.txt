@@ -1,4 +1,4 @@
-TRACKER - every strategy, real IG demo fills. Updated Tue 22 Dec 09:44 UK
+TRACKER - every strategy, real IG demo fills. Updated Tue 22 Dec 09:54 UK
 
 MAIN BANKROLL (compounds): £89.24 (started £100, -10.76 after £2.07 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
@@ -6,11 +6,11 @@ MAIN BANKROLL (compounds): £89.24 (started £100, -10.76 after £2.07 of costs)
   Expiry Friday                 4     0%    -14.87    -3.72     0.12    1.2bp    -1.60    -4.85    -14.87  too early (4 of 30+ trades needed)
   Overnight basket             13    85%    +10.22    +0.79     1.51    2.7bp    +4.26    -2.04    +10.22  too early (13 of 30+ trades needed)
 
-SCALPING EXPERIMENT (separate pot): £116.76 (started £100, +16.76 after £7.87 of costs)
+SCALPING EXPERIMENT (separate pot): £117.76 (started £100, +17.76 after £7.95 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
   1-min momentum               82    46%     +0.32    +0.00     2.54    0.9bp    +0.53    -0.21     -0.62  unclear so far (t=0.2)
   1-min momentum (Asia)         9    33%     -0.30    -0.03     0.36    1.1bp    +0.28    -0.32     -0.30  too early (9 of 30+ trades needed)
-  5-min ORB                    12    25%     +0.89    +0.07     0.61    1.0bp    +4.45    -2.40     +0.89  too early (12 of 30+ trades needed)
+  5-min ORB                    13    31%     +1.89    +0.15     0.69    1.0bp    +4.45    -2.40     +1.89  too early (13 of 30+ trades needed)
   Fast: EU Stocks 50 1-min momentum      3    33%     -0.06    -0.02     0.18    2.4bp    +0.02    -0.06     -0.06  too early (3 of 30+ trades needed)
   Fast: EUR/USD 1-min momentum      3     0%     -0.06    -0.02     0.11    0.8bp    +0.00    -0.06     -0.06  too early (3 of 30+ trades needed)
   Fast: FTSE 100 1-min momentum      6    17%     -0.53    -0.09     0.24    0.9bp    +0.01    -0.18     -0.53  too early (6 of 30+ trades needed)
@@ -39,6 +39,7 @@ BY DAY (last 10 trading days):
   2026-12-17   main   -0.50   scalp  +11.96   trades 16
   2026-12-18   main  -17.07   scalp   +1.42   trades 17
   2026-12-21   main   +2.15   scalp   +3.46   trades 42
+  2026-12-22   main   +0.00   scalp   +1.00   trades 1
 
 'Total £' is AFTER costs. 'Costs £' = the spread paid (IG's only charge here: trades avoid overnight funding).
 'Verdict' needs 30+ trades. t = how sure we are it isn't luck (2+ = fairly sure).
