@@ -210,3 +210,5 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-22,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,BUY,0.05,08:05,6195.55,1.5,10:03,6185.55,-10.0,-0.5,stop hit
 2026-12-22,Trial: US Tech 100 3-min ORB,US Tech 100,SELL,0.01,14:33,27477.6,4.0,14:36,27517.5,-39.9,-0.4,stop hit
 2026-12-22,Trial: US Tech 100 5-min breakout,US Tech 100,BUY,0.01,14:36,27526.3,4.0,14:37,27500.2,-26.1,-0.26,stop hit
+2026-12-22,Trial: US 500 15-min breakout,US 500,SELL,0.05,14:54,7300.4,0.5,15:16,7309.3,-8.9,-0.45,stop hit
+2026-12-22,Trial: Russell 15-min breakout,US Russell 2000,SELL,0.05,14:53,2679.8,0.3,15:16,2686.5,-6.7,-0.33,stop hit
