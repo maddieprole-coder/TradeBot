@@ -1,21 +1,21 @@
-SCAN - UK time Wed 23 Dec 08:05:11 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Wed 23 Dec 08:15:11 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £107.63 (started £100, 15 closed trades) -> bets are 1.08 x IG's minimum
-MONEY IN USE NOW: £167.45 held as margin on open trades (all bots), free £-59.82
+MONEY IN USE NOW: £102.06 held as margin on open trades (all bots), free £5.57
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         -0.08% in 24h  would BUY tonight  [£0.04/pt]  spread 1.0bp (needs <= 3.8bp at 11pm)
-  US Tech 100    -0.28% in 24h  would BUY tonight  [£0.01/pt]  spread 1.0bp (needs <= 3.8bp at 11pm)
-  Russell 2000   -0.51% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 6.0bp at 11pm)
-  Gold           +0.32% in 24h  up - no trade  spread 2.2bp (needs <= 3.0bp at 11pm)
-  EUR/GBP        -0.16% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        +0.11% in 24h  up - no trade  spread 1.5bp (needs <= 2.2bp at 11pm)
-  EUR/JPY        -0.10% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 2.2bp at 11pm)
+  US 500         -0.13% in 24h  would BUY tonight  [£0.04/pt]  spread 1.0bp (needs <= 3.8bp at 11pm)
+  US Tech 100    -0.21% in 24h  would BUY tonight  [£0.01/pt]  spread 1.0bp (needs <= 3.8bp at 11pm)
+  Russell 2000   -0.59% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 6.0bp at 11pm)
+  Gold           +0.13% in 24h  up - no trade  spread 2.2bp (needs <= 3.0bp at 11pm)
+  EUR/GBP        -0.17% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
+  USD/CAD        +0.09% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
+  EUR/JPY        -0.10% in 24h  would BUY tonight  [£0.04/pt]  spread 0.9bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
 
-SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £123.16 (bets sized from £123.16), Asia pot £100.00
+SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £121.63 (bets sized from £123.16), Asia pot £100.00
   Stochastic 20/80    27 trades,  48% wins, total -£0.06
   RSI 30/70            6 trades,  33% wins, total -£0.81
   1-min momentum      82 trades,  46% wins, total £0.32
@@ -26,7 +26,7 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Trial: Russell 15-min breakout   6 trades,  33% wins, total £0.62
   Trial: US 500 15-min breakout   6 trades,  67% wins, total £3.65
   Trial: Gold walk the band   1 trades,   0% wins, total -£5.72
-  5-min ORB           14 trades,  29% wins, total £1.51
+  5-min ORB           15 trades,  27% wins, total -£0.02
   Trial: US Tech 100 3-min ORB   6 trades,  33% wins, total £6.20
   Trial: Russell 30-min ORB   6 trades,  67% wins, total £2.04
   Trial: EU Stocks 50 5-min ORB   4 trades,  25% wins, total £0.78
@@ -40,6 +40,5 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Fast: EUR/USD 1-min momentum   3 trades,   0% wins, total -£0.06
   Fast: USD/JPY 1-min momentum   2 trades,   0% wins, total -£0.06
   open: Trial: EU Stocks 50 5-min ORB EU Stocks 50 SELL at 6218.65 since 08:05
-  open: 5-min ORB Germany 40 SELL at 26155.4 since 08:05
 
 EXPIRY FRIDAY: next one is Fri 15 Jan
