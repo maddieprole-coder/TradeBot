@@ -223,3 +223,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-23,Trial: US Tech 100 5-min breakout,US Tech 100,BUY,0.01,14:35,27504.0,4.0,14:41,27601.5,97.5,0.97,target hit
 2026-12-23,Trial: Russell 15-min breakout,US Russell 2000,BUY,0.05,14:47,2687.6,0.3,14:55,2682.6,-5.0,-0.25,stop hit
 2026-12-23,Trial: Russell 30-min ORB,US Russell 2000,BUY,0.05,15:00,2684.8,0.3,15:04,2678.3,-6.5,-0.33,stop hit
+2026-12-23,Trial: US 500 15-min breakout,US 500,BUY,0.05,15:01,7345.72,0.5,15:18,7323.22,-22.5,-1.12,stop hit
