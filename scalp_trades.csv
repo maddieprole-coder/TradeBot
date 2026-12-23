@@ -216,3 +216,5 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-22,Trial: Russell 30-min ORB,US Russell 2000,SELL,0.05,15:00,2680.7,0.3,20:59,2678.0,2.7,0.13,15:59 session close
 2026-12-23,5-min ORB,Germany 40,SELL,0.05,08:05,26155.4,1.5,08:08,26185.9,-30.5,-1.53,stop hit
 2026-12-23,Trial: Germany 40 30-min ORB,Germany 40,SELL,0.05,08:30,26133.3,1.5,08:47,26190.9,-57.6,-2.88,stop hit
+2026-12-23,Trial: EU Stocks 50 30-min ORB,EU Stocks 50,SELL,0.04,08:30,6210.63,1.5,09:07,6226.63,-16.0,-0.64,stop hit
+2026-12-23,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,SELL,0.05,08:05,6218.65,1.5,09:07,6226.65,-8.0,-0.4,stop hit
