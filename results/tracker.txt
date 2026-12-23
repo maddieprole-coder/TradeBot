@@ -1,36 +1,36 @@
-TRACKER - every strategy, real IG demo fills. Updated Tue 22 Dec 23:55 UK
+TRACKER - every strategy, real IG demo fills. Updated Wed 23 Dec 00:05 UK
 
 MAIN BANKROLL (compounds): £86.65 (started £100, -13.35 after £2.21 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
-  Day breakout (Crabel)         8    25%     -6.11    -0.76     0.43    2.0bp    +1.08    -2.13     -6.11  too early (8 of 30+ trades needed)
+  Day breakout (Crabel)         8    25%     -6.11    -0.76     0.43    2.0bp    +1.08    -2.13     -5.05  too early (8 of 30+ trades needed)
   Expiry Friday                 4     0%    -14.87    -3.72     0.12    1.2bp    -1.60    -4.85    -14.87  too early (4 of 30+ trades needed)
-  Overnight basket             15    73%     +7.63    +0.51     1.66    2.6bp    +4.26    -2.04     +7.63  too early (15 of 30+ trades needed)
+  Overnight basket             15    73%     +7.63    +0.51     1.66    2.6bp    +4.26    -2.04     +7.05  too early (15 of 30+ trades needed)
 
 SCALPING EXPERIMENT (separate pot): £115.21 (started £100, +15.21 after £8.27 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
-  1-min momentum               82    46%     +0.32    +0.00     2.54    0.9bp    +0.53    -0.21     -0.62  unclear so far (t=0.2)
-  1-min momentum (Asia)         9    33%     -0.30    -0.03     0.36    1.1bp    +0.28    -0.32     -0.30  too early (9 of 30+ trades needed)
-  5-min ORB                    14    29%     +1.51    +0.11     0.73    1.0bp    +4.45    -2.40     +1.51  too early (14 of 30+ trades needed)
+  1-min momentum               82    46%     +0.32    +0.00     2.54    0.9bp    +0.53    -0.21     +0.00  unclear so far (t=0.2)
+  1-min momentum (Asia)         9    33%     -0.30    -0.03     0.36    1.1bp    +0.28    -0.32     +0.00  too early (9 of 30+ trades needed)
+  5-min ORB                    14    29%     +1.51    +0.11     0.73    1.0bp    +4.45    -2.40     -2.94  too early (14 of 30+ trades needed)
   Fast: EU Stocks 50 1-min momentum      3    33%     -0.06    -0.02     0.18    2.4bp    +0.02    -0.06     -0.06  too early (3 of 30+ trades needed)
   Fast: EUR/USD 1-min momentum      3     0%     -0.06    -0.02     0.11    0.8bp    +0.00    -0.06     -0.06  too early (3 of 30+ trades needed)
   Fast: FTSE 100 1-min momentum      6    17%     -0.53    -0.09     0.24    0.9bp    +0.01    -0.18     -0.53  too early (6 of 30+ trades needed)
   Fast: GBP/USD 1-min momentum      4    25%     +0.02    +0.00     0.24    1.2bp    +0.20    -0.14     +0.02  too early (4 of 30+ trades needed)
   Fast: Germany 40 1-min momentum      9    44%     -0.35    -0.04     0.54    0.6bp    +0.40    -0.53     -0.35  too early (9 of 30+ trades needed)
   Fast: USD/JPY 1-min momentum      2     0%     -0.06    -0.03     0.08    0.6bp    -0.01    -0.05     -0.06  too early (2 of 30+ trades needed)
-  RSI 30/70                     6    33%     -0.81    -0.14     0.15    0.7bp    +0.69    -1.25     -1.25  too early (6 of 30+ trades needed)
-  Stochastic 20/80             27    48%     -0.06    -0.00     0.90    0.8bp    +0.85    -1.11     +0.23  too early (27 of 30+ trades needed)
-  Stochastic 20/80 (Asia)       2     0%     -0.34    -0.17     0.08    1.1bp    -0.02    -0.32     -0.34  too early (2 of 30+ trades needed)
+  RSI 30/70                     6    33%     -0.81    -0.14     0.15    0.7bp    +0.69    -1.25     +0.00  too early (6 of 30+ trades needed)
+  Stochastic 20/80             27    48%     -0.06    -0.00     0.90    0.8bp    +0.85    -1.11     +0.00  too early (27 of 30+ trades needed)
+  Stochastic 20/80 (Asia)       2     0%     -0.34    -0.17     0.08    1.1bp    -0.02    -0.32     +0.00  too early (2 of 30+ trades needed)
   Trial: EU Stocks 50 30-min ORB      3    67%     +1.47    +0.49     0.20    2.5bp    +1.20    -0.36     +1.47  too early (3 of 30+ trades needed)
   Trial: EU Stocks 50 5-min ORB      4    25%     +0.78    +0.20     0.27    2.5bp    +2.00    -0.50     +0.78  too early (4 of 30+ trades needed)
   Trial: France 40 30-min ORB      3     0%     -1.28    -0.43     0.17    1.5bp    -0.20    -0.60     -1.28  too early (3 of 30+ trades needed)
   Trial: Germany 40 30-min ORB      3    67%     +3.70    +1.23     0.21    0.6bp    +2.65    -1.57     +3.70  too early (3 of 30+ trades needed)
-  Trial: Gold walk the band      1     0%     -5.72    -5.72     0.50    1.4bp    -5.72    -5.72     -5.72  too early (1 of 30+ trades needed)
-  Trial: Russell 15-min breakout      6    33%     +0.62    +0.10     0.08    1.1bp    +1.45    -0.36     +0.62  too early (6 of 30+ trades needed)
-  Trial: Russell 30-min ORB      6    67%     +2.04    +0.34     0.08    1.1bp    +1.76    -0.57     +2.04  too early (6 of 30+ trades needed)
-  Trial: US 500 15-min breakout      6    67%     +3.65    +0.61     0.14    0.7bp    +1.83    -0.87     +3.65  too early (6 of 30+ trades needed)
-  Trial: US Tech 100 1-min ORB      4    25%     +1.58    +0.40     0.10    1.0bp    +2.94    -0.70     +1.58  too early (4 of 30+ trades needed)
-  Trial: US Tech 100 3-min ORB      6    33%     +6.20    +1.03     0.17    1.0bp    +4.64    -0.57     +6.20  too early (6 of 30+ trades needed)
-  Trial: US Tech 100 5-min breakout      6    50%     +2.89    +0.48     0.22    1.1bp    +2.29    -0.64     +2.89  too early (6 of 30+ trades needed)
+  Trial: Gold walk the band      1     0%     -5.72    -5.72     0.50    1.4bp    -5.72    -5.72     +0.00  too early (1 of 30+ trades needed)
+  Trial: Russell 15-min breakout      6    33%     +0.62    +0.10     0.08    1.1bp    +1.45    -0.36     +0.87  too early (6 of 30+ trades needed)
+  Trial: Russell 30-min ORB      6    67%     +2.04    +0.34     0.08    1.1bp    +1.76    -0.57     +0.28  too early (6 of 30+ trades needed)
+  Trial: US 500 15-min breakout      6    67%     +3.65    +0.61     0.14    0.7bp    +1.83    -0.87     +2.77  too early (6 of 30+ trades needed)
+  Trial: US Tech 100 1-min ORB      4    25%     +1.58    +0.40     0.10    1.0bp    +2.94    -0.70     +1.64  too early (4 of 30+ trades needed)
+  Trial: US Tech 100 3-min ORB      6    33%     +6.20    +1.03     0.17    1.0bp    +4.64    -0.57     +1.56  too early (6 of 30+ trades needed)
+  Trial: US Tech 100 5-min breakout      6    50%     +2.89    +0.48     0.22    1.1bp    +2.29    -0.64     +3.45  too early (6 of 30+ trades needed)
 
 BY DAY (last 10 trading days):
   2026-12-14   main   +0.00   scalp   +1.09   trades 82
