@@ -214,3 +214,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-22,Trial: Russell 15-min breakout,US Russell 2000,SELL,0.05,14:53,2679.8,0.3,15:16,2686.5,-6.7,-0.33,stop hit
 2026-12-22,5-min ORB,US Tech 100,SELL,0.01,14:35,27482.7,4.0,20:59,27520.7,-38.0,-0.38,15:59 session close
 2026-12-22,Trial: Russell 30-min ORB,US Russell 2000,SELL,0.05,15:00,2680.7,0.3,20:59,2678.0,2.7,0.13,15:59 session close
+2026-12-23,5-min ORB,Germany 40,SELL,0.05,08:05,26155.4,1.5,08:08,26185.9,-30.5,-1.53,stop hit
