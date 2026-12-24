@@ -19,7 +19,8 @@
   "2026-12-22 overnight-close": true,
   "2026-12-22 overnight-open": true,
   "2026-12-23 overnight-close": true,
-  "2026-12-23 overnight-open": true
+  "2026-12-23 overnight-open": true,
+  "2026-12-24 overnight-close": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
@@ -162,19 +163,5 @@
    "USD/CAD": 0.11153123443770063
   }
  },
- "open": [
-  {
-   "dealId": "DIAAAAY6QGSNUBG",
-   "direction": "BUY",
-   "epic": "CS.D.EURJPY.TODAY.IP",
-   "guaranteed": true,
-   "level": 17277.2,
-   "market": "EUR/JPY",
-   "opened": "2026-12-23 23:05",
-   "size": 0.04,
-   "spread": 3.3000000000029104,
-   "stopLevel": 17104.4,
-   "strategy": "overnight"
-  }
- ]
+ "open": []
 }
