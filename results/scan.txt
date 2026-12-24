@@ -1,4 +1,4 @@
-SCAN - UK time Thu 24 Dec 20:13:14 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Thu 24 Dec 20:23:15 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £108.03 (started £100, 22 closed trades) -> bets are 1.08 x IG's minimum
 MONEY IN USE NOW: £77.58 held as margin on open trades (all bots), free £30.45
@@ -8,8 +8,8 @@ OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 h
   US Tech 100    +0.99% in 24h  up - no trade  spread 1.8bp (needs <= 3.8bp at 11pm)
   Russell 2000   +0.83% in 24h  up - no trade  spread 3.7bp (needs <= 6.0bp at 11pm)
   Gold           +0.54% in 24h  up - no trade  spread 0.0bp (needs <= 3.0bp at 11pm)
-  EUR/GBP        -0.05% in 24h  would BUY tonight  [£0.04/pt]  spread 1.8bp (needs <= 2.2bp at 11pm)
-  USD/CAD        -0.13% in 24h  would BUY tonight  [£0.04/pt]  spread 1.8bp (needs <= 2.2bp at 11pm)
+  EUR/GBP        -0.09% in 24h  would BUY tonight  [£0.04/pt]  spread 1.8bp (needs <= 2.2bp at 11pm)
+  USD/CAD        -0.13% in 24h  would BUY tonight  [£0.04/pt]  spread 1.5bp (needs <= 2.2bp at 11pm)
   EUR/JPY        +0.32% in 24h  up - no trade  spread 1.8bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
