@@ -1,16 +1,16 @@
-SCAN - UK time Thu 24 Dec 14:38:26 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Thu 24 Dec 14:48:26 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £108.03 (started £100, 22 closed trades) -> bets are 1.08 x IG's minimum
-MONEY IN USE NOW: £69.99 held as margin on open trades (all bots), free £38.04
+MONEY IN USE NOW: £76.75 held as margin on open trades (all bots), free £31.28
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         +1.12% in 24h  up - no trade  spread 0.7bp (needs <= 3.8bp at 11pm)
-  US Tech 100    +1.52% in 24h  up - no trade  spread 0.7bp (needs <= 3.8bp at 11pm)
-  Russell 2000   +0.75% in 24h  up - no trade  spread 1.1bp (needs <= 6.0bp at 11pm)
-  Gold           +1.66% in 24h  up - no trade  spread 2.2bp (needs <= 3.0bp at 11pm)
-  EUR/GBP        -0.03% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        -0.54% in 24h  would BUY tonight  [£0.04/pt]  spread 1.5bp (needs <= 2.2bp at 11pm)
-  EUR/JPY        +0.38% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
+  US 500         +0.88% in 24h  up - no trade  spread 0.7bp (needs <= 3.8bp at 11pm)
+  US Tech 100    +1.20% in 24h  up - no trade  spread 0.7bp (needs <= 3.8bp at 11pm)
+  Russell 2000   +0.51% in 24h  up - no trade  spread 1.1bp (needs <= 6.0bp at 11pm)
+  Gold           +1.46% in 24h  up - no trade  spread 2.2bp (needs <= 3.0bp at 11pm)
+  EUR/GBP        -0.09% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
+  USD/CAD        -0.55% in 24h  would BUY tonight  [£0.04/pt]  spread 0.9bp (needs <= 2.2bp at 11pm)
+  EUR/JPY        +0.35% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
@@ -39,6 +39,7 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Fast: Germany 40 1-min momentum   9 trades,  44% wins, total -£0.35
   Fast: EUR/USD 1-min momentum   3 trades,   0% wins, total -£0.06
   Fast: USD/JPY 1-min momentum   2 trades,   0% wins, total -£0.06
+  open: Trial: Russell 15-min breakout US Russell 2000 BUY at 2706.3 since 14:45
   open: 5-min ORB US Tech 100 BUY at 27998.7 since 14:35
   open: Trial: US Tech 100 1-min ORB US Tech 100 BUY at 27959.2 since 14:31
   open: Trial: US Tech 100 3-min ORB US Tech 100 BUY at 27994.4 since 14:33
