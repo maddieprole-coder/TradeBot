@@ -1,10 +1,10 @@
-SCAN - UK time Fri 25 Dec 09:07:58 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Fri 25 Dec 09:12:25 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £108.84 (started £100, 24 closed trades) -> bets are 1.09 x IG's minimum
 MONEY IN USE NOW: £77.58 held as margin on open trades (all bots), free £31.26
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         +1.15% in 24h  up - no trade  spread 2.2bp (needs <= 3.8bp at 11pm)
+  US 500         +1.14% in 24h  up - no trade  spread 2.2bp (needs <= 3.8bp at 11pm)
   US Tech 100    +0.99% in 24h  up - no trade  spread 1.8bp (needs <= 3.8bp at 11pm)
   Russell 2000   +0.83% in 24h  up - no trade  spread 3.7bp (needs <= 6.0bp at 11pm)
   Gold           +0.54% in 24h  up - no trade  spread 0.0bp (needs <= 3.0bp at 11pm)
