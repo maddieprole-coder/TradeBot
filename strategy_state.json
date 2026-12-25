@@ -21,7 +21,8 @@
   "2026-12-23 overnight-close": true,
   "2026-12-23 overnight-open": true,
   "2026-12-24 overnight-close": true,
-  "2026-12-24 overnight-open": true
+  "2026-12-24 overnight-open": true,
+  "2026-12-25 overnight-close": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
