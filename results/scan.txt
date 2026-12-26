@@ -1,7 +1,7 @@
-SCAN - UK time Sat 26 Dec 00:36:55 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Sat 26 Dec 00:46:55 (updates every 5 minutes while the watcher runs)
 
-BANKROLL: £109.24 (started £100, 25 closed trades) -> bets are 1.09 x IG's minimum
-MONEY IN USE NOW: £77.58 held as margin on open trades (all bots), free £31.66
+BANKROLL: £109.65 (started £100, 26 closed trades) -> bets are 1.10 x IG's minimum
+MONEY IN USE NOW: £77.58 held as margin on open trades (all bots), free £32.07
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
   US 500         +1.14% in 24h  up - no trade  spread 2.2bp (needs <= 3.8bp at 11pm)
