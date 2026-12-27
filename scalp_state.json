@@ -121,31 +121,31 @@
    "n": 0
   },
   "US 500": {
-   "day": "2026-12-24",
+   "day": "2026-12-27",
    "hist": [
     [
-     1798136324.4896264,
-     7427.71
+     1798412420.0275712,
+     7427.530000000001
     ]
    ],
    "n": 0
   },
   "US Russell 2000": {
-   "day": "2026-12-24",
+   "day": "2026-12-27",
    "hist": [
     [
-     1798136324.5012918,
-     2701.3
+     1798412423.324833,
+     2701.35
     ]
    ],
    "n": 0
   },
   "US Tech 100": {
-   "day": "2026-12-24",
+   "day": "2026-12-27",
    "hist": [
     [
-     1798136324.495511,
-     27970.6
+     1798412422.280198,
+     27951.199999999997
     ]
    ],
    "n": 0
@@ -180,83 +180,7 @@
    "done": false
   }
  },
- "open": {
-  "US 500|trial|US 500 15-min breakout": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY6UWRRGB5",
-   "dir": "BUY",
-   "entry": 7420.88,
-   "hold_s": 21612.319954,
-   "limit": 7444.08,
-   "mf": 0.05,
-   "size": 0.04,
-   "spread": 0.5,
-   "stop": 7409.28,
-   "strategy": "Trial: US 500 15-min breakout",
-   "time": "14:58",
-   "ts": 1798124328.3566577
-  },
-  "US Russell 2000|trial|Russell 15-min breakout": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY6UUYPJBB",
-   "dir": "BUY",
-   "entry": 2706.3,
-   "hold_s": 22433.616296,
-   "limit": 2867.3,
-   "mf": 0.1,
-   "size": 0.05,
-   "spread": 0.29999999999972715,
-   "stop": 2698.3,
-   "strategy": "Trial: Russell 15-min breakout",
-   "time": "14:45",
-   "ts": 1798123507.0329485
-  },
-  "US Tech 100|orb": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY6UTEUVA4",
-   "dir": "BUY",
-   "entry": 27998.7,
-   "hold_s": 23034.267356,
-   "limit": 28933.7,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 2.0,
-   "stop": 27905.2,
-   "strategy": "5-min ORB",
-   "time": "14:35",
-   "ts": 1798122906.3485167
-  },
-  "US Tech 100|trial|US Tech 100 1-min ORB": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY6US54FA5",
-   "dir": "BUY",
-   "entry": 27959.2,
-   "hold_s": 23274.819629,
-   "limit": 28457.2,
-   "mf": 0.05,
-   "size": 0.01,
-   "spread": 2.0,
-   "stop": 27934.3,
-   "strategy": "Trial: US Tech 100 1-min ORB",
-   "time": "14:31",
-   "ts": 1798122665.8590226
-  },
-  "US Tech 100|trial|US Tech 100 3-min ORB": {
-   "close_reason": "15:59 session close",
-   "dealId": "DIAAAAY6USXDNAY",
-   "dir": "BUY",
-   "entry": 27994.4,
-   "hold_s": 23154.483617,
-   "limit": 29080.4,
-   "mf": 0.05,
-   "size": 0.02,
-   "spread": 2.0,
-   "stop": 27940.1,
-   "strategy": "Trial: US Tech 100 3-min ORB",
-   "time": "14:33",
-   "ts": 1798122786.0755935
-  }
- },
+ "open": {},
  "orb": {
   "France 40": {
    "c": 8073.0,
@@ -275,12 +199,8 @@
    "o": 26374.75
   },
   "US Tech 100": {
-   "c": 27991.0,
-   "day": "2026-12-24",
-   "done": true,
-   "h": 28020.7,
-   "l": 27938.2,
-   "o": 27938.2
+   "day": "2026-12-27",
+   "done": false
   }
  },
  "trial": {
@@ -317,56 +237,32 @@
    "o": 26374.75
   },
   "Russell 15-min breakout": {
-   "c": 2704.35,
-   "day": "2026-12-24",
-   "done": true,
-   "h": 2705.75,
-   "l": 2690.05,
-   "o": 2697.05
+   "day": "2026-12-27",
+   "done": false
   },
   "Russell 30-min ORB": {
-   "c": 2704.65,
-   "day": "2026-12-24",
-   "done": true,
-   "h": 2705.95,
-   "l": 2690.05,
-   "o": 2697.05
+   "day": "2026-12-27",
+   "done": false
   },
   "Spain 35 5-min ORB": {
    "day": "2026-12-15",
    "done": true
   },
   "US 500 15-min breakout": {
-   "c": 7420.84,
-   "day": "2026-12-24",
-   "done": true,
-   "h": 7420.84,
-   "l": 7397.79,
-   "o": 7397.79
+   "day": "2026-12-27",
+   "done": false
   },
   "US Tech 100 1-min ORB": {
-   "c": 27943.2,
-   "day": "2026-12-24",
-   "done": true,
-   "h": 27943.2,
-   "l": 27938.2,
-   "o": 27938.2
+   "day": "2026-12-27",
+   "done": false
   },
   "US Tech 100 3-min ORB": {
-   "c": 27988.1,
-   "day": "2026-12-24",
-   "done": true,
-   "h": 28020.7,
-   "l": 27938.2,
-   "o": 27938.2
+   "day": "2026-12-27",
+   "done": false
   },
   "US Tech 100 5-min breakout": {
-   "c": 27991.0,
-   "day": "2026-12-24",
-   "done": true,
-   "h": 28020.7,
-   "l": 27938.2,
-   "o": 27938.2
+   "day": "2026-12-27",
+   "done": false
   }
  }
 }
