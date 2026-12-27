@@ -113,7 +113,8 @@
    "US Tech 100",
    "Russell 2000",
    "Gold",
-   "USD/CAD"
+   "USD/CAD",
+   "EUR/GBP"
   ]
  },
  "moves": {
@@ -199,5 +200,19 @@
    "USD/CAD": 0.04883472381727039
   }
  },
- "open": []
+ "open": [
+  {
+   "dealId": "DIAAAAY64UNWHBT",
+   "direction": "BUY",
+   "epic": "CS.D.EURGBP.TODAY.IP",
+   "guaranteed": true,
+   "level": 8367.5,
+   "market": "EUR/GBP",
+   "opened": "2026-12-27 23:05",
+   "size": 0.04,
+   "spread": 1.5,
+   "stopLevel": 8283.8,
+   "strategy": "overnight"
+  }
+ ]
 }
