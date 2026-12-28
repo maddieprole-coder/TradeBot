@@ -231,3 +231,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-27,Trial: US Tech 100 1-min ORB,US Tech 100,BUY,0.01,14:31,27959.2,2.0,23:00,27948.3,-10.9,-0.11,15:59 session close
 2026-12-27,Trial: US Tech 100 3-min ORB,US Tech 100,BUY,0.02,14:33,27994.4,2.0,23:00,27949.9,-44.5,-0.89,15:59 session close
 2026-12-27,Trial: Russell 15-min breakout,US Russell 2000,BUY,0.05,14:45,2706.3,0.3,23:00,2701.4,-4.9,-0.25,15:59 session close
+2026-12-28,5-min ORB,Germany 40,BUY,0.05,08:05,26391.4,1.5,10:33,26326.0,-65.4,-3.27,stop hit
