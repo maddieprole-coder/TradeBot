@@ -11,20 +11,8 @@
    "day": "2026-12-28",
    "hist": [
     [
-     1798460570.4365482,
-     6252.96
-    ],
-    [
-     1798460590.6732736,
-     6254.96
-    ],
-    [
-     1798460610.667562,
-     6255.96
-    ],
-    [
-     1798460630.6266942,
-     6255.96
+     1798478333.723169,
+     6293.39
     ]
    ],
    "n": 0
@@ -121,31 +109,31 @@
    "n": 0
   },
   "US 500": {
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "hist": [
     [
-     1798412420.0275712,
-     7427.530000000001
+     1798478332.0153625,
+     7406.64
     ]
    ],
    "n": 0
   },
   "US Russell 2000": {
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "hist": [
     [
-     1798412423.324833,
-     2701.35
+     1798478332.622528,
+     2695.15
     ]
    ],
    "n": 0
   },
   "US Tech 100": {
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "hist": [
     [
-     1798412422.280198,
-     27951.199999999997
+     1798478332.316403,
+     27818.75
     ]
    ],
    "n": 0
@@ -180,38 +168,7 @@
    "done": false
   }
  },
- "open": {
-  "EU Stocks 50|trial|EU Stocks 50 30-min ORB": {
-   "close_reason": "16:25 session close",
-   "dealId": "DIAAAAY68HBZXBY",
-   "dir": "BUY",
-   "entry": 6263.5,
-   "hold_s": 28484.99669,
-   "limit": 6620.5,
-   "mf": 0.05,
-   "size": 0.05,
-   "spread": 1.5,
-   "stop": 6245.6,
-   "strategy": "Trial: EU Stocks 50 30-min ORB",
-   "time": "08:30",
-   "ts": 1798446615.5657926
-  },
-  "EU Stocks 50|trial|EU Stocks 50 5-min ORB": {
-   "close_reason": "16:25 session close",
-   "dealId": "DIAAAAY68EYT7A7",
-   "dir": "BUY",
-   "entry": 6254.65,
-   "hold_s": 29988.507891,
-   "limit": 6294.65,
-   "mf": 0.05,
-   "size": 0.05,
-   "spread": 1.5,
-   "stop": 6246.65,
-   "strategy": "Trial: EU Stocks 50 5-min ORB",
-   "time": "08:05",
-   "ts": 1798445112.224515
-  }
- },
+ "open": {},
  "orb": {
   "France 40": {
    "c": 8073.0,
@@ -230,8 +187,8 @@
    "o": 26336.65
   },
   "US Tech 100": {
-   "day": "2026-12-27",
-   "done": false
+   "day": "2026-12-28",
+   "done": true
   }
  },
  "trial": {
@@ -268,32 +225,32 @@
    "o": 26336.65
   },
   "Russell 15-min breakout": {
-   "day": "2026-12-27",
-   "done": false
+   "day": "2026-12-28",
+   "done": true
   },
   "Russell 30-min ORB": {
-   "day": "2026-12-27",
-   "done": false
+   "day": "2026-12-28",
+   "done": true
   },
   "Spain 35 5-min ORB": {
    "day": "2026-12-15",
    "done": true
   },
   "US 500 15-min breakout": {
-   "day": "2026-12-27",
-   "done": false
+   "day": "2026-12-28",
+   "done": true
   },
   "US Tech 100 1-min ORB": {
-   "day": "2026-12-27",
-   "done": false
+   "day": "2026-12-28",
+   "done": true
   },
   "US Tech 100 3-min ORB": {
-   "day": "2026-12-27",
-   "done": false
+   "day": "2026-12-28",
+   "done": true
   },
   "US Tech 100 5-min breakout": {
-   "day": "2026-12-27",
-   "done": false
+   "day": "2026-12-28",
+   "done": true
   }
  }
 }
