@@ -23,7 +23,8 @@
   "2026-12-24 overnight-close": true,
   "2026-12-24 overnight-open": true,
   "2026-12-25 overnight-close": true,
-  "2026-12-27 overnight-open": true
+  "2026-12-27 overnight-open": true,
+  "2026-12-28 overnight-open": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
@@ -117,6 +118,15 @@
    "USD/CAD",
    "EUR/GBP",
    "EUR/JPY"
+  ],
+  "2026-12-28 overnight-open": [
+   "US 500",
+   "US Tech 100",
+   "Russell 2000",
+   "Gold",
+   "EUR/GBP",
+   "USD/CAD",
+   "EUR/JPY"
   ]
  },
  "moves": {
@@ -200,6 +210,13 @@
    "US 500": 1.1468276722771176,
    "US Tech 100": 0.9928926033072605,
    "USD/CAD": 0.04883472381727039
+  },
+  "2026-12-28 overnight-open": {
+   "Gold": -1.037095267826238,
+   "Russell 2000": -0.26833572083321267,
+   "US 500": -0.19342359767892114,
+   "US Tech 100": -0.26876967146444164,
+   "USD/CAD": 0.06833690451362173
   }
  },
  "open": [
@@ -227,6 +244,58 @@
    "size": 0.04,
    "spread": 2.100000000002183,
    "stopLevel": 17156.0,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY69ZBRUBB",
+   "direction": "BUY",
+   "epic": "IX.D.SPTRD.DAILY.IP",
+   "guaranteed": true,
+   "level": 7419.11,
+   "market": "US 500",
+   "opened": "2026-12-28 23:00",
+   "size": 0.04,
+   "spread": 0.6999999999998181,
+   "stopLevel": 7196.51,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY69YGT2BE",
+   "direction": "BUY",
+   "epic": "IX.D.NASDAQ.CASH.IP",
+   "guaranteed": true,
+   "level": 27918.0,
+   "market": "US Tech 100",
+   "opened": "2026-12-28 23:00",
+   "size": 0.01,
+   "spread": 2.1999999999970896,
+   "stopLevel": 27080.5,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY69YC32BQ",
+   "direction": "BUY",
+   "epic": "IX.D.RUSSELL.DAILY.IP",
+   "guaranteed": true,
+   "level": 2695.9,
+   "market": "Russell 2000",
+   "opened": "2026-12-28 23:00",
+   "size": 0.04,
+   "spread": 0.3000000000001819,
+   "stopLevel": 2615.0,
+   "strategy": "overnight"
+  },
+  {
+   "dealId": "DIAAAAY69W78SBS",
+   "direction": "BUY",
+   "epic": "MT.D.GC.Month1.IP",
+   "guaranteed": true,
+   "level": 3608.5,
+   "market": "Gold",
+   "opened": "2026-12-28 23:00",
+   "size": 0.05,
+   "spread": 0.8000000000001819,
+   "stopLevel": 3500.3,
    "strategy": "overnight"
   }
  ]
