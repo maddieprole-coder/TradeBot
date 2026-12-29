@@ -24,7 +24,8 @@
   "2026-12-24 overnight-open": true,
   "2026-12-25 overnight-close": true,
   "2026-12-27 overnight-open": true,
-  "2026-12-28 overnight-open": true
+  "2026-12-28 overnight-open": true,
+  "2026-12-29 overnight-close": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
@@ -219,84 +220,5 @@
    "USD/CAD": 0.06833690451362173
   }
  },
- "open": [
-  {
-   "dealId": "DIAAAAY64UNWHBT",
-   "direction": "BUY",
-   "epic": "CS.D.EURGBP.TODAY.IP",
-   "guaranteed": true,
-   "level": 8367.5,
-   "market": "EUR/GBP",
-   "opened": "2026-12-27 23:05",
-   "size": 0.04,
-   "spread": 1.5,
-   "stopLevel": 8283.8,
-   "strategy": "overnight"
-  },
-  {
-   "dealId": "DIAAAAY64VT7QA9",
-   "direction": "BUY",
-   "epic": "CS.D.EURJPY.TODAY.IP",
-   "guaranteed": true,
-   "level": 17329.3,
-   "market": "EUR/JPY",
-   "opened": "2026-12-27 23:13",
-   "size": 0.04,
-   "spread": 2.100000000002183,
-   "stopLevel": 17156.0,
-   "strategy": "overnight"
-  },
-  {
-   "dealId": "DIAAAAY69ZBRUBB",
-   "direction": "BUY",
-   "epic": "IX.D.SPTRD.DAILY.IP",
-   "guaranteed": true,
-   "level": 7419.11,
-   "market": "US 500",
-   "opened": "2026-12-28 23:00",
-   "size": 0.04,
-   "spread": 0.6999999999998181,
-   "stopLevel": 7196.51,
-   "strategy": "overnight"
-  },
-  {
-   "dealId": "DIAAAAY69YGT2BE",
-   "direction": "BUY",
-   "epic": "IX.D.NASDAQ.CASH.IP",
-   "guaranteed": true,
-   "level": 27918.0,
-   "market": "US Tech 100",
-   "opened": "2026-12-28 23:00",
-   "size": 0.01,
-   "spread": 2.1999999999970896,
-   "stopLevel": 27080.5,
-   "strategy": "overnight"
-  },
-  {
-   "dealId": "DIAAAAY69YC32BQ",
-   "direction": "BUY",
-   "epic": "IX.D.RUSSELL.DAILY.IP",
-   "guaranteed": true,
-   "level": 2695.9,
-   "market": "Russell 2000",
-   "opened": "2026-12-28 23:00",
-   "size": 0.04,
-   "spread": 0.3000000000001819,
-   "stopLevel": 2615.0,
-   "strategy": "overnight"
-  },
-  {
-   "dealId": "DIAAAAY69W78SBS",
-   "direction": "BUY",
-   "epic": "MT.D.GC.Month1.IP",
-   "guaranteed": true,
-   "level": 3608.5,
-   "market": "Gold",
-   "opened": "2026-12-28 23:00",
-   "size": 0.05,
-   "spread": 0.8000000000001819,
-   "stopLevel": 3500.3,
-   "strategy": "overnight"
-  }
- ]
+ "open": []
 }
