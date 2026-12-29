@@ -1,4 +1,4 @@
-TRACKER - every strategy, real IG demo fills. Updated Tue 29 Dec 15:11 UK
+TRACKER - every strategy, real IG demo fills. Updated Tue 29 Dec 15:21 UK
 
 MAIN BANKROLL (compounds): £88.10 (started £100, -11.90 after £2.83 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
@@ -7,7 +7,7 @@ MAIN BANKROLL (compounds): £88.10 (started £100, -11.90 after £2.83 of costs)
   Overnight basket             28    54%     +7.46    +0.27     2.28    2.1bp    +4.26    -2.04     -2.76  too early (28 of 30+ trades needed)
   US 500 swing (RSI 2)          4   100%     +1.62    +0.40     0.00    0.0bp    +0.40    +0.40     +1.62  too early (4 of 30+ trades needed)
 
-SCALPING EXPERIMENT (separate pot): £106.67 (started £100, +6.67 after £9.37 of costs)
+SCALPING EXPERIMENT (separate pot): £106.45 (started £100, +6.45 after £9.38 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
   1-min momentum               82    46%     +0.32    +0.00     2.54    0.9bp    +0.53    -0.21     +0.00  unclear so far (t=0.2)
   1-min momentum (Asia)         9    33%     -0.30    -0.03     0.36    1.1bp    +0.28    -0.32     +0.00  too early (9 of 30+ trades needed)
@@ -27,7 +27,7 @@ SCALPING EXPERIMENT (separate pot): £106.67 (started £100, +6.67 after £9.37 
   Trial: Germany 40 30-min ORB      4    50%     +0.82    +0.21     0.29    0.6bp    +2.65    -2.88     -2.88  too early (4 of 30+ trades needed)
   Trial: Gold walk the band      1     0%     -5.72    -5.72     0.50    1.4bp    -5.72    -5.72     +0.00  too early (1 of 30+ trades needed)
   Trial: Russell 15-min breakout      8    25%     +0.12    +0.01     0.11    1.1bp    +1.45    -0.36     -0.83  too early (8 of 30+ trades needed)
-  Trial: Russell 30-min ORB      7    57%     +1.71    +0.24     0.09    1.1bp    +1.76    -0.57     -0.20  too early (7 of 30+ trades needed)
+  Trial: Russell 30-min ORB      8    50%     +1.49    +0.19     0.10    1.1bp    +1.76    -0.57     -0.42  too early (8 of 30+ trades needed)
   Trial: US 500 15-min breakout      9    56%     +2.57    +0.29     0.21    0.7bp    +1.83    -1.12     -1.53  too early (9 of 30+ trades needed)
   Trial: US Tech 100 1-min ORB      6    17%     -0.30    -0.05     0.17    0.9bp    +2.94    -1.77     -1.88  too early (6 of 30+ trades needed)
   Trial: US Tech 100 3-min ORB      8    25%     +5.24    +0.66     0.23    0.9bp    +4.64    -0.89     -1.36  too early (8 of 30+ trades needed)
@@ -43,7 +43,7 @@ BY DAY (last 10 trading days):
   2026-12-26   main   +0.40   scalp   +0.00   trades 1
   2026-12-27   main   +0.00   scalp   -1.49   trades 5
   2026-12-28   main   +0.00   scalp   +0.19   trades 3
-  2026-12-29   main   -0.57   scalp   -3.96   trades 11
+  2026-12-29   main   -0.57   scalp   -4.18   trades 12
 
 'Total £' is AFTER costs. 'Costs £' = the spread paid (IG's only charge here: trades avoid overnight funding).
 'Verdict' needs 30+ trades. t = how sure we are it isn't luck (2+ = fairly sure).
