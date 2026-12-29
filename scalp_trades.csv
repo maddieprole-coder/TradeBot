@@ -234,3 +234,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-28,5-min ORB,Germany 40,BUY,0.05,08:05,26391.4,1.5,10:33,26326.0,-65.4,-3.27,stop hit
 2026-12-28,Trial: EU Stocks 50 30-min ORB,EU Stocks 50,BUY,0.05,08:30,6263.5,1.5,17:18,6292.64,29.14,1.46,16:25 session close
 2026-12-28,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,BUY,0.05,08:05,6254.65,1.5,17:18,6294.65,40.0,2.0,target hit
+2026-12-29,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,BUY,0.05,08:05,6311.65,1.5,08:47,6301.65,-10.0,-0.5,stop hit
