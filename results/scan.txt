@@ -1,7 +1,7 @@
-SCAN - UK time Wed 30 Dec 16:20:59 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Wed 30 Dec 16:31:01 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £111.09 (started £100, 37 closed trades) -> bets are 1.11 x IG's minimum
-MONEY IN USE NOW: £65.22 held as margin on open trades (all bots), free £45.87
+MONEY IN USE NOW: £12.05 held as margin on open trades (all bots), free £99.04
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
   US 500         +0.00% in 24h  no price history  spread 0.7bp (needs <= 3.8bp at 11pm)
@@ -9,13 +9,13 @@ OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 h
   Russell 2000   +0.00% in 24h  no price history  spread 1.1bp (needs <= 6.0bp at 11pm)
   Gold           +0.00% in 24h  no price history  spread 2.3bp (needs <= 3.0bp at 11pm)
   EUR/GBP        -0.07% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        +0.17% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
-  EUR/JPY        -0.50% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 2.2bp at 11pm)
+  USD/CAD        +0.15% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
+  EUR/JPY        -0.53% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
 
-SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £109.90 (bets sized from £111.94), Asia pot £100.00
+SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £112.12 (bets sized from £111.94), Asia pot £100.00
   Stochastic 20/80    27 trades,  48% wins, total -£0.06
   RSI 30/70            6 trades,  33% wins, total -£0.81
   1-min momentum      82 trades,  46% wins, total £0.32
@@ -26,7 +26,7 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Trial: Russell 15-min breakout   9 trades,  33% wins, total £0.17
   Trial: US 500 15-min breakout  10 trades,  50% wins, total £2.24
   Trial: Gold walk the band   1 trades,   0% wins, total -£5.72
-  5-min ORB           21 trades,  24% wins, total -£4.79
+  5-min ORB           22 trades,  27% wins, total -£2.57
   Trial: US Tech 100 3-min ORB  10 trades,  20% wins, total £4.51
   Trial: Russell 30-min ORB   8 trades,  50% wins, total £1.49
   Trial: EU Stocks 50 5-min ORB   8 trades,  25% wins, total £1.48
@@ -40,7 +40,6 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Fast: EUR/USD 1-min momentum   3 trades,   0% wins, total -£0.06
   Fast: USD/JPY 1-min momentum   2 trades,   0% wins, total -£0.06
   Gotobi               1 trades, 100% wins, total £0.14
-  open: 5-min ORB Germany 40 BUY at 26583.6 since 08:05
   open: Trial: Russell 15-min breakout US Russell 2000 SELL at 2677.9 since 14:52
   open: Trial: Russell 30-min ORB US Russell 2000 SELL at 2677.4 since 15:00
 
