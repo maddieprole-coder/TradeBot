@@ -139,6 +139,13 @@
    "USD/CAD",
    "EUR/GBP",
    "EUR/JPY"
+  ],
+  "2026-12-30 overnight-open": [
+   "US 500",
+   "US Tech 100",
+   "Russell 2000",
+   "Gold",
+   "USD/CAD"
   ]
  },
  "moves": {
@@ -238,6 +245,15 @@
    "US 500": -0.4009623095429071,
    "US Tech 100": -0.6790539342576452,
    "USD/CAD": 0.4322417255960609
+  },
+  "2026-12-30 overnight-open": {
+   "EUR/GBP": -0.07188062303775666,
+   "EUR/JPY": -0.5105939329426823,
+   "Gold": null,
+   "Russell 2000": null,
+   "US 500": null,
+   "US Tech 100": null,
+   "USD/CAD": 0.054121371829118914
   }
  },
  "open": []
