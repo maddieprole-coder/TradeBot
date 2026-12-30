@@ -110,7 +110,10 @@ def in_session(name, h0, h1, lt):
     if t >= h0:
         return lt.weekday() in (6, 0, 1, 2, 3)  # Sun-Thu evening = Mon-Fri session
     return t < h1 and lt.weekday() < 5
-LOCKS = [(3, 1)]  # 21 Dec, user: "at £3 it goes to £1". 3-year test: none £575, lock 0 £518, lock £1 £472, more steps £358 (worse). (open profit £ reached, profit £ locked by the stop)
+LOCK_AT_R, LOCK_KEEP_R = 3.0, 0.5  # 30 Dec, user: "switch to the 3R lock rule". R = entry to the first stop. When open profit
+#   reaches 3R, the stop moves to +0.5R. Same on every market (the £ rule hit Germany often, the US almost never).
+#   3-year test (results/scalp-be-test.txt): none £575, 3R lock 0.5R £542, £3 lock £1 £472, 1R lock 0.5R £226.
+LOCKS = [(3, 1)]  # NOT USED since 30 Dec. 21 Dec, user: "at £3 it goes to £1". 3-year test: none £575, lock 0 £518, lock £1 £472, more steps £358 (worse). (open profit £ reached, profit £ locked by the stop)
 BE_TRIGGER_GBP = 3.0  # (the first step, before 21 Dec 13:00 it locked £0) 21 Dec, user: once a scalp is £3 in profit, move its stop to the entry price (replaces the £2.50 close;
 #                       test on 44 trades: £47.99 vs £44.02 holding vs ~£30 closing at £2.50)
 TAKE_PROFIT_GBP = 2.5  # NOT USED since 21 Dec (kept for the record). (raised from £2, 17 Dec) 17 Dec, user: "any scalp in over £2 profit close" (any scalp, open profit at the closing price)
@@ -1007,23 +1010,24 @@ def manage(ig, st, key, pos, sn, mid, dry, live):
         if res.get("dealStatus") != "ACCEPTED":
             return
         lvl, how = res.get("level"), pos.get("close_reason") or "%d-minute time limit" % (pos.get("hold_s", 1200) // 60)
-    elif not dry and sn.get("bid") and next((z for g, z in reversed(LOCKS)
-            if ((sn["bid"] if d > 0 else sn["offer"]) - pos["entry"]) * d * pos["size"] >= g), None) is not None:
-        prof = ((sn["bid"] if d > 0 else sn["offer"]) - pos["entry"]) * d * pos["size"]
-        lock = next(z for g, z in reversed(LOCKS) if prof >= g)
-        have = pos.get("lock", 0 if pos.get("be") else None)
-        if have is None or lock > have:
-            stop = round(pos["entry"] + d * lock / pos["size"], 2)
+    elif not dry and sn.get("bid") and not pos.get("be"):
+        if not pos.get("risk") and pos.get("stop"):
+            pos["risk"] = abs(pos["entry"] - pos["stop"])  # R: set once, from the first stop
+        r = pos.get("risk") or 0
+        move = ((sn["bid"] if d > 0 else sn["offer"]) - pos["entry"]) * d
+        if r > 0 and move >= LOCK_AT_R * r:
+            stop = round(pos["entry"] + d * LOCK_KEEP_R * r, 2)
+            lock = round(LOCK_KEEP_R * r * pos["size"], 2)
             try:
                 res = ig.amend(pos["dealId"], stop, pos.get("limit"))
             except bot.IGError as e:
                 res = {"reason": str(e)[:120]}
             if res.get("dealStatus") == "ACCEPTED":
                 pos["stop"], pos["be"], pos["lock"] = stop, True, lock
-                print("%s SCALP %s %s: over £%.2f profit - stop moved to %s (locks +£%g)"
-                      % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], prof, stop, lock))
-                pos["strategy"].startswith(FAST_PREFIX) or bot.notify("PROFIT LOCKED %s" % name, "Over £%.2f profit: the stop is now at %s.\n"
-                                                                         "This trade now ends with at least +£%g." % (prof, stop, lock), "lock")
+                print("%s SCALP %s %s: profit reached 3x the risk (£%.2f) - stop moved to %s (locks +£%g)"
+                      % (dt.datetime.now(LDN).strftime("%H:%M:%S"), name, pos["dir"], move * pos["size"], stop, lock))
+                pos["strategy"].startswith(FAST_PREFIX) or bot.notify("PROFIT LOCKED %s" % name, "Profit reached 3x the risk (£%.2f): the stop is now at %s.\n"
+                                                                         "This trade now ends with at least +£%g." % (move * pos["size"], stop, lock), "lock")
             else:
                 pos["be_fail"] = pos.get("be_fail", 0) + 1
                 if pos["be_fail"] in (1, 10):
