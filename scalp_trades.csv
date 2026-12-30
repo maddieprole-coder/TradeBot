@@ -244,3 +244,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-29,Trial: US Tech 100 3-min ORB,US Tech 100,BUY,0.01,14:33,27917.2,4.0,16:12,27849.4,-67.8,-0.68,stop hit
 2026-12-29,5-min ORB,US Tech 100,BUY,0.02,14:35,27902.7,1.8,17:03,27830.3,-72.4,-1.45,stop hit
 2026-12-29,Trial: Russell 15-min breakout,US Russell 2000,SELL,0.05,15:13,2689.9,0.3,20:59,2688.8,1.1,0.05,15:59 session close
+2026-12-30,Gotobi,USD/JPY,SELL,0.04,00:55,16271.9,1.9,01:15,16268.3,3.6,0.14,10:15 Tokyo exit
