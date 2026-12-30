@@ -246,3 +246,4 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-29,Trial: Russell 15-min breakout,US Russell 2000,SELL,0.05,15:13,2689.9,0.3,20:59,2688.8,1.1,0.05,15:59 session close
 2026-12-30,Gotobi,USD/JPY,SELL,0.04,00:55,16271.9,1.9,01:15,16268.3,3.6,0.14,10:15 Tokyo exit
 2026-12-30,Trial: EU Stocks 50 5-min ORB,EU Stocks 50,BUY,0.05,08:05,6311.45,1.5,08:28,6303.45,-8.0,-0.4,stop hit
+2026-12-30,Trial: US Tech 100 1-min ORB,US Tech 100,BUY,0.01,14:31,27847.4,4.0,14:32,27836.1,-11.3,-0.11,"closed on IG, not by the bot (price at the time)"
