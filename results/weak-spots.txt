@@ -1,0 +1,53 @@
+CHECK OF THE WEAK SPOTS (1-minute prices, AFTER IG's spread). Made 2026-12-30 22:57 UTC. TRAIN before 2025-07-01, TEST after.
+
+1. ORB SCALPS, BUY AND SELL APART (live exit: at £3 profit the stop locks £1)
+US Tech 100
+   1-min ORB        BUY  TRAIN  189 avg  -0.56bp t=-0.24 win 12% | TEST  166 avg  +0.11bp t=+0.04 win 14%
+   1-min ORB        SELL TRAIN  194 avg  +4.47bp t=+1.39 win 15% | TEST  202 avg  +5.00bp t=+1.35 win 19%
+   3-min ORB        BUY  TRAIN  180 avg  +0.98bp t=+0.29 win 20% | TEST  175 avg  -1.08bp t=-0.31 win 21%
+   3-min ORB        SELL TRAIN  203 avg  +6.27bp t=+1.56 win 21% | TEST  195 avg  +6.86bp t=+1.64 win 28%
+   5-min ORB        BUY  TRAIN  193 avg  +0.75bp t=+0.23 win 23% | TEST  186 avg  -1.48bp t=-0.43 win 26%
+   5-min ORB        SELL TRAIN  190 avg  +2.56bp t=+0.65 win 24% | TEST  184 avg  +3.36bp t=+0.76 win 32%
+   5-min breakout   BUY  TRAIN  197 avg  -0.90bp t=-0.42 win 31% | TEST  170 avg  +4.85bp t=+1.84 win 43%
+   5-min breakout   SELL TRAIN  186 avg  +1.36bp t=+0.63 win 37% | TEST  200 avg  -0.18bp t=-0.08 win 33%
+US 500
+   15-min breakout  BUY  TRAIN  188 avg  +1.52bp t=+0.67 win 37% | TEST  201 avg  -0.38bp t=-0.20 win 37%
+   15-min breakout  SELL TRAIN  195 avg  +1.41bp t=+0.72 win 37% | TEST  168 avg  +1.30bp t=+0.60 win 36%
+Russell 2000
+   15-min breakout  BUY  TRAIN  183 avg  +1.43bp t=+0.32 win 33% | TEST  182 avg  +1.97bp t=+0.45 win 32%
+   15-min breakout  SELL TRAIN  195 avg  +2.08bp t=+0.39 win 29% | TEST  188 avg  +2.97bp t=+0.65 win 31%
+   30-min ORB       BUY  TRAIN  185 avg  -1.99bp t=-0.38 win 40% | TEST  193 avg  +2.70bp t=+0.51 win 40%
+   30-min ORB       SELL TRAIN  198 avg  +4.75bp t=+0.75 win 37% | TEST  177 avg  +2.42bp t=+0.46 win 39%
+Germany 40
+   5-min ORB        BUY  TRAIN  222 avg  -1.25bp t=-0.75 win 34% | TEST  189 avg  +3.06bp t=+0.99 win 36%
+   5-min ORB        SELL TRAIN  162 avg  +4.48bp t=+1.33 win 43% | TEST  187 avg  -0.26bp t=-0.11 win 40%
+   30-min ORB       BUY  TRAIN  191 avg  +1.41bp t=+0.58 win 54% | TEST  174 avg  +1.91bp t=+0.60 win 52%
+   30-min ORB       SELL TRAIN  194 avg  +0.37bp t=+0.11 win 48% | TEST  201 avg  -0.03bp t=-0.01 win 49%
+EU Stocks 50
+   5-min ORB        BUY  TRAIN  223 avg  -1.41bp t=-0.66 win 22% | TEST  200 avg  +3.79bp t=+1.32 win 25%
+   5-min ORB        SELL TRAIN  150 avg  +1.68bp t=+0.45 win 24% | TEST  169 avg  +0.86bp t=+0.31 win 22%
+   30-min ORB       BUY  TRAIN  206 avg  -2.04bp t=-0.70 win 32% | TEST  189 avg  +7.24bp t=+1.79 win 35%
+   30-min ORB       SELL TRAIN  170 avg  +0.34bp t=+0.07 win 30% | TEST  182 avg  -1.21bp t=-0.36 win 28%
+
+2. OVERNIGHT BASKET, MARKET BY MARKET (buy 23:00 UK, sell 14:00 UK, cost = the bot's assumed spread)
+US 500 (cost 2.5bp)
+   after a fall (live rule) TRAIN  135 avg  +4.56bp t=+0.95 win 57% | TEST  132 avg  -2.20bp t=-0.50 win 52%
+   every night              TRAIN  387 avg  +1.06bp t=+0.37 win 54% | TEST  375 avg  +1.00bp t=+0.38 win 53%
+US Tech 100 (cost 2.5bp)
+   after a fall (live rule) TRAIN  127 avg  +6.70bp t=+0.94 win 57% | TEST  139 avg  -4.98bp t=-0.71 win 48%
+   every night              TRAIN  387 avg  +1.72bp t=+0.41 win 55% | TEST  375 avg  +0.41bp t=+0.10 win 52%
+Russell 2000 (cost 4.0bp)
+   after a fall (live rule) TRAIN  154 avg  -3.07bp t=-0.43 win 48% | TEST  138 avg  +2.05bp t=+0.34 win 57%
+   every night              TRAIN  387 avg  -2.83bp t=-0.57 win 49% | TEST  375 avg  +2.91bp t=+0.82 win 53%
+Gold (cost 2.0bp)
+   after a fall (live rule) TRAIN  132 avg  +6.99bp t=+1.20 win 60% | TEST  141 avg  +6.04bp t=+0.50 win 60%
+   every night              TRAIN  387 avg  +6.08bp t=+1.59 win 57% | TEST  375 avg  +4.79bp t=+0.75 win 54%
+EUR/GBP (cost 1.5bp)
+   after a fall (live rule) TRAIN  163 avg  +0.76bp t=+0.41 win 47% | TEST  155 avg  +0.88bp t=+0.63 win 50%
+   every night              TRAIN  390 avg  +0.38bp t=+0.32 win 45% | TEST  377 avg  -1.96bp t=-2.08 win 44%
+USD/CAD (cost 1.5bp)
+   after a fall (live rule) TRAIN  157 avg  +0.08bp t=+0.04 win 50% | TEST  136 avg  +0.83bp t=+0.48 win 47%
+   every night              TRAIN  390 avg  +0.41bp t=+0.33 win 48% | TEST  377 avg  -0.08bp t=-0.08 win 49%
+EUR/JPY (cost 1.5bp)
+   after a fall (live rule) TRAIN  132 avg  +1.45bp t=+0.34 win 48% | TEST  135 avg  -0.34bp t=-0.11 win 51%
+   every night              TRAIN  390 avg  +1.42bp t=+0.59 win 52% | TEST  377 avg  -0.87bp t=-0.52 win 50%
