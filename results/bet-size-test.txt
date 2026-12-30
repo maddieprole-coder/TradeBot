@@ -1,0 +1,9 @@
+BET SIZE TEST: £100 pot, every 4-month window (84 trading days) in the 3 years. Made 2026-12-30 23:12 UTC
+Live rules: lock 0.5R at 3R, Germany BUY only, US Tech 1-min SELL only. 7173 trades on 761 days.
+Compounding, £10 daily loss limit, bot stops at £50. Margin limits NOT modelled (bigger bets need more margin).
+
+size | windows | median end | worst end | best end | reach £500 | reach £200 | lose money | fall to £50 (bot stops)
+ 1x  |   677   |  £   141   |  £   47   | £   761  |     5%     |    31%     |    34%     |    19%
+ 2x  |   677   |  £    88   |  £   45   | £ 14978  |    26%     |    42%     |    50%     |    48%
+ 3x  |   677   |  £    50   |  £   33   | £106494  |    25%     |    38%     |    58%     |    56%
+ 5x  |   677   |  £    49   |  £   15   | £1596247  |    20%     |    26%     |    71%     |    67%
