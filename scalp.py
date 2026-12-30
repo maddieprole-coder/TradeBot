@@ -128,6 +128,10 @@ ORB_NAME = "5-min ORB"
 ORB = {"Germany 40": (LDN, T(8, 0), T(16, 25)),  # France 40 removed 18 Dec (user): 3 losses in 3 days
        "US Tech 100": (NY, T(9, 30), T(15, 59))}  # Italy 40 removed 16 Dec (user: Europe = Germany and France only)
 ORB_TARGET_R = 10
+# 30 Dec, user ("go for it"): one side only. 3-year check (results/weak-spots.txt), avg bp early half / late half:
+#   Germany 40 SELL: 5-min ORB +4.5/-0.3, 30-min ORB +0.4/0.0 (BUY +1.4/+1.9) -> BUY only. Live: 5 of 5 SELL lost.
+#   US Tech 100 1-min ORB BUY: -0.6/+0.1 (SELL +4.5/+5.0) -> SELL only. Live: 1 win in 8.
+ONE_SIDE = {"5-min ORB Germany 40": 1, "Germany 40 30-min ORB": 1, "US Tech 100 1-min ORB": -1}
 ORB_LATE_MIN = 10  # if the bot wasn't watching within 10 minutes of the first bar closing, skip that market today
 # GOTOBI (9-year test, 2018-2026, after IG's spread: USD/JPY +1.8bp a trade t=6.0, won 8 of 9 years; normal days ~0).
 # On the 5th/10th/15th/20th/25th/30th and the month's last day (Tokyo business days only), Japanese firms buy dollars
@@ -710,6 +714,10 @@ def orb_step(ig, st, name, epic, sn, mid, dry):
         print("  5-min ORB %s: first bar closed flat - no trade today" % name)
         return
     side = 1 if bar["c"] > bar["o"] else -1
+    if ONE_SIDE.get("5-min ORB " + name, side) != side:
+        print("  5-min ORB %s: first bar %s - this market trades %s only (3-year check) - no trade today"
+              % (name, "UP" if side > 0 else "DOWN", "BUY" if side < 0 else "SELL"))
+        return
     stop_lvl = bar["l"] if side > 0 else bar["h"]
     stop_d = (mid - stop_lvl) * side
     sp = sn["offer"] - sn["bid"]
@@ -779,6 +787,10 @@ def trial_step(ig, st, key, cfg, epic, sn, mid, dry):
             print("  Trial %s: too late or a flat range - no trade today" % key)
             return
         side = 1 if rec["c"] > rec["o"] else -1
+        if ONE_SIDE.get(key, side) != side:
+            print("  Trial %s: range %s - this one trades %s only (3-year check) - no trade today"
+                  % (key, "UP" if side > 0 else "DOWN", "BUY" if side < 0 else "SELL"))
+            return
         stop_lvl = rec["l"] if side > 0 else rec["h"]
     else:  # break: wait for price to leave the range
         side = 1 if mid > rec["h"] else -1 if mid < rec["l"] else 0
