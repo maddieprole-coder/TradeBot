@@ -1,15 +1,15 @@
-SCAN - UK time Thu 31 Dec 14:25:37 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Thu 31 Dec 14:35:38 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £110.32 (started £100, 39 closed trades) -> bets are 1.10 x IG's minimum
-MONEY IN USE NOW: £0.00 held as margin on open trades (all bots), free £110.32
+MONEY IN USE NOW: £68.60 held as margin on open trades (all bots), free £41.71
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         +0.00% in 24h  no price history  spread 1.0bp (needs <= 3.8bp at 11pm)
-  US Tech 100    +0.00% in 24h  no price history  spread 0.9bp (needs <= 3.8bp at 11pm)
+  US 500         +0.00% in 24h  no price history  spread 0.7bp (needs <= 3.8bp at 11pm)
+  US Tech 100    +0.00% in 24h  no price history  spread 1.5bp (needs <= 3.8bp at 11pm)
   Russell 2000   +0.00% in 24h  no price history  spread 1.1bp (needs <= 6.0bp at 11pm)
   Gold           +0.00% in 24h  no price history  spread 2.2bp (needs <= 3.0bp at 11pm)
-  EUR/GBP        -0.20% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        +0.11% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
+  EUR/GBP        -0.27% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
+  USD/CAD        +0.08% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
   EUR/JPY        -0.11% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
@@ -40,5 +40,9 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Fast: EUR/USD 1-min momentum   3 trades,   0% wins, total -£0.06
   Fast: USD/JPY 1-min momentum   2 trades,   0% wins, total -£0.06
   Gotobi               1 trades, 100% wins, total £0.14
+  open: 5-min ORB US Tech 100 SELL at 27399.8 since 14:35
+  open: Trial: US Tech 100 1-min ORB US Tech 100 SELL at 27487.7 since 14:31
+  open: Trial: US Tech 100 3-min ORB US Tech 100 SELL at 27458.7 since 14:33
+  open: Trial: US Tech 100 5-min breakout US Tech 100 SELL at 27399.6 since 14:35
 
 EXPIRY FRIDAY: next one is Fri 15 Jan
