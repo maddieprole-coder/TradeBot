@@ -29,7 +29,8 @@
   "2026-12-29 overnight-open": true,
   "2026-12-30 overnight-close": true,
   "2026-12-30 overnight-open": true,
-  "2026-12-31 overnight-close": true
+  "2026-12-31 overnight-close": true,
+  "2026-12-31 overnight-open": true
  },
  "epics": {
   "EUR/GBP": "CS.D.EURGBP.TODAY.IP",
@@ -156,7 +157,9 @@
    "US Tech 100",
    "Russell 2000",
    "Gold",
-   "USD/CAD"
+   "USD/CAD",
+   "EUR/GBP",
+   "EUR/JPY"
   ]
  },
  "moves": {
