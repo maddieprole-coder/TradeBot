@@ -1,34 +1,34 @@
-SCAN - UK time Thu 31 Dec 20:56:15 (updates every 5 minutes while the watcher runs)
+SCAN - UK time Thu 31 Dec 21:06:16 (updates every 5 minutes while the watcher runs)
 
 BANKROLL: £110.32 (started £100, 39 closed trades) -> bets are 1.10 x IG's minimum
-MONEY IN USE NOW: £66.71 held as margin on open trades (all bots), free £43.61
+MONEY IN USE NOW: £0.00 held as margin on open trades (all bots), free £110.32
 
 OVERNIGHT BASKET (from 11pm UK buys the markets that are DOWN over the last 24 hours, once spreads are normal):
-  US 500         +0.00% in 24h  no price history  spread 0.7bp (needs <= 3.8bp at 11pm)
-  US Tech 100    +0.00% in 24h  no price history  spread 1.5bp (needs <= 3.8bp at 11pm)
+  US 500         +0.00% in 24h  no price history  spread 1.0bp (needs <= 3.8bp at 11pm)
+  US Tech 100    +0.00% in 24h  no price history  spread 0.8bp (needs <= 3.8bp at 11pm)
   Russell 2000   +0.00% in 24h  no price history  spread 1.1bp (needs <= 6.0bp at 11pm)
   Gold           +0.00% in 24h  no price history  spread 2.2bp (needs <= 3.0bp at 11pm)
-  EUR/GBP        -0.32% in 24h  would BUY tonight  [£0.04/pt]  spread 1.1bp (needs <= 2.2bp at 11pm)
-  USD/CAD        +0.23% in 24h  up - no trade  spread 0.9bp (needs <= 2.2bp at 11pm)
-  EUR/JPY        -0.19% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 2.2bp at 11pm)
+  EUR/GBP        -0.27% in 24h  would BUY tonight  [£0.04/pt]  spread 1.8bp (needs <= 2.2bp at 11pm)
+  USD/CAD        +0.27% in 24h  up - no trade  spread 1.5bp (needs <= 2.2bp at 11pm)
+  EUR/JPY        -0.24% in 24h  would BUY tonight  [£0.04/pt]  spread 1.2bp (needs <= 2.2bp at 11pm)
 
 DAY STRATEGY (Crabel breakout, Europe, 8am-4pm UK):
   (levels not set yet - the day bot sets them at 8am UK on weekdays)
 
-SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £115.58 (bets sized from £114.99), Asia pot £100.00
+SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot now £123.63 (bets sized from £114.99), Asia pot £100.00
   Stochastic 20/80    27 trades,  48% wins, total -£0.06
   RSI 30/70            6 trades,  33% wins, total -£0.81
   1-min momentum      82 trades,  46% wins, total £0.32
   1-min momentum (Asia)   9 trades,  33% wins, total -£0.30
   Stochastic 20/80 (Asia)   2 trades,   0% wins, total -£0.34
-  Trial: US Tech 100 1-min ORB   8 trades,  12% wins, total -£0.79
+  Trial: US Tech 100 1-min ORB   9 trades,  22% wins, total £1.52
   Trial: US Tech 100 5-min breakout  11 trades,  55% wins, total £5.36
-  Trial: Russell 15-min breakout  10 trades,  40% wins, total £1.78
+  Trial: Russell 15-min breakout  11 trades,  45% wins, total £1.83
   Trial: US 500 15-min breakout  11 trades,  45% wins, total £1.43
   Trial: Gold walk the band   1 trades,   0% wins, total -£5.72
-  5-min ORB           22 trades,  27% wins, total -£2.57
-  Trial: US Tech 100 3-min ORB  10 trades,  20% wins, total £4.51
-  Trial: Russell 30-min ORB   9 trades,  56% wins, total £2.75
+  5-min ORB           23 trades,  30% wins, total -£1.14
+  Trial: US Tech 100 3-min ORB  11 trades,  27% wins, total £8.59
+  Trial: Russell 30-min ORB  10 trades,  60% wins, total £2.93
   Trial: EU Stocks 50 5-min ORB   8 trades,  25% wins, total £1.48
   Trial: France 40 30-min ORB   3 trades,   0% wins, total -£1.28
   Trial: Germany 40 30-min ORB   4 trades,  50% wins, total £0.82
@@ -40,10 +40,5 @@ SCALPING (separate £100 pots, bets compound from the start-of-day pot): day pot
   Fast: EUR/USD 1-min momentum   3 trades,   0% wins, total -£0.06
   Fast: USD/JPY 1-min momentum   2 trades,   0% wins, total -£0.06
   Gotobi               1 trades, 100% wins, total £0.14
-  open: Trial: Russell 15-min breakout US Russell 2000 SELL at 2622.3 since 14:45
-  open: Trial: Russell 30-min ORB US Russell 2000 SELL at 2625.7 since 15:00
-  open: 5-min ORB US Tech 100 SELL at 27399.8 since 14:35
-  open: Trial: US Tech 100 1-min ORB US Tech 100 SELL at 27487.7 since 14:31
-  open: Trial: US Tech 100 3-min ORB US Tech 100 SELL at 27458.7 since 14:33
 
 EXPIRY FRIDAY: next one is Fri 15 Jan
