@@ -256,3 +256,8 @@ date_uk,strategy,market,direction,stake,entry_time,entry,spread,exit_time,exit,p
 2026-12-30,Trial: Russell 30-min ORB,US Russell 2000,SELL,0.04,15:00,2677.4,0.3,20:59,2645.8,31.6,1.26,15:59 session close
 2026-12-31,Trial: US 500 15-min breakout,US 500,SELL,0.04,14:45,7283.08,0.5,14:59,7303.38,-20.3,-0.81,stop hit
 2026-12-31,Trial: US Tech 100 5-min breakout,US Tech 100,SELL,0.01,14:35,27399.6,4.0,15:35,27260.0,139.6,1.4,target hit
+2026-12-31,5-min ORB,US Tech 100,SELL,0.01,14:35,27399.8,4.0,20:59,27256.4,143.4,1.43,15:59 session close
+2026-12-31,Trial: US Tech 100 1-min ORB,US Tech 100,SELL,0.01,14:31,27487.7,2.0,20:59,27256.7,231.0,2.31,15:59 session close
+2026-12-31,Trial: US Tech 100 3-min ORB,US Tech 100,SELL,0.02,14:33,27458.7,2.0,20:59,27254.7,204.0,4.08,15:59 session close
+2026-12-31,Trial: Russell 15-min breakout,US Russell 2000,SELL,0.05,14:45,2622.3,0.3,20:59,2621.4,0.9,0.05,15:59 session close
+2026-12-31,Trial: Russell 30-min ORB,US Russell 2000,SELL,0.04,15:00,2625.7,0.3,20:59,2621.2,4.5,0.18,15:59 session close
