@@ -1,11 +1,11 @@
-TRACKER - every strategy, real IG demo fills. Updated Fri 01 Jan 23:56 UK
+TRACKER - every strategy, real IG demo fills. Updated Sat 02 Jan 00:06 UK
 
 MAIN BANKROLL (compounds): £89.34 (started £100, -10.66 after £3.21 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
   Day breakout (Crabel)         8    25%     -6.11    -0.76     0.43    2.0bp    +1.08    -2.13     +0.00  too early (8 of 30+ trades needed)
   Expiry Friday                 4     0%    -14.87    -3.72     0.12    1.2bp    -1.60    -4.85     +0.00  too early (4 of 30+ trades needed)
   Overnight basket             35    51%     +8.70    +0.25     2.65    2.0bp    +4.26    -2.04     +0.67  unclear so far (t=1.1)
-  US 500 swing (RSI 2)          4   100%     +1.62    +0.40     0.00    0.0bp    +0.40    +0.40     +1.21  too early (4 of 30+ trades needed)
+  US 500 swing (RSI 2)          4   100%     +1.62    +0.40     0.00    0.0bp    +0.40    +0.40     +0.40  too early (4 of 30+ trades needed)
 
 SCALPING EXPERIMENT (separate pot): £115.68 (started £100, +15.68 after £10.12 of costs)
   Strategy                 Trades   Wins   Total £    Avg £  Costs £   Spread     Best    Worst   Last 7d  Verdict
